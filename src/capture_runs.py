@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CAPTURES = DATA / "captures"
 ARCHIVE = DATA / "archive"
-KINDS = ("eu", "na", "cn", "loadouts", "partners")
+KINDS = ("eu", "na", "sea", "cn", "loadouts", "partners")
 RUN_FILE = "_run.json"
 #: A loadout run this old is treated as finished even with failures left.
 STALE_DAYS = 4

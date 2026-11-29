@@ -12,7 +12,7 @@ import { AdSlot } from "@/components/ad-slot";
 import { RegionToggle, RegionComingSoon, regionFromQuery, type Region } from "@/components/region-toggle";
 
 /** The order the tabs are shown in, and the set `?region=` may select. */
-const TIER_LIST_REGIONS = ["CN", "EU", "NA", "Global"] as const;
+const TIER_LIST_REGIONS = ["CN", "EU", "NA", "SEA", "Global"] as const;
 import { CURRENT_PATCH } from "@/lib/patch";
 
 /** The tier the in-board ad unit follows. */
@@ -94,6 +94,11 @@ export function TierListView({
   naUpdated,
   euFreshness = null,
   naFreshness = null,
+  seaChampions = [],
+  seaRoles = [],
+  seaUpdated = null,
+  seaFreshness = null,
+  seaMeta = {},
   cnChampionsByBracket,
   cnRolesByBracket,
   cnMeta,
@@ -111,6 +116,13 @@ export function TierListView({
    *  the server so the 38KB change summary never reaches the client. */
   euFreshness?: Freshness | null;
   naFreshness?: Freshness | null;
+  /** Southeast Asia's board (from 2026-11-29). Empty until the first export,
+   *  which shows the SEA tab as "soon" with the coming-soon panel. */
+  seaChampions?: Champion[];
+  seaRoles?: string[];
+  seaUpdated?: string | null;
+  seaFreshness?: Freshness | null;
+  seaMeta?: { wrOffset?: number; movementSince?: string | null };
   /** The CN LADDER board's staleness. Tencent's brackets are daily and have
    *  none by definition; our own China capture ages exactly like EU's. */
   cnChampionsByBracket: Record<CnSampleKey, Champion[]>;
@@ -185,15 +197,18 @@ export function TierListView({
   const isCN = isChina;
   const isGlobal = region === "Global";
   const isNA = region === "NA";
+  const isSEA = region === "SEA";
   const activeCnChampions = cnChampionsByBracket[cnBracket];
   const activeCnRoles = cnRolesByBracket[cnBracket];
   const activeChampions = isChina ? activeCnChampions
     : isGlobal ? globalChampions
     : isNA ? naChampions
+    : isSEA ? seaChampions
     : champions;
   const activeRoles = isChina ? activeCnRoles
     : isGlobal ? globalRoles
     : isNA ? naRoles
+    : isSEA ? seaRoles
     : roles;
   const depthActive = !isCN && poolDepth !== "all";
 
@@ -202,6 +217,7 @@ export function TierListView({
   // blend is only as current as the oldest board in it.
   const activeFreshness = isCN ? null
     : isNA ? naFreshness
+    : isSEA ? seaFreshness
     : isGlobal
       ? [euFreshness, naFreshness].filter((f): f is Freshness => Boolean(f?.stale))
           .sort((a, b) => b.daysBefore - a.daysBefore)[0] ?? null
@@ -215,7 +231,7 @@ export function TierListView({
     if (isCN) return 0;                       // Tencent publishes raw already
     if (depthActive) return c.pools?.[poolDepth]?.wrOffset ?? 0;
     if (isGlobal) return ((site.wrOffset ?? 0) + (siteNa.wrOffset ?? 0)) / 2;
-    return (isNA ? siteNa.wrOffset : site.wrOffset) ?? 0;
+    return (isNA ? siteNa.wrOffset : isSEA ? seaMeta.wrOffset : site.wrOffset) ?? 0;
   };
   const shownWr = (c: Champion): number => (showRaw ? c.wr - offsetFor(c) : c.wr);
 
@@ -272,7 +288,7 @@ export function TierListView({
       {/* Region */}
       <section className="glass mb-4 rounded-[1.4rem] border border-white/[0.1] p-3 shadow-[inset_0_1px_rgba(255,255,255,.09)] sm:p-4">
       <div data-tour="tl-regions">
-        <RegionToggle region={region} onChange={(next) => { setRegion(next); setRole("All roles"); }} regions={TIER_LIST_REGIONS} />
+        <RegionToggle region={region} onChange={(next) => { setRegion(next); setRole("All roles"); }} regions={TIER_LIST_REGIONS} soon={seaChampions.length ? [] : ["SEA"]} />
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/[0.07] pt-3" data-tour="tl-updated">
@@ -284,6 +300,7 @@ export function TierListView({
           cnDate={isCN ? cnMeta.date : cnMeta.ladderDate}
           cnDaily={isCN}
           naDate={naUpdated}
+          seaDate={seaUpdated}
         />
         {/* CN is excluded: Tencent publishes raw rates, so there is no centring
             to undo and the button would be a no-op that implies otherwise. */}
@@ -516,7 +533,7 @@ export function TierListView({
                           href={`/champions/${c.slug}`}
                           className="tier-champion group flex w-[46px] flex-col items-center rounded-xl py-1 text-center transition sm:w-[68px]"
                           title={changed && mv
-                            ? `${c.name} · ${shownWr(c).toFixed(1)}% WR · ${isGlobal ? `since the previous EU (${site.movementSince ?? "collection"}) and NA (${siteNa.movementSince ?? "collection"}) collections` : isCN ? "previous CN scrape" : `since ${(isNA ? siteNa.movementSince : site.movementSince) ?? "the previous collection"}`}${bandsBefore && bandsAfter ? ` ${tierLabel(bandsBefore)} → ${tierLabel(bandsAfter)},` : ""} ${mv.oldWr}% → ${mv.newWr}% (${mv.delta > 0 ? "+" : ""}${mv.delta})`
+                            ? `${c.name} · ${shownWr(c).toFixed(1)}% WR · ${isGlobal ? `since the previous EU (${site.movementSince ?? "collection"}) and NA (${siteNa.movementSince ?? "collection"}) collections` : isCN ? "previous CN scrape" : `since ${(isNA ? siteNa.movementSince : isSEA ? seaMeta.movementSince : site.movementSince) ?? "the previous collection"}`}${bandsBefore && bandsAfter ? ` ${tierLabel(bandsBefore)} → ${tierLabel(bandsAfter)},` : ""} ${mv.oldWr}% → ${mv.newWr}% (${mv.delta > 0 ? "+" : ""}${mv.delta})`
                             : `${c.name} · ${shownWr(c).toFixed(1)}% WR`}
                         >
                           <span className="relative transition group-hover:-translate-y-0.5">
@@ -617,7 +634,7 @@ export function TierListView({
               <span className="font-medium text-text"><T>{"changed tier"}</T></span> <T>{"since"}</T>{" "}
               {isCN ? <><T>{"the previous China scrape"}</T></>
                 : isGlobal ? `the previous EU (${site.movementSince ?? "collection"}) and NA (${siteNa.movementSince ?? "collection"}) collections`
-                : (isNA ? siteNa.movementSince : site.movementSince) ?? <><T>{"the previous collection"}</T></>}
+                : (isNA ? siteNa.movementSince : isSEA ? seaMeta.movementSince : site.movementSince) ?? <><T>{"the previous collection"}</T></>}
               {role === "All roles" ? "" : ` (within ${role})`}<T>{". The small"}</T>{" "}
               <span className="font-semibold text-emerald-400">+</span>/
               <span className="font-semibold text-bad"><T>{"&minus;"}</T></span> <T>{"after the win rate is how much that win rate moved. They answer different questions, so they can disagree: a champion can lose win rate and still gain a tier when the rest of its role lost more, and it can gain win rate without moving band at all. Hover a champion for the exact before and after."}</T>

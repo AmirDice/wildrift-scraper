@@ -505,6 +505,7 @@
  "{player} tops the {name} ranking this season, combining win rate, ladder strength and games played.": "{player}在本赛季登顶{name}排行榜，综合考量了胜率、排位强度和对局场次。",
  "{region} board": "{region} 排行榜",
  "{region} data is coming soon": "{region} 数据即将推出",
+ "{region} is being collected right now. Its win rates and leaderboards appear here as soon as the first board is in.": "正在收集 {region} 的数据。一旦首个排行榜生成，其胜率和排行榜将显示在此处。",
  "{region} stands apart with {item}, built by {rate}% of its top players, which the other servers' top builds leave out.": "{region}的独特之处在于选择了{item}，其顶尖玩家的出场率达到{rate}%，而其他服务器的顶级出装未予采用。",
  "{region} stands apart with {item}, which the other servers' top builds leave out.": "{region}的独特之处在于选择了{item}，而其他服务器的顶级出装未予采用。",
  "{spells}, picked in {pick} of {name}'s China Legendary games.": "{spells}，在{name}的国服巅峰赛中登场率为{pick}。",

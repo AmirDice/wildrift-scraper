@@ -1,7 +1,7 @@
 "use client";
 
 import { T } from "@/components/t";
-export const REGIONS = ["EU", "NA", "CN"] as const;
+export const REGIONS = ["EU", "NA", "SEA", "CN"] as const;
 /** "Global" is not a server; it averages the EU and NA boards. "CN" is
  *  Tencent's published China rates (China's own top-30 board was retired
  *  on 2026-11-24). */
@@ -11,7 +11,7 @@ export type Region = (typeof REGIONS)[number] | "Global";
  *  collection is still running, so it covers fewer champions than EU and the
  *  pages that show it say which ones are missing rather than implying a
  *  champion has no players. */
-export const REGIONS_WITH_DATA: Region[] = ["EU", "NA", "CN", "Global"];
+export const REGIONS_WITH_DATA: Region[] = ["EU", "NA", "SEA", "CN", "Global"];
 
 /**
  * Resolve a `?region=` query value to a Region, or null.
@@ -42,10 +42,13 @@ export function RegionToggle({
   region,
   onChange,
   regions = REGIONS,
+  soon = [],
 }: {
   region: Region;
   onChange: (r: Region) => void;
   regions?: readonly Region[];
+  /** Regions being collected but not exported yet: shown with a "soon" tag. */
+  soon?: readonly Region[];
 }) {
   return (
     <div className="inline-flex items-center gap-3">
@@ -55,7 +58,7 @@ export function RegionToggle({
           most-missed element on the tier list. */}
       <div className="liquid-glass inline-flex rounded-full p-1">
         {regions.map((r) => {
-          const hasData = REGIONS_WITH_DATA.includes(r);
+          const hasData = REGIONS_WITH_DATA.includes(r) && !soon.includes(r);
           return (
             <button
               key={r}
@@ -81,7 +84,7 @@ export function RegionComingSoon({ region }: { region: Region }) {
     <div className="glass rounded-2xl p-12 text-center">
       <p className="text-lg font-semibold"><T vars={{ region }}>{"{region} data is coming soon"}</T></p>
       <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-        <T>{"We’re currently tracking"}</T> <span className="text-text"><T>{"EU"}</T></span>. {region} <T>{"win rates and leaderboards are on the way, check back after an upcoming update."}</T>
+        <T vars={{ region }}>{"{region} is being collected right now. Its win rates and leaderboards appear here as soon as the first board is in."}</T>
       </p>
     </div>
   );

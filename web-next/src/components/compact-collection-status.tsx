@@ -7,6 +7,7 @@ import type { CollectionState, RegionProgress } from "@/lib/collection";
 const REGION_COLOR: Record<string, string> = {
   EU: "#72a7ff",
   NA: "#5ad6a8",
+  SEA: "#f2b84b",
   CN: "#ff7f91",
 };
 

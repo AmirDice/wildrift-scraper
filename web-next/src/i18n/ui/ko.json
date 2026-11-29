@@ -505,6 +505,7 @@
  "{player} tops the {name} ranking this season, combining win rate, ladder strength and games played.": "{player} 플레이어가 승률, 래더 강도, 플레이 횟수를 종합하여 이번 시즌 {name} 랭킹 1위를 차지했습니다.",
  "{region} board": "{region} 리더보드",
  "{region} data is coming soon": "{region} 데이터가 곧 추가됩니다.",
+ "{region} is being collected right now. Its win rates and leaderboards appear here as soon as the first board is in.": "{region} 데이터 수집 중입니다. 첫 번째 순위표가 집계되는 대로 승률과 순위표가 여기에 표시됩니다.",
  "{region} stands apart with {item}, built by {rate}% of its top players, which the other servers' top builds leave out.": "{region}은(는) 상위 플레이어의 {rate}%가 선택하는 {item}을(를) 통해 다른 서버의 상위 빌드와 차별화됩니다.",
  "{region} stands apart with {item}, which the other servers' top builds leave out.": "{region}은(는) 다른 서버의 상위 빌드에는 없는 {item}을(를) 사용하는 것이 특징입니다.",
  "{spells}, picked in {pick} of {name}'s China Legendary games.": "{spells}, 중국 레전더리 {name} 게임에서 {pick}의 비율로 선택됨.",

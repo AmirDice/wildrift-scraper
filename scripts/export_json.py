@@ -70,6 +70,13 @@ REGION_FILES = {
         "players": ROOT / "web-next" / "public" / "players-na.json",
         "history": ROOT / "data" / "history" / "na",
     },
+    # Southeast Asia, collected from 2026-11-29. Its own board, like NA.
+    "sea": {
+        "csv": ROOT / "data" / "winrates_sea.csv",
+        "site": ROOT / "web-next" / "src" / "data" / "site_sea.json",
+        "players": ROOT / "web-next" / "public" / "players-sea.json",
+        "history": ROOT / "data" / "history" / "sea",
+    },
     "cn": {
         "csv": ROOT / "data" / "winrates_cn.csv",
         "site": ROOT / "web-next" / "src" / "data" / "site_cn.json",
@@ -302,7 +309,7 @@ def _combined_frame(paths: dict[str, Path] | None = None) -> pd.DataFrame:
             continue
         frame = _attach_player_metadata(
             load_leaderboard(csv_path=path),
-            {"EU": "eu", "NA": "na", "CN": "cn"}[server],
+            {"EU": "eu", "NA": "na", "SEA": "sea", "CN": "cn"}[server],
         )
         if frame.empty:
             continue

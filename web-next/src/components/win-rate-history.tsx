@@ -30,7 +30,7 @@ export function WinRateHistory({ champion, history }: { champion: string; histor
   const region = useRegionScope()?.region ?? "global";
   const [hover, setHover] = useState<{ key: string; point: Point } | null>(null);
 
-  const ladder: Record<Region, Point[]> = { global: history.global, eu: history.eu, na: history.na };
+  const ladder: Record<Region, Point[]> = { global: history.global, eu: history.eu, na: history.na, sea: (history as { sea?: Point[] }).sea ?? [] };
   const primary = ladder[region];
   // China (and its Tencent daily line) left this chart with the China
   // top-30 board on 2026-11-24.

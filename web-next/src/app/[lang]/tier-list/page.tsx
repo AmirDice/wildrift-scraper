@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { languageAlternates } from "@/lib/i18n";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { site, getChampions, regionBoard } from "@/lib/data";
+import { site, siteSea, getChampions, regionBoard } from "@/lib/data";
 import { freshness } from "@/lib/patch-freshness";
 import { getCnChampionsBySample, getCnRolesBySample, CN_META, getGlobalChampions, globalRoles } from "@/lib/cn";
 import { AdSlot } from "@/components/ad-slot";
@@ -83,6 +83,11 @@ export default async function TierListPage(props: PageProps<"/[lang]/tier-list">
           naUpdated={regionBoard("NA").collectedOn}
           euFreshness={freshness(site.collectedOn)}
           naFreshness={freshness(regionBoard("NA").collectedOn)}
+          seaChampions={regionBoard("SEA").champions}
+          seaRoles={regionBoard("SEA").roles}
+          seaUpdated={regionBoard("SEA").collectedOn}
+          seaFreshness={regionBoard("SEA").collectedOn ? freshness(regionBoard("SEA").collectedOn) : null}
+          seaMeta={{ wrOffset: regionBoard("SEA").wrOffset, movementSince: siteSea.movementSince ?? null }}
           roles={site.roles}
           cnChampionsByBracket={getCnChampionsBySample()}
           cnRolesByBracket={getCnRolesBySample()}

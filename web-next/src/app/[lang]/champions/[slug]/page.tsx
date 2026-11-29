@@ -73,7 +73,7 @@ function horizontalSplash(source: string): string {
   return source.replace("/cdn/img/champion/loading/", "/cdn/img/champion/splash/");
 }
 
-function loadAnalyticsPlayers(slug: string, server: "eu" | "na" = "eu"): AnalyticsPlayer[] {
+function loadAnalyticsPlayers(slug: string, server: "eu" | "na" | "sea" = "eu"): AnalyticsPlayer[] {
   try {
     const file = path.join(process.cwd(), "public", "players", ...(server === "eu" ? [] : [server]), `${slug}.json`);
     const parsed = JSON.parse(readFileSync(file, "utf8")) as { players?: AnalyticsPlayer[] };
@@ -162,6 +162,8 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
   };
   const naBoard = regionBoard("NA");
   const na = naBoard.champions.find((c) => c.slug === champion.slug);
+  const seaBoard = regionBoard("SEA");
+  const sea = seaBoard.champions.find((c) => c.slug === champion.slug);
   // The region comparison below is the EU and NA ladder boards. China's
   // top-30 board was retired on 2026-11-24; Tencent's whole-ladder China
   // rate is still on the page, in the bracket curve underneath, and is never
@@ -200,6 +202,7 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
   // player cards always describe the same board (see components/region-scope).
   const euPlayers = loadAnalyticsPlayers(champion.slug, "eu");
   const naPlayers = loadAnalyticsPlayers(champion.slug, "na");
+  const seaPlayers = seaBoard.champions.length ? loadAnalyticsPlayers(champion.slug, "sea") : [];
   const views: RegionView[] = [
     // Global ranks the three boards' players together by Champion Score, so
     // its leaderboard bands describe one top-90 rather than three top-30s.
@@ -209,8 +212,12 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
       podium: champion.globalBestPlayerPodium ?? champion.bestPlayerPodium ?? null },
     { key: "eu", board: Number.isFinite(champion.wr) ? champion : undefined, players: euPlayers, podium: champion.bestPlayerPodium ?? null },
     { key: "na", board: na && Number.isFinite(na.wr) ? na : undefined, players: naPlayers, podium: na?.bestPlayerPodium ?? null },
+    { key: "sea", board: sea && Number.isFinite(sea.wr) ? sea : undefined, players: seaPlayers, podium: sea?.bestPlayerPodium ?? null },
   ];
-  const regionAvailable = Object.fromEntries(views.map((view) => [view.key, Boolean(view.board)])) as Record<Region, boolean>;
+  // SEA is hidden (null) until its first board is exported, then greyed out
+  // only for champions that board lacks.
+  const regionAvailable = Object.fromEntries(views.map((view) => [view.key,
+    view.key === "sea" && !seaBoard.champions.length ? null : Boolean(view.board)])) as Record<Region, boolean | null>;
   const heroStats = (board: Champion) => [
     { label: "Tier", value: tierLabel(board.tier), className: tierText[board.tier] },
     { label: "Win rate", value: `${board.wr.toFixed(1)}%`, className: "text-accent" },
@@ -229,6 +236,7 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
   const regionBars = [
     { label: "EU", value: Number.isFinite(champion.wr) ? champion.wr : null },
     { label: "NA", value: na && Number.isFinite(na.wr) ? na.wr : null },
+    ...(seaBoard.champions.length ? [{ label: "SEA", value: sea && Number.isFinite(sea.wr) ? sea.wr : null }] : []),
   ];
 
   // Put the fastest, most copyable answer directly below the hero. The

@@ -32,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ENV_LOCAL = ROOT / "web-next" / ".env.local"
 KEY = "collection:progress"
-REGIONS = ("EU", "NA", "CN")
+REGIONS = ("EU", "NA", "SEA", "CN")
 #: Don't hammer KV from a per-champion loop.
 MIN_INTERVAL_SEC = 5.0
 

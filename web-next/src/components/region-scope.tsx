@@ -76,13 +76,15 @@ export function ForRegion({ region, children }: { region: Region; children: Reac
   return (scope?.region ?? "global") === region ? <>{children}</> : null;
 }
 
-export function RegionToggle({ className = "", available }: { className?: string; available?: Partial<Record<Region, boolean>> }) {
+/** `available`: false greys a server out for this champion; null hides it
+ *  (a server with no board at all yet, such as SEA before its first export). */
+export function RegionToggle({ className = "", available }: { className?: string; available?: Partial<Record<Region, boolean | null>> }) {
   const scope = useContext(RegionContext);
   if (!scope) return null;
   return (
     <div role="radiogroup" aria-label="Which server's data to show" data-fresh={scope.fresh || undefined}
       className={`region-toggle inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-accent/40 bg-black/25 p-0.5 ${className}`}>
-      {REGIONS.map((region) => {
+      {REGIONS.filter((region) => available?.[region] !== null).map((region) => {
         const active = scope.region === region;
         const disabled = available ? available[region] === false : false;
         return (

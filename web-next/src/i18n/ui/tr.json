@@ -505,6 +505,7 @@
  "{player} tops the {name} ranking this season, combining win rate, ladder strength and games played.": "{player}, kazanma oranini, merdiven gucunu ve oynanan maclari birlestirerek bu sezon {name} siralamasinda zirvededir.",
  "{region} board": "{region} tablosu",
  "{region} data is coming soon": "{region} verileri yakinda geliyor",
+ "{region} is being collected right now. Its win rates and leaderboards appear here as soon as the first board is in.": "{region} verileri şu anda toplanıyor. İlk liste oluştuğunda kazanma oranları ve sıralamalar burada görünecektir.",
  "{region} stands apart with {item}, built by {rate}% of its top players, which the other servers' top builds leave out.": "{region}, diger sunucularin en iyi dizilimlerinde yer vermedigi ve en iyi oyuncularinin %{rate} oraniyla tercih ettigi {item} ile ayri bir konumdadir.",
  "{region} stands apart with {item}, which the other servers' top builds leave out.": "{region}, diger sunucularin en iyi dizilimlerinde yer vermedigi {item} ile ayri bir konumdadir.",
  "{spells}, picked in {pick} of {name}'s China Legendary games.": "{spells}, {name} adaminin Cin Legendary maclarinin {pick} kadarinda secildi.",

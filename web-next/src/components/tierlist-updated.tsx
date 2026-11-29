@@ -82,12 +82,14 @@ export function RegionUpdated({
   euDate,
   cnDate,
   naDate,
+  seaDate,
   cnDaily = true,
 }: {
   region: Region;
   euDate?: string | null;
   cnDate?: string | null;
   naDate?: string | null;
+  seaDate?: string | null;
   /** True when cnDate comes from Tencent's daily publication, which is
    *  current by definition and so reads as today. False when it is our own
    *  China capture, which has a collection date like every other board and
@@ -100,7 +102,9 @@ export function RegionUpdated({
   const cn = cnDaily ? today ?? readableDate(cnDate) : readableDate(cnDate);
   // NA used to return null here because it had no data; it collects on its
   // own schedule now and reports its own date like everyone else.
+  const sea = readableDate(seaDate);
   if (region === "NA" && !na) return null;
+  if (region === "SEA" && !sea) return null;
 
   return (
     <span className="glass inline-flex flex-wrap items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-muted">
@@ -119,7 +123,7 @@ export function RegionUpdated({
           {cn && <><span className="text-faint">·</span><span className="text-text"><T>{"CN"}</T> {cn}</span></>}
         </>
       ) : (
-        <><T>{"Last updated"}</T> <span className="text-faint">·</span> <span className="text-text">{region === "CN" ? cn : region === "NA" ? na : eu}</span></>
+        <><T>{"Last updated"}</T> <span className="text-faint">·</span> <span className="text-text">{region === "CN" ? cn : region === "NA" ? na : region === "SEA" ? sea : eu}</span></>
       )}
     </span>
   );

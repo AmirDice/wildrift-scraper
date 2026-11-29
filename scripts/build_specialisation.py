@@ -127,13 +127,13 @@ def main() -> int:
     # NA's one-trick numbers were EU's numbers wearing an NA label.
     import argparse
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--region", default="eu", choices=["eu", "na", "cn"])
+    ap.add_argument("--region", default="eu", choices=["eu", "na", "sea", "cn"])
     args = ap.parse_args()
     global CAPTURES, ARCHIVE, OUT
     from src.capture_runs import ARCHIVE as RUN_ARCHIVE, current_run, kind_dir
     CAPTURES = current_run(args.region) or kind_dir(args.region) / "(no run yet)"
     ARCHIVE = RUN_ARCHIVE / args.region
-    if args.region in ("na", "cn"):
+    if args.region in ("na", "sea", "cn"):
         OUT = ROOT / "data" / f"champion_specialisation_{args.region}.json"
     site_name = "site.json" if args.region == "eu" else f"site_{args.region}.json"
     site_path = ROOT / "web-next" / "src" / "data" / site_name

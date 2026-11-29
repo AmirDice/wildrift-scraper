@@ -1,6 +1,7 @@
 import siteData from "@/data/site.json";
 import metaOverrides from "@/data/champion_meta_overrides.json";
 import siteDataNa from "@/data/site_na.json";
+import siteDataSea from "@/data/site_sea.json";
 import { getNewChampion, getNewChampions, type NewChampion } from "@/lib/new-champions";
 
 export interface BestPlayer {
@@ -217,6 +218,11 @@ export const tierText: Record<string, string> = {
  *  it say so. */
 export const siteNa = siteDataNa as unknown as Site;
 
+/** Southeast Asia's board (collection started 2026-11-29). Same pipeline and
+ *  shape as NA (scripts/export_json.py --region sea). Until the first export
+ *  the file is an empty placeholder, and every SEA tab shows "coming soon". */
+export const siteSea = siteDataSea as unknown as Site;
+
 /**
  * Owner corrections to the scraped champion metadata, applied once.
  *
@@ -255,10 +261,10 @@ export function getChampionsNa(): Champion[] {
 
 /** Champion rows for a region, plus the metadata a page needs to describe the
  *  sample honestly (collection date, how many champions it covers). */
-export function regionBoard(region: "EU" | "NA") {
+export function regionBoard(region: "EU" | "NA" | "SEA") {
   // China's top-30 board was retired on 2026-11-24 (no longer collected).
   // China's own published rates live in lib/cn.ts and are unaffected.
-  const source = region === "NA" ? siteNa : site;
+  const source = region === "NA" ? siteNa : region === "SEA" ? siteSea : site;
   return {
     champions: source.champions,
     roles: source.roles,

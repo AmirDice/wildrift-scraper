@@ -71,6 +71,12 @@ REGIONS = {
         "players": ROOT / "web-next" / "public" / "players" / "na",
         "index": ROOT / "web-next" / "public" / "player-index-na.json",
     },
+    "sea": {
+        "captures": _run_dir("sea"),
+        "winrates": ROOT / "data" / "winrates_sea.csv",
+        "players": ROOT / "web-next" / "public" / "players" / "sea",
+        "index": ROOT / "web-next" / "public" / "player-index-sea.json",
+    },
     "cn": {
         "captures": _run_dir("cn"),
         "winrates": ROOT / "data" / "winrates_cn.csv",

@@ -446,7 +446,7 @@ def main() -> int:
     parser.add_argument("--builds", action="store_true",
                         help="capture-only: also capture each player's BUILD popup (book icon "
                              "on the right rail; ~2s/profile)")
-    parser.add_argument("--region", choices=["EU", "NA", "CN"], default=None,
+    parser.add_argument("--region", choices=["EU", "NA", "SEA", "CN"], default=None,
                         help="Which server this run collects. Publishes live progress to "
                              "the site's collection bar. There is no way to read the region "
                              "off the device, so it is declared here; without it nothing is "

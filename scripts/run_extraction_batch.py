@@ -54,7 +54,7 @@ def _last_write(session: Path) -> float:
 #: data/captures/<region>/<date>/ (src/capture_runs.py): the batch used to
 #: hard-code one directory, so an NA collection sat un-extracted with the
 #: runner cheerfully reporting "0 pending".
-REGION_CAPTURES = ("eu", "na", "cn")
+REGION_CAPTURES = ("eu", "na", "sea", "cn")
 
 
 def _extract_in_process(session: Path, engine: str, extra: list[str]) -> tuple[int, str, str]:

@@ -33,7 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HISTORY = ROOT / "data" / "history"
 OUT = ROOT / "web-next" / "src" / "data" / "wr_history.json"
-LADDERS = {"eu": "eu", "na": "na", "cn": "cn_ladder"}
+LADDERS = {"eu": "eu", "na": "na", "sea": "sea", "cn": "cn_ladder"}
 MERGE_DAYS = 5
 MIN_COVERAGE = 0.9
 

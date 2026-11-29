@@ -505,6 +505,7 @@
  "{player} tops the {name} ranking this season, combining win rate, ladder strength and games played.": "{player} lideruje w rankingu {name} w tym sezonie, łącząc współczynnik zwycięstw, siłę drabinki i rozegrane gry.",
  "{region} board": "Tablica {region}",
  "{region} data is coming soon": "Dane dla regionu {region} wkrótce",
+ "{region} is being collected right now. Its win rates and leaderboards appear here as soon as the first board is in.": "Dane dla regionu {region} są obecnie zbierane. Wskaźniki zwycięstw i tablicy wyników pojawią się tutaj, gdy tylko wpłyną pierwsze dane.",
  "{region} stands apart with {item}, built by {rate}% of its top players, which the other servers' top builds leave out.": "{region} wyróżnia się przedmiotem {item}, budowanym przez {rate}% najlepszych graczy, który topowe buildy z innych serwerów pomijają.",
  "{region} stands apart with {item}, which the other servers' top builds leave out.": "{region} wyróżnia się przedmiotem {item}, który topowe buildy z innych serwerów pomijają.",
  "{spells}, picked in {pick} of {name}'s China Legendary games.": "{spells}, wybierane w {pick} gier {name} w rankingu Legendary w Chinach.",
