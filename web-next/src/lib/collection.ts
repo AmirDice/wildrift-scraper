@@ -1,5 +1,6 @@
 import site from "@/data/site.json";
 import siteNa from "@/data/site_na.json";
+import siteSea from "@/data/site_sea.json";
 import { kvGetJson } from "@/lib/kv";
 
 /**
@@ -31,7 +32,7 @@ import { kvGetJson } from "@/lib/kv";
  * blank out the two regions it does not mention.
  */
 
-export type RegionKey = "EU" | "NA";   // China stopped being collected 2026-11-24
+export type RegionKey = "EU" | "NA" | "SEA";   // China stopped 2026-11-24; SEA from 2026-11-29
 export type CollectionStatus = "running" | "complete" | "idle";
 
 export interface RegionProgress {
@@ -106,6 +107,7 @@ function baseline(): Record<RegionKey, RegionProgress> {
   return {
     EU: rest("EU", toIso(site.collectedOn), site.nChampions || ROSTER_TOTAL),
     NA: rest("NA", toIso(siteNa.collectedOn), siteNa.nChampions || ROSTER_TOTAL),
+    SEA: rest("SEA", toIso(siteSea.collectedOn), siteSea.nChampions || ROSTER_TOTAL),
   };
 }
 
@@ -122,7 +124,7 @@ export async function getCollectionState(): Promise<CollectionState> {
     live = {};
   }
 
-  for (const key of ["EU", "NA"] as RegionKey[]) {
+  for (const key of ["EU", "NA", "SEA"] as RegionKey[]) {
     const row = live[key];
     if (!row || typeof row !== "object") continue;
     const total = Number(row.total) > 0 ? Number(row.total) : merged[key].total;
@@ -150,6 +152,8 @@ export async function getCollectionState(): Promise<CollectionState> {
     }
   }
 
-  const regions = [merged.EU, merged.NA];
+  // SEA shows once it has started (a live run or a first board); an "idle"
+  // 0% row for a server that has never run would read as a stalled one.
+  const regions = [merged.EU, merged.NA, ...(merged.SEA.status === "idle" ? [] : [merged.SEA])];
   return { regions, active: regions.some((r) => r.status === "running") };
 }
