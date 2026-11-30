@@ -14,7 +14,7 @@ import { ADSENSE_CLIENT, ADS_LIVE } from "@/lib/ads";
 import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/structured-data";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { CONSENT_REGIONS, CONSENT_RESTORE_SNIPPET, GA_ID, GROW_SITE_ID } from "@/lib/analytics";
+import { AUTOMATED_BROWSER_EXPR, CONSENT_REGIONS, CONSENT_RESTORE_SNIPPET, GA_ID, GROW_SITE_ID } from "@/lib/analytics";
 import { AnalyticsConsent } from "@/components/analytics-consent";
 import { getChampions, pendingChampions } from "@/lib/data";
 
@@ -78,7 +78,7 @@ export default function RootLayout({
           <script
             data-grow-initializer=""
             dangerouslySetInnerHTML={{
-              __html: `!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id",${JSON.stringify(GROW_SITE_ID)});var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();`,
+              __html: `${AUTOMATED_BROWSER_EXPR}||!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id",${JSON.stringify(GROW_SITE_ID)});var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();`,
             }}
           />
         ) : null}
@@ -196,6 +196,7 @@ gtag('consent', 'default', {
 gtag('consent', 'default', {
   ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted'
 });
+if(${AUTOMATED_BROWSER_EXPR}){window['ga-disable-${GA_ID}']=true;}
 ${CONSENT_RESTORE_SNIPPET}
 gtag('js', new Date());
 gtag('config', '${GA_ID}');`}

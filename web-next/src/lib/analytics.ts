@@ -40,3 +40,12 @@ export const ANALYTICS_CONSENT_KEY = "wrtm-analytics-consent";
  *  component, because a client module's exports reach a server component as
  *  references, not values. */
 export const CONSENT_RESTORE_SNIPPET = `try{var c=JSON.parse(localStorage.getItem(${JSON.stringify(ANALYTICS_CONSENT_KEY)})||"null");if(c&&c.choice==="granted"&&Date.now()-c.at<31536000000){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}`;
+
+/** Inline JS expression, true for automated browsers that run our scripts
+ *  like a visitor would. GA4 only drops bots on the IAB list, and a headless
+ *  crawler without cookies counts as a new user on every page: in Nov 2026
+ *  one fleet (Singapore, Windows Chrome, a 1280x1200 screen, 0s engagement)
+ *  was 43% of GA's users. Square or 1280x1200 screens are headless viewports,
+ *  not real monitors. Used to opt those browsers out of GA and Grow, whose
+ *  numbers Mediavine reviews. */
+export const AUTOMATED_BROWSER_EXPR = `(function(){try{var n=navigator,s=screen;return !!(n.webdriver||/HeadlessChrome|PhantomJS|Lighthouse|crawler|spider/i.test(n.userAgent)||n.userAgent.indexOf("bot/")>=0||(s.width===1280&&s.height===1200)||(s.width===s.height&&s.width>=1200));}catch(e){return false}})()`;
