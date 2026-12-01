@@ -104,7 +104,7 @@ export function TierListView({
   cnMeta,
   globalChampions,
   globalRoles,
-  initialRegion = "CN",
+  initialRegion = "Global",
   initialCnBracket,
 }: {
   champions: Champion[];

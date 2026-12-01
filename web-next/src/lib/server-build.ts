@@ -12,10 +12,15 @@
  * components/server-builds.tsx.
  */
 
-export const BUILD_SERVERS = ["eu", "na", "sea"] as const;   // China retired 2026-11-24
+/** "global" is not a server: it pools the three servers' most-built counts
+ *  (lib/ladder-build.ts). It comes first because Global is the default view
+ *  everywhere a region can be chosen. */
+export const BUILD_SERVERS = ["global", "eu", "na", "sea"] as const;   // China retired 2026-11-24
 export type BuildServer = (typeof BUILD_SERVERS)[number];
+/** The real servers, for comparisons where Global would be compared with itself. */
+export const REAL_BUILD_SERVERS = ["eu", "na", "sea"] as const;
 
-export const SERVER_LABEL: Record<BuildServer, string> = { eu: "EU", na: "NA", sea: "SEA" };
+export const SERVER_LABEL: Record<BuildServer, string> = { global: "Global", eu: "EU", na: "NA", sea: "SEA" };
 
 /**
  * Why a server has nothing to show, in its own words.
@@ -30,6 +35,7 @@ export const SERVER_LABEL: Record<BuildServer, string> = { eu: "EU", na: "NA", s
  * captured from the phone on 2026-10-11.
  */
 export const SERVER_GAP: Record<BuildServer, string> = {
+  global: "No ladder record for this champion on any server yet.",
   eu: "No ladder record for this champion yet.",
   na: "NA win rates are collected; NA builds are not, yet. They arrive with the next NA collection.",
   sea: "No SEA ladder record for this champion yet.",

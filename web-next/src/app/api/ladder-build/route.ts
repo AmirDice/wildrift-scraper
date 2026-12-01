@@ -41,6 +41,7 @@ export function GET(request: Request) {
     {
       champion,
       builds: {
+        global: toServerBuild(builds.global, item, serverBuildInsights(champion, builds.global)),
         eu: toServerBuild(builds.eu, item, serverBuildInsights(champion, builds.eu)),
         na: toServerBuild(builds.na, item, serverBuildInsights(champion, builds.na)),
         sea: toServerBuild(builds.sea, item, serverBuildInsights(champion, builds.sea)),

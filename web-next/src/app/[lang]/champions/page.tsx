@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { languageAlternates } from "@/lib/i18n";
 import Link from "next/link";
 import { site, getChampions, regionBoard } from "@/lib/data";
-import { getCnChampions, cnRoles, CN_META, cnChampionsWithoutData } from "@/lib/cn";
+import { getCnChampions, cnRoles, CN_META, cnChampionsWithoutData, getGlobalChampions, globalRoles } from "@/lib/cn";
 import rosterData from "@/data/roster.json";
 import { AdSlot } from "@/components/ad-slot";
 import { Container } from "@/components/ui";
@@ -70,6 +70,8 @@ export default async function ChampionsPage(props: PageProps<"/[lang]/champions"
           seaChampions={regionBoard("SEA").champions}
           seaRoles={regionBoard("SEA").roles}
           seaUpdated={regionBoard("SEA").collectedOn}
+          globalChampions={getGlobalChampions()}
+          globalRoles={globalRoles()}
           cnRoles={cnRoles()}
           cnMeta={CN_META}
           euUpdated={site.collectedOn}

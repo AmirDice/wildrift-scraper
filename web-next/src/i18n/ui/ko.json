@@ -135,6 +135,7 @@
  "Europe": "유럽",
  "Every Wild Rift champion ranked by the real win rates of its top players on EU and NA. Search and filter by role, then open a champion for full stats and its best player.": "EU 및 NA 최상위권 플레이어들의 실제 승률을 바탕으로 순위가 매겨진 모든 와일드 리프트 챔피언입니다. 역할군별로 검색 및 필터링하고, 챔피언을 열어 전체 통계와 최고의 플레이어를 확인하세요.",
  "Every Wild Rift champion ranked by the real win rates of its top players on EU, NA and SEA. Search and filter by role, then open a champion for full stats and its best player.": "EU, NA, SEA 최상위권 플레이어들의 실제 승률을 바탕으로 순위를 매긴 모든 와일드 리프트 챔피언입니다. 역할군별로 검색 및 필터링하여 챔피언을 선택하면 전체 통계와 최고의 플레이어를 확인할 수 있습니다.",
+ "Every champion on EU, NA and SEA, ranked by the average of each server's top {n} players' win rates.": "EU, NA, SEA 지역의 모든 챔피언을 각 서버 상위 {n}명 플레이어의 평균 승률 순으로 정렬했습니다.",
  "Every champion tracked on EU, ranked by the win rates of each champion's top {n} players.": "EU에서 추적되는 모든 챔피언이며, 각 챔피언의 상위 {n}명 플레이어 승률순으로 정렬됩니다.",
  "Every champion tracked on NA, ranked by the win rates of each champion's top {n} players.": "NA에서 추적되는 모든 챔피언이며, 각 챔피언의 상위 {n}명 플레이어 승률순으로 정렬됩니다.",
  "Every champion tracked on SEA, ranked by the win rates of each champion's top {n} players.": "SEA에서 추적되는 모든 챔피언, 각 챔피언 상위 {n}명 플레이어의 승률순 정렬.",

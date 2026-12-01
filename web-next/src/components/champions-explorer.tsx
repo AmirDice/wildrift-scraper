@@ -29,6 +29,8 @@ export function ChampionsExplorer({
   seaChampions = [],
   seaRoles = [],
   seaUpdated,
+  globalChampions = [],
+  globalRoles = [],
   cnMeta,
   euUpdated,
   absent,
@@ -44,6 +46,8 @@ export function ChampionsExplorer({
   seaChampions?: Champion[];
   seaRoles?: string[];
   seaUpdated?: string | null;
+  globalChampions?: Champion[];
+  globalRoles?: string[];
   cnMeta: { source: string; date: string | null; bracket: string };
   euUpdated?: string | null;
   /** Roster champions each region has no numbers for, so the page can say so. */
@@ -55,14 +59,15 @@ export function ChampionsExplorer({
   const [cls, setCls] = useState("All classes");
   const [sortKey, setSortKey] = useState<SortKey>("wr");
   const [dir, setDir] = useState<"asc" | "desc">("desc");
-  const [region, setRegion] = useState<Region>("EU");
+  const [region, setRegion] = useState<Region>("Global");
   const [view, setView] = useState<"grid" | "list">("grid");
 
   const isCN = region === "CN";
   const isNA = region === "NA";
   const isSEA = region === "SEA";
-  const activeChampions: Champion[] = isCN ? cnChampions : isNA ? naChampions : isSEA ? seaChampions : champions;
-  const activeRoles = isCN ? cnRoles : isNA ? naRoles : isSEA ? seaRoles : roles;
+  const isGlobal = region === "Global";
+  const activeChampions: Champion[] = isCN ? cnChampions : isNA ? naChampions : isSEA ? seaChampions : isGlobal ? globalChampions : champions;
+  const activeRoles = isCN ? cnRoles : isNA ? naRoles : isSEA ? seaRoles : isGlobal ? globalRoles : roles;
   // NA's collection is still running, so the champions it has no board for
   // are listed as not-yet-collected rather than silently missing.
   const naAbsent = champions
@@ -71,7 +76,10 @@ export function ChampionsExplorer({
   const seaAbsent = champions
     .filter((c) => !seaChampions.some((n) => n.slug === c.slug))
     .map((c) => c.name);
-  const missing = (isCN ? absent?.CN : isNA ? naAbsent : isSEA ? seaAbsent : absent?.EU) ?? [];
+  const globalAbsent = champions
+    .filter((c) => !globalChampions.some((n) => n.slug === c.slug))
+    .map((c) => c.name);
+  const missing = (isCN ? absent?.CN : isNA ? naAbsent : isSEA ? seaAbsent : isGlobal ? globalAbsent : absent?.EU) ?? [];
 
   const classes = useMemo(
     () => ["All classes", ...Array.from(new Set(activeChampions.map((c) => c.class))).sort()],
@@ -125,13 +133,13 @@ export function ChampionsExplorer({
     <div className="champions-atlas">
       <div className="mb-5 flex justify-start sm:justify-end">
         <div className="liquid-glass inline-flex items-center rounded-2xl p-2">
-          <RegionToggle region={region} onChange={changeRegion} regions={["CN", "EU", "NA", "SEA"]} />
+          <RegionToggle region={region} onChange={changeRegion} regions={["CN", "EU", "NA", "SEA", "Global"]} />
         </div>
       </div>
 
       <div className="champion-snapshot mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <SnapshotCard label="Tracked" value={activeChampions.length.toLocaleString()} sub="champions with data" tone="cyan" />
-        <SnapshotCard label="Top win rate" value={snapshot.topWin ? `${snapshot.topWin.name} · ${snapshot.topWin.wr.toFixed(1)}%` : "–"} sub={isCN ? cnMeta.bracket : `Top ${region === "EU" ? BOARD_DEPTH.EU : isSEA ? BOARD_DEPTH.SEA : BOARD_DEPTH.NA} players`} tone="violet" />
+        <SnapshotCard label="Top win rate" value={snapshot.topWin ? `${snapshot.topWin.name} · ${snapshot.topWin.wr.toFixed(1)}%` : "–"} sub={isCN ? cnMeta.bracket : isGlobal ? `Top ${BOARD_DEPTH.EU} per server` : `Top ${region === "EU" ? BOARD_DEPTH.EU : isSEA ? BOARD_DEPTH.SEA : BOARD_DEPTH.NA} players`} tone="violet" />
         <SnapshotCard
           label={isCN ? "Most picked" : "Highest ceiling"}
           value={snapshot.ceiling ? `${snapshot.ceiling.name} · ${isCN ? `${cnv(snapshot.ceiling, "pickRate").toFixed(1)}%` : `${snapshot.ceiling.maxWr?.toFixed(1)}%`}` : "–"}
@@ -157,6 +165,12 @@ export function ChampionsExplorer({
       {isNA && (
         <p className="max-w-2xl text-sm text-muted">
           <T vars={{ n: BOARD_DEPTH.NA ?? 30 }}>{"Every champion tracked on NA, ranked by the win rates of each champion's top {n} players."}</T>
+        </p>
+      )}
+
+      {isGlobal && (
+        <p className="max-w-2xl text-sm text-muted">
+          <T vars={{ n: BOARD_DEPTH.EU ?? 30 }}>{"Every champion on EU, NA and SEA, ranked by the average of each server's top {n} players' win rates."}</T>
         </p>
       )}
 

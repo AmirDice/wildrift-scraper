@@ -48,10 +48,53 @@ type LadderEntry = {
  * in-app companion API with signed parameters. Nothing here can fill it, so
  * nothing here pretends to.
  */
-const BY_SERVER: Record<BuildServer, Record<string, LadderEntry>> = {
+const PER_SERVER = {
   eu: ladderData as Record<string, LadderEntry>,
   na: ladderDataNa as Record<string, LadderEntry>,
   sea: ladderDataSea as Record<string, LadderEntry>,
+};
+
+/**
+ * Global: the three servers' counts pooled per champion, so "most-built"
+ * means across all 90 top players rather than one board's 30. Each server
+ * file keeps only its top ten items, so an item outside a server's top ten
+ * contributes nothing from that server; at the top of the list, where the
+ * card reads, that changes nothing. No purchase order: three boards' orders
+ * cannot be averaged into one, so Global falls back to most-built order.
+ */
+function pooled(): Record<string, LadderEntry> {
+  const sum = (lists: (Counted[] | undefined)[], key: "slug" | "name") => {
+    const total = new Map<string, Counted>();
+    for (const list of lists) {
+      for (const row of list ?? []) {
+        const id = row[key];
+        if (!id) continue;
+        const prev = total.get(id) ?? { [key]: id, count: 0, ...(row.of != null ? { of: 0 } : {}) };
+        prev.count = (prev.count ?? 0) + (row.count ?? 0);
+        total.set(id, prev);
+      }
+    }
+    return [...total.values()].sort((a, b) => (b.count ?? 0) - (a.count ?? 0));
+  };
+  const out: Record<string, LadderEntry> = {};
+  const names = new Set(Object.values(PER_SERVER).flatMap((board) => Object.keys(board)));
+  for (const name of names) {
+    const entries = Object.values(PER_SERVER).map((board) => board[name]).filter((e): e is LadderEntry => Boolean(e?.items?.length));
+    if (!entries.length) continue;
+    // Players behind the pooled counts: each board's sample size once.
+    const of = entries.reduce((total, e) => total + (e.items?.[0]?.of ?? 0), 0);
+    out[name] = {
+      items: sum(entries.map((e) => e.items), "slug").map((row) => ({ ...row, of })),
+      keystones: sum(entries.map((e) => e.keystones), "name"),
+      minors: sum(entries.map((e) => e.minors), "name"),
+    };
+  }
+  return out;
+}
+
+const BY_SERVER: Record<BuildServer, Record<string, LadderEntry>> = {
+  global: pooled(),
+  ...PER_SERVER,
 };
 
 /** The EU record, which every older caller means by "the ladder". */

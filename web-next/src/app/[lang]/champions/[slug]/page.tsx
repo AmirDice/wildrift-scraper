@@ -250,6 +250,8 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
           compact
           personalizeHref={`/build?champion=${champion.slug}&tab=generate`}
           builds={{
+            global: toServerBuild(serverBuilds.global, catalogueItem,
+              serverBuildInsights(champion.name, serverBuilds.global)),
             eu: toServerBuild(serverBuilds.eu, catalogueItem,
               serverBuildInsights(champion.name, serverBuilds.eu)),
             na: toServerBuild(serverBuilds.na, catalogueItem,
