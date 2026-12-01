@@ -19,7 +19,11 @@ const SERIES: { key: Region; label: string; tone: string }[] = [
   { key: "global", label: "Global", tone: "text-accent" },
   { key: "eu", label: "EU", tone: "text-sky-300" },
   { key: "na", label: "NA", tone: "text-rose-300" },
+  { key: "sea", label: "SEA", tone: "text-amber-300" },
 ];
+/** The selected region's colour. Never throws: a region added to the page
+ *  without a line here once crashed every champion page viewed on SEA. */
+const toneOf = (region: Region) => SERIES.find((s) => s.key === region)?.tone ?? "text-accent";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const day = (date: string) => Date.parse(`${date}T00:00:00Z`) / 86_400_000;
@@ -121,11 +125,11 @@ export function WinRateHistory({ champion, history }: { champion: string; histor
             <path key={s.key} d={path(ladder[s.key])} fill="none" stroke="currentColor" className={`${s.tone} opacity-25`} strokeWidth={1.5} />
           ))}
           {primary.length > 1 && (
-            <path d={path(primary)} fill="none" stroke="currentColor" className={SERIES.find((s) => s.key === region)!.tone} strokeWidth={2.6} strokeLinejoin="round" />
+            <path d={path(primary)} fill="none" stroke="currentColor" className={toneOf(region)} strokeWidth={2.6} strokeLinejoin="round" />
           )}
           {primary.map((point) => (
             <circle key={point[0]} cx={frame.x(point[0])} cy={frame.y(point[1])} r={hover?.point === point ? 5.5 : 4}
-              fill="currentColor" className={`${SERIES.find((s) => s.key === region)!.tone} cursor-pointer`}
+              fill="currentColor" className={`${toneOf(region)} cursor-pointer`}
               stroke="#07101d" strokeWidth={1.5}
               onMouseEnter={() => setHover({ key: region, point })} onClick={() => setHover({ key: region, point })}>
               <title>{`${shortDate(point[0])}: ${point[1].toFixed(1)}%`}</title>
