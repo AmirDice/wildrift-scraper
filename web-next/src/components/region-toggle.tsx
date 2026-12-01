@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { T } from "@/components/t";
 export const REGIONS = ["EU", "NA", "SEA", "CN"] as const;
 /** "Global" is not a server; it averages the EU and NA boards. "CN" is
@@ -79,10 +80,39 @@ export function RegionToggle({
   );
 }
 
+/** When a region still being collected is expected on the site. Shown on
+ *  the coming-soon panel in the visitor's own time zone; the server renders
+ *  the Berlin time, and the line disappears once the moment has passed. */
+const REGION_ETA: Partial<Record<Region, { at: string; fallback: string }>> = {
+  SEA: { at: "2026-12-01T15:00:00Z", fallback: "16:00 Berlin time" },
+};
+
+function useEtaLabel(region: Region): string | null {
+  const eta = REGION_ETA[region];
+  const [label, setLabel] = useState<string | null>(eta?.fallback ?? null);
+  useEffect(() => {
+    if (!eta) return;
+    const at = new Date(eta.at);
+    if (Date.now() > at.getTime()) { setLabel(null); return; }
+    try {
+      setLabel(new Intl.DateTimeFormat(undefined, {
+        weekday: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short",
+      }).format(at));
+    } catch { /* keep the Berlin fallback */ }
+  }, [eta]);
+  return label;
+}
+
 export function RegionComingSoon({ region }: { region: Region }) {
+  const eta = useEtaLabel(region);
   return (
     <div className="glass rounded-2xl p-12 text-center">
       <p className="text-lg font-semibold"><T vars={{ region }}>{"{region} data is coming soon"}</T></p>
+      {eta ? (
+        <p className="mt-2 text-sm font-semibold text-accent">
+          <T vars={{ time: eta }}>{"Expected {time}"}</T>
+        </p>
+      ) : null}
       <p className="mx-auto mt-2 max-w-md text-sm text-muted">
         <T vars={{ region }}>{"{region} is being collected right now. Its win rates and leaderboards appear here as soon as the first board is in."}</T>
       </p>

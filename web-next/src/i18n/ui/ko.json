@@ -137,6 +137,7 @@
  "Every champion tracked on NA, ranked by the win rates of each champion's top {n} players.": "NA에서 추적되는 모든 챔피언이며, 각 챔피언의 상위 {n}명 플레이어 승률순으로 정렬됩니다.",
  "Every champion · ranked": "모든 챔피언 · 순위",
  "Every recommendation is grounded in {c} champions and {p} player records across EU and NA.": "모든 추천은 EU 및 NA의 {c}개 챔피언과 {p}명의 플레이어 기록을 바탕으로 합니다.",
+ "Expected {time}": "{time} 예상",
  "Falls off up top": "후반으로 갈수록 약세",
  "Featured ·": "추천 ·",
  "Fighter": "전사",
