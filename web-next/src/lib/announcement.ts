@@ -102,14 +102,15 @@ export const ANNOUNCEMENT = {
   // -v13: patch 7.3g. Points at the champion changes page.
   // -v14: Build Studio v5 (new model, official high-elo builds, boots fix).
   // Points at /build.
-  key: "wtm-announce-build-studio-v5-2026-11-v14",
-  href: "/build",
-  lead: "Build Studio v5",
-  short: "Builds now generate in about half a minute instead of nearly two, weigh official high-elo win rates as evidence while still building for your playstyle and matchup, and tanks finally get defensive boots.",
-  cta: "Try Build Studio",
+  // -v15: SEA's first board is live. Points at the tier list's SEA tab.
+  key: "wtm-announce-sea-live-2026-12-v15",
+  href: "/tier-list?region=sea",
+  lead: "SEA data is live",
+  short: "Southeast Asia is on the site for the first time: win rates, tiers and the top-30 leaderboard for all 143 champions, next to EU, NA and China.",
+  cta: "See the SEA tier list",
   badges: ["New"],
   /** Pages the banner points at, so it does not appear on top of itself. */
-  hideOn: ["/build"],
+  hideOn: ["/tier-list"],
 } as const;
 
 /**
@@ -122,6 +123,17 @@ export const ANNOUNCEMENT = {
  * trustworthy, "improvements to our algorithm" does not.
  */
 export const CHANGELOG: { date: string; title: string; body: string }[] = [
+  {
+    date: "1 December 2026",
+    title: "SEA win rates, leaderboard and builds are live",
+    body:
+      "Southeast Asia is the fourth server on the site. All 143 champions were "
+      + "collected from the live SEA leaderboard between 29 November and 1 "
+      + "December, the top 30 players of each: 4,251 players with their win "
+      + "rates, ranks and the builds they had equipped. The tier list has an SEA "
+      + "tab and champion pages can switch to SEA. Global still averages EU and "
+      + "NA only.",
+  },
   {
     date: "28 November 2026",
     title: "Build Studio v5",
