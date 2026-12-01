@@ -178,16 +178,35 @@ function NavSearch({ champions, lang }: { champions: ComboItem[]; lang: SiteLang
   );
 }
 
+/** Seasonal navbar logo (owner picked the Santa hat, 2026-12-01). Set back to
+ *  false after the holidays. Only the navbar swaps: share cards, the OG image
+ *  and structured data keep public/logo.png. */
+const CHRISTMAS_LOGO = true;
+
 function Wordmark({ lang }: { lang: SiteLanguage }) {
   // No glass panel behind the logo (owner, 2026-11-28).
+  const h = "clamp(19px, 4vw, 24px)";
   return (
     <Link href={localizedNavHref(lang, "/")} className="flex items-center rounded-xl px-1 py-2 transition hover:opacity-90" aria-label="WrTrueMeta home">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/logo.png"
-        alt="WrTrueMeta"
-        style={{ height: "clamp(19px, 4vw, 24px)", width: "auto" }}
-      />
+      {CHRISTMAS_LOGO ? (
+        // The hat adds 42% above the letters: the image is drawn that much
+        // taller and pulled up by the same amount, so the WR mark and the
+        // wordmark sit exactly where the normal logo does and the nav keeps
+        // its height.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src="/logo-xmas.png"
+          alt="WrTrueMeta"
+          style={{ height: `calc(${h} * 1.42)`, width: "auto", maxWidth: "none", marginTop: `calc(${h} * -0.42)` }}
+        />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src="/logo.png"
+          alt="WrTrueMeta"
+          style={{ height: h, width: "auto" }}
+        />
+      )}
     </Link>
   );
 }
