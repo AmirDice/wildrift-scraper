@@ -111,7 +111,7 @@ export function LadderPulseSection({ championIcons }: { championIcons: Record<st
     <div className="mt-10">
       <SectionHeading
         title="Ladder pulse"
-        subtitle={`EU + NA + China · ${usage.nBuilds.toLocaleString()} captured builds across ${usage.nChampions} champions.${hasProfiles ? " Item, keystone and spell usage below is global; player-profile cards below use EU only." : ""}`}
+        subtitle={`EU + NA + SEA · ${usage.nBuilds.toLocaleString()} captured builds across ${usage.nChampions} champions.${hasProfiles ? " Item, keystone and spell usage below is global; player-profile cards below use EU only." : ""}`}
         href="/leaderboard"
         linkLabel="Browse the boards"
       />

@@ -30,14 +30,14 @@ export function WinRateHistory({ champion, history }: { champion: string; histor
   const region = useRegionScope()?.region ?? "global";
   const [hover, setHover] = useState<{ key: string; point: Point } | null>(null);
 
-  const ladder: Record<Region, Point[]> = { global: history.global, eu: history.eu, na: history.na, sea: (history as { sea?: Point[] }).sea ?? [] };
+  const ladder: Record<Region, Point[]> = { global: history.global, eu: history.eu, na: history.na, sea: history.sea };
   const primary = ladder[region];
   // China (and its Tencent daily line) left this chart with the China
   // top-30 board on 2026-11-24.
   const daily: Point[] = [];
 
   const frame = useMemo(() => {
-    const all = [...history.global, ...history.eu, ...history.na, ...history.cn, ...daily];
+    const all = [...history.global, ...history.eu, ...history.na, ...history.sea, ...history.cn, ...daily];
     if (!all.length) return null;
     const x0 = Math.min(...all.map(([d]) => day(d)));
     const x1 = Math.max(...all.map(([d]) => day(d)));
@@ -153,9 +153,9 @@ export function WinRateHistory({ champion, history }: { champion: string; histor
         )}
         {patches.length > 0 && <span className="flex items-center gap-1.5"><span className="h-3 border-l border-dashed border-white/40" /><T>{"Balance patch"}</T></span>}
       </div>
-      {region === "global" && history.globalServers.some((n) => n < 3) && (
+      {region === "global" && history.globalServers.some((n) => n < Math.max(...history.globalServers)) && (
         <p className="mt-2 text-[0.7rem] leading-relaxed text-faint">
-          <T>{"Global averages the latest board each server had at the time. Points before China’s first collection are EU and NA only."}</T>
+          <T>{"Global averages the latest board each server had at the time, so earlier points cover fewer servers: China joined in October 2026 and SEA in December 2026."}</T>
         </p>
       )}
     </article>

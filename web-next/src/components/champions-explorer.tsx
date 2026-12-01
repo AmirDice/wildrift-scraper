@@ -26,6 +26,9 @@ export function ChampionsExplorer({
   naChampions,
   naRoles,
   naUpdated,
+  seaChampions = [],
+  seaRoles = [],
+  seaUpdated,
   cnMeta,
   euUpdated,
   absent,
@@ -38,6 +41,9 @@ export function ChampionsExplorer({
   naChampions: Champion[];
   naRoles: string[];
   naUpdated?: string | null;
+  seaChampions?: Champion[];
+  seaRoles?: string[];
+  seaUpdated?: string | null;
   cnMeta: { source: string; date: string | null; bracket: string };
   euUpdated?: string | null;
   /** Roster champions each region has no numbers for, so the page can say so. */
@@ -54,14 +60,18 @@ export function ChampionsExplorer({
 
   const isCN = region === "CN";
   const isNA = region === "NA";
-  const activeChampions: Champion[] = isCN ? cnChampions : isNA ? naChampions : champions;
-  const activeRoles = isCN ? cnRoles : isNA ? naRoles : roles;
+  const isSEA = region === "SEA";
+  const activeChampions: Champion[] = isCN ? cnChampions : isNA ? naChampions : isSEA ? seaChampions : champions;
+  const activeRoles = isCN ? cnRoles : isNA ? naRoles : isSEA ? seaRoles : roles;
   // NA's collection is still running, so the champions it has no board for
   // are listed as not-yet-collected rather than silently missing.
   const naAbsent = champions
     .filter((c) => !naChampions.some((n) => n.slug === c.slug))
     .map((c) => c.name);
-  const missing = (isCN ? absent?.CN : isNA ? naAbsent : absent?.EU) ?? [];
+  const seaAbsent = champions
+    .filter((c) => !seaChampions.some((n) => n.slug === c.slug))
+    .map((c) => c.name);
+  const missing = (isCN ? absent?.CN : isNA ? naAbsent : isSEA ? seaAbsent : absent?.EU) ?? [];
 
   const classes = useMemo(
     () => ["All classes", ...Array.from(new Set(activeChampions.map((c) => c.class))).sort()],
@@ -115,13 +125,13 @@ export function ChampionsExplorer({
     <div className="champions-atlas">
       <div className="mb-5 flex justify-start sm:justify-end">
         <div className="liquid-glass inline-flex items-center rounded-2xl p-2">
-          <RegionToggle region={region} onChange={changeRegion} regions={["CN", "EU", "NA"]} />
+          <RegionToggle region={region} onChange={changeRegion} regions={["CN", "EU", "NA", "SEA"]} />
         </div>
       </div>
 
       <div className="champion-snapshot mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <SnapshotCard label="Tracked" value={activeChampions.length.toLocaleString()} sub="champions with data" tone="cyan" />
-        <SnapshotCard label="Top win rate" value={snapshot.topWin ? `${snapshot.topWin.name} · ${snapshot.topWin.wr.toFixed(1)}%` : "–"} sub={isCN ? cnMeta.bracket : `Top ${region === "EU" ? BOARD_DEPTH.EU : BOARD_DEPTH.NA} players`} tone="violet" />
+        <SnapshotCard label="Top win rate" value={snapshot.topWin ? `${snapshot.topWin.name} · ${snapshot.topWin.wr.toFixed(1)}%` : "–"} sub={isCN ? cnMeta.bracket : `Top ${region === "EU" ? BOARD_DEPTH.EU : isSEA ? BOARD_DEPTH.SEA : BOARD_DEPTH.NA} players`} tone="violet" />
         <SnapshotCard
           label={isCN ? "Most picked" : "Highest ceiling"}
           value={snapshot.ceiling ? `${snapshot.ceiling.name} · ${isCN ? `${cnv(snapshot.ceiling, "pickRate").toFixed(1)}%` : `${snapshot.ceiling.maxWr?.toFixed(1)}%`}` : "–"}
@@ -150,8 +160,14 @@ export function ChampionsExplorer({
         </p>
       )}
 
+      {isSEA && (
+        <p className="max-w-2xl text-sm text-muted">
+          <T vars={{ n: BOARD_DEPTH.SEA ?? 30 }}>{"Every champion tracked on SEA, ranked by the win rates of each champion's top {n} players."}</T>
+        </p>
+      )}
+
       <div>
-        <RegionUpdated region={region} euDate={euUpdated} cnDate={cnMeta.date} naDate={naUpdated} />
+        <RegionUpdated region={region} euDate={euUpdated} cnDate={cnMeta.date} naDate={naUpdated} seaDate={seaUpdated} />
       </div>
       </div>
 

@@ -326,7 +326,7 @@ function blendPoolValues(boards: Champion[]): Record<string, DepthValue> | null 
 }
 
 /** The servers whose boards are averaged, in the order a tooltip names them. */
-const GLOBAL_SERVERS = ["NA"] as const;   // with EU; China's board retired 2026-11-24
+const GLOBAL_SERVERS = ["NA", "SEA"] as const;   // with EU; China's board retired 2026-11-24, SEA joined 2026-12-01
 
 export function getGlobalChampions(): Champion[] {
   const others = GLOBAL_SERVERS.map(
@@ -344,9 +344,8 @@ export function getGlobalChampions(): Champion[] {
       const row = other.get(champ.slug);
       if (row && Number.isFinite(row.wr)) boards.push(row);
     }
-    // Global is EU and NA averaged, so a champion needs both boards. (With
-    // three servers the floor of two let one be missing; China's board was
-    // retired on 2026-11-24.)
+    // Global averages EU, NA and SEA. Two boards is the floor, so one server
+    // missing a champion does not drop it from Global.
     if (boards.length < 2) continue;
     const g = r1(boards.reduce((t, b) => t + b.wr, 0) / boards.length);
     // Movement is the mean of the regional deltas, each measured in centred

@@ -10,7 +10,7 @@ import { NextStep } from "@/components/next-step";
 export const metadata: Metadata = {
   title: "Wild Rift Player Search | Find Any Top Player and Their Champions",
   description:
-    "Search any Wild Rift player across the EU and NA champion boards by name or #tag. See which server they are on, their ranked tier, level, every champion they rank on, and their win rate and games on each.",
+    "Search any Wild Rift player across the EU, NA and SEA champion boards by name or #tag. See which server they are on, their ranked tier, level, every champion they rank on, and their win rate and games on each.",
   alternates: { canonical: "/player" },
 };
 

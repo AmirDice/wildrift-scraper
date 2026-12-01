@@ -179,7 +179,7 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
     ...q,
     byLane: Object.fromEntries(cnLoadouts.map((lane) => [lane.lane, partnersFor(champion.slug, lane.lane, q.id)])),
   }));
-  // Headline figures come from the EU + NA + CN blend so the top of the page
+  // Headline figures come from the EU + NA + SEA blend so the top of the page
   // agrees with the tier list. Falls back to EU when a champion is missing
   // from a board, and the "Win rate by region" card below still shows each
   // server on its own, so promoting the blend hides nothing.
@@ -206,7 +206,7 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
   const views: RegionView[] = [
     // Global ranks the three boards' players together by Champion Score, so
     // its leaderboard bands describe one top-90 rather than three top-30s.
-    { key: "global", board: headline, players: [...euPlayers, ...naPlayers]
+    { key: "global", board: headline, players: [...euPlayers, ...naPlayers, ...seaPlayers]
         .sort((a, b) => (b.s ?? 0) - (a.s ?? 0) || b.w - a.w)
         .map((player, index) => ({ ...player, r: index + 1 })),
       podium: champion.globalBestPlayerPodium ?? champion.bestPlayerPodium ?? null },
@@ -302,7 +302,7 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
               <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gold"><T>{"Top 3 this season"}</T></p>
               <h2 className="mt-1 text-lg font-semibold"><T vars={{ name: displayName(champion.name, lang) }}>{"The best {name} players"}</T> {podium.scope === "global" ? <><T>{"globally"}</T></> : `in ${podium.server ?? "this region"}`}</h2>
             </div>
-            <span className="text-xs text-faint">{podium.scope === "global" ? <><T>{"Global · EU + NA"}</T></> : `${podium.server ?? "Regional"} sample`}</span>
+            <span className="text-xs text-faint">{podium.scope === "global" ? <><T>{"Global · EU + NA + SEA"}</T></> : `${podium.server ?? "Regional"} sample`}</span>
           </div>
           <div className="mt-4 grid gap-2 sm:grid-cols-3">
             {podium.players.slice(0, 3).map((player, index) => (

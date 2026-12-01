@@ -20791,76 +20791,76 @@
   ],
   "globalTopMastery": [
     {
-      "player": "Xyna",
+      "player": "genius",
+      "champion": "Renekton",
+      "slug": "renekton",
+      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10121.png",
+      "score": 24710,
+      "wr": 59.5,
+      "server": "SEA"
+    },
+    {
+      "player": "오픈채팅 꾸리팀 검색",
+      "champion": "Jayce",
+      "slug": "jayce",
+      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10101.png",
+      "score": 24190,
+      "wr": 70.7,
+      "server": "SEA"
+    },
+    {
+      "player": "Evernight",
+      "champion": "Hwei",
+      "slug": "hwei",
+      "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Hwei.png",
+      "score": 23163,
+      "wr": 55.5,
+      "server": "SEA"
+    },
+    {
+      "player": "Namukun",
+      "champion": "Smolder",
+      "slug": "smolder",
+      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10138.png",
+      "score": 23045,
+      "wr": 69.4,
+      "server": "SEA"
+    },
+    {
+      "player": "Maze",
+      "champion": "Fiora",
+      "slug": "fiora",
+      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10032.png",
+      "score": 23038,
+      "wr": 62.6,
+      "server": "SEA"
+    },
+    {
+      "player": "Y1kai",
       "champion": "Lee Sin",
       "slug": "lee-sin",
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10059.png",
-      "score": 22776,
-      "wr": 59.2,
-      "server": "EU"
+      "score": 22910,
+      "wr": 74.7,
+      "server": "SEA"
     },
     {
-      "player": "KStiff",
-      "champion": "Ezreal",
-      "slug": "ezreal",
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10098.png",
-      "score": 22510,
-      "wr": 64.3,
-      "server": "NA"
+      "player": "Sung gJinDong",
+      "champion": "Jax",
+      "slug": "jax",
+      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10040.png",
+      "score": 22830,
+      "wr": 76.5,
+      "server": "SEA"
     },
     {
-      "player": "MLVDrTesto",
-      "champion": "Braum",
-      "slug": "braum",
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10021.png",
-      "score": 22380,
-      "wr": 67.2,
-      "server": "EU"
-    },
-    {
-      "player": "Supwassup",
-      "champion": "Twisted Fate",
-      "slug": "twisted-fate",
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10025.png",
-      "score": 22290,
-      "wr": 56.2,
-      "server": "EU"
-    },
-    {
-      "player": "Shaco",
-      "champion": "Karma",
-      "slug": "karma",
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10007.png",
-      "score": 22230,
-      "wr": 54.4,
-      "server": "EU"
-    },
-    {
-      "player": "Vayne13",
-      "champion": "Vayne",
-      "slug": "vayne",
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10010.png",
-      "score": 22230,
-      "wr": 66.9,
-      "server": "EU"
-    },
-    {
-      "player": "euqinuY",
-      "champion": "Kassadin",
-      "slug": "kassadin",
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10103.png",
-      "score": 22190,
-      "wr": 58.1,
-      "server": "EU"
-    },
-    {
-      "player": "Hai Im Twitch",
-      "champion": "Katarina",
-      "slug": "katarina",
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10095.png",
-      "score": 21990,
-      "wr": 61.1,
-      "server": "NA"
+      "player": "13900",
+      "champion": "Skarner",
+      "slug": "skarner",
+      "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Skarner.png",
+      "score": 22786,
+      "wr": 61.3,
+      "server": "SEA"
     }
   ]
 }

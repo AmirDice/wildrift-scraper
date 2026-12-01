@@ -61,7 +61,7 @@ type Role = (typeof ROLES)[number];
 type Region = "EU" | "NA" | "CN";
 /** Regions with a top-player board. China's was retired on 2026-11-24; China
  *  questions are answered from Tencent's published brackets instead. */
-type BoardRegion = "EU" | "NA";
+type BoardRegion = "EU" | "NA" | "SEA";
 
 const STAT_NAME: Record<string, string> = {
   hp: "Health", armor: "Armor", mr: "Magic Resist", ad: "Attack Damage", ap: "Ability Power",
@@ -338,7 +338,7 @@ function beginnerRecommendations(role?: Role | null) {
 function regionalContrasts() {
   return getChampions()
     .map((champion) => {
-      const rows = (["EU", "NA"] as const).map((region) => regionRow(region, champion.slug)).filter(Boolean);
+      const rows = (["EU", "NA", "SEA"] as const).map((region) => regionRow(region, champion.slug)).filter(Boolean);
       if (rows.length < 3) return null;
       const good = rows.filter((row) => row!.winRate >= 50);
       const bad = rows.filter((row) => row!.winRate < 50);
@@ -378,7 +378,7 @@ function latestPatch() {
 }
 
 function siteContext() {
-  const regions = (["EU", "NA"] as const).map((region) => {
+  const regions = (["EU", "NA", "SEA"] as const).map((region) => {
     const board = regionBoard(region);
     return {
       region,
@@ -491,7 +491,7 @@ function championContext(champion: Champion) {
     global: global && Number.isFinite(global.wr)
       ? { tier: tierLabel(global.tier), winRate: global.wr, movement: global.wrDelta ?? null }
       : null,
-    regions: (["EU", "NA"] as const).map((region) => regionRow(region, champion.slug)).filter(Boolean),
+    regions: (["EU", "NA", "SEA"] as const).map((region) => regionRow(region, champion.slug)).filter(Boolean),
     skillPriority: details?.skillPriority ?? [],
     abilities: (details?.abilities ?? []).map((ability) => ({
       key: ability.key,
@@ -544,7 +544,7 @@ function compactChampion(champion: Champion) {
     class: champion.class,
     difficulty: champion.difficulty,
     global: global && Number.isFinite(global.wr) ? { tier: tierLabel(global.tier), winRate: global.wr } : null,
-    regions: (["EU", "NA"] as const).map((region) => regionRow(region, champion.slug)).filter(Boolean),
+    regions: (["EU", "NA", "SEA"] as const).map((region) => regionRow(region, champion.slug)).filter(Boolean),
     strongInto: matchups.strong.slice(0, 4).map((entry) => entry.champion.name),
     weakInto: matchups.weak.slice(0, 4).map((entry) => entry.champion.name),
     mostBuiltEU: builds.eu ? builds.eu.items.map(itemName) : null,
@@ -1003,7 +1003,7 @@ export function resolveAgentAnswer(question: string, context: AgentPageContext):
     );
     return {
       source: "data",
-      answer: `It is 30 players per champion, per region, not 30 shared across both regions.\n\n${rows.join("\n")}\n\nSo a champion on the EU and NA boards can contribute up to ${context.site.globalMaximumPlayersPerChampion ?? 60} player records to the Global view. Global averages the regional win rates; it does not merge every record into one 60-player list.`,
+      answer: `It is 30 players per champion, per region, not 30 shared across both regions.\n\n${rows.join("\n")}\n\nSo a champion on the EU, NA and SEA boards can contribute up to ${context.site.globalMaximumPlayersPerChampion ?? 90} player records to the Global view. Global averages the regional win rates; it does not merge every record into one 90-player list.`,
       evidence: rows,
       actions: [action("Open tier list", "/tier-list"), action("Read methodology", "/methodology")],
       followUps: ["Why do regions have different results?", "What data is available in the tier list?"],
@@ -1022,7 +1022,7 @@ export function resolveAgentAnswer(question: string, context: AgentPageContext):
   if (/\b(what|which).*data.*tier list|tier list.*(contain|include|show|available)\b/.test(q)) {
     return {
       source: "data",
-      answer: `The tier list includes ${context.site.tierListData.join(", ")}. You can switch between Global, EU and NA, plus a China tab with Tencent's official rates, then filter by role and player depth.`,
+      answer: `The tier list includes ${context.site.tierListData.join(", ")}. You can switch between Global, EU, NA and SEA, plus a China tab with Tencent's official rates, then filter by role and player depth.`,
       evidence: context.site.tierListData,
       actions: [action("Open tier list", "/tier-list"), action("Read methodology", "/methodology")],
       followUps: ["What does GOD tier mean?", "Is the player pool 30 per region?"],

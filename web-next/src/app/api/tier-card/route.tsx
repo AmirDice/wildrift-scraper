@@ -132,7 +132,7 @@ export async function GET(request: Request) {
   ]);
   const iconBySlug = new Map(shownChamps.map((c, i) => [c.slug, icons[i]]));
 
-  const regionLabel = region === "Global" ? "Global · EU + NA"
+  const regionLabel = region === "Global" ? "Global · EU + NA + SEA"
     : region === "CN" ? "China · Challenger (Tencent)"
     : region;
   const basis = region === "CN"

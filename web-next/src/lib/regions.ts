@@ -24,7 +24,7 @@ import { getCnBySlug, CN_META } from "@/lib/cn";
  * Missing is `null`, never zero and never quietly averaged away.
  */
 
-export type RegionKey = "EU" | "NA" | "CN";
+export type RegionKey = "EU" | "NA" | "SEA" | "CN";
 
 /**
  * How deep each server's champion board actually is.
@@ -44,6 +44,7 @@ export type RegionKey = "EU" | "NA" | "CN";
 export const BOARD_DEPTH: Record<RegionKey, number | null> = {
   EU: 30,
   NA: 30,
+  SEA: 30,
   // Tencent publishes a whole-population bracket aggregate, not a board of
   // players, so a depth is not a meaningful thing to state for CN.
   CN: null,

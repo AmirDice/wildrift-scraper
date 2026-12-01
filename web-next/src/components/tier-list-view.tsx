@@ -388,7 +388,7 @@ export function TierListView({
           )}
           {isGlobal && (
             <p className="mb-4 rounded-xl border border-white/[0.07] bg-white/[0.025] px-3 py-2 text-xs text-muted">
-              <T>{"Combined"}</T> <span className="text-text"><T>{"EU + NA + China"}</T></span> <T>{"ranking: each champion’s top 30 players on all three regional leaderboards, averaged. China’s Tencent brackets (Diamond+ to Legendary) are a different measurement and stay under the China tab."}</T>{" "}
+              <T>{"Combined"}</T> <span className="text-text"><T>{"EU + NA + SEA"}</T></span> <T>{"ranking: each champion’s top 30 players on all three regional leaderboards, averaged. China’s Tencent brackets (Diamond+ to Legendary) are a different measurement and stay under the China tab."}</T>{" "}
               <Link href="/regions" className="text-accent hover:underline">
                 <T>{"Compare regions →"}</T>
               </Link>

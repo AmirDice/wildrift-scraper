@@ -93,7 +93,7 @@ export function UsageTables() {
     <div className="mt-10">
       <SectionHeading
         title="What high elo actually runs"
-        subtitle={`EU + NA + China · ${pulse.nBuilds.toLocaleString()} captured builds across ${pulse.nChampions} champions, ordered by use. Percentages are the wearers' games-weighted champion win rates, not wins caused by the item or rune.`}
+        subtitle={`EU + NA + SEA · ${pulse.nBuilds.toLocaleString()} captured builds across ${pulse.nChampions} champions, ordered by use. Percentages are the wearers' games-weighted champion win rates, not wins caused by the item or rune.`}
       />
       <p className="mb-4 text-xs text-faint">
         Build aggregation dates: {pulse.sources.map((s) => `${s.server} ${s.buildsFrom}`).join(" · ")}.

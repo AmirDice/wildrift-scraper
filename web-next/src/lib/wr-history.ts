@@ -12,10 +12,11 @@ import { getChampionHistory } from "@/lib/champion-history";
  * different measurement kept on its own line.
  */
 export type Point = [date: string, wr: number];
-export type LadderRegion = "eu" | "na" | "cn";
+export type LadderRegion = "eu" | "na" | "sea" | "cn";
 export type WinRateHistory = {
   eu: Point[];
   na: Point[];
+  sea: Point[];
   cn: Point[];
   global: Point[];
   /** How many servers each global point averages. */
@@ -34,6 +35,7 @@ export function getWinRateHistory(slug: string, name: string): WinRateHistory | 
   if (!rec) return null;
   const eu = rec.eu ?? [];
   const na = rec.na ?? [];
+  const sea = rec.sea ?? [];
   const cn = rec.cn ?? [];
 
   // Global: one point per collection WINDOW, averaging the latest board each
@@ -41,7 +43,7 @@ export function getWinRateHistory(slug: string, name: string): WinRateHistory | 
   // Oct, EU 7 Oct, China 11 Oct), and a point at every one of those dates
   // averaged EU's September board with NA's October one: a spike that was a
   // scraping schedule, not the meta.
-  const all = [...new Set([...eu, ...na, ...cn].map(([date]) => date))].sort();
+  const all = [...new Set([...eu, ...na, ...sea, ...cn].map(([date]) => date))].sort();
   const dates = all.filter((date, i) => i === all.length - 1
     || (Date.parse(all[i + 1]) - Date.parse(date)) / 86_400_000 > WINDOW_DAYS);
   const latest = (series: Point[], date: string) => {
@@ -52,7 +54,7 @@ export function getWinRateHistory(slug: string, name: string): WinRateHistory | 
   const global: Point[] = [];
   const globalServers: number[] = [];
   for (const date of dates) {
-    const values = [latest(eu, date), latest(na, date), latest(cn, date)].filter((v): v is number => v != null);
+    const values = [latest(eu, date), latest(na, date), latest(sea, date), latest(cn, date)].filter((v): v is number => v != null);
     if (!values.length) continue;
     global.push([date, Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 10) / 10]);
     globalServers.push(values.length);
@@ -68,5 +70,5 @@ export function getWinRateHistory(slug: string, name: string): WinRateHistory | 
     .filter((change, index, all) => all.findIndex((other) => other.patch === change.patch && other.date === change.date) === index)
     .sort((a, b) => a.date.localeCompare(b.date));
 
-  return { eu, na, cn, global, globalServers, daily: rec.daily ?? [], patches };
+  return { eu, na, sea, cn, global, globalServers, daily: rec.daily ?? [], patches };
 }

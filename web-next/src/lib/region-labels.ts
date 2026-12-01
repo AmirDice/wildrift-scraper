@@ -6,7 +6,7 @@ export const REGIONS = ["global", "eu", "na", "sea"] as const;   // China retire
 export type Region = (typeof REGIONS)[number];
 export const REGION_LABEL: Record<Region, string> = { global: "Global", eu: "EU", na: "NA", sea: "SEA" };
 export const REGION_LONG: Record<Region, string> = {
-  global: "EU + NA",
+  global: "EU + NA + SEA",
   eu: "Europe",
   na: "North America",
   sea: "Southeast Asia",

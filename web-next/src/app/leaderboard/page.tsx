@@ -85,14 +85,14 @@ function podiumSkinPortraits(slug: string) {
 const UPDATED = leaderboardUpdated();
 
 export const metadata: Metadata = {
-  title: `Wild Rift Leaderboards | Best Players Across EU and NA${UPDATED ? ` (Updated ${UPDATED})` : ""}`,
+  title: `Wild Rift Leaderboards | Best Players Across EU, NA and SEA${UPDATED ? ` (Updated ${UPDATED})` : ""}`,
   description:
-    "Wild Rift champion leaderboards with current-season top-three podiums across EU and NA, plus win rate, games played, Champion Score and mastery.",
+    "Wild Rift champion leaderboards with current-season top-three podiums across EU, NA and SEA, plus win rate, games played, Champion Score and mastery.",
   alternates: { canonical: "/leaderboard" },
   openGraph: {
-    title: "Wild Rift Leaderboards | Best Players Across EU and NA",
+    title: "Wild Rift Leaderboards | Best Players Across EU, NA and SEA",
     description:
-      "Current-season champion podiums and full player tables for Wild Rift EU and NA.",
+      "Current-season champion podiums and full player tables for Wild Rift EU, NA and SEA.",
     url: "https://wrtruemeta.com/leaderboard",
   },
 };

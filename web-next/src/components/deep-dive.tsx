@@ -97,14 +97,14 @@ export function DeepDiveSections() {
       <Container className="py-6">
         <SectionHeading
           title="Across all servers"
-          subtitle="Combined EU + NA + China · who's genuinely strong on every server"
+          subtitle="Combined EU + NA + SEA · who's genuinely strong on every server"
           href="/regions"
           linkLabel="Cross-server comparison"
         />
         <div className="grid gap-4 md:grid-cols-2 [&>*]:min-w-0">
           <InsightCard
             title="Strongest globally"
-            subtitle="Highest combined EU + NA + China win rate"
+            subtitle="Highest combined EU + NA + SEA win rate"
             href="/tier-list"
             items={globalBest.map((c) => ({
               icon: c.icon,
@@ -117,7 +117,7 @@ export function DeepDiveSections() {
           />
           <InsightCard
             title="Weakest globally"
-            subtitle="Lowest combined EU + NA + China win rate"
+            subtitle="Lowest combined EU + NA + SEA win rate"
             href="/tier-list"
             items={globalWorst.map((c) => ({
               icon: c.icon,
@@ -211,7 +211,7 @@ export function DeepDiveSections() {
       <Container className="py-6">
         <SectionHeading title="Champion insights" subtitle="Cut the data a few different ways" />
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <InsightCard href="/meta#one-trick" title="Best OTP champions" subtitle="Global · EU + NA + China" items={bestOtp.map((c) => ({ icon: c.icon, name: c.name, href: `/champions/${c.slug}`, metric: `${c.wr.toFixed(1)}%`, metricClass: "text-gold" }))} />
+          <InsightCard href="/meta#one-trick" title="Best OTP champions" subtitle="Global · EU + NA + SEA" items={bestOtp.map((c) => ({ icon: c.icon, name: c.name, href: `/champions/${c.slug}`, metric: `${c.wr.toFixed(1)}%`, metricClass: "text-gold" }))} />
           <InsightCard href="/meta#consistency" title="Highest skill ceiling" subtitle="EU + NA · agreement-filtered" items={skillCeiling.map((c) => ({ icon: c.icon, name: c.name, href: `/champions/${c.slug}`, metric: `+${c.blended.toFixed(1)}`, metricClass: "text-accent" }))} />
           <InsightCard href="/meta#consistency" title="Most consistent" subtitle="EU only · regional player spread" items={consistent.map((c) => ({ icon: c.icon, name: c.name, href: `/champions/${c.slug}`, metric: `±${(c.winrateStd ?? 0).toFixed(1)}`, metricClass: "text-muted" }))} />
           <InsightCard

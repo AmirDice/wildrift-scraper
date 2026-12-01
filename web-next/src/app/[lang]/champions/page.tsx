@@ -20,7 +20,7 @@ export async function generateMetadata(props: PageProps<"/[lang]/champions">): P
   return {
   title: t("Wild Rift Champions | Stats & Win Rates"),
   description:
-    t("Every Wild Rift champion ranked by the real win rates of its top players on EU and NA. Search and filter by role, then open a champion for full stats and its best player."),
+    t("Every Wild Rift champion ranked by the real win rates of its top players on EU, NA and SEA. Search and filter by role, then open a champion for full stats and its best player."),
   alternates: { canonical: lp(lang, "/champions"), languages: languageAlternates("/champions") },
 };
 }
@@ -67,6 +67,9 @@ export default async function ChampionsPage(props: PageProps<"/[lang]/champions"
           naChampions={regionBoard("NA").champions}
           naRoles={regionBoard("NA").roles}
           naUpdated={regionBoard("NA").collectedOn}
+          seaChampions={regionBoard("SEA").champions}
+          seaRoles={regionBoard("SEA").roles}
+          seaUpdated={regionBoard("SEA").collectedOn}
           cnRoles={cnRoles()}
           cnMeta={CN_META}
           euUpdated={site.collectedOn}

@@ -281,10 +281,12 @@ def _global_scored_frame() -> pd.DataFrame:
     Two is the floor: one server is not a cross-server anything, and the
     regional view already covers it.
     """
-    # China's top-30 board was retired on 2026-11-24: Global is EU and NA.
+    # China's top-30 board was retired on 2026-11-24. SEA joined Global on
+    # 2026-12-01 with its first full board.
     paths = {
         "EU": REGION_FILES["eu"]["csv"],
         "NA": REGION_FILES["na"]["csv"],
+        "SEA": REGION_FILES["sea"]["csv"],
     }
     combined = _combined_frame(paths)
     if combined.empty:
@@ -299,9 +301,10 @@ def _combined_frame(paths: dict[str, Path] | None = None) -> pd.DataFrame:
     a cross-server anything.
     """
     if paths is None:
-        paths = {   # China retired 2026-11-24
+        paths = {   # China retired 2026-11-24; SEA joined 2026-12-01
             "EU": REGION_FILES["eu"]["csv"],
             "NA": REGION_FILES["na"]["csv"],
+            "SEA": REGION_FILES["sea"]["csv"],
         }
     frames = []
     for server, path in paths.items():

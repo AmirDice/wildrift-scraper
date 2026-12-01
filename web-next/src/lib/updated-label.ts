@@ -27,12 +27,12 @@ function newest(values: (string | null | undefined)[]): string | null {
   return fmt(new Date(Math.max(...dates.map((d) => d.getTime()))));
 }
 
-/** The leaderboards: the EU and NA boards (China's was retired 2026-11-24). */
+/** The leaderboards: the EU, NA and SEA boards (China's was retired 2026-11-24). */
 export function leaderboardUpdated(): string | null {
-  return newest([regionBoard("EU").collectedOn, regionBoard("NA").collectedOn]);
+  return newest([regionBoard("EU").collectedOn, regionBoard("NA").collectedOn, regionBoard("SEA").collectedOn]);
 }
 
 /** The tier list and home page: the boards plus China's daily official rates. */
 export function tierListUpdated(): string | null {
-  return newest([regionBoard("EU").collectedOn, regionBoard("NA").collectedOn, (cn as { date?: string }).date]);
+  return newest([regionBoard("EU").collectedOn, regionBoard("NA").collectedOn, regionBoard("SEA").collectedOn, (cn as { date?: string }).date]);
 }

@@ -930,8 +930,9 @@ export function LeaderboardView({ champions, championsNa, championsSea, itemIcon
         ? Promise.all([
             detail(`/players/${slug}.json`, "EU"),
             detail(`/players/na/${slug}.json`, "NA"),
-          ]).then(([eu, na]) => {
-            const players = [...(eu ?? []), ...(na ?? [])];
+            detail(`/players/sea/${slug}.json`, "SEA"),
+          ]).then(([eu, na, sea]) => {
+            const players = [...(eu ?? []), ...(na ?? []), ...(sea ?? [])];
             return players.length ? { champion: slug, slug, capturedAt: "", players } : null;
           })
         : fetch(

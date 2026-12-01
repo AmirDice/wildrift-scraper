@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 
 /**
- * Which server's numbers a champion page is showing: the EU + NA + CN blend,
+ * Which server's numbers a champion page is showing: the EU + NA + SEA blend,
  * or one board on its own. One choice for the whole page, so the hero, the
  * charts and the player cards never disagree about where a number came from.
  *
