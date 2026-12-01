@@ -15,7 +15,7 @@ export type IndexEntry = {
 
 /** The servers we hold per-player boards for. CN was one from 2026-10-11
  *  until its board was retired on 2026-11-24 (China is no longer collected). */
-export type ServerKey = "EU" | "NA";
+export type ServerKey = "EU" | "NA" | "SEA";
 
 export type IndexPlayer = {
   n: string;
@@ -35,6 +35,7 @@ export type IndexPlayer = {
 const SERVERS: { key: ServerKey; index: string; players: string }[] = [
   { key: "EU", index: "/player-index.json", players: "/players" },
   { key: "NA", index: "/player-index-na.json", players: "/players/na" },
+  { key: "SEA", index: "/player-index-sea.json", players: "/players/sea" },
 ];
 
 /** Fold case and spaces so "Alpha Rengo", "alpha rengo" and "ALPHARENGO" all

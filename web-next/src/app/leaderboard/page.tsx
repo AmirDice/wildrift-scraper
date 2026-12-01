@@ -1,6 +1,6 @@
 import { HotTag } from "@/components/hot-tag";
 import type { Metadata } from "next";
-import { site, getChampions, getChampionsNa } from "@/lib/data";
+import { site, getChampions, getChampionsNa, getChampionsSea } from "@/lib/data";
 import { LeaderboardView, type SlimChampion } from "@/components/leaderboard-view";
 import items from "@/data/items.json";
 import runeIcons from "@/data/rune_icons.json";
@@ -100,6 +100,7 @@ export const metadata: Metadata = {
 export default function LeaderboardPage() {
   const champions = getChampions();
   const championsNa = getChampionsNa();
+  const championsSea = getChampionsSea();
   // slug -> icon path, for the per-player build columns; slim on purpose so
   // the client bundle carries paths, not the whole item catalog
   const itemIcons: Record<string, string> = {};
@@ -126,6 +127,7 @@ export default function LeaderboardPage() {
   // EU's list here would show champions NA has no board for and render an
   // empty table that looks like a bug.
   const slimNa = toSlim(championsNa);
+  const slimSea = toSlim(championsSea);
   // CN's board is its own list for the same reason, and for one more: the
   // four champions whose extraction came back blank are absent from it, and
   // offering them here would open an empty table under a working tab.
@@ -170,6 +172,7 @@ export default function LeaderboardPage() {
         <LeaderboardView
           champions={slim}
           championsNa={slimNa}
+          championsSea={slimSea}
           itemIcons={itemIcons}
           runeIcons={runeIcons as Record<string, string>}
           spellIcons={Object.fromEntries(

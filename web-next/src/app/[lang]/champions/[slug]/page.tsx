@@ -254,9 +254,11 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
               serverBuildInsights(champion.name, serverBuilds.eu)),
             na: toServerBuild(serverBuilds.na, catalogueItem,
               serverBuildInsights(champion.name, serverBuilds.na)),
+            sea: toServerBuild(serverBuilds.sea, catalogueItem,
+              serverBuildInsights(champion.name, serverBuilds.sea)),
           }}
           gaps={SERVER_GAP}
-          collected={{ eu: ladderBuildsCollected("eu") ?? site.collectedOn ?? undefined, na: naBoard.collectedOn ?? undefined }}
+          collected={{ eu: ladderBuildsCollected("eu") ?? site.collectedOn ?? undefined, na: naBoard.collectedOn ?? undefined, sea: seaBoard.collectedOn ?? undefined }}
         />
       </div>
     </Card>
@@ -349,7 +351,7 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
           {skew.legendary && <p className="mt-3 text-center text-sm text-muted"><T>{"CN Legendary solo-queue benchmark:"}</T> <span className="font-semibold text-gold">{skew.legendary.wr.toFixed(1)}%</span></p>}
         </Card>
       )}
-      {(["eu", "na"] as const).map((server) => (
+      {(["eu", "na", "sea"] as const).map((server) => (
         <ForRegion key={server} region={server}><MeasuredProfile slug={champion.slug} region={server} /></ForRegion>
       ))}
     </div>

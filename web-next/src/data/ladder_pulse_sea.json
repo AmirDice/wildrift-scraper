@@ -1,0 +1,7198 @@
+{
+ "generatedAt": "2026-12-01 14:53",
+ "nChampions": 143,
+ "nPlayers": 4236,
+ "nBuilds": 4289,
+ "itemMeta": [
+  {
+   "slug": "rabadons-deathcap",
+   "name": "Rabadon's Deathcap",
+   "count": 1205
+  },
+  {
+   "slug": "spellslingers-shoes",
+   "name": "Spellslinger's Shoes",
+   "count": 1040
+  },
+  {
+   "slug": "infinity-orb",
+   "name": "Infinity Orb",
+   "count": 850
+  },
+  {
+   "slug": "amaranths-twinguard",
+   "name": "Amaranth's Twinguard",
+   "count": 801
+  },
+  {
+   "slug": "void-staff",
+   "name": "Void Staff",
+   "count": 678
+  },
+  {
+   "slug": "infinity-edge",
+   "name": "Infinity Edge",
+   "count": 653
+  },
+  {
+   "slug": "armored-advance",
+   "name": "Armored Advance",
+   "count": 618
+  },
+  {
+   "slug": "guardian-angel",
+   "name": "Guardian Angel",
+   "count": 597
+  },
+  {
+   "slug": "lord-dominiks-regard",
+   "name": "Lord Dominik's Regards",
+   "count": 537
+  },
+  {
+   "slug": "thornmail",
+   "name": "Thornmail",
+   "count": 465
+  },
+  {
+   "slug": "blade-of-the-ruined-king",
+   "name": "Blade of the Ruined King",
+   "count": 434
+  },
+  {
+   "slug": "the-collector",
+   "name": "The Collector",
+   "count": 425
+  },
+  {
+   "slug": "trinity-force",
+   "name": "Trinity Force",
+   "count": 392
+  },
+  {
+   "slug": "bulwark-of-the-mountain",
+   "name": "Bulwark of the Mountain",
+   "count": 386
+  },
+  {
+   "slug": "zhonyas-hourglass",
+   "name": "Zhonya's Hourglass",
+   "count": 371
+  },
+  {
+   "slug": "mortal-reminder",
+   "name": "Mortal Reminder",
+   "count": 356
+  },
+  {
+   "slug": "gunmetal-greaves",
+   "name": "Gunmetal Greaves",
+   "count": 355
+  },
+  {
+   "slug": "essence-reaver",
+   "name": "Essence Reaver",
+   "count": 348
+  },
+  {
+   "slug": "seryldas-grudge",
+   "name": "Serylda's Grudge",
+   "count": 344
+  },
+  {
+   "slug": "serpents-fang",
+   "name": "Serpent's Fang",
+   "count": 336
+  }
+ ],
+ "keystoneMeta": [
+  {
+   "name": "Conqueror",
+   "count": 883
+  },
+  {
+   "name": "Ice Overlord",
+   "count": 445
+  },
+  {
+   "name": "Electrocute",
+   "count": 444
+  },
+  {
+   "name": "Phase Rush",
+   "count": 401
+  },
+  {
+   "name": "Fleet Footwork",
+   "count": 387
+  },
+  {
+   "name": "Lethal Tempo",
+   "count": 342
+  },
+  {
+   "name": "Grasp of the Undying",
+   "count": 304
+  },
+  {
+   "name": "Dark Harvest",
+   "count": 276
+  },
+  {
+   "name": "Aery",
+   "count": 237
+  },
+  {
+   "name": "Arcane Comet",
+   "count": 205
+  }
+ ],
+ "spellMeta": [
+  {
+   "pair": "Flash + Ignite",
+   "count": 1307
+  },
+  {
+   "pair": "Flash + Smite",
+   "count": 809
+  },
+  {
+   "pair": "Barrier + Flash",
+   "count": 602
+  },
+  {
+   "pair": "Flash + Heal",
+   "count": 447
+  },
+  {
+   "pair": "Flash + Ghost",
+   "count": 398
+  },
+  {
+   "pair": "Flash + Teleport",
+   "count": 240
+  }
+ ],
+ "treeMeta": [
+  {
+   "name": "Resolve",
+   "count": 5309,
+   "wr": 56.96,
+   "games": 1017064,
+   "wrGames": 57929581.89999986
+  },
+  {
+   "name": "Precision",
+   "count": 5082,
+   "wr": 56.89,
+   "games": 928308,
+   "wrGames": 52807278.59999979
+  },
+  {
+   "name": "Sorcery",
+   "count": 4198,
+   "wr": 57.07,
+   "games": 808020,
+   "wrGames": 46110007.69999996
+  },
+  {
+   "name": "Domination",
+   "count": 2504,
+   "wr": 57.33,
+   "games": 510273,
+   "wrGames": 29256501.499999914
+  }
+ ],
+ "keystoneAll": [
+  {
+   "name": "Conqueror",
+   "count": 883,
+   "wr": 57.59,
+   "games": 159520,
+   "wrGames": 9187304.700000005
+  },
+  {
+   "name": "Ice Overlord",
+   "count": 445,
+   "wr": 57.4,
+   "games": 86718,
+   "wrGames": 4977776.600000001
+  },
+  {
+   "name": "Electrocute",
+   "count": 444,
+   "wr": 56.77,
+   "games": 93160,
+   "wrGames": 5288654.400000006
+  },
+  {
+   "name": "Phase Rush",
+   "count": 401,
+   "wr": 58.46,
+   "games": 72550,
+   "wrGames": 4240967.499999997
+  },
+  {
+   "name": "Fleet Footwork",
+   "count": 387,
+   "wr": 57.02,
+   "games": 75591,
+   "wrGames": 4309898.000000003
+  },
+  {
+   "name": "Lethal Tempo",
+   "count": 342,
+   "wr": 55.79,
+   "games": 63760,
+   "wrGames": 3557100.8000000003
+  },
+  {
+   "name": "Grasp of the Undying",
+   "count": 304,
+   "wr": 56.42,
+   "games": 61135,
+   "wrGames": 3448942.499999999
+  },
+  {
+   "name": "Dark Harvest",
+   "count": 276,
+   "wr": 57.42,
+   "games": 53626,
+   "wrGames": 3079259.899999998
+  },
+  {
+   "name": "Aery",
+   "count": 237,
+   "wr": 56.53,
+   "games": 44461,
+   "wrGames": 2513332.5999999996
+  },
+  {
+   "name": "Arcane Comet",
+   "count": 205,
+   "wr": 55.32,
+   "games": 35920,
+   "wrGames": 1987215.3000000003
+  },
+  {
+   "name": "First Strike",
+   "count": 183,
+   "wr": 57.6,
+   "games": 37141,
+   "wrGames": 2139470.8999999994
+  },
+  {
+   "name": "Empowerment",
+   "count": 148,
+   "wr": 55.31,
+   "games": 31154,
+   "wrGames": 1723042.3000000007
+  },
+  {
+   "name": "Guardian",
+   "count": 34,
+   "wr": 57.79,
+   "games": 4501,
+   "wrGames": 260094.39999999997
+  }
+ ],
+ "minorMeta": [
+  {
+   "name": "Bone Plating",
+   "count": 1615,
+   "tree": "Resolve",
+   "wr": 56.92,
+   "games": 306866,
+   "wrGames": 17467931.19999999
+  },
+  {
+   "name": "Transcendence",
+   "count": 1230,
+   "tree": "Sorcery",
+   "wr": 57.27,
+   "games": 231047,
+   "wrGames": 13231992.600000018
+  },
+  {
+   "name": "Cut Down",
+   "count": 1083,
+   "tree": "Precision",
+   "wr": 57.07,
+   "games": 186971,
+   "wrGames": 10671106.20000002
+  },
+  {
+   "name": "Brutal",
+   "count": 963,
+   "tree": "Precision",
+   "wr": 56.39,
+   "games": 176264,
+   "wrGames": 9939141.600000022
+  },
+  {
+   "name": "Legend: Alacrity",
+   "count": 925,
+   "tree": "Precision",
+   "wr": 56.49,
+   "games": 171676,
+   "wrGames": 9698765.700000012
+  },
+  {
+   "name": "Second Wind",
+   "count": 897,
+   "tree": "Resolve",
+   "wr": 56.78,
+   "games": 172309,
+   "wrGames": 9782876.899999999
+  },
+  {
+   "name": "Sudden Impact",
+   "count": 826,
+   "tree": "Domination",
+   "wr": 57.47,
+   "games": 168232,
+   "wrGames": 9668516.500000004
+  },
+  {
+   "name": "Perseverance",
+   "count": 812,
+   "tree": "Resolve",
+   "wr": 57.48,
+   "games": 152735,
+   "wrGames": 8779640.199999996
+  },
+  {
+   "name": "Legend: Haste",
+   "count": 619,
+   "tree": "Precision",
+   "wr": 57.5,
+   "games": 110845,
+   "wrGames": 6374036.100000001
+  },
+  {
+   "name": "Unshakeable",
+   "count": 546,
+   "tree": "Resolve",
+   "wr": 57.73,
+   "games": 107729,
+   "wrGames": 6219322.300000003
+  },
+  {
+   "name": "Nimbus Cloak",
+   "count": 515,
+   "tree": "Sorcery",
+   "wr": 57.41,
+   "games": 99658,
+   "wrGames": 5721062.400000003
+  },
+  {
+   "name": "Eyeball Collector",
+   "count": 465,
+   "tree": "Domination",
+   "wr": 57.52,
+   "games": 97008,
+   "wrGames": 5579832.200000002
+  },
+  {
+   "name": "Manaflow Band",
+   "count": 450,
+   "tree": "Sorcery",
+   "wr": 56.02,
+   "games": 83681,
+   "wrGames": 4687970.299999996
+  },
+  {
+   "name": "Axiom Arcanist",
+   "count": 448,
+   "tree": "Sorcery",
+   "wr": 57.19,
+   "games": 86300,
+   "wrGames": 4935284.7
+  },
+  {
+   "name": "Chain Assault",
+   "count": 443,
+   "tree": "Domination",
+   "wr": 57.17,
+   "games": 92141,
+   "wrGames": 5268150.500000002
+  },
+  {
+   "name": "Scorch",
+   "count": 423,
+   "tree": "Sorcery",
+   "wr": 55.83,
+   "games": 79188,
+   "wrGames": 4421294.099999998
+  },
+  {
+   "name": "Overgrowth",
+   "count": 408,
+   "tree": "Resolve",
+   "wr": 56.09,
+   "games": 83671,
+   "wrGames": 4692991.8
+  },
+  {
+   "name": "Battle Zeal",
+   "count": 394,
+   "tree": "Precision",
+   "wr": 58.35,
+   "games": 67037,
+   "wrGames": 3911713.1000000015
+  },
+  {
+   "name": "Absolute Focus",
+   "count": 391,
+   "tree": "Sorcery",
+   "wr": 58.09,
+   "games": 71415,
+   "wrGames": 4148769.300000001
+  },
+  {
+   "name": "Legend: Bloodline",
+   "count": 386,
+   "tree": "Precision",
+   "wr": 57.39,
+   "games": 71701,
+   "wrGames": 4114858.6999999997
+  },
+  {
+   "name": "Last Stand",
+   "count": 319,
+   "tree": "Precision",
+   "wr": 56.53,
+   "games": 61593,
+   "wrGames": 3481696.7000000007
+  },
+  {
+   "name": "Demolish",
+   "count": 282,
+   "tree": "Resolve",
+   "wr": 56.03,
+   "games": 56090,
+   "wrGames": 3142588.1
+  },
+  {
+   "name": "Hextech Flashtraption",
+   "count": 256,
+   "tree": "Sorcery",
+   "wr": 57.25,
+   "games": 55679,
+   "wrGames": 3187722.4999999995
+  },
+  {
+   "name": "Revitalize",
+   "count": 251,
+   "tree": "Resolve",
+   "wr": 57.37,
+   "games": 43508,
+   "wrGames": 2496252.0000000014
+  },
+  {
+   "name": "Gathering Storm",
+   "count": 242,
+   "tree": "Sorcery",
+   "wr": 57.04,
+   "games": 49677,
+   "wrGames": 2833394.9999999995
+  },
+  {
+   "name": "Courage of the Colossus",
+   "count": 233,
+   "tree": "Resolve",
+   "wr": 56.35,
+   "games": 42801,
+   "wrGames": 2411652.5000000005
+  },
+  {
+   "name": "Font of Life",
+   "count": 211,
+   "tree": "Resolve",
+   "wr": 57.27,
+   "games": 38536,
+   "wrGames": 2206969.300000001
+  },
+  {
+   "name": "Triumph",
+   "count": 205,
+   "tree": "Precision",
+   "wr": 56.8,
+   "games": 39644,
+   "wrGames": 2251699.599999999
+  },
+  {
+   "name": "Tyrant",
+   "count": 198,
+   "tree": "Domination",
+   "wr": 57.09,
+   "games": 39712,
+   "wrGames": 2267150.8999999994
+  },
+  {
+   "name": "Zombie Ward",
+   "count": 196,
+   "tree": "Domination",
+   "wr": 57.17,
+   "games": 39270,
+   "wrGames": 2245187.5000000005
+  },
+  {
+   "name": "Coup de Grace",
+   "count": 188,
+   "tree": "Precision",
+   "wr": 55.53,
+   "games": 42577,
+   "wrGames": 2364260.8999999994
+  },
+  {
+   "name": "Cheap Shot",
+   "count": 181,
+   "tree": "Domination",
+   "wr": 56.61,
+   "games": 34219,
+   "wrGames": 1937125.1999999988
+  },
+  {
+   "name": "Celerity",
+   "count": 123,
+   "tree": "Sorcery",
+   "wr": 58.21,
+   "games": 26829,
+   "wrGames": 1561804.7
+  },
+  {
+   "name": "Empowered Attack",
+   "count": 84,
+   "tree": "Domination",
+   "wr": 57.48,
+   "games": 19100,
+   "wrGames": 1097828.0000000002
+  },
+  {
+   "name": "Hubris",
+   "count": 76,
+   "tree": "Domination",
+   "wr": 58.63,
+   "games": 13838,
+   "wrGames": 811371.1000000001
+  },
+  {
+   "name": "Botanist",
+   "count": 65,
+   "tree": "Sorcery",
+   "wr": 55.86,
+   "games": 13788,
+   "wrGames": 770150.5999999999
+  },
+  {
+   "name": "Ixtali Seedjar",
+   "count": 55,
+   "tree": "Sorcery",
+   "wr": 56.75,
+   "games": 10758,
+   "wrGames": 610561.5
+  },
+  {
+   "name": "Nullifying Orb",
+   "count": 54,
+   "tree": "Resolve",
+   "wr": 56.9,
+   "games": 12819,
+   "wrGames": 729357.5999999999
+  },
+  {
+   "name": "Relentless Hunter",
+   "count": 35,
+   "tree": "Domination",
+   "wr": 56.47,
+   "games": 6753,
+   "wrGames": 381339.60000000003
+  }
+ ],
+ "itemAll": [
+  {
+   "slug": "rabadons-deathcap",
+   "name": "Rabadon's Deathcap",
+   "count": 1205,
+   "wr": 56.92,
+   "games": 233243,
+   "wrGames": 13277002.1
+  },
+  {
+   "slug": "spellslingers-shoes",
+   "name": "Spellslinger's Shoes",
+   "count": 1040,
+   "wr": 56.65,
+   "games": 198059,
+   "wrGames": 11220642.60000001
+  },
+  {
+   "slug": "infinity-orb",
+   "name": "Infinity Orb",
+   "count": 850,
+   "wr": 56.67,
+   "games": 170286,
+   "wrGames": 9649833.100000005
+  },
+  {
+   "slug": "amaranths-twinguard",
+   "name": "Amaranth's Twinguard",
+   "count": 801,
+   "wr": 57.13,
+   "games": 155463,
+   "wrGames": 8881314.9
+  },
+  {
+   "slug": "void-staff",
+   "name": "Void Staff",
+   "count": 678,
+   "wr": 57.3,
+   "games": 132161,
+   "wrGames": 7572513.300000012
+  },
+  {
+   "slug": "infinity-edge",
+   "name": "Infinity Edge",
+   "count": 653,
+   "wr": 56.69,
+   "games": 114972,
+   "wrGames": 6517827.900000006
+  },
+  {
+   "slug": "armored-advance",
+   "name": "Armored Advance",
+   "count": 618,
+   "wr": 56.47,
+   "games": 115086,
+   "wrGames": 6498964.099999999
+  },
+  {
+   "slug": "guardian-angel",
+   "name": "Guardian Angel",
+   "count": 597,
+   "wr": 57.44,
+   "games": 119387,
+   "wrGames": 6857187.800000001
+  },
+  {
+   "slug": "lord-dominiks-regard",
+   "name": "Lord Dominik's Regards",
+   "count": 537,
+   "wr": 56.79,
+   "games": 100057,
+   "wrGames": 5682307.700000004
+  },
+  {
+   "slug": "thornmail",
+   "name": "Thornmail",
+   "count": 465,
+   "wr": 56.88,
+   "games": 92322,
+   "wrGames": 5250975.699999999
+  },
+  {
+   "slug": "blade-of-the-ruined-king",
+   "name": "Blade of the Ruined King",
+   "count": 434,
+   "wr": 56.22,
+   "games": 91647,
+   "wrGames": 5152637.000000001
+  },
+  {
+   "slug": "the-collector",
+   "name": "The Collector",
+   "count": 425,
+   "wr": 56.27,
+   "games": 81619,
+   "wrGames": 4592857.1000000015
+  },
+  {
+   "slug": "trinity-force",
+   "name": "Trinity Force",
+   "count": 392,
+   "wr": 57.07,
+   "games": 72662,
+   "wrGames": 4146943.6000000006
+  },
+  {
+   "slug": "bulwark-of-the-mountain",
+   "name": "Bulwark of the Mountain",
+   "count": 386,
+   "wr": 56.59,
+   "games": 67181,
+   "wrGames": 3801593.600000001
+  },
+  {
+   "slug": "zhonyas-hourglass",
+   "name": "Zhonya's Hourglass",
+   "count": 371,
+   "wr": 56.37,
+   "games": 69811,
+   "wrGames": 3935323.0000000023
+  },
+  {
+   "slug": "mortal-reminder",
+   "name": "Mortal Reminder",
+   "count": 356,
+   "wr": 56.87,
+   "games": 68536,
+   "wrGames": 3897757.499999998
+  },
+  {
+   "slug": "gunmetal-greaves",
+   "name": "Gunmetal Greaves",
+   "count": 355,
+   "wr": 56.23,
+   "games": 68674,
+   "wrGames": 3861300.9999999986
+  },
+  {
+   "slug": "essence-reaver",
+   "name": "Essence Reaver",
+   "count": 348,
+   "wr": 57.53,
+   "games": 55886,
+   "wrGames": 3215320.199999998
+  },
+  {
+   "slug": "seryldas-grudge",
+   "name": "Serylda's Grudge",
+   "count": 344,
+   "wr": 58.92,
+   "games": 62276,
+   "wrGames": 3669315.2000000007
+  },
+  {
+   "slug": "serpents-fang",
+   "name": "Serpent's Fang",
+   "count": 336,
+   "wr": 58.63,
+   "games": 67056,
+   "wrGames": 3931399.4000000022
+  },
+  {
+   "slug": "immortal-treads",
+   "name": "Immortal Treads",
+   "count": 333,
+   "wr": 57.87,
+   "games": 53151,
+   "wrGames": 3075586.2
+  },
+  {
+   "slug": "deaths-dance",
+   "name": "Death's Dance",
+   "count": 324,
+   "wr": 58.2,
+   "games": 58803,
+   "wrGames": 3422271.400000001
+  },
+  {
+   "slug": "banshees-veil",
+   "name": "Banshee's Veil",
+   "count": 308,
+   "wr": 57.4,
+   "games": 62314,
+   "wrGames": 3576784.999999998
+  },
+  {
+   "slug": "stormsurge",
+   "name": "Stormsurge",
+   "count": 304,
+   "wr": 57.13,
+   "games": 60138,
+   "wrGames": 3435684.9999999986
+  },
+  {
+   "slug": "liandrys-torment",
+   "name": "Liandry's Torment",
+   "count": 303,
+   "wr": 56.01,
+   "games": 58227,
+   "wrGames": 3261218.1000000006
+  },
+  {
+   "slug": "black-mist-scythe",
+   "name": "Black Mist Scythe",
+   "count": 302,
+   "wr": 57.04,
+   "games": 56360,
+   "wrGames": 3214645.7999999984
+  },
+  {
+   "slug": "oceanids-trident",
+   "name": "Oceanid's Trident",
+   "count": 301,
+   "wr": 56.52,
+   "games": 57865,
+   "wrGames": 3270508.399999998
+  },
+  {
+   "slug": "unending-despair",
+   "name": "Unending Despair",
+   "count": 300,
+   "wr": 57.83,
+   "games": 62186,
+   "wrGames": 3596077.5999999973
+  },
+  {
+   "slug": "titanic-hydra",
+   "name": "Titanic Hydra",
+   "count": 298,
+   "wr": 56.79,
+   "games": 62625,
+   "wrGames": 3556465.8000000007
+  },
+  {
+   "slug": "eclipse",
+   "name": "Eclipse",
+   "count": 286,
+   "wr": 59.04,
+   "games": 53360,
+   "wrGames": 3150616.600000001
+  },
+  {
+   "slug": "boots-of-mana",
+   "name": "Boots of Mana",
+   "count": 270,
+   "wr": 57.46,
+   "games": 55412,
+   "wrGames": 3184054.6
+  },
+  {
+   "slug": "frozen-heart",
+   "name": "Frozen Heart",
+   "count": 263,
+   "wr": 56.79,
+   "games": 47743,
+   "wrGames": 2711183.4999999986
+  },
+  {
+   "slug": "lich-bane",
+   "name": "Lich Bane",
+   "count": 262,
+   "wr": 57.97,
+   "games": 49700,
+   "wrGames": 2881321.5
+  },
+  {
+   "slug": "malignance",
+   "name": "Malignance",
+   "count": 258,
+   "wr": 57.38,
+   "games": 51599,
+   "wrGames": 2960571.600000002
+  },
+  {
+   "slug": "force-of-nature",
+   "name": "Force of Nature",
+   "count": 248,
+   "wr": 56.91,
+   "games": 48583,
+   "wrGames": 2764624.5
+  },
+  {
+   "slug": "warmogs-armor",
+   "name": "Warmog's Armor",
+   "count": 247,
+   "wr": 57.18,
+   "games": 46430,
+   "wrGames": 2654682.2
+  },
+  {
+   "slug": "cryptbloom",
+   "name": "Cryptbloom",
+   "count": 242,
+   "wr": 56.17,
+   "games": 44142,
+   "wrGames": 2479571.2999999984
+  },
+  {
+   "slug": "armorcrusher-boots",
+   "name": "Armorcrusher Boots",
+   "count": 240,
+   "wr": 57.56,
+   "games": 47382,
+   "wrGames": 2727339.400000001
+  },
+  {
+   "slug": "randuins-omen",
+   "name": "Randuin's Omen",
+   "count": 230,
+   "wr": 58.47,
+   "games": 44991,
+   "wrGames": 2630423.4999999995
+  },
+  {
+   "slug": "crimson-lucidity",
+   "name": "Crimson Lucidity",
+   "count": 230,
+   "wr": 57.0,
+   "games": 42841,
+   "wrGames": 2441873.500000001
+  },
+  {
+   "slug": "riftmaker",
+   "name": "Riftmaker",
+   "count": 223,
+   "wr": 56.5,
+   "games": 38811,
+   "wrGames": 2192906.199999999
+  },
+  {
+   "slug": "plated-steelcaps",
+   "name": "Plated Steelcaps",
+   "count": 221,
+   "wr": 56.78,
+   "games": 44628,
+   "wrGames": 2533777.5999999987
+  },
+  {
+   "slug": "ardent-censer",
+   "name": "Ardent Censer",
+   "count": 219,
+   "wr": 56.7,
+   "games": 39634,
+   "wrGames": 2247266.8000000007
+  },
+  {
+   "slug": "ludens-echo",
+   "name": "Luden's Echo",
+   "count": 214,
+   "wr": 55.98,
+   "games": 39216,
+   "wrGames": 2195440.499999999
+  },
+  {
+   "slug": "blackfire-torch",
+   "name": "Blackfire Torch",
+   "count": 213,
+   "wr": 55.51,
+   "games": 36783,
+   "wrGames": 2041855.1
+  },
+  {
+   "slug": "bloodthirster",
+   "name": "Bloodthirster",
+   "count": 208,
+   "wr": 56.67,
+   "games": 33175,
+   "wrGames": 1879993.4
+  },
+  {
+   "slug": "chainlaced-crushers",
+   "name": "Chainlaced Crushers",
+   "count": 208,
+   "wr": 57.77,
+   "games": 44819,
+   "wrGames": 2588976.6999999997
+  },
+  {
+   "slug": "radiant-virtue",
+   "name": "Radiant Virtue",
+   "count": 205,
+   "wr": 56.61,
+   "games": 39597,
+   "wrGames": 2241754.1000000006
+  },
+  {
+   "slug": "harmonic-echo",
+   "name": "Harmonic Echo",
+   "count": 204,
+   "wr": 56.83,
+   "games": 38020,
+   "wrGames": 2160490.0999999996
+  },
+  {
+   "slug": "stormrazor",
+   "name": "Stormrazor",
+   "count": 195,
+   "wr": 56.66,
+   "games": 34940,
+   "wrGames": 1979796.8999999985
+  },
+  {
+   "slug": "dusk-and-dawn",
+   "name": "Dusk and Dawn",
+   "count": 195,
+   "wr": 57.31,
+   "games": 40140,
+   "wrGames": 2300230.8999999994
+  },
+  {
+   "slug": "berserkers-greaves",
+   "name": "Berserker's Greaves",
+   "count": 187,
+   "wr": 55.98,
+   "games": 35375,
+   "wrGames": 1980351.4999999986
+  },
+  {
+   "slug": "kraken-slayer",
+   "name": "Kraken Slayer",
+   "count": 183,
+   "wr": 56.29,
+   "games": 36782,
+   "wrGames": 2070460.9000000008
+  },
+  {
+   "slug": "edge-of-night",
+   "name": "Edge of Night",
+   "count": 181,
+   "wr": 59.0,
+   "games": 38232,
+   "wrGames": 2255734.6
+  },
+  {
+   "slug": "sundered-sky",
+   "name": "Sundered Sky",
+   "count": 178,
+   "wr": 56.82,
+   "games": 32387,
+   "wrGames": 1840107.6000000006
+  },
+  {
+   "slug": "nashors-tooth",
+   "name": "Nashor's Tooth",
+   "count": 175,
+   "wr": 57.54,
+   "games": 36688,
+   "wrGames": 2111028.899999999
+  },
+  {
+   "slug": "gluttonous-greaves",
+   "name": "Gluttonous Greaves",
+   "count": 171,
+   "wr": 58.72,
+   "games": 30298,
+   "wrGames": 1779130.4000000004
+  },
+  {
+   "slug": "seekers-armguard",
+   "name": "Seeker's Armguard",
+   "count": 168,
+   "wr": 56.74,
+   "games": 34991,
+   "wrGames": 1985435.5
+  },
+  {
+   "slug": "runaans-hurricane",
+   "name": "Runaan's Hurricane",
+   "count": 165,
+   "wr": 56.44,
+   "games": 30090,
+   "wrGames": 1698298.2999999996
+  },
+  {
+   "slug": "guinsoos-rageblade",
+   "name": "Guinsoo's Rageblade",
+   "count": 164,
+   "wr": 55.55,
+   "games": 33380,
+   "wrGames": 1854214.2999999998
+  },
+  {
+   "slug": "spear-of-shojin",
+   "name": "Spear of Shojin",
+   "count": 161,
+   "wr": 58.51,
+   "games": 29366,
+   "wrGames": 1718298.5000000007
+  },
+  {
+   "slug": "heartsteel",
+   "name": "Heartsteel",
+   "count": 156,
+   "wr": 56.65,
+   "games": 33496,
+   "wrGames": 1897528.2999999998
+  },
+  {
+   "slug": "ionian-boots-of-lucidity",
+   "name": "Ionian Boots of Lucidity",
+   "count": 152,
+   "wr": 57.15,
+   "games": 25638,
+   "wrGames": 1465100.2999999996
+  },
+  {
+   "slug": "black-cleaver",
+   "name": "Black Cleaver",
+   "count": 147,
+   "wr": 55.89,
+   "games": 28939,
+   "wrGames": 1617270.4000000004
+  },
+  {
+   "slug": "staff-of-flowing-water",
+   "name": "Staff of Flowing Waters",
+   "count": 145,
+   "wr": 56.79,
+   "games": 27230,
+   "wrGames": 1546508.2000000002
+  },
+  {
+   "slug": "rylais-crystal-scepter",
+   "name": "Rylai's Crystal Scepter",
+   "count": 142,
+   "wr": 56.34,
+   "games": 26836,
+   "wrGames": 1511818.0000000002
+  },
+  {
+   "slug": "duskblade-of-draktharr",
+   "name": "Duskblade of Draktharr",
+   "count": 141,
+   "wr": 58.91,
+   "games": 26280,
+   "wrGames": 1548244.2000000004
+  },
+  {
+   "slug": "hollow-radiance",
+   "name": "Hollow Radiance",
+   "count": 141,
+   "wr": 58.19,
+   "games": 29542,
+   "wrGames": 1719143.8999999997
+  },
+  {
+   "slug": "hullbreaker",
+   "name": "Hullbreaker",
+   "count": 135,
+   "wr": 56.18,
+   "games": 27243,
+   "wrGames": 1530620.7000000002
+  },
+  {
+   "slug": "steraks-gage",
+   "name": "Sterak's Gage",
+   "count": 133,
+   "wr": 55.6,
+   "games": 28258,
+   "wrGames": 1571256.400000001
+  },
+  {
+   "slug": "knights-vow",
+   "name": "Knight's Vow",
+   "count": 133,
+   "wr": 57.94,
+   "games": 21848,
+   "wrGames": 1265979.5
+  },
+  {
+   "slug": "terminus",
+   "name": "Terminus",
+   "count": 129,
+   "wr": 56.43,
+   "games": 25503,
+   "wrGames": 1439078.4000000008
+  },
+  {
+   "slug": "hexoptics-c44",
+   "name": "Hexoptics C44",
+   "count": 128,
+   "wr": 57.13,
+   "games": 23696,
+   "wrGames": 1353867.5000000002
+  },
+  {
+   "slug": "manamune",
+   "name": "Manamune",
+   "count": 124,
+   "wr": 59.14,
+   "games": 22217,
+   "wrGames": 1313867.9000000004
+  },
+  {
+   "slug": "galeforce",
+   "name": "Galeforce",
+   "count": 116,
+   "wr": 56.4,
+   "games": 24547,
+   "wrGames": 1384513.9000000001
+  },
+  {
+   "slug": "boots-of-dynamism",
+   "name": "Boots of Dynamism",
+   "count": 111,
+   "wr": 58.31,
+   "games": 25690,
+   "wrGames": 1498096.4
+  },
+  {
+   "slug": "horizon-focus",
+   "name": "Horizon Focus",
+   "count": 107,
+   "wr": 55.64,
+   "games": 17046,
+   "wrGames": 948362.9000000004
+  },
+  {
+   "slug": "iceborn-gauntlet",
+   "name": "Iceborn Gauntlet",
+   "count": 106,
+   "wr": 59.2,
+   "games": 20440,
+   "wrGames": 1210132.3
+  },
+  {
+   "slug": "mercurial-scimitar",
+   "name": "Mercurial Scimitar",
+   "count": 105,
+   "wr": 56.87,
+   "games": 19039,
+   "wrGames": 1082829.1000000003
+  },
+  {
+   "slug": "navori-quickblades",
+   "name": "Navori Quickblades",
+   "count": 105,
+   "wr": 56.1,
+   "games": 18121,
+   "wrGames": 1016604.6000000006
+  },
+  {
+   "slug": "mikaels-blessing",
+   "name": "Mikael's Blessing",
+   "count": 104,
+   "wr": 57.27,
+   "games": 16980,
+   "wrGames": 972371.2
+  },
+  {
+   "slug": "youmuus-ghostblade",
+   "name": "Youmuu's Ghostblade",
+   "count": 103,
+   "wr": 58.89,
+   "games": 21053,
+   "wrGames": 1239816.0999999999
+  },
+  {
+   "slug": "zekes-convergence",
+   "name": "Zeke's Convergence",
+   "count": 102,
+   "wr": 56.32,
+   "games": 17195,
+   "wrGames": 968468.2000000001
+  },
+  {
+   "slug": "morellonomicon",
+   "name": "Morellonomicon",
+   "count": 98,
+   "wr": 56.55,
+   "games": 17744,
+   "wrGames": 1003409.1000000001
+  },
+  {
+   "slug": "imperial-mandate",
+   "name": "Imperial Mandate",
+   "count": 96,
+   "wr": 57.3,
+   "games": 16712,
+   "wrGames": 957638.9000000003
+  },
+  {
+   "slug": "archangels-staff",
+   "name": "Archangel's Staff",
+   "count": 93,
+   "wr": 57.3,
+   "games": 17917,
+   "wrGames": 1026671.1000000002
+  },
+  {
+   "slug": "echoes-of-helia",
+   "name": "Echoes of Helia",
+   "count": 92,
+   "wr": 57.76,
+   "games": 15035,
+   "wrGames": 868416.6999999998
+  },
+  {
+   "slug": "locket-of-the-iron-solari",
+   "name": "Locket of the Iron Solari",
+   "count": 89,
+   "wr": 55.59,
+   "games": 18013,
+   "wrGames": 1001362.5000000001
+  },
+  {
+   "slug": "bloodletters-curse",
+   "name": "Bloodletter's Curse",
+   "count": 89,
+   "wr": 55.57,
+   "games": 14096,
+   "wrGames": 783286.7
+  },
+  {
+   "slug": "stridebreaker",
+   "name": "Stridebreaker",
+   "count": 87,
+   "wr": 56.42,
+   "games": 17948,
+   "wrGames": 1012618.0999999999
+  },
+  {
+   "slug": "fiendhunter-bolts",
+   "name": "Fiendhunter Bolts",
+   "count": 81,
+   "wr": 54.72,
+   "games": 16060,
+   "wrGames": 878824.8999999999
+  },
+  {
+   "slug": "gargoyle-stoneplate",
+   "name": "Gargoyle Stoneplate",
+   "count": 79,
+   "wr": 55.97,
+   "games": 16752,
+   "wrGames": 937578.0
+  },
+  {
+   "slug": "rapid-firecannon",
+   "name": "Rapid Firecannon",
+   "count": 78,
+   "wr": 56.35,
+   "games": 16380,
+   "wrGames": 922954.7999999997
+  },
+  {
+   "slug": "yun-tal-wildarrows",
+   "name": "Yun Tal Wildarrows",
+   "count": 72,
+   "wr": 55.6,
+   "games": 12744,
+   "wrGames": 708517.6000000002
+  },
+  {
+   "slug": "cosmic-drive",
+   "name": "Cosmic Drive",
+   "count": 68,
+   "wr": 57.97,
+   "games": 10249,
+   "wrGames": 594133.9
+  },
+  {
+   "slug": "sunfire-aegis",
+   "name": "Sunfire Aegis",
+   "count": 68,
+   "wr": 56.14,
+   "games": 12824,
+   "wrGames": 719918.5
+  },
+  {
+   "slug": "mercurys-treads",
+   "name": "Mercury's Treads",
+   "count": 66,
+   "wr": 57.72,
+   "games": 13486,
+   "wrGames": 778437.8999999998
+  },
+  {
+   "slug": "whispering-circlet",
+   "name": "Whispering Circlet",
+   "count": 65,
+   "wr": 57.04,
+   "games": 11809,
+   "wrGames": 673603.4999999998
+  },
+  {
+   "slug": "dead-mans-plate",
+   "name": "Dead Man's Plate",
+   "count": 60,
+   "wr": 56.3,
+   "games": 13185,
+   "wrGames": 742275.9999999998
+  },
+  {
+   "slug": "immortal-shieldbow",
+   "name": "Immortal Shieldbow",
+   "count": 60,
+   "wr": 57.33,
+   "games": 11733,
+   "wrGames": 672605.0999999999
+  },
+  {
+   "slug": "rod-of-ages",
+   "name": "Rod of Ages",
+   "count": 60,
+   "wr": 55.96,
+   "games": 11037,
+   "wrGames": 617610.6000000001
+  },
+  {
+   "slug": "statikk-shiv",
+   "name": "Statikk Shiv",
+   "count": 59,
+   "wr": 56.11,
+   "games": 12909,
+   "wrGames": 724374.5
+  },
+  {
+   "slug": "kaenic-rookern",
+   "name": "Kaenic Rookern",
+   "count": 50,
+   "wr": 56.93,
+   "games": 10196,
+   "wrGames": 580447.0000000002
+  },
+  {
+   "slug": "winters-approach",
+   "name": "Winter's Approach",
+   "count": 50,
+   "wr": 57.33,
+   "games": 10419,
+   "wrGames": 597363.5000000001
+  },
+  {
+   "slug": "wits-end",
+   "name": "At Wit's End",
+   "count": 49,
+   "wr": 55.72,
+   "games": 10884,
+   "wrGames": 606471.7999999999
+  },
+  {
+   "slug": "overlords-bloodmail",
+   "name": "Overlord's Bloodmail",
+   "count": 49,
+   "wr": 55.24,
+   "games": 11203,
+   "wrGames": 618906.2999999999
+  },
+  {
+   "slug": "dawnshroud",
+   "name": "Dawnshroud",
+   "count": 43,
+   "wr": 57.57,
+   "games": 7539,
+   "wrGames": 434004.3
+  },
+  {
+   "slug": "quicksilver-sash",
+   "name": "Quicksilver Sash",
+   "count": 36,
+   "wr": 57.3,
+   "games": 7033,
+   "wrGames": 403014.80000000005
+  },
+  {
+   "slug": "abyssal-mask",
+   "name": "Abyssal Mask",
+   "count": 34,
+   "wr": 58.12,
+   "games": 6489,
+   "wrGames": 377145.8
+  },
+  {
+   "slug": "maw-of-malmortius",
+   "name": "Maw of Malmortius",
+   "count": 31,
+   "wr": 59.3,
+   "games": 4646,
+   "wrGames": 275505.5
+  },
+  {
+   "slug": "phantom-dancer",
+   "name": "Phantom Dancer",
+   "count": 27,
+   "wr": 57.41,
+   "games": 3676,
+   "wrGames": 211024.40000000002
+  },
+  {
+   "slug": "yordle-trap",
+   "name": "Yordle Trap",
+   "count": 26,
+   "wr": 58.04,
+   "games": 4891,
+   "wrGames": 283877.5
+  },
+  {
+   "slug": "divine-sunderer",
+   "name": "Divine Sunderer",
+   "count": 26,
+   "wr": 57.3,
+   "games": 5415,
+   "wrGames": 310255.29999999993
+  },
+  {
+   "slug": "goredrinker",
+   "name": "Goredrinker",
+   "count": 24,
+   "wr": 58.98,
+   "games": 3754,
+   "wrGames": 221394.9
+  },
+  {
+   "slug": "experimental-hexplate",
+   "name": "Experimental Hexplate",
+   "count": 19,
+   "wr": 58.52,
+   "games": 4100,
+   "wrGames": 239918.00000000003
+  },
+  {
+   "slug": "chempunk-chainsword",
+   "name": "Chempunk Chainsword",
+   "count": 18,
+   "wr": 56.85,
+   "games": 3307,
+   "wrGames": 188008.7
+  },
+  {
+   "slug": "redemption",
+   "name": "Salvation",
+   "count": 17,
+   "wr": 55.18,
+   "games": 3449,
+   "wrGames": 190308.30000000002
+  },
+  {
+   "slug": "shurelyas-battlesong",
+   "name": "Shurelya's Battlesong",
+   "count": 10,
+   "wr": 56.46,
+   "games": 1413,
+   "wrGames": 79776.2
+  }
+ ],
+ "tierComposition": {
+  "sovereign": 3161,
+  "challenger": 924,
+  "grandmaster": 33,
+  "master": 9,
+  "emerald": 1,
+  "iron": 1
+ },
+ "champions": {
+  "aatrox": {
+   "name": "Aatrox",
+   "avgWr": 57.95,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 26,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 23,
+    "of": 30
+   },
+   "conformity": {
+    "count": 5,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 27,
+    "challenger": 3
+   }
+  },
+  "ahri": {
+   "name": "Ahri",
+   "avgWr": 58.69,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 30,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 5
+   }
+  },
+  "akali": {
+   "name": "Akali",
+   "avgWr": 58.37,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 15,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 24,
+    "of": 30
+   },
+   "conformity": {
+    "count": 5,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 4
+   }
+  },
+  "akshan": {
+   "name": "Akshan",
+   "avgWr": 58.11,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Empowerment",
+    "count": 25,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 23,
+    "of": 30
+   },
+   "conformity": {
+    "count": 5,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 20,
+    "challenger": 9,
+    "grandmaster": 1
+   }
+  },
+  "alistar": {
+   "name": "Alistar",
+   "avgWr": 56.71,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 24,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 21,
+    "of": 30
+   },
+   "conformity": {
+    "count": 5,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 16,
+    "challenger": 11,
+    "grandmaster": 2
+   }
+  },
+  "ambessa": {
+   "name": "Ambessa",
+   "avgWr": 61.33,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 26,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 20,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 27,
+    "challenger": 2
+   }
+  },
+  "amumu": {
+   "name": "Amumu",
+   "avgWr": 57.97,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 27,
+    "of": 30
+   },
+   "conformity": {
+    "count": 15,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 17,
+    "challenger": 11,
+    "grandmaster": 2
+   }
+  },
+  "annie": {
+   "name": "Annie",
+   "avgWr": 58.05,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 30,
+    "of": 30
+   },
+   "conformity": {
+    "count": 11,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 6,
+    "grandmaster": 1
+   }
+  },
+  "ashe": {
+   "name": "Ashe",
+   "avgWr": 58.09,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Lethal Tempo",
+    "count": 29,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ghost",
+    "count": 15,
+    "of": 30
+   },
+   "conformity": {
+    "count": 5,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 22,
+    "challenger": 6
+   }
+  },
+  "aurelion-sol": {
+   "name": "Aurelion Sol",
+   "avgWr": 58.17,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Dark Harvest",
+    "count": 24,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 20,
+    "of": 30
+   },
+   "conformity": {
+    "count": 8,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 20,
+    "challenger": 10
+   }
+  },
+  "aurora": {
+   "name": "Aurora",
+   "avgWr": 57.59,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 28,
+    "of": 30
+   },
+   "conformity": {
+    "count": 20,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 26,
+    "challenger": 3
+   }
+  },
+  "bard": {
+   "name": "Bard",
+   "avgWr": 58.85,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 24,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Heal",
+    "count": 22,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 22,
+    "challenger": 6,
+    "grandmaster": 1
+   }
+  },
+  "blitzcrank": {
+   "name": "Blitzcrank",
+   "avgWr": 57.61,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 22,
+    "of": 30
+   },
+   "conformity": {
+    "count": 8,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 21,
+    "challenger": 9
+   }
+  },
+  "brand": {
+   "name": "Brand",
+   "avgWr": 55.4,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 20,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 19,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 17,
+    "challenger": 11,
+    "grandmaster": 1
+   }
+  },
+  "braum": {
+   "name": "Braum",
+   "avgWr": 59.86,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Guardian",
+    "count": 27,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Heal",
+    "count": 21,
+    "of": 30
+   },
+   "conformity": {
+    "count": 11,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 15,
+    "challenger": 14,
+    "grandmaster": 1
+   }
+  },
+  "caitlyn": {
+   "name": "Caitlyn",
+   "avgWr": 56.39,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 21,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 24,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 26,
+    "challenger": 4
+   }
+  },
+  "camille": {
+   "name": "Camille",
+   "avgWr": 56.09,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 13,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 15,
+    "of": 30
+   },
+   "conformity": {
+    "count": 8,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 26,
+    "challenger": 2
+   }
+  },
+  "chogath": {
+   "name": "Cho'Gath",
+   "avgWr": 59.91,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Phase Rush",
+    "count": 20,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 15,
+    "of": 30
+   },
+   "conformity": {
+    "count": 10,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 3
+   }
+  },
+  "corki": {
+   "name": "Corki",
+   "avgWr": 61.25,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 23,
+    "of": 30
+   },
+   "conformity": {
+    "count": 16,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 21,
+    "challenger": 7
+   }
+  },
+  "darius": {
+   "name": "Darius",
+   "avgWr": 61.09,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Phase Rush",
+    "count": 18,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ghost",
+    "count": 15,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 5
+   }
+  },
+  "diana": {
+   "name": "Diana",
+   "avgWr": 57.59,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 14,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 13,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 6
+   }
+  },
+  "dr-mundo": {
+   "name": "Dr. Mundo",
+   "avgWr": 56.23,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Grasp of the Undying",
+    "count": 29,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Teleport",
+    "count": 10,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 16,
+    "challenger": 11,
+    "grandmaster": 1
+   }
+  },
+  "draven": {
+   "name": "Draven",
+   "avgWr": 59.38,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 25,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 20,
+    "of": 30
+   },
+   "conformity": {
+    "count": 9,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 20,
+    "challenger": 8,
+    "master": 1
+   }
+  },
+  "ekko": {
+   "name": "Ekko",
+   "avgWr": 58.38,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 24,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 21,
+    "of": 30
+   },
+   "conformity": {
+    "count": 8,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 4
+   }
+  },
+  "evelynn": {
+   "name": "Evelynn",
+   "avgWr": 58.48,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "First Strike",
+    "count": 17,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 27,
+    "of": 30
+   },
+   "conformity": {
+    "count": 8,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 19,
+    "challenger": 9
+   }
+  },
+  "ezreal": {
+   "name": "Ezreal",
+   "avgWr": 58.0,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 26,
+    "of": 30
+   },
+   "conformity": {
+    "count": 19,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 27,
+    "challenger": 2
+   }
+  },
+  "fiddlesticks": {
+   "name": "Fiddlesticks",
+   "avgWr": 59.18,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Dark Harvest",
+    "count": 12,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 21,
+    "of": 30
+   },
+   "conformity": {
+    "count": 11,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 15,
+    "challenger": 13,
+    "grandmaster": 1
+   }
+  },
+  "fiora": {
+   "name": "Fiora",
+   "avgWr": 59.84,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Grasp of the Undying",
+    "count": 14,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 30,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 5
+   }
+  },
+  "fizz": {
+   "name": "Fizz",
+   "avgWr": 54.15,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 14,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 24,
+    "of": 30
+   },
+   "conformity": {
+    "count": 13,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 15,
+    "challenger": 14,
+    "emerald": 1
+   }
+  },
+  "galio": {
+   "name": "Galio",
+   "avgWr": 55.56,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 12,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 22,
+    "of": 30
+   },
+   "conformity": {
+    "count": 9,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 28,
+    "challenger": 2
+   }
+  },
+  "garen": {
+   "name": "Garen",
+   "avgWr": 54.05,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 21,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 23,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 14,
+    "challenger": 14,
+    "grandmaster": 2
+   }
+  },
+  "gnar": {
+   "name": "Gnar",
+   "avgWr": 56.38,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 25,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Teleport",
+    "count": 19,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 18,
+    "challenger": 9
+   }
+  },
+  "gragas": {
+   "name": "Gragas",
+   "avgWr": 59.0,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Phase Rush",
+    "count": 19,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 13,
+    "of": 30
+   },
+   "conformity": {
+    "count": 3,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 5
+   }
+  },
+  "graves": {
+   "name": "Graves",
+   "avgWr": 51.9,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 22,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 26,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "challenger": 15,
+    "sovereign": 12
+   }
+  },
+  "gwen": {
+   "name": "Gwen",
+   "avgWr": 61.67,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 25,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Ghost + Ignite",
+    "count": 13,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 5,
+    "master": 1
+   }
+  },
+  "hecarim": {
+   "name": "Hecarim",
+   "avgWr": 63.38,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Phase Rush",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Ghost + Smite",
+    "count": 30,
+    "of": 30
+   },
+   "conformity": {
+    "count": 5,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 20,
+    "challenger": 7,
+    "grandmaster": 1
+   }
+  },
+  "heimerdinger": {
+   "name": "Heimerdinger",
+   "avgWr": 58.01,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Dark Harvest",
+    "count": 14,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 10,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "challenger": 19,
+    "sovereign": 9,
+    "grandmaster": 1
+   }
+  },
+  "hwei": {
+   "name": "Hwei",
+   "avgWr": 58.79,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 18,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 17,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 27,
+    "challenger": 1
+   }
+  },
+  "irelia": {
+   "name": "Irelia",
+   "avgWr": 59.68,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 25,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 5,
+    "grandmaster": 1
+   }
+  },
+  "janna": {
+   "name": "Janna",
+   "avgWr": 58.73,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Aery",
+    "count": 22,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Heal",
+    "count": 28,
+    "of": 30
+   },
+   "conformity": {
+    "count": 11,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 18,
+    "challenger": 9
+   }
+  },
+  "jarvan-iv": {
+   "name": "Jarvan IV",
+   "avgWr": 58.91,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 29,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 28,
+    "of": 30
+   },
+   "conformity": {
+    "count": 12,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 27,
+    "challenger": 3
+   }
+  },
+  "jax": {
+   "name": "Jax",
+   "avgWr": 62.22,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Phase Rush",
+    "count": 24,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 18,
+    "of": 30
+   },
+   "conformity": {
+    "count": 8,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 22,
+    "challenger": 3
+   }
+  },
+  "jayce": {
+   "name": "Jayce",
+   "avgWr": 62.93,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 20,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 14,
+    "of": 30
+   },
+   "conformity": {
+    "count": 5,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 29,
+    "challenger": 1
+   }
+  },
+  "jhin": {
+   "name": "Jhin",
+   "avgWr": 57.76,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Dark Harvest",
+    "count": 28,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ghost",
+    "count": 19,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 4
+   }
+  },
+  "jinx": {
+   "name": "Jinx",
+   "avgWr": 58.73,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Lethal Tempo",
+    "count": 29,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ghost",
+    "count": 21,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 4
+   }
+  },
+  "ksante": {
+   "name": "K'Sante",
+   "avgWr": 61.59,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Grasp of the Undying",
+    "count": 23,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Teleport",
+    "count": 18,
+    "of": 30
+   },
+   "conformity": {
+    "count": 9,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 26,
+    "challenger": 2
+   }
+  },
+  "kaisa": {
+   "name": "Kai'Sa",
+   "avgWr": 59.94,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 17,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 15,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 27,
+    "challenger": 2
+   }
+  },
+  "kalista": {
+   "name": "Kalista",
+   "avgWr": 57.82,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Lethal Tempo",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 16,
+    "of": 30
+   },
+   "conformity": {
+    "count": 10,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "challenger": 18,
+    "sovereign": 10
+   }
+  },
+  "karma": {
+   "name": "Karma",
+   "avgWr": 58.05,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Aery",
+    "count": 18,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Heal",
+    "count": 23,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 6
+   }
+  },
+  "kassadin": {
+   "name": "Kassadin",
+   "avgWr": 62.31,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "First Strike",
+    "count": 28,
+    "of": 29
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 27,
+    "of": 29
+   },
+   "conformity": {
+    "count": 9,
+    "of": 29
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 6
+   }
+  },
+  "katarina": {
+   "name": "Katarina",
+   "avgWr": 57.14,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 13,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 14,
+    "of": 30
+   },
+   "conformity": {
+    "count": 5,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 4
+   }
+  },
+  "kayle": {
+   "name": "Kayle",
+   "avgWr": 56.43,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 17,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Teleport",
+    "count": 8,
+    "of": 30
+   },
+   "conformity": {
+    "count": 11,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 18,
+    "challenger": 11
+   }
+  },
+  "kayn": {
+   "name": "Kayn",
+   "avgWr": 60.12,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 15,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 18,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 7
+   }
+  },
+  "kennen": {
+   "name": "Kennen",
+   "avgWr": 58.72,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 21,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 28,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 5
+   }
+  },
+  "khazix": {
+   "name": "Kha'Zix",
+   "avgWr": 61.12,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Dark Harvest",
+    "count": 12,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 28,
+    "of": 30
+   },
+   "conformity": {
+    "count": 9,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 4,
+    "grandmaster": 1
+   }
+  },
+  "kindred": {
+   "name": "Kindred",
+   "avgWr": 61.09,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Empowerment",
+    "count": 18,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 30,
+    "of": 30
+   },
+   "conformity": {
+    "count": 10,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 21,
+    "challenger": 9
+   }
+  },
+  "kogmaw": {
+   "name": "Kog'Maw",
+   "avgWr": 58.78,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Lethal Tempo",
+    "count": 23,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ghost",
+    "count": 14,
+    "of": 30
+   },
+   "conformity": {
+    "count": 17,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 14,
+    "challenger": 14
+   }
+  },
+  "lee-sin": {
+   "name": "Lee Sin",
+   "avgWr": 64.78,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 29,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 28,
+    "of": 30
+   },
+   "conformity": {
+    "count": 5,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 2
+   }
+  },
+  "leona": {
+   "name": "Leona",
+   "avgWr": 57.92,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 29,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 22,
+    "of": 30
+   },
+   "conformity": {
+    "count": 14,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 19,
+    "challenger": 9,
+    "grandmaster": 2
+   }
+  },
+  "lillia": {
+   "name": "Lillia",
+   "avgWr": 60.24,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Phase Rush",
+    "count": 29,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 26,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 16,
+    "challenger": 12,
+    "grandmaster": 1
+   }
+  },
+  "lissandra": {
+   "name": "Lissandra",
+   "avgWr": 56.26,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 22,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 22,
+    "of": 30
+   },
+   "conformity": {
+    "count": 17,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 5
+   }
+  },
+  "lucian": {
+   "name": "Lucian",
+   "avgWr": 57.03,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Empowerment",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 25,
+    "of": 30
+   },
+   "conformity": {
+    "count": 16,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 26,
+    "challenger": 4
+   }
+  },
+  "lulu": {
+   "name": "Lulu",
+   "avgWr": 59.26,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Aery",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Heal",
+    "count": 26,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 6
+   }
+  },
+  "lux": {
+   "name": "Lux",
+   "avgWr": 54.71,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Dark Harvest",
+    "count": 13,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 12,
+    "of": 30
+   },
+   "conformity": {
+    "count": 10,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 20,
+    "challenger": 7,
+    "grandmaster": 1
+   }
+  },
+  "malphite": {
+   "name": "Malphite",
+   "avgWr": 58.19,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Grasp of the Undying",
+    "count": 26,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Teleport",
+    "count": 21,
+    "of": 30
+   },
+   "conformity": {
+    "count": 12,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 5
+   }
+  },
+  "maokai": {
+   "name": "Maokai",
+   "avgWr": 55.11,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 18,
+    "of": 30
+   },
+   "conformity": {
+    "count": 8,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 17,
+    "challenger": 10,
+    "grandmaster": 3
+   }
+  },
+  "master-yi": {
+   "name": "Master Yi",
+   "avgWr": 56.0,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Lethal Tempo",
+    "count": 28,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 30,
+    "of": 30
+   },
+   "conformity": {
+    "count": 2,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 20,
+    "challenger": 7
+   }
+  },
+  "mel": {
+   "name": "Mel",
+   "avgWr": 52.38,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Arcane Comet",
+    "count": 13,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 12,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 17,
+    "challenger": 13
+   }
+  },
+  "milio": {
+   "name": "Milio",
+   "avgWr": 60.4,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Aery",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Heal",
+    "count": 27,
+    "of": 30
+   },
+   "conformity": {
+    "count": 3,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 29,
+    "challenger": 1
+   }
+  },
+  "miss-fortune": {
+   "name": "Miss Fortune",
+   "avgWr": 55.89,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 29,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 25,
+    "of": 30
+   },
+   "conformity": {
+    "count": 16,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 15,
+    "challenger": 14,
+    "grandmaster": 1
+   }
+  },
+  "mordekaiser": {
+   "name": "Mordekaiser",
+   "avgWr": 56.31,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 27,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 25,
+    "of": 30
+   },
+   "conformity": {
+    "count": 9,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 6
+   }
+  },
+  "morgana": {
+   "name": "Morgana",
+   "avgWr": 60.88,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Arcane Comet",
+    "count": 15,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Heal",
+    "count": 14,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 20,
+    "challenger": 7,
+    "grandmaster": 1
+   }
+  },
+  "nami": {
+   "name": "Nami",
+   "avgWr": 58.21,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Aery",
+    "count": 27,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Heal",
+    "count": 29,
+    "of": 30
+   },
+   "conformity": {
+    "count": 10,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 29
+   }
+  },
+  "nasus": {
+   "name": "Nasus",
+   "avgWr": 55.51,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 15,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ghost",
+    "count": 16,
+    "of": 30
+   },
+   "conformity": {
+    "count": 8,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 17,
+    "challenger": 11
+   }
+  },
+  "nautilus": {
+   "name": "Nautilus",
+   "avgWr": 54.98,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 26,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 22,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 26,
+    "challenger": 4
+   }
+  },
+  "nidalee": {
+   "name": "Nidalee",
+   "avgWr": 66.85,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Dark Harvest",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 22,
+    "of": 30
+   },
+   "conformity": {
+    "count": 13,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 28,
+    "challenger": 1
+   }
+  },
+  "nilah": {
+   "name": "Nilah",
+   "avgWr": 59.97,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 24,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 20,
+    "of": 30
+   },
+   "conformity": {
+    "count": 8,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 5
+   }
+  },
+  "nocturne": {
+   "name": "Nocturne",
+   "avgWr": 59.01,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "First Strike",
+    "count": 17,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 28,
+    "of": 30
+   },
+   "conformity": {
+    "count": 10,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 4,
+    "master": 1
+   }
+  },
+  "norra": {
+   "name": "Norra",
+   "avgWr": 56.72,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "First Strike",
+    "count": 11,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Heal",
+    "count": 11,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 15,
+    "challenger": 13,
+    "master": 1
+   }
+  },
+  "nunu-and-willump": {
+   "name": "Nunu & Willump",
+   "avgWr": 63.51,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 24,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 21,
+    "of": 30
+   },
+   "conformity": {
+    "count": 9,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 7
+   }
+  },
+  "olaf": {
+   "name": "Olaf",
+   "avgWr": 60.27,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 29,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ghost",
+    "count": 11,
+    "of": 30
+   },
+   "conformity": {
+    "count": 2,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 4
+   }
+  },
+  "orianna": {
+   "name": "Orianna",
+   "avgWr": 60.91,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Phase Rush",
+    "count": 16,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 12,
+    "of": 30
+   },
+   "conformity": {
+    "count": 9,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 6
+   }
+  },
+  "ornn": {
+   "name": "Ornn",
+   "avgWr": 58.57,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 22,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 18,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 20,
+    "challenger": 7
+   }
+  },
+  "pantheon": {
+   "name": "Pantheon",
+   "avgWr": 59.35,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "First Strike",
+    "count": 14,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 24,
+    "of": 30
+   },
+   "conformity": {
+    "count": 15,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 5
+   }
+  },
+  "poppy": {
+   "name": "Poppy",
+   "avgWr": 57.74,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Grasp of the Undying",
+    "count": 24,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 15,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 6
+   }
+  },
+  "pyke": {
+   "name": "Pyke",
+   "avgWr": 60.6,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 17,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 28,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 5
+   }
+  },
+  "rakan": {
+   "name": "Rakan",
+   "avgWr": 58.9,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 23,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 17,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 27,
+    "challenger": 1
+   }
+  },
+  "rammus": {
+   "name": "Rammus",
+   "avgWr": 64.81,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 30,
+    "of": 30
+   },
+   "conformity": {
+    "count": 11,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 3
+   }
+  },
+  "rell": {
+   "name": "Rell",
+   "avgWr": 55.92,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 23,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 4
+   }
+  },
+  "renekton": {
+   "name": "Renekton",
+   "avgWr": 52.8,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 23,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 24,
+    "of": 30
+   },
+   "conformity": {
+    "count": 9,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 5
+   }
+  },
+  "rengar": {
+   "name": "Rengar",
+   "avgWr": 61.77,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Phase Rush",
+    "count": 11,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 23,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 26,
+    "challenger": 4
+   }
+  },
+  "riven": {
+   "name": "Riven",
+   "avgWr": 62.17,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 23,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 27,
+    "challenger": 3
+   }
+  },
+  "rumble": {
+   "name": "Rumble",
+   "avgWr": 52.41,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "First Strike",
+    "count": 14,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 26,
+    "of": 30
+   },
+   "conformity": {
+    "count": 10,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "challenger": 15,
+    "sovereign": 13
+   }
+  },
+  "ryze": {
+   "name": "Ryze",
+   "avgWr": 55.09,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Phase Rush",
+    "count": 28,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ghost",
+    "count": 22,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 4,
+    "iron": 1
+   }
+  },
+  "samira": {
+   "name": "Samira",
+   "avgWr": 59.74,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 22,
+    "of": 30
+   },
+   "conformity": {
+    "count": 14,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 21,
+    "challenger": 8
+   }
+  },
+  "senna": {
+   "name": "Senna",
+   "avgWr": 61.85,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 29,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Heal",
+    "count": 29,
+    "of": 30
+   },
+   "conformity": {
+    "count": 8,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 3
+   }
+  },
+  "seraphine": {
+   "name": "Seraphine",
+   "avgWr": 56.4,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Phase Rush",
+    "count": 10,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Heal",
+    "count": 21,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 4
+   }
+  },
+  "sett": {
+   "name": "Sett",
+   "avgWr": 56.17,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 22,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 24,
+    "of": 30
+   },
+   "conformity": {
+    "count": 9,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 22,
+    "challenger": 5
+   }
+  },
+  "shen": {
+   "name": "Shen",
+   "avgWr": 60.39,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Grasp of the Undying",
+    "count": 26,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 20,
+    "of": 30
+   },
+   "conformity": {
+    "count": 10,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 26,
+    "challenger": 2
+   }
+  },
+  "shyvana": {
+   "name": "Shyvana",
+   "avgWr": 57.29,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 19,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 23,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 17,
+    "challenger": 12,
+    "master": 1
+   }
+  },
+  "singed": {
+   "name": "Singed",
+   "avgWr": 58.7,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Phase Rush",
+    "count": 26,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ghost",
+    "count": 25,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 5
+   }
+  },
+  "sion": {
+   "name": "Sion",
+   "avgWr": 56.46,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Grasp of the Undying",
+    "count": 29,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Teleport",
+    "count": 19,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 22,
+    "challenger": 5,
+    "master": 1
+   }
+  },
+  "sivir": {
+   "name": "Sivir",
+   "avgWr": 55.75,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 22,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 16,
+    "of": 30
+   },
+   "conformity": {
+    "count": 10,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 27,
+    "challenger": 2
+   }
+  },
+  "skarner": {
+   "name": "Skarner",
+   "avgWr": 61.3,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 13,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 14,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 5
+   }
+  },
+  "smolder": {
+   "name": "Smolder",
+   "avgWr": 59.75,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 20,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 21,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 29,
+    "challenger": 1
+   }
+  },
+  "sona": {
+   "name": "Sona",
+   "avgWr": 59.74,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 13,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Heal",
+    "count": 28,
+    "of": 30
+   },
+   "conformity": {
+    "count": 5,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 7
+   }
+  },
+  "soraka": {
+   "name": "Soraka",
+   "avgWr": 56.66,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Aery",
+    "count": 26,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Heal",
+    "count": 30,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 4,
+    "master": 1
+   }
+  },
+  "swain": {
+   "name": "Swain",
+   "avgWr": 57.91,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 18,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ghost",
+    "count": 25,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 22,
+    "challenger": 7
+   }
+  },
+  "sylas": {
+   "name": "Sylas",
+   "avgWr": 59.49,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 20,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 24,
+    "of": 30
+   },
+   "conformity": {
+    "count": 5,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 20,
+    "challenger": 8
+   }
+  },
+  "syndra": {
+   "name": "Syndra",
+   "avgWr": 61.75,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 26,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 24,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 6
+   }
+  },
+  "taliyah": {
+   "name": "Taliyah",
+   "avgWr": 58.28,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Dark Harvest",
+    "count": 19,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 14,
+    "of": 30
+   },
+   "conformity": {
+    "count": 12,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 5
+   }
+  },
+  "talon": {
+   "name": "Talon",
+   "avgWr": 60.69,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 17,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 22,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 2
+   }
+  },
+  "teemo": {
+   "name": "Teemo",
+   "avgWr": 56.83,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 11,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 30,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 17,
+    "challenger": 13
+   }
+  },
+  "thresh": {
+   "name": "Thresh",
+   "avgWr": 59.81,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Ice Overlord",
+    "count": 28,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 23,
+    "of": 30
+   },
+   "conformity": {
+    "count": 5,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 28,
+    "challenger": 2
+   }
+  },
+  "tristana": {
+   "name": "Tristana",
+   "avgWr": 55.64,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Lethal Tempo",
+    "count": 25,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 18,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 5
+   }
+  },
+  "tryndamere": {
+   "name": "Tryndamere",
+   "avgWr": 55.79,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Lethal Tempo",
+    "count": 25,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Ghost + Ignite",
+    "count": 13,
+    "of": 30
+   },
+   "conformity": {
+    "count": 3,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 19,
+    "challenger": 10,
+    "grandmaster": 1
+   }
+  },
+  "twisted-fate": {
+   "name": "Twisted Fate",
+   "avgWr": 60.69,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 28,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ghost",
+    "count": 18,
+    "of": 30
+   },
+   "conformity": {
+    "count": 10,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 27,
+    "challenger": 3
+   }
+  },
+  "twitch": {
+   "name": "Twitch",
+   "avgWr": 54.83,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Lethal Tempo",
+    "count": 27,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 15,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 5
+   }
+  },
+  "urgot": {
+   "name": "Urgot",
+   "avgWr": 55.23,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Empowerment",
+    "count": 22,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 15,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "challenger": 18,
+    "sovereign": 9,
+    "grandmaster": 1
+   }
+  },
+  "varus": {
+   "name": "Varus",
+   "avgWr": 55.29,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Lethal Tempo",
+    "count": 16,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 15,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 19,
+    "challenger": 10
+   }
+  },
+  "vayne": {
+   "name": "Vayne",
+   "avgWr": 56.75,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Lethal Tempo",
+    "count": 26,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 13,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 21,
+    "challenger": 8
+   }
+  },
+  "veigar": {
+   "name": "Veigar",
+   "avgWr": 57.31,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 15,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 14,
+    "of": 30
+   },
+   "conformity": {
+    "count": 10,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 16,
+    "challenger": 12,
+    "grandmaster": 1
+   }
+  },
+  "velkoz": {
+   "name": "Vel'Koz",
+   "avgWr": 55.42,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Arcane Comet",
+    "count": 23,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 11,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 14,
+    "challenger": 11,
+    "master": 1,
+    "grandmaster": 1
+   }
+  },
+  "vex": {
+   "name": "Vex",
+   "avgWr": 57.99,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 24,
+    "of": 30
+   },
+   "conformity": {
+    "count": 12,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 16,
+    "challenger": 12
+   }
+  },
+  "vi": {
+   "name": "Vi",
+   "avgWr": 58.53,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 27,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 26,
+    "of": 30
+   },
+   "conformity": {
+    "count": 11,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 27,
+    "challenger": 2,
+    "master": 1
+   }
+  },
+  "viego": {
+   "name": "Viego",
+   "avgWr": 58.36,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 27,
+    "of": 30
+   },
+   "conformity": {
+    "count": 9,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 24,
+    "challenger": 5
+   }
+  },
+  "viktor": {
+   "name": "Viktor",
+   "avgWr": 54.23,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Electrocute",
+    "count": 14,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 12,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 18,
+    "challenger": 10
+   }
+  },
+  "vladimir": {
+   "name": "Vladimir",
+   "avgWr": 59.84,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Phase Rush",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ghost",
+    "count": 26,
+    "of": 30
+   },
+   "conformity": {
+    "count": 5,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 3
+   }
+  },
+  "volibear": {
+   "name": "Volibear",
+   "avgWr": 58.25,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Grasp of the Undying",
+    "count": 17,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 13,
+    "of": 30
+   },
+   "conformity": {
+    "count": 16,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 26,
+    "challenger": 1
+   }
+  },
+  "warwick": {
+   "name": "Warwick",
+   "avgWr": 55.91,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Empowerment",
+    "count": 27,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 20,
+    "of": 30
+   },
+   "conformity": {
+    "count": 14,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 19,
+    "challenger": 9,
+    "grandmaster": 1
+   }
+  },
+  "wukong": {
+   "name": "Wukong",
+   "avgWr": 57.23,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Phase Rush",
+    "count": 14,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 20,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 5
+   }
+  },
+  "xayah": {
+   "name": "Xayah",
+   "avgWr": 60.13,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 29,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ghost",
+    "count": 14,
+    "of": 30
+   },
+   "conformity": {
+    "count": 10,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 29,
+    "challenger": 1
+   }
+  },
+  "xin-zhao": {
+   "name": "Xin Zhao",
+   "avgWr": 60.09,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Phase Rush",
+    "count": 23,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Smite",
+    "count": 29,
+    "of": 30
+   },
+   "conformity": {
+    "count": 11,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 23,
+    "challenger": 5
+   }
+  },
+  "yasuo": {
+   "name": "Yasuo",
+   "avgWr": 57.38,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Grasp of the Undying",
+    "count": 16,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 15,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 25,
+    "challenger": 4
+   }
+  },
+  "yone": {
+   "name": "Yone",
+   "avgWr": 61.82,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Grasp of the Undying",
+    "count": 17,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 11,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 28,
+    "challenger": 2
+   }
+  },
+  "yunara": {
+   "name": "Yunara",
+   "avgWr": 61.93,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Lethal Tempo",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 21,
+    "of": 30
+   },
+   "conformity": {
+    "count": 20,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 29
+   }
+  },
+  "yuumi": {
+   "name": "Yuumi",
+   "avgWr": 57.62,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Arcane Comet",
+    "count": 18,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Heal + Ignite",
+    "count": 23,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 28,
+    "challenger": 1
+   }
+  },
+  "zed": {
+   "name": "Zed",
+   "avgWr": 64.22,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 25,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 23,
+    "of": 30
+   },
+   "conformity": {
+    "count": 5,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 26,
+    "challenger": 2
+   }
+  },
+  "zeri": {
+   "name": "Zeri",
+   "avgWr": 59.88,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Conqueror",
+    "count": 30,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 27,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 26,
+    "challenger": 3
+   }
+  },
+  "ziggs": {
+   "name": "Ziggs",
+   "avgWr": 53.97,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Arcane Comet",
+    "count": 21,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 10,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 18,
+    "challenger": 12
+   }
+  },
+  "zilean": {
+   "name": "Zilean",
+   "avgWr": 58.46,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Arcane Comet",
+    "count": 23,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Heal",
+    "count": 27,
+    "of": 30
+   },
+   "conformity": {
+    "count": 6,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 16,
+    "challenger": 13
+   }
+  },
+  "zoe": {
+   "name": "Zoe",
+   "avgWr": 61.69,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Fleet Footwork",
+    "count": 23,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 27,
+    "of": 30
+   },
+   "conformity": {
+    "count": 9,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 22,
+    "challenger": 6,
+    "grandmaster": 1
+   }
+  },
+  "zyra": {
+   "name": "Zyra",
+   "avgWr": 56.37,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Aery",
+    "count": 25,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Flash + Ignite",
+    "count": 10,
+    "of": 30
+   },
+   "conformity": {
+    "count": 7,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "challenger": 18,
+    "sovereign": 11,
+    "grandmaster": 1
+   }
+  }
+ },
+ "baseline": {
+  "kda": null,
+  "teamfight": null,
+  "gpm": null,
+  "dmgDealt": null,
+  "dmgTaken": null,
+  "turret": null,
+  "firstBlood": null,
+  "mvpRate": null
+ },
+ "hallOfFame": {
+  "grinder": {
+   "value": 1030,
+   "player": "Lai la Cuong day",
+   "champion": "Pantheon",
+   "slug": "pantheon",
+   "detail": "50.2% win rate"
+  },
+  "marathonRanked": null,
+  "marathonLegendary": null,
+  "perfectionist": {
+   "value": 92.3,
+   "player": "Career",
+   "champion": "Fiora",
+   "slug": "fiora",
+   "detail": "78 games"
+  },
+  "kdaKing": null,
+  "pentaKing": null,
+  "quadraKing": null,
+  "mvpMachine": null,
+  "wall": null,
+  "demolition": null,
+  "executioner": null,
+  "economist": null,
+  "teamfighter": null,
+  "firstStriker": null,
+  "sCollector": null,
+  "legendKiller": null,
+  "masteryRecord": {
+   "value": 24710,
+   "player": "genius",
+   "champion": "Renekton",
+   "slug": "renekton",
+   "detail": "rank 1 by mastery"
+  },
+  "veteran": null,
+  "guilds": [],
+  "multiBoard": [
+   {
+    "player": "SEROTONIN",
+    "boards": [
+     {
+      "champion": "Syndra",
+      "slug": "syndra",
+      "rank": 2,
+      "wr": 59.1,
+      "games": 237
+     },
+     {
+      "champion": "Mel",
+      "slug": "mel",
+      "rank": 3,
+      "wr": 46.3,
+      "games": 361
+     },
+     {
+      "champion": "Ahri",
+      "slug": "ahri",
+      "rank": 11,
+      "wr": 51.2,
+      "games": 203
+     },
+     {
+      "champion": "Sona",
+      "slug": "sona",
+      "rank": 21,
+      "wr": 52.8,
+      "games": 106
+     },
+     {
+      "champion": "Orianna",
+      "slug": "orianna",
+      "rank": 23,
+      "wr": 41.3,
+      "games": 201
+     }
+    ]
+   },
+   {
+    "player": "Thoi Thoi Nghi",
+    "boards": [
+     {
+      "champion": "Lux",
+      "slug": "lux",
+      "rank": 3,
+      "wr": 65.7,
+      "games": 99
+     },
+     {
+      "champion": "Seraphine",
+      "slug": "seraphine",
+      "rank": 5,
+      "wr": 54.7,
+      "games": 181
+     },
+     {
+      "champion": "Morgana",
+      "slug": "morgana",
+      "rank": 6,
+      "wr": 65.8,
+      "games": 76
+     },
+     {
+      "champion": "Nami",
+      "slug": "nami",
+      "rank": 9,
+      "wr": 64.6,
+      "games": 212
+     },
+     {
+      "champion": "Janna",
+      "slug": "janna",
+      "rank": 21,
+      "wr": 59.7,
+      "games": 67
+     }
+    ]
+   },
+   {
+    "player": "WizKhalifa",
+    "boards": [
+     {
+      "champion": "Jhin",
+      "slug": "jhin",
+      "rank": 3,
+      "wr": 56.0,
+      "games": 109
+     },
+     {
+      "champion": "Yunara",
+      "slug": "yunara",
+      "rank": 4,
+      "wr": 56.6,
+      "games": 129
+     },
+     {
+      "champion": "Smolder",
+      "slug": "smolder",
+      "rank": 5,
+      "wr": 58.8,
+      "games": 136
+     },
+     {
+      "champion": "Kayn",
+      "slug": "kayn",
+      "rank": 7,
+      "wr": 58.0,
+      "games": 174
+     },
+     {
+      "champion": "Kai'Sa",
+      "slug": "kaisa",
+      "rank": 14,
+      "wr": 54.1,
+      "games": 185
+     }
+    ]
+   },
+   {
+    "player": "SuvlonTt",
+    "boards": [
+     {
+      "champion": "Sett",
+      "slug": "sett",
+      "rank": 6,
+      "wr": 50.5,
+      "games": 105
+     },
+     {
+      "champion": "Darius",
+      "slug": "darius",
+      "rank": 7,
+      "wr": 54.2,
+      "games": 203
+     },
+     {
+      "champion": "Volibear",
+      "slug": "volibear",
+      "rank": 8,
+      "wr": 47.4,
+      "games": 137
+     },
+     {
+      "champion": "Renekton",
+      "slug": "renekton",
+      "rank": 17,
+      "wr": 40.5,
+      "games": 79
+     },
+     {
+      "champion": "Aatrox",
+      "slug": "aatrox",
+      "rank": 20,
+      "wr": 49.1,
+      "games": 110
+     }
+    ]
+   },
+   {
+    "player": "MPEAchieve",
+    "boards": [
+     {
+      "champion": "Twisted Fate",
+      "slug": "twisted-fate",
+      "rank": 6,
+      "wr": 51.2,
+      "games": 201
+     },
+     {
+      "champion": "Orianna",
+      "slug": "orianna",
+      "rank": 8,
+      "wr": 58.6,
+      "games": 145
+     },
+     {
+      "champion": "Taliyah",
+      "slug": "taliyah",
+      "rank": 8,
+      "wr": 53.6,
+      "games": 220
+     },
+     {
+      "champion": "Mel",
+      "slug": "mel",
+      "rank": 14,
+      "wr": 43.0,
+      "games": 107
+     },
+     {
+      "champion": "Ziggs",
+      "slug": "ziggs",
+      "rank": 18,
+      "wr": 43.3,
+      "games": 90
+     }
+    ]
+   },
+   {
+    "player": "DORISsuper DOG",
+    "boards": [
+     {
+      "champion": "Nasus",
+      "slug": "nasus",
+      "rank": 1,
+      "wr": 55.3,
+      "games": 264
+     },
+     {
+      "champion": "Gragas",
+      "slug": "gragas",
+      "rank": 5,
+      "wr": 52.3,
+      "games": 130
+     },
+     {
+      "champion": "Kog'Maw",
+      "slug": "kogmaw",
+      "rank": 5,
+      "wr": 49.7,
+      "games": 171
+     },
+     {
+      "champion": "Aurora",
+      "slug": "aurora",
+      "rank": 13,
+      "wr": 60.8,
+      "games": 120
+     }
+    ]
+   },
+   {
+    "player": "Kidnhama",
+    "boards": [
+     {
+      "champion": "Gnar",
+      "slug": "gnar",
+      "rank": 1,
+      "wr": 53.8,
+      "games": 173
+     },
+     {
+      "champion": "Blitzcrank",
+      "slug": "blitzcrank",
+      "rank": 4,
+      "wr": 56.0,
+      "games": 125
+     },
+     {
+      "champion": "Shen",
+      "slug": "shen",
+      "rank": 20,
+      "wr": 58.8,
+      "games": 119
+     },
+     {
+      "champion": "Thresh",
+      "slug": "thresh",
+      "rank": 29,
+      "wr": 59.7,
+      "games": 129
+     }
+    ]
+   },
+   {
+    "player": "Candy",
+    "boards": [
+     {
+      "champion": "Ezreal",
+      "slug": "ezreal",
+      "rank": 1,
+      "wr": 58.1,
+      "games": 105
+     },
+     {
+      "champion": "Xayah",
+      "slug": "xayah",
+      "rank": 2,
+      "wr": 58.4,
+      "games": 296
+     },
+     {
+      "champion": "Yunara",
+      "slug": "yunara",
+      "rank": 3,
+      "wr": 57.0,
+      "games": 165
+     },
+     {
+      "champion": "Nocturne",
+      "slug": "nocturne",
+      "rank": 14,
+      "wr": 62.2,
+      "games": 230
+     }
+    ]
+   },
+   {
+    "player": "Hina",
+    "boards": [
+     {
+      "champion": "Lulu",
+      "slug": "lulu",
+      "rank": 1,
+      "wr": 65.9,
+      "games": 138
+     },
+     {
+      "champion": "Milio",
+      "slug": "milio",
+      "rank": 2,
+      "wr": 62.7,
+      "games": 102
+     },
+     {
+      "champion": "Nami",
+      "slug": "nami",
+      "rank": 11,
+      "wr": 62.7,
+      "games": 158
+     },
+     {
+      "champion": "Seraphine",
+      "slug": "seraphine",
+      "rank": 16,
+      "wr": 51.0,
+      "games": 98
+     }
+    ]
+   },
+   {
+    "player": "chipbabo",
+    "boards": [
+     {
+      "champion": "Milio",
+      "slug": "milio",
+      "rank": 1,
+      "wr": 55.4,
+      "games": 213
+     },
+     {
+      "champion": "Lulu",
+      "slug": "lulu",
+      "rank": 4,
+      "wr": 61.5,
+      "games": 156
+     },
+     {
+      "champion": "Nami",
+      "slug": "nami",
+      "rank": 13,
+      "wr": 58.2,
+      "games": 208
+     },
+     {
+      "champion": "Yuumi",
+      "slug": "yuumi",
+      "rank": 25,
+      "wr": 49.1,
+      "games": 110
+     }
+    ]
+   },
+   {
+    "player": "Genius",
+    "boards": [
+     {
+      "champion": "Caitlyn",
+      "slug": "caitlyn",
+      "rank": 2,
+      "wr": 53.6,
+      "games": 192
+     },
+     {
+      "champion": "Smolder",
+      "slug": "smolder",
+      "rank": 3,
+      "wr": 54.8,
+      "games": 135
+     },
+     {
+      "champion": "Kai'Sa",
+      "slug": "kaisa",
+      "rank": 4,
+      "wr": 60.7,
+      "games": 117
+     },
+     {
+      "champion": "Yunara",
+      "slug": "yunara",
+      "rank": 6,
+      "wr": 58.2,
+      "games": 153
+     }
+    ]
+   },
+   {
+    "player": "101Pride",
+    "boards": [
+     {
+      "champion": "Ryze",
+      "slug": "ryze",
+      "rank": 2,
+      "wr": 49.3,
+      "games": 215
+     },
+     {
+      "champion": "Lissandra",
+      "slug": "lissandra",
+      "rank": 5,
+      "wr": 55.1,
+      "games": 185
+     },
+     {
+      "champion": "Mel",
+      "slug": "mel",
+      "rank": 5,
+      "wr": 46.4,
+      "games": 140
+     },
+     {
+      "champion": "Orianna",
+      "slug": "orianna",
+      "rank": 30,
+      "wr": 52.0,
+      "games": 102
+     }
+    ]
+   }
+  ]
+ },
+ "spellAll": [
+  {
+   "pair": "Flash + Ignite",
+   "count": 1307
+  },
+  {
+   "pair": "Flash + Smite",
+   "count": 809
+  },
+  {
+   "pair": "Barrier + Flash",
+   "count": 602
+  },
+  {
+   "pair": "Flash + Heal",
+   "count": 447
+  },
+  {
+   "pair": "Flash + Ghost",
+   "count": 398
+  },
+  {
+   "pair": "Flash + Teleport",
+   "count": 240
+  },
+  {
+   "pair": "Exhaust + Flash",
+   "count": 104
+  },
+  {
+   "pair": "Cleanse + Flash",
+   "count": 89
+  },
+  {
+   "pair": "Ghost + Smite",
+   "count": 76
+  },
+  {
+   "pair": "? + ?",
+   "count": 42
+  },
+  {
+   "pair": "Heal + Ignite",
+   "count": 38
+  },
+  {
+   "pair": "? + Flash",
+   "count": 34
+  },
+  {
+   "pair": "Ghost + Ignite",
+   "count": 34
+  },
+  {
+   "pair": "Ghost + Teleport",
+   "count": 21
+  },
+  {
+   "pair": "Exhaust + Heal",
+   "count": 16
+  },
+  {
+   "pair": "Ignite + Teleport",
+   "count": 7
+  },
+  {
+   "pair": "Barrier + Ghost",
+   "count": 6
+  },
+  {
+   "pair": "Barrier + Ignite",
+   "count": 5
+  },
+  {
+   "pair": "? + Heal",
+   "count": 3
+  },
+  {
+   "pair": "Cleanse + Ignite",
+   "count": 3
+  },
+  {
+   "pair": "Barrier + Teleport",
+   "count": 2
+  },
+  {
+   "pair": "Exhaust + Ignite",
+   "count": 2
+  },
+  {
+   "pair": "Cleanse + Ghost",
+   "count": 1
+  },
+  {
+   "pair": "Ignite + Smite",
+   "count": 1
+  },
+  {
+   "pair": "Exhaust + Ghost",
+   "count": 1
+  },
+  {
+   "pair": "? + Ghost",
+   "count": 1
+  }
+ ]
+}

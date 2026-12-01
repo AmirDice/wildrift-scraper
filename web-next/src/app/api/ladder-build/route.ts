@@ -43,10 +43,12 @@ export function GET(request: Request) {
       builds: {
         eu: toServerBuild(builds.eu, item, serverBuildInsights(champion, builds.eu)),
         na: toServerBuild(builds.na, item, serverBuildInsights(champion, builds.na)),
+        sea: toServerBuild(builds.sea, item, serverBuildInsights(champion, builds.sea)),
       },
       collected: {
         eu: ladderBuildsCollected("eu") ?? site.collectedOn ?? undefined,
         na: regionBoard("NA").collectedOn ?? undefined,
+        sea: regionBoard("SEA").collectedOn ?? undefined,
       },
     },
     // The boards move once a patch; an hour of caching costs nothing and keeps

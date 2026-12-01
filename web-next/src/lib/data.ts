@@ -259,6 +259,10 @@ export function getChampionsNa(): Champion[] {
   return siteNa.champions;
 }
 
+export function getChampionsSea(): Champion[] {
+  return siteSea.champions;
+}
+
 /** Champion rows for a region, plus the metadata a page needs to describe the
  *  sample honestly (collection date, how many champions it covers). */
 export function regionBoard(region: "EU" | "NA" | "SEA") {

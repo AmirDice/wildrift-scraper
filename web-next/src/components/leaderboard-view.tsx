@@ -53,7 +53,7 @@ type EnrichedPlayer = Row & {
 type EnrichedPayload = { champion: string; slug: string; capturedAt: string; players: EnrichedPlayer[] };
 
 /** The order the tabs are shown in, and the set `?region=` may select. */
-const LEADERBOARD_REGIONS = ["Global", "EU", "NA"] as const;
+const LEADERBOARD_REGIONS = ["Global", "EU", "NA", "SEA"] as const;
 
 type SortKey = "r" | "w" | "g" | "s" | "wilson" | "composite" | "tier";
 
@@ -833,9 +833,10 @@ function ExpandedRow({ p, icons, runeIcons, spellIcons }: {
   );
 }
 
-export function LeaderboardView({ champions, championsNa, itemIcons, runeIcons, spellIcons }: {
+export function LeaderboardView({ champions, championsNa, championsSea, itemIcons, runeIcons, spellIcons }: {
   champions: SlimChampion[];
   championsNa: SlimChampion[];
+  championsSea: SlimChampion[];
   itemIcons: Record<string, string>;
   runeIcons: Record<string, string>;
   spellIcons: Record<string, string>;
@@ -847,7 +848,7 @@ export function LeaderboardView({ champions, championsNa, itemIcons, runeIcons, 
   // collection runs, and picking one it has no board for would render an
   // empty table rather than an honest "not collected yet".
   const regionChampions =
-    region === "NA" ? championsNa : champions;
+    region === "NA" ? championsNa : region === "SEA" ? championsSea : champions;
   const byName = useMemo(
     () => [...regionChampions].sort((a, b) => a.name.localeCompare(b.name)),
     [regionChampions]
@@ -885,7 +886,7 @@ export function LeaderboardView({ champions, championsNa, itemIcons, runeIcons, 
   useEffect(() => {
     let cancelled = false;
     setData(null);
-    const playersPath = region === "NA" ? "/players-na.json" : region === "Global" ? "/players-global.json" : "/players.json";
+    const playersPath = region === "NA" ? "/players-na.json" : region === "SEA" ? "/players-sea.json" : region === "Global" ? "/players-global.json" : "/players.json";
     fetch(playersPath)
       .then((r) => r.json())
       .then((payload) => { if (!cancelled) setData(payload); })
@@ -934,7 +935,7 @@ export function LeaderboardView({ champions, championsNa, itemIcons, runeIcons, 
             return players.length ? { champion: slug, slug, capturedAt: "", players } : null;
           })
         : fetch(
-            region === "NA" ? `/players/na/${slug}.json` : `/players/${slug}.json`,
+            region === "NA" ? `/players/na/${slug}.json` : region === "SEA" ? `/players/sea/${slug}.json` : `/players/${slug}.json`,
           ).then((r) => (r.ok ? r.json() : null));
     load
       .then((payload: EnrichedPayload | null) => {
