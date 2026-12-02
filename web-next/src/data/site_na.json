@@ -20816,6 +20816,15 @@
       "server": "SEA"
     },
     {
+      "player": "2512",
+      "champion": "Kha'Zix",
+      "slug": "khazix",
+      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10017.png",
+      "score": 24309,
+      "wr": 78.9,
+      "server": "EU"
+    },
+    {
       "player": "오픈채팅 꾸리팀 검색",
       "champion": "Jayce",
       "slug": "jayce",
@@ -20823,6 +20832,33 @@
       "score": 24190,
       "wr": 70.7,
       "server": "SEA"
+    },
+    {
+      "player": "Gogul theMogger",
+      "champion": "Ahri",
+      "slug": "ahri",
+      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10038.png",
+      "score": 23510,
+      "wr": 67.9,
+      "server": "EU"
+    },
+    {
+      "player": "GGWPSvitania",
+      "champion": "Shen",
+      "slug": "shen",
+      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10118.png",
+      "score": 23390,
+      "wr": 58.6,
+      "server": "EU"
+    },
+    {
+      "player": "Pierre",
+      "champion": "Nocturne",
+      "slug": "nocturne",
+      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10151.png",
+      "score": 23390,
+      "wr": 67.3,
+      "server": "EU"
     },
     {
       "player": "Evernight",
@@ -20840,42 +20876,6 @@
       "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10138.png",
       "score": 23045,
       "wr": 69.4,
-      "server": "SEA"
-    },
-    {
-      "player": "Maze",
-      "champion": "Fiora",
-      "slug": "fiora",
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10032.png",
-      "score": 23038,
-      "wr": 62.6,
-      "server": "SEA"
-    },
-    {
-      "player": "Y1kai",
-      "champion": "Lee Sin",
-      "slug": "lee-sin",
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10059.png",
-      "score": 22910,
-      "wr": 74.7,
-      "server": "SEA"
-    },
-    {
-      "player": "Sung gJinDong",
-      "champion": "Jax",
-      "slug": "jax",
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10040.png",
-      "score": 22830,
-      "wr": 76.5,
-      "server": "SEA"
-    },
-    {
-      "player": "13900",
-      "champion": "Skarner",
-      "slug": "skarner",
-      "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/champion/Skarner.png",
-      "score": 22786,
-      "wr": 61.3,
       "server": "SEA"
     }
   ]

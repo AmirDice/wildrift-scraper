@@ -39,12 +39,13 @@ export const IMPACT_PATCH = "7.3f";
  * WINRATE_PATCH stays as the EU value because that is what every existing
  * reader of it meant.
  */
-export const EU_WINRATE_PATCH = "7.3f";
+export const EU_WINRATE_PATCH = "7.3g";   // re-collected 2026-12-01/02
 export const NA_WINRATE_PATCH = "7.3f";
+export const SEA_WINRATE_PATCH = "7.3g";  // first collection 2026-11-29 to 12-01
 export const WINRATE_PATCH = EU_WINRATE_PATCH;
 
 /** Regions whose boards this run has already published. */
-export const COLLECTION_DONE_REGIONS = "EU and NA";
+export const COLLECTION_DONE_REGIONS = "EU, NA and SEA";
 /** Regions this run has still to collect. Empty: the run is finished.
  *  Live copy must not print a dangling "X is still to come" when this is
  *  blank, so the sentence is gone from the places that used it rather than
@@ -58,8 +59,9 @@ export const COLLECTION_PENDING_REGIONS = "";
  * older. Empty a list once its champions are recaptured.
  */
 export const NOT_RECAPTURED: Record<"EU" | "NA", string[]> = {
-  // Vel'Koz (EU) and Rell (NA) were recaptured on 2026-11-24.
-  EU: [],
+  // Vel'Koz read no win rates in the 2026-12-02 EU capture (it did the
+  // same on 2026-11-04), so EU keeps his 2026-11-24 numbers.
+  EU: ["Vel'Koz"],
   NA: [],
 };
 
@@ -103,11 +105,12 @@ export const ANNOUNCEMENT = {
   // -v14: Build Studio v5 (new model, official high-elo builds, boots fix).
   // Points at /build.
   // -v15: SEA's first board is live. Points at the tier list's SEA tab.
-  key: "wtm-announce-sea-live-2026-12-v15",
-  href: "/tier-list?region=sea",
-  lead: "SEA data is live",
-  short: "Southeast Asia is on the site for the first time: win rates, tiers and the top-30 leaderboard for all 143 champions, next to EU, NA and China.",
-  cta: "See the SEA tier list",
+  // -v16: EU re-collected on 7.3g. Points at the tier list's EU tab.
+  key: "wtm-announce-eu-73g-2026-12-v16",
+  href: "/tier-list?region=eu",
+  lead: "EU is on patch 7.3g",
+  short: "All 143 EU champions were re-collected on 7.3g, so EU win rates, tiers, leaderboards and most-built items now show the patch, and Global moves with them.",
+  cta: "See the EU tier list",
   badges: ["New"],
   /** Pages the banner points at, so it does not appear on top of itself. */
   hideOn: ["/tier-list"],
@@ -123,6 +126,19 @@ export const ANNOUNCEMENT = {
  * trustworthy, "improvements to our algorithm" does not.
  */
 export const CHANGELOG: { date: string; title: string; body: string }[] = [
+  {
+    date: "2 December 2026",
+    title: "EU win rates are on patch 7.3g",
+    body:
+      "The EU ladder was re-collected on 1 and 2 December, the first EU board "
+      + "played on 7.3g: the top 30 players on every champion, their win rates, "
+      + "ranks and the builds they had equipped. Nidalee leads EU, ahead of "
+      + "Rammus and Nilah. Sylas fell furthest after 7.3g's changes to him, and "
+      + "Orianna, Tryndamere and Lux rose. Global, which now averages EU, NA and "
+      + "SEA, moves with it. Vel'Koz's win rates could not be read this time, so "
+      + "he keeps his 24 November EU numbers. NA is still from 7.3f until its "
+      + "next collection.",
+  },
   {
     date: "1 December 2026",
     title: "SEA win rates, leaderboard and builds are live",

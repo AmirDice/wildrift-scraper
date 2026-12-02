@@ -12,28 +12,54 @@ import {
   EU_WINRATE_PATCH,
   NA_WINRATE_PATCH,
   NOT_RECAPTURED,
+  SEA_WINRATE_PATCH,
   SKIPPED_PATCH,
 } from "@/lib/announcement";
 import site from "@/data/site.json";
 import siteNa from "@/data/site_na.json";
+import siteSea from "@/data/site_sea.json";
 
 const EU_COLLECTED = (site as { collectedOn?: string }).collectedOn ?? null;
 const NA_COLLECTED = (siteNa as { collectedOn?: string }).collectedOn ?? null;
 const EU_COUNT = (site as { champions: unknown[] }).champions.length;
 const NA_COUNT = (siteNa as { champions: unknown[] }).champions.length;
-const COLLECTED_DATES = EU_COLLECTED && NA_COLLECTED ? ` (EU ${EU_COLLECTED}, NA ${NA_COLLECTED})` : "";
+const SEA_COLLECTED = (siteSea as { collectedOn?: string | null }).collectedOn ?? null;
+const SEA_COUNT = (siteSea as { champions: unknown[] }).champions.length;
+
+/** Each server's board: they are collected on their own schedules, so they
+ *  can sit on different patches and the copy has to say which is which. */
+const BOARDS = [
+  { key: "EU", name: "Europe", collected: EU_COLLECTED, count: EU_COUNT, patch: EU_WINRATE_PATCH, stale: NOT_RECAPTURED.EU },
+  { key: "NA", name: "North America", collected: NA_COLLECTED, count: NA_COUNT, patch: NA_WINRATE_PATCH, stale: NOT_RECAPTURED.NA },
+  { key: "SEA", name: "Southeast Asia", collected: SEA_COLLECTED, count: SEA_COUNT, patch: SEA_WINRATE_PATCH, stale: [] as string[] },
+].filter((b) => b.count > 0);
+const list = (xs: string[]) => xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+const CURRENT = BOARDS.filter((b) => b.patch === SKIPPED_PATCH);
+const OLDER = BOARDS.filter((b) => b.patch !== SKIPPED_PATCH);
+const HEADLINE = CURRENT.length === BOARDS.length
+  ? `Every server's win rates are on patch ${SKIPPED_PATCH}.`
+  : CURRENT.length
+    ? `${list(CURRENT.map((b) => b.key))} win rates are on patch ${SKIPPED_PATCH}.`
+    : `Win rates are from patch ${OLDER[0]?.patch ?? ""}.`;
+const WHEN = (b: (typeof BOARDS)[number]) => b.collected ? ` (${b.collected})` : "";
+const BOARD_LINE = [
+  CURRENT.length ? `${list(CURRENT.map((b) => `${b.key}${WHEN(b)}`))} ${CURRENT.length === 1 ? "was" : "were"} collected on ${SKIPPED_PATCH}` : "",
+  ...OLDER.map((b) => `${b.key} is still from ${b.patch}${WHEN(b)} until its next collection`),
+].filter(Boolean).join("; ");
 const NOT_REFRESHED = [
   NOT_RECAPTURED.EU.length ? `${NOT_RECAPTURED.EU.join(", ")} in EU` : "",
   NOT_RECAPTURED.NA.length ? `${NOT_RECAPTURED.NA.join(", ")} in NA` : "",
 ].filter(Boolean).join(" and ");
+/** One champion reads "keeps ... it is", several "keep ... they are". */
+const ONE_STALE = NOT_RECAPTURED.EU.length + NOT_RECAPTURED.NA.length === 1;
 
 export const metadata: Metadata = {
   title: COLLECTION_IN_PROGRESS
     ? `Site Updates | ${COLLECTION_REGIONS} Data Collection In Progress`
-    : `Site Updates | EU and NA Win Rates on Patch ${EU_WINRATE_PATCH}`,
+    : `Site Updates | ${list(CURRENT.map((b) => b.key)) || "Win"} Win Rates on Patch ${SKIPPED_PATCH}`,
   description: COLLECTION_IN_PROGRESS
     ? `${COLLECTION_REGIONS} ladder data collection is underway and is expected to finish ${COLLECTION_EXPECTED_FINISH}. Each region publishes as its pass completes.`
-    : `EU and NA win rates were re-collected on patch ${EU_WINRATE_PATCH}${COLLECTED_DATES}.`,
+    : `${BOARD_LINE}.`,
   alternates: { canonical: "/updates" },
 };
 
@@ -47,7 +73,7 @@ export default function UpdatesPage() {
         <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
           {COLLECTION_IN_PROGRESS
             ? `${COLLECTION_REGIONS} data collection is underway.`
-            : `EU and NA win rates are on patch ${EU_WINRATE_PATCH}.`}
+            : HEADLINE}
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-muted">
           {/* Built as one string rather than interleaved JSX text and
@@ -55,9 +81,9 @@ export default function UpdatesPage() {
               {SKIPPED_PATCH} and the word after it, rendering "7.2echanged"
               on the live page. Prose with several interpolations is not worth
               debugging one {" "} at a time. */}
-          {`Every ability, item and rune number on the site is on patch ${SKIPPED_PATCH}, `
-            + `and so are the EU and NA win rates: both boards were collected on ${EU_WINRATE_PATCH}${COLLECTED_DATES}.`
-            + (NOT_REFRESHED ? ` ${NOT_REFRESHED} keep the previous collection's numbers until they are re-captured.` : "")}
+          {`Every ability, item and rune number on the site is on patch ${SKIPPED_PATCH}. `
+            + `Win rates: ${BOARD_LINE}.`
+            + (NOT_REFRESHED ? ` ${NOT_REFRESHED} ${ONE_STALE ? "keeps" : "keep"} the previous collection's numbers until ${ONE_STALE ? "it is" : "they are"} re-captured.` : "")}
         </p>
       </div>
 
@@ -85,39 +111,28 @@ export default function UpdatesPage() {
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">
                   {`Win rates, tiers, pick rates and movement change only when a region's `
-                    + `leaderboards are re-scraped. ${NOT_REFRESHED} were not captured cleanly this `
-                    + `time and keep the previous collection's numbers.`}
+                    + `leaderboards are re-scraped. ${NOT_REFRESHED} ${ONE_STALE ? "was" : "were"} not captured cleanly this `
+                    + `time and ${ONE_STALE ? "keeps" : "keep"} the previous collection's numbers.`}
                 </p>
               </div>
               )}
             </div>
-            <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
-                <dt className="text-[0.65rem] font-semibold uppercase tracking-wide text-faint">
-                  Europe, collected
-                </dt>
-                <dd className="mt-1 text-sm font-semibold text-text">
-                  {EU_COLLECTED ?? "Current dataset"}
-                </dd>
-                <dd className="mt-0.5 text-xs text-muted">
-                  {NOT_RECAPTURED.EU.length
-                    ? `${EU_COUNT - NOT_RECAPTURED.EU.length} champions on ${EU_WINRATE_PATCH}, ${NOT_RECAPTURED.EU.length} on the previous collection.`
-                    : `All ${EU_COUNT} champions, played on ${EU_WINRATE_PATCH}.`}
-                </dd>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
-                <dt className="text-[0.65rem] font-semibold uppercase tracking-wide text-faint">
-                  North America, collected
-                </dt>
-                <dd className="mt-1 text-sm font-semibold text-text">
-                  {NA_COLLECTED ?? "Current dataset"}
-                </dd>
-                <dd className="mt-0.5 text-xs text-muted">
-                  {NOT_RECAPTURED.NA.length
-                    ? `${NA_COUNT - NOT_RECAPTURED.NA.length} champions on ${NA_WINRATE_PATCH}, ${NOT_RECAPTURED.NA.length} on the previous collection.`
-                    : `All ${NA_COUNT} champions, played on ${NA_WINRATE_PATCH}.`}
-                </dd>
-              </div>
+            <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+              {BOARDS.map((b) => (
+                <div key={b.key} className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
+                  <dt className="text-[0.65rem] font-semibold uppercase tracking-wide text-faint">
+                    {b.name}, collected
+                  </dt>
+                  <dd className="mt-1 text-sm font-semibold text-text">
+                    {b.collected ?? "Current dataset"}
+                  </dd>
+                  <dd className="mt-0.5 text-xs text-muted">
+                    {b.stale.length
+                      ? `${b.count - b.stale.length} champions on ${b.patch}, ${b.stale.length} on the previous collection.`
+                      : `All ${b.count} champions, played on ${b.patch}.`}
+                  </dd>
+                </div>
+              ))}
             </dl>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               Tencent&apos;s own China bracket rates are separate from these boards. They refresh
