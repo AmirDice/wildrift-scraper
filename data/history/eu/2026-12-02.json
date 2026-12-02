@@ -747,17 +747,17 @@
       "tierRole": "C",
       "role": "Jungle"
     },
+    "velkoz": {
+      "wr": 54.7,
+      "tier": "Ass",
+      "tierRole": "B",
+      "role": "Mid"
+    },
     "fizz": {
       "wr": 54.4,
       "tier": "Ass",
       "tierRole": "Ass",
       "role": "Jungle"
-    },
-    "velkoz": {
-      "wr": 54.4,
-      "tier": "Ass",
-      "tierRole": "B",
-      "role": "Mid"
     },
     "yasuo": {
       "wr": 54.4,

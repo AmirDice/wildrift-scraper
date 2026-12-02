@@ -59,9 +59,9 @@ export const COLLECTION_PENDING_REGIONS = "";
  * older. Empty a list once its champions are recaptured.
  */
 export const NOT_RECAPTURED: Record<"EU" | "NA", string[]> = {
-  // Vel'Koz read no win rates in the 2026-12-02 EU capture (it did the
-  // same on 2026-11-04), so EU keeps his 2026-11-24 numbers.
-  EU: ["Vel'Koz"],
+  // Vel'Koz read no win rates in the first 2026-12-02 EU pass and was
+  // recaptured cleanly the same day.
+  EU: [],
   NA: [],
 };
 
@@ -135,9 +135,7 @@ export const CHANGELOG: { date: string; title: string; body: string }[] = [
       + "ranks and the builds they had equipped. Nidalee leads EU, ahead of "
       + "Rammus and Nilah. Sylas fell furthest after 7.3g's changes to him, and "
       + "Orianna, Tryndamere and Lux rose. Global, which now averages EU, NA and "
-      + "SEA, moves with it. Vel'Koz's win rates could not be read this time, so "
-      + "he keeps his 24 November EU numbers. NA is still from 7.3f until its "
-      + "next collection.",
+      + "SEA, moves with it. NA is still from 7.3f until its next collection.",
   },
   {
     date: "1 December 2026",

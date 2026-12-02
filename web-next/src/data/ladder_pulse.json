@@ -1,23 +1,23 @@
 {
- "generatedAt": "2026-12-02 13:00",
- "nChampions": 142,
- "nPlayers": 4182,
- "nBuilds": 4257,
+ "generatedAt": "2026-12-02 13:31",
+ "nChampions": 143,
+ "nPlayers": 4212,
+ "nBuilds": 4287,
  "itemMeta": [
   {
    "slug": "rabadons-deathcap",
    "name": "Rabadon's Deathcap",
-   "count": 1256
+   "count": 1285
   },
   {
    "slug": "spellslingers-shoes",
    "name": "Spellslinger's Shoes",
-   "count": 1101
+   "count": 1124
   },
   {
    "slug": "infinity-orb",
    "name": "Infinity Orb",
-   "count": 906
+   "count": 924
   },
   {
    "slug": "amaranths-twinguard",
@@ -27,7 +27,7 @@
   {
    "slug": "void-staff",
    "name": "Void Staff",
-   "count": 759
+   "count": 769
   },
   {
    "slug": "infinity-edge",
@@ -80,13 +80,13 @@
    "count": 387
   },
   {
-   "slug": "unending-despair",
-   "name": "Unending Despair",
-   "count": 367
-  },
-  {
    "slug": "liandrys-torment",
    "name": "Liandry's Torment",
+   "count": 379
+  },
+  {
+   "slug": "unending-despair",
+   "name": "Unending Despair",
    "count": 367
   },
   {
@@ -95,14 +95,14 @@
    "count": 349
   },
   {
+   "slug": "zhonyas-hourglass",
+   "name": "Zhonya's Hourglass",
+   "count": 349
+  },
+  {
    "slug": "immortal-treads",
    "name": "Immortal Treads",
    "count": 348
-  },
-  {
-   "slug": "essence-reaver",
-   "name": "Essence Reaver",
-   "count": 345
   }
  ],
  "keystoneMeta": [
@@ -112,7 +112,7 @@
   },
   {
    "name": "Electrocute",
-   "count": 623
+   "count": 629
   },
   {
    "name": "Ice Overlord",
@@ -140,17 +140,17 @@
   },
   {
    "name": "Dark Harvest",
-   "count": 213
+   "count": 225
   },
   {
    "name": "Arcane Comet",
-   "count": 141
+   "count": 148
   }
  ],
  "spellMeta": [
   {
    "pair": "Flash + Ignite",
-   "count": 1348
+   "count": 1353
   },
   {
    "pair": "Flash + Smite",
@@ -158,11 +158,11 @@
   },
   {
    "pair": "Barrier + Flash",
-   "count": 716
+   "count": 731
   },
   {
    "pair": "Flash + Heal",
-   "count": 431
+   "count": 439
   },
   {
    "pair": "Flash + Ghost",
@@ -170,37 +170,37 @@
   },
   {
    "pair": "Flash + Teleport",
-   "count": 214
+   "count": 215
   }
  ],
  "treeMeta": [
   {
    "name": "Precision",
-   "count": 5245,
-   "wr": 56.87,
-   "games": 891831,
-   "wrGames": 50720655.09999982
+   "count": 5271,
+   "wr": 56.86,
+   "games": 895600,
+   "wrGames": 50927360.99999982
   },
   {
    "name": "Resolve",
-   "count": 5219,
+   "count": 5222,
    "wr": 56.77,
-   "games": 916763,
-   "wrGames": 52047162.09999994
+   "games": 917211,
+   "wrGames": 52071649.99999994
   },
   {
    "name": "Sorcery",
-   "count": 3787,
-   "wr": 57.32,
-   "games": 637578,
-   "wrGames": 36546065.599999994
+   "count": 3841,
+   "wr": 57.28,
+   "games": 646098,
+   "wrGames": 37009490.69999994
   },
   {
    "name": "Domination",
-   "count": 2744,
-   "wr": 57.51,
-   "games": 458055,
-   "wrGames": 26340658.899999984
+   "count": 2781,
+   "wr": 57.47,
+   "games": 462934,
+   "wrGames": 26604477.59999999
   }
  ],
  "keystoneAll": [
@@ -213,10 +213,10 @@
   },
   {
    "name": "Electrocute",
-   "count": 623,
-   "wr": 57.37,
-   "games": 104580,
-   "wrGames": 5999678.300000002
+   "count": 629,
+   "wr": 57.36,
+   "games": 105129,
+   "wrGames": 6030574.000000001
   },
   {
    "name": "Ice Overlord",
@@ -262,17 +262,24 @@
   },
   {
    "name": "Dark Harvest",
-   "count": 213,
-   "wr": 57.36,
-   "games": 35513,
-   "wrGames": 2036962.6000000003
+   "count": 225,
+   "wr": 57.09,
+   "games": 37907,
+   "wrGames": 2164090.4000000004
   },
   {
    "name": "Arcane Comet",
-   "count": 141,
-   "wr": 55.2,
-   "games": 21943,
-   "wrGames": 1211172.9000000001
+   "count": 148,
+   "wr": 55.22,
+   "games": 22713,
+   "wrGames": 1254269.2000000002
+  },
+  {
+   "name": "First Strike",
+   "count": 136,
+   "wr": 58.08,
+   "games": 25471,
+   "wrGames": 1479239.799999999
   },
   {
    "name": "Empowerment",
@@ -280,13 +287,6 @@
    "wr": 54.59,
    "games": 31139,
    "wrGames": 1699852.1000000003
-  },
-  {
-   "name": "First Strike",
-   "count": 131,
-   "wr": 58.14,
-   "games": 24780,
-   "wrGames": 1440750.1999999993
   },
   {
    "name": "Guardian",
@@ -299,19 +299,19 @@
  "minorMeta": [
   {
    "name": "Bone Plating",
-   "count": 1394,
+   "count": 1396,
    "tree": "Resolve",
    "wr": 56.77,
-   "games": 244824,
-   "wrGames": 13899381.200000012
+   "games": 245001,
+   "wrGames": 13909777.100000013
   },
   {
    "name": "Cut Down",
-   "count": 1109,
+   "count": 1110,
    "tree": "Precision",
    "wr": 57.17,
-   "games": 179201,
-   "wrGames": 10244115.099999996
+   "games": 179281,
+   "wrGames": 10249011.099999996
   },
   {
    "name": "Brutal",
@@ -323,11 +323,11 @@
   },
   {
    "name": "Transcendence",
-   "count": 974,
+   "count": 991,
    "tree": "Sorcery",
-   "wr": 57.02,
-   "games": 177820,
-   "wrGames": 10139235.399999999
+   "wr": 56.99,
+   "games": 180427,
+   "wrGames": 10282045.699999996
   },
   {
    "name": "Second Wind",
@@ -362,6 +362,14 @@
    "wrGames": 7089145.400000001
   },
   {
+   "name": "Legend: Haste",
+   "count": 618,
+   "tree": "Precision",
+   "wr": 57.56,
+   "games": 100598,
+   "wrGames": 5790024.899999995
+  },
+  {
    "name": "Legend: Bloodline",
    "count": 615,
    "tree": "Precision",
@@ -370,28 +378,20 @@
    "wrGames": 5943342.699999997
   },
   {
-   "name": "Legend: Haste",
-   "count": 601,
-   "tree": "Precision",
-   "wr": 57.63,
-   "games": 98037,
-   "wrGames": 5649520.599999995
-  },
-  {
    "name": "Eyeball Collector",
-   "count": 568,
+   "count": 571,
    "tree": "Domination",
-   "wr": 57.47,
-   "games": 92715,
-   "wrGames": 5328514.2
+   "wr": 57.46,
+   "games": 93040,
+   "wrGames": 5345803.4
   },
   {
    "name": "Absolute Focus",
-   "count": 492,
+   "count": 493,
    "tree": "Sorcery",
-   "wr": 58.32,
-   "games": 73605,
-   "wrGames": 4292537.3999999985
+   "wr": 58.3,
+   "games": 73876,
+   "wrGames": 4306629.3999999985
   },
   {
    "name": "Unshakeable",
@@ -411,51 +411,51 @@
   },
   {
    "name": "Chain Assault",
-   "count": 466,
+   "count": 469,
    "tree": "Domination",
-   "wr": 57.51,
-   "games": 78061,
-   "wrGames": 4489036.199999998
+   "wr": 57.48,
+   "games": 78559,
+   "wrGames": 4515538.8999999985
   },
   {
    "name": "Nimbus Cloak",
-   "count": 464,
+   "count": 465,
    "tree": "Sorcery",
    "wr": 57.69,
-   "games": 81831,
-   "wrGames": 4721229.8
+   "games": 81877,
+   "wrGames": 4723230.8
   },
   {
    "name": "Axiom Arcanist",
-   "count": 420,
+   "count": 432,
    "tree": "Sorcery",
-   "wr": 56.68,
-   "games": 71085,
-   "wrGames": 4029163.999999998
+   "wr": 56.61,
+   "games": 73026,
+   "wrGames": 4134281.3999999985
   },
   {
    "name": "Manaflow Band",
-   "count": 400,
+   "count": 406,
    "tree": "Sorcery",
-   "wr": 57.4,
-   "games": 59425,
-   "wrGames": 3410763.700000001
+   "wr": 57.36,
+   "games": 60345,
+   "wrGames": 3461359.6000000006
   },
   {
    "name": "Battle Zeal",
-   "count": 399,
+   "count": 400,
    "tree": "Precision",
    "wr": 57.21,
-   "games": 69474,
-   "wrGames": 3974414.699999997
+   "games": 69554,
+   "wrGames": 3979310.699999997
   },
   {
    "name": "Gathering Storm",
-   "count": 348,
+   "count": 354,
    "tree": "Sorcery",
-   "wr": 57.68,
-   "games": 56966,
-   "wrGames": 3285820.199999999
+   "wr": 57.63,
+   "games": 57920,
+   "wrGames": 3338012.399999999
   },
   {
    "name": "Demolish",
@@ -483,11 +483,19 @@
   },
   {
    "name": "Coup de Grace",
-   "count": 275,
+   "count": 282,
    "tree": "Precision",
-   "wr": 55.94,
-   "games": 54571,
-   "wrGames": 3052582.1000000006
+   "wr": 55.9,
+   "games": 55619,
+   "wrGames": 3108991.7
+  },
+  {
+   "name": "Scorch",
+   "count": 262,
+   "tree": "Sorcery",
+   "wr": 55.91,
+   "games": 41628,
+   "wrGames": 2327507.1
   },
   {
    "name": "Courage of the Colossus",
@@ -498,20 +506,20 @@
    "wrGames": 2400858.1999999997
   },
   {
-   "name": "Scorch",
-   "count": 251,
-   "tree": "Sorcery",
-   "wr": 55.99,
-   "games": 39847,
-   "wrGames": 2230890.800000001
+   "name": "Tyrant",
+   "count": 237,
+   "tree": "Domination",
+   "wr": 57.45,
+   "games": 38705,
+   "wrGames": 2223736.7000000007
   },
   {
-   "name": "Tyrant",
-   "count": 228,
+   "name": "Cheap Shot",
+   "count": 232,
    "tree": "Domination",
-   "wr": 57.54,
-   "games": 37614,
-   "wrGames": 2164334.5000000005
+   "wr": 55.74,
+   "games": 37697,
+   "wrGames": 2101286.0000000005
   },
   {
    "name": "Font of Life",
@@ -522,20 +530,12 @@
    "wrGames": 2900241.3999999985
   },
   {
-   "name": "Cheap Shot",
-   "count": 219,
-   "tree": "Domination",
-   "wr": 55.82,
-   "games": 35996,
-   "wrGames": 2009277.1000000003
-  },
-  {
    "name": "Zombie Ward",
-   "count": 197,
+   "count": 205,
    "tree": "Domination",
-   "wr": 57.97,
-   "games": 32058,
-   "wrGames": 1858468.5999999992
+   "wr": 57.85,
+   "games": 33153,
+   "wrGames": 1917890.6999999993
   },
   {
    "name": "Hextech Flashtraption",
@@ -579,11 +579,11 @@
   },
   {
    "name": "Nullifying Orb",
-   "count": 56,
+   "count": 57,
    "tree": "Resolve",
-   "wr": 55.45,
-   "games": 12263,
-   "wrGames": 680032.6
+   "wr": 55.38,
+   "games": 12534,
+   "wrGames": 694124.6
   },
   {
    "name": "Ixtali Seedjar",
@@ -603,37 +603,37 @@
   },
   {
    "name": "Relentless Hunter",
-   "count": 35,
+   "count": 36,
    "tree": "Domination",
-   "wr": 57.76,
-   "games": 8171,
-   "wrGames": 471963.1999999999
+   "wr": 57.69,
+   "games": 8340,
+   "wrGames": 481156.7999999999
   }
  ],
  "itemAll": [
   {
    "slug": "rabadons-deathcap",
    "name": "Rabadon's Deathcap",
-   "count": 1256,
-   "wr": 57.06,
-   "games": 208566,
-   "wrGames": 11901506.200000009
+   "count": 1285,
+   "wr": 57.01,
+   "games": 212890,
+   "wrGames": 12136219.60000001
   },
   {
    "slug": "spellslingers-shoes",
    "name": "Spellslinger's Shoes",
-   "count": 1101,
-   "wr": 56.92,
-   "games": 178042,
-   "wrGames": 10134098.7
+   "count": 1124,
+   "wr": 56.86,
+   "games": 181392,
+   "wrGames": 10314783.500000002
   },
   {
    "slug": "infinity-orb",
    "name": "Infinity Orb",
-   "count": 906,
-   "wr": 56.68,
-   "games": 154897,
-   "wrGames": 8779335.000000002
+   "count": 924,
+   "wr": 56.64,
+   "games": 157378,
+   "wrGames": 8914131.000000002
   },
   {
    "slug": "amaranths-twinguard",
@@ -646,10 +646,10 @@
   {
    "slug": "void-staff",
    "name": "Void Staff",
-   "count": 759,
-   "wr": 57.65,
-   "games": 123277,
-   "wrGames": 7107196.199999998
+   "count": 769,
+   "wr": 57.64,
+   "games": 124568,
+   "wrGames": 7179899.599999998
   },
   {
    "slug": "infinity-edge",
@@ -732,6 +732,14 @@
    "wrGames": 3619939.499999997
   },
   {
+   "slug": "liandrys-torment",
+   "name": "Liandry's Torment",
+   "count": 379,
+   "wr": 56.32,
+   "games": 62563,
+   "wrGames": 3523484.400000001
+  },
+  {
    "slug": "unending-despair",
    "name": "Unending Despair",
    "count": 367,
@@ -740,20 +748,20 @@
    "wrGames": 3470396.8000000003
   },
   {
-   "slug": "liandrys-torment",
-   "name": "Liandry's Torment",
-   "count": 367,
-   "wr": 56.32,
-   "games": 61167,
-   "wrGames": 3444966.200000001
-  },
-  {
    "slug": "mortal-reminder",
    "name": "Mortal Reminder",
    "count": 349,
    "wr": 56.63,
    "games": 58466,
    "wrGames": 3310982.599999998
+  },
+  {
+   "slug": "zhonyas-hourglass",
+   "name": "Zhonya's Hourglass",
+   "count": 349,
+   "wr": 56.53,
+   "games": 55744,
+   "wrGames": 3151442.099999999
   },
   {
    "slug": "immortal-treads",
@@ -770,14 +778,6 @@
    "wr": 57.82,
    "games": 53283,
    "wrGames": 3080841.6999999997
-  },
-  {
-   "slug": "zhonyas-hourglass",
-   "name": "Zhonya's Hourglass",
-   "count": 339,
-   "wr": 56.62,
-   "games": 54173,
-   "wrGames": 3067053.0999999996
   },
   {
    "slug": "lich-bane",
@@ -798,18 +798,18 @@
   {
    "slug": "black-mist-scythe",
    "name": "Black Mist Scythe",
-   "count": 314,
-   "wr": 56.5,
-   "games": 66790,
-   "wrGames": 3773890.9999999995
+   "count": 315,
+   "wr": 56.49,
+   "games": 67099,
+   "wrGames": 3790298.8999999994
   },
   {
    "slug": "blackfire-torch",
    "name": "Blackfire Torch",
-   "count": 294,
-   "wr": 55.93,
-   "games": 49521,
-   "wrGames": 2769583.1999999983
+   "count": 310,
+   "wr": 55.83,
+   "games": 52147,
+   "wrGames": 2911291.1999999983
   },
   {
    "slug": "stormsurge",
@@ -820,12 +820,20 @@
    "wrGames": 2795804.4000000004
   },
   {
+   "slug": "banshees-veil",
+   "name": "Banshee's Veil",
+   "count": 272,
+   "wr": 57.6,
+   "games": 45799,
+   "wrGames": 2638215.7000000007
+  },
+  {
    "slug": "crimson-lucidity",
    "name": "Crimson Lucidity",
-   "count": 271,
-   "wr": 56.15,
-   "games": 60481,
-   "wrGames": 3395963.8
+   "count": 272,
+   "wr": 56.14,
+   "games": 60670,
+   "wrGames": 3405772.9
   },
   {
    "slug": "armorcrusher-boots",
@@ -834,6 +842,14 @@
    "wr": 57.86,
    "games": 46927,
    "wrGames": 2715029.5999999987
+  },
+  {
+   "slug": "malignance",
+   "name": "Malignance",
+   "count": 266,
+   "wr": 56.12,
+   "games": 47539,
+   "wrGames": 2667976.7000000007
   },
   {
    "slug": "bloodthirster",
@@ -850,22 +866,6 @@
    "wr": 59.06,
    "games": 44792,
    "wrGames": 2645512.299999999
-  },
-  {
-   "slug": "banshees-veil",
-   "name": "Banshee's Veil",
-   "count": 264,
-   "wr": 57.74,
-   "games": 44381,
-   "wrGames": 2562702.1000000006
-  },
-  {
-   "slug": "malignance",
-   "name": "Malignance",
-   "count": 263,
-   "wr": 56.15,
-   "games": 46899,
-   "wrGames": 2633565.6000000006
   },
   {
    "slug": "seryldas-grudge",
@@ -918,10 +918,10 @@
   {
    "slug": "titanic-hydra",
    "name": "Titanic Hydra",
-   "count": 227,
-   "wr": 57.73,
-   "games": 34632,
-   "wrGames": 1999357.2999999993
+   "count": 228,
+   "wr": 57.74,
+   "games": 34712,
+   "wrGames": 2004253.2999999993
   },
   {
    "slug": "runaans-hurricane",
@@ -950,10 +950,10 @@
   {
    "slug": "oceanids-trident",
    "name": "Oceanid's Trident",
-   "count": 207,
-   "wr": 56.51,
-   "games": 39151,
-   "wrGames": 2212291.7000000007
+   "count": 212,
+   "wr": 56.49,
+   "games": 39651,
+   "wrGames": 2239704.100000001
   },
   {
    "slug": "ardent-censer",
@@ -966,26 +966,26 @@
   {
    "slug": "boots-of-mana",
    "name": "Boots of Mana",
-   "count": 188,
-   "wr": 57.19,
-   "games": 35757,
-   "wrGames": 2044845.7000000004
+   "count": 194,
+   "wr": 57.18,
+   "games": 36622,
+   "wrGames": 2093961.2000000007
   },
   {
    "slug": "cryptbloom",
    "name": "Cryptbloom",
-   "count": 185,
-   "wr": 56.12,
-   "games": 29792,
-   "wrGames": 1671843.5000000005
+   "count": 188,
+   "wr": 56.11,
+   "games": 30179,
+   "wrGames": 1693236.7000000004
   },
   {
    "slug": "ludens-echo",
    "name": "Luden's Echo",
-   "count": 176,
-   "wr": 55.08,
-   "games": 28857,
-   "wrGames": 1589584.9000000006
+   "count": 187,
+   "wr": 55.07,
+   "games": 30229,
+   "wrGames": 1664560.0000000007
   },
   {
    "slug": "guinsoos-rageblade",
@@ -1228,20 +1228,20 @@
    "wrGames": 1033101.5999999996
   },
   {
+   "slug": "rylais-crystal-scepter",
+   "name": "Rylai's Crystal Scepter",
+   "count": 107,
+   "wr": 56.72,
+   "games": 17313,
+   "wrGames": 982057.3999999998
+  },
+  {
    "slug": "manamune",
    "name": "Manamune",
    "count": 106,
    "wr": 59.98,
    "games": 14484,
    "wrGames": 868720.9
-  },
-  {
-   "slug": "rylais-crystal-scepter",
-   "name": "Rylai's Crystal Scepter",
-   "count": 105,
-   "wr": 56.7,
-   "games": 17136,
-   "wrGames": 971661.4999999998
   },
   {
    "slug": "gargoyle-stoneplate",
@@ -1276,6 +1276,14 @@
    "wrGames": 906012.5000000002
   },
   {
+   "slug": "archangels-staff",
+   "name": "Archangel's Staff",
+   "count": 84,
+   "wr": 59.25,
+   "games": 11520,
+   "wrGames": 682536.8999999999
+  },
+  {
    "slug": "navori-quickblades",
    "name": "Navori Quickblades",
    "count": 83,
@@ -1284,20 +1292,20 @@
    "wrGames": 501277.59999999986
   },
   {
-   "slug": "archangels-staff",
-   "name": "Archangel's Staff",
-   "count": 82,
-   "wr": 59.55,
-   "games": 11060,
-   "wrGames": 658635.7999999999
-  },
-  {
    "slug": "bloodletters-curse",
    "name": "Bloodletter's Curse",
+   "count": 83,
+   "wr": 57.9,
+   "games": 10374,
+   "wrGames": 600632.9000000001
+  },
+  {
+   "slug": "horizon-focus",
+   "name": "Horizon Focus",
    "count": 80,
-   "wr": 57.97,
-   "games": 10050,
-   "wrGames": 582632.3000000002
+   "wr": 55.84,
+   "games": 12579,
+   "wrGames": 702443.7
   },
   {
    "slug": "zekes-convergence",
@@ -1324,14 +1332,6 @@
    "wrGames": 683150.2000000001
   },
   {
-   "slug": "horizon-focus",
-   "name": "Horizon Focus",
-   "count": 70,
-   "wr": 56.1,
-   "games": 10813,
-   "wrGames": 606617.0999999997
-  },
-  {
    "slug": "abyssal-mask",
    "name": "Abyssal Mask",
    "count": 69,
@@ -1342,10 +1342,10 @@
   {
    "slug": "seekers-armguard",
    "name": "Seeker's Armguard",
-   "count": 68,
-   "wr": 56.79,
-   "games": 12010,
-   "wrGames": 682000.5000000001
+   "count": 69,
+   "wr": 56.71,
+   "games": 12199,
+   "wrGames": 691809.6000000001
   },
   {
    "slug": "imperial-mandate",
@@ -1356,6 +1356,14 @@
    "wrGames": 607273.5
   },
   {
+   "slug": "morellonomicon",
+   "name": "Morellonomicon",
+   "count": 66,
+   "wr": 55.71,
+   "games": 13316,
+   "wrGames": 741816.2000000001
+  },
+  {
    "slug": "mercurys-treads",
    "name": "Mercury's Treads",
    "count": 64,
@@ -1364,20 +1372,20 @@
    "wrGames": 670651.1
   },
   {
-   "slug": "morellonomicon",
-   "name": "Morellonomicon",
-   "count": 64,
-   "wr": 55.67,
-   "games": 13093,
-   "wrGames": 728826.4
-  },
-  {
    "slug": "cosmic-drive",
    "name": "Cosmic Drive",
+   "count": 60,
+   "wr": 57.57,
+   "games": 10168,
+   "wrGames": 585380.1000000001
+  },
+  {
+   "slug": "rod-of-ages",
+   "name": "Rod of Ages",
    "count": 59,
-   "wr": 57.63,
-   "games": 10122,
-   "wrGames": 583379.1000000001
+   "wr": 58.63,
+   "games": 8730,
+   "wrGames": 511819.1999999999
   },
   {
    "slug": "mikaels-blessing",
@@ -1386,14 +1394,6 @@
    "wr": 56.77,
    "games": 10943,
    "wrGames": 621196.0000000001
-  },
-  {
-   "slug": "rod-of-ages",
-   "name": "Rod of Ages",
-   "count": 58,
-   "wr": 58.84,
-   "games": 8459,
-   "wrGames": 497727.1999999999
   },
   {
    "slug": "overlords-bloodmail",
@@ -1557,9 +1557,9 @@
   }
  ],
  "tierComposition": {
-  "sovereign": 2752,
-  "challenger": 1244,
-  "grandmaster": 127,
+  "sovereign": 2767,
+  "challenger": 1258,
+  "grandmaster": 128,
   "master": 12,
   "diamond": 4,
   "silver": 1,
@@ -5911,6 +5911,42 @@
     "diamond": 1
    }
   },
+  "velkoz": {
+   "name": "Vel'Koz",
+   "avgWr": 54.87,
+   "kda": null,
+   "teamfight": null,
+   "gpm": null,
+   "dmgDealt": null,
+   "dmgTaken": null,
+   "turret": null,
+   "firstBlood": null,
+   "mvpRate": null,
+   "sRate": null,
+   "gamesMedian": null,
+   "legendaryTax": null,
+   "legendaryTaxN": null,
+   "keystone": {
+    "name": "Dark Harvest",
+    "count": 12,
+    "of": 30
+   },
+   "spells": {
+    "pair": "Barrier + Flash",
+    "count": 15,
+    "of": 30
+   },
+   "conformity": {
+    "count": 4,
+    "of": 30
+   },
+   "pentas": 0,
+   "tiers": {
+    "sovereign": 15,
+    "challenger": 14,
+    "grandmaster": 1
+   }
+  },
   "vex": {
    "name": "Vex",
    "avgWr": 56.01,
@@ -6622,42 +6658,6 @@
     "sovereign": 13,
     "grandmaster": 2
    }
-  },
-  "velkoz": {
-   "name": "Vel'Koz",
-   "avgWr": 54.96,
-   "kda": null,
-   "teamfight": null,
-   "gpm": null,
-   "dmgDealt": null,
-   "dmgTaken": null,
-   "turret": null,
-   "firstBlood": null,
-   "mvpRate": null,
-   "sRate": null,
-   "gamesMedian": null,
-   "legendaryTax": null,
-   "legendaryTaxN": null,
-   "keystone": {
-    "name": "Dark Harvest",
-    "count": 11,
-    "of": 30
-   },
-   "spells": {
-    "pair": "Barrier + Flash",
-    "count": 20,
-    "of": 30
-   },
-   "conformity": {
-    "count": 3,
-    "of": 30
-   },
-   "pentas": 0,
-   "tiers": {
-    "challenger": 20,
-    "sovereign": 8,
-    "grandmaster": 2
-   }
   }
  },
  "baseline": {
@@ -7194,7 +7194,7 @@
  "spellAll": [
   {
    "pair": "Flash + Ignite",
-   "count": 1348
+   "count": 1353
   },
   {
    "pair": "Flash + Smite",
@@ -7202,11 +7202,11 @@
   },
   {
    "pair": "Barrier + Flash",
-   "count": 716
+   "count": 731
   },
   {
    "pair": "Flash + Heal",
-   "count": 431
+   "count": 439
   },
   {
    "pair": "Flash + Ghost",
@@ -7214,11 +7214,11 @@
   },
   {
    "pair": "Flash + Teleport",
-   "count": 214
+   "count": 215
   },
   {
    "pair": "Exhaust + Flash",
-   "count": 111
+   "count": 112
   },
   {
    "pair": "Cleanse + Flash",

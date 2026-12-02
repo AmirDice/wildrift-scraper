@@ -9,7 +9,7 @@
     "Support"
   ],
   "nChampions": 143,
-  "nPlayers": 4237,
+  "nPlayers": 4238,
   "wrOffset": -7.6,
   "bestPlayerScoringVersion": "best-player-v1",
   "bestPlayerScope": "regional",
@@ -26228,6 +26228,216 @@
       "tierRoleMoved": null
     },
     {
+      "name": "Vel'Koz",
+      "slug": "velkoz",
+      "role": "Mid",
+      "class": "Mage",
+      "difficulty": 6,
+      "difficultyLabel": "Moderate",
+      "isHard": false,
+      "wr": 47.1,
+      "meanWr": 47.3,
+      "maxWr": 61.3,
+      "winrateStd": 0.0,
+      "medianGames": 133,
+      "totalGames": 4404,
+      "nPlayers": 30,
+      "medianMastery": 13186,
+      "maxScore": 17530,
+      "otpScore": 29.1,
+      "otpScoreSkew": 7.2,
+      "specialisationShare": 29.1,
+      "heavyOtpShare": 26.5,
+      "contestedGap": -57,
+      "playerTags": [],
+      "isOtp": false,
+      "topPlayer": "Nerowist",
+      "tier": "Ass",
+      "tierCss": "tier-ass",
+      "tierRole": "B",
+      "tierRoleCss": "tier-b",
+      "skillSpread": 4.7,
+      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10129.png",
+      "splash": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Velkoz_0.jpg",
+      "bestPlayer": {
+        "player": "FactionTheRiways",
+        "rank": 6,
+        "confidence_wr": 52.6,
+        "server": "EU",
+        "best_score": 93.5,
+        "scoring_version": "best-player-v1"
+      },
+      "bestPlayerPodium": {
+        "scoringVersion": "best-player-v1",
+        "scope": "regional",
+        "server": "EU",
+        "capturedAt": "December 2, 2026",
+        "players": [
+          {
+            "player": "FactionTheRiways",
+            "server": "EU",
+            "championRank": 6,
+            "tier": "Challenger",
+            "championScore": 14336,
+            "games": 198,
+            "winRate": 59.6,
+            "confidenceWr": 52.6,
+            "score": 93.5,
+            "scoreCoverage": 1.0,
+            "components": {
+              "performance": 100.0,
+              "ladder": 95.0,
+              "board": 82.8,
+              "mastery": 83.3,
+              "games": 93.2
+            }
+          },
+          {
+            "player": "红装",
+            "server": "EU",
+            "championRank": 2,
+            "tier": "Challenger",
+            "championScore": 15988,
+            "games": 130,
+            "winRate": 58.5,
+            "confidenceWr": 49.9,
+            "score": 89.8,
+            "scoreCoverage": 1.0,
+            "components": {
+              "performance": 83.3,
+              "ladder": 95.0,
+              "board": 96.6,
+              "mastery": 96.7,
+              "games": 85.8
+            }
+          },
+          {
+            "player": "Powpowpow",
+            "server": "EU",
+            "championRank": 7,
+            "tier": "Challenger",
+            "championScore": 13918,
+            "games": 205,
+            "winRate": 57.6,
+            "confidenceWr": 50.7,
+            "score": 87.7,
+            "scoreCoverage": 1.0,
+            "components": {
+              "performance": 90.0,
+              "ladder": 95.0,
+              "board": 79.3,
+              "mastery": 76.7,
+              "games": 93.8
+            }
+          }
+        ]
+      },
+      "globalBestPlayerPodium": {
+        "scoringVersion": "best-player-v1",
+        "scope": "global",
+        "server": null,
+        "servers": [
+          "EU",
+          "NA",
+          "SEA"
+        ],
+        "capturedAt": "December 2, 2026",
+        "players": [
+          {
+            "player": "VelKuroidy",
+            "server": "SEA",
+            "championRank": 2,
+            "tier": "Sovereign",
+            "championScore": 19412,
+            "games": 215,
+            "winRate": 61.9,
+            "confidenceWr": 55.2,
+            "score": 98.6,
+            "scoreCoverage": 1.0,
+            "components": {
+              "performance": 100.0,
+              "ladder": 100.0,
+              "board": 96.6,
+              "mastery": 96.7,
+              "games": 92.1
+            }
+          },
+          {
+            "player": "Lury",
+            "server": "SEA",
+            "championRank": 3,
+            "tier": "Sovereign",
+            "championScore": 16656,
+            "games": 121,
+            "winRate": 62.0,
+            "confidenceWr": 53.1,
+            "score": 94.5,
+            "scoreCoverage": 1.0,
+            "components": {
+              "performance": 94.2,
+              "ladder": 100.0,
+              "board": 93.1,
+              "mastery": 93.3,
+              "games": 82.3
+            }
+          },
+          {
+            "player": "CelestialJun",
+            "server": "SEA",
+            "championRank": 1,
+            "tier": null,
+            "championScore": 20224,
+            "games": 99,
+            "winRate": 62.6,
+            "confidenceWr": 52.8,
+            "score": 94.1,
+            "scoreCoverage": 0.8,
+            "components": {
+              "performance": 91.9,
+              "ladder": null,
+              "board": 100.0,
+              "mastery": 100.0,
+              "games": 78.9
+            }
+          }
+        ]
+      },
+      "pools": {
+        "25": {
+          "wr": 46.6,
+          "wrOffset": -7.7,
+          "nPlayers": 25,
+          "tier": "Ass",
+          "tierCss": "tier-ass",
+          "tierRole": "C",
+          "tierRoleCss": "tier-c"
+        },
+        "10": {
+          "wr": 45.9,
+          "wrOffset": -8.7,
+          "nPlayers": 10,
+          "tier": "Ass",
+          "tierCss": "tier-ass",
+          "tierRole": "C",
+          "tierRoleCss": "tier-c"
+        },
+        "5": {
+          "wr": 43.9,
+          "wrOffset": -9.5,
+          "nPlayers": 5,
+          "tier": "Ass",
+          "tierCss": "tier-ass",
+          "tierRole": "Ass",
+          "tierRoleCss": "tier-ass"
+        }
+      },
+      "wrDelta": 0.4,
+      "prevTier": null,
+      "tierMoved": null,
+      "prevTierRole": "C",
+      "tierRoleMoved": "up"
+    },
+    {
       "name": "Fizz",
       "slug": "fizz",
       "role": "Jungle",
@@ -26438,216 +26648,6 @@
       "tierRoleMoved": null
     },
     {
-      "name": "Vel'Koz",
-      "slug": "velkoz",
-      "role": "Mid",
-      "class": "Mage",
-      "difficulty": 6,
-      "difficultyLabel": "Moderate",
-      "isHard": false,
-      "wr": 46.8,
-      "meanWr": 47.4,
-      "maxWr": 62.3,
-      "winrateStd": 0.0,
-      "medianGames": 140,
-      "totalGames": 4434,
-      "nPlayers": 29,
-      "medianMastery": 12735,
-      "maxScore": 16429,
-      "otpScore": 29.1,
-      "otpScoreSkew": 5.5,
-      "specialisationShare": 29.1,
-      "heavyOtpShare": 26.5,
-      "contestedGap": -57,
-      "playerTags": [],
-      "isOtp": false,
-      "topPlayer": "Nerowist",
-      "tier": "Ass",
-      "tierCss": "tier-ass",
-      "tierRole": "B",
-      "tierRoleCss": "tier-b",
-      "skillSpread": 4.8,
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10129.png",
-      "splash": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Velkoz_0.jpg",
-      "bestPlayer": {
-        "player": "红装",
-        "rank": 2,
-        "confidence_wr": 49.8,
-        "server": "EU",
-        "best_score": 92.5,
-        "scoring_version": "best-player-v1"
-      },
-      "bestPlayerPodium": {
-        "scoringVersion": "best-player-v1",
-        "scope": "regional",
-        "server": "EU",
-        "capturedAt": "December 2, 2026",
-        "players": [
-          {
-            "player": "红装",
-            "server": "EU",
-            "championRank": 2,
-            "tier": "Challenger",
-            "championScore": 14573,
-            "games": 119,
-            "winRate": 58.8,
-            "confidenceWr": 49.8,
-            "score": 92.5,
-            "scoreCoverage": 1.0,
-            "components": {
-              "performance": 89.7,
-              "ladder": 95.0,
-              "board": 96.6,
-              "mastery": 96.6,
-              "games": 83.8
-            }
-          },
-          {
-            "player": "FactionTheRiways",
-            "server": "EU",
-            "championRank": 8,
-            "tier": "Grandmaster",
-            "championScore": 14285,
-            "games": 188,
-            "winRate": 59.6,
-            "confidenceWr": 52.4,
-            "score": 91.7,
-            "scoreCoverage": 1.0,
-            "components": {
-              "performance": 100.0,
-              "ladder": 90.0,
-              "board": 75.9,
-              "mastery": 89.7,
-              "games": 91.7
-            }
-          },
-          {
-            "player": "AkiiLii",
-            "server": "EU",
-            "championRank": 3,
-            "tier": "Sovereign",
-            "championScore": 14527,
-            "games": 61,
-            "winRate": 62.3,
-            "confidenceWr": 49.7,
-            "score": 90.3,
-            "scoreCoverage": 1.0,
-            "components": {
-              "performance": 86.2,
-              "ladder": 100.0,
-              "board": 93.1,
-              "mastery": 93.1,
-              "games": 72.2
-            }
-          }
-        ]
-      },
-      "globalBestPlayerPodium": {
-        "scoringVersion": "best-player-v1",
-        "scope": "global",
-        "server": null,
-        "servers": [
-          "EU",
-          "NA",
-          "SEA"
-        ],
-        "capturedAt": "December 2, 2026",
-        "players": [
-          {
-            "player": "VelKuroidy",
-            "server": "SEA",
-            "championRank": 2,
-            "tier": "Sovereign",
-            "championScore": 19412,
-            "games": 215,
-            "winRate": 61.9,
-            "confidenceWr": 55.2,
-            "score": 98.6,
-            "scoreCoverage": 1.0,
-            "components": {
-              "performance": 100.0,
-              "ladder": 100.0,
-              "board": 96.6,
-              "mastery": 96.7,
-              "games": 92.5
-            }
-          },
-          {
-            "player": "Lury",
-            "server": "SEA",
-            "championRank": 3,
-            "tier": "Sovereign",
-            "championScore": 16656,
-            "games": 121,
-            "winRate": 62.0,
-            "confidenceWr": 53.1,
-            "score": 94.4,
-            "scoreCoverage": 1.0,
-            "components": {
-              "performance": 94.1,
-              "ladder": 100.0,
-              "board": 93.1,
-              "mastery": 93.3,
-              "games": 82.6
-            }
-          },
-          {
-            "player": "CelestialJun",
-            "server": "SEA",
-            "championRank": 1,
-            "tier": null,
-            "championScore": 20224,
-            "games": 99,
-            "winRate": 62.6,
-            "confidenceWr": 52.8,
-            "score": 94.1,
-            "scoreCoverage": 0.8,
-            "components": {
-              "performance": 91.8,
-              "ladder": null,
-              "board": 100.0,
-              "mastery": 100.0,
-              "games": 79.2
-            }
-          }
-        ]
-      },
-      "pools": {
-        "25": {
-          "wr": 47.0,
-          "wrOffset": -7.7,
-          "nPlayers": 25,
-          "tier": "Ass",
-          "tierCss": "tier-ass",
-          "tierRole": "B",
-          "tierRoleCss": "tier-b"
-        },
-        "10": {
-          "wr": 45.9,
-          "wrOffset": -8.7,
-          "nPlayers": 10,
-          "tier": "Ass",
-          "tierCss": "tier-ass",
-          "tierRole": "C",
-          "tierRoleCss": "tier-c"
-        },
-        "5": {
-          "wr": 43.4,
-          "wrOffset": -9.5,
-          "nPlayers": 5,
-          "tier": "Ass",
-          "tierCss": "tier-ass",
-          "tierRole": "Ass",
-          "tierRoleCss": "tier-ass"
-        }
-      },
-      "wrDelta": 0.1,
-      "prevTier": null,
-      "tierMoved": null,
-      "prevTierRole": "C",
-      "tierRoleMoved": "up"
-    },
-    {
       "name": "Yasuo",
       "slug": "yasuo",
       "role": "Mid",
@@ -26832,8 +26832,8 @@
           "nPlayers": 25,
           "tier": "Ass",
           "tierCss": "tier-ass",
-          "tierRole": "C",
-          "tierRoleCss": "tier-c"
+          "tierRole": "B",
+          "tierRoleCss": "tier-b"
         },
         "10": {
           "wr": 47.7,
@@ -30651,11 +30651,11 @@
     },
     {
       "player": "Pierre",
-      "champion": "Lee Sin",
-      "slug": "lee-sin",
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10059.png",
+      "champion": "Nocturne",
+      "slug": "nocturne",
+      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10151.png",
       "score": 23390,
-      "wr": 75.6
+      "wr": 67.3
     },
     {
       "player": "Requol",
@@ -30729,11 +30729,11 @@
     },
     {
       "player": "GGWPSvitania",
-      "champion": "Shen",
-      "slug": "shen",
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10118.png",
+      "champion": "Ahri",
+      "slug": "ahri",
+      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10038.png",
       "score": 23390,
-      "wr": 58.6,
+      "wr": 63.9,
       "server": "EU"
     },
     {
