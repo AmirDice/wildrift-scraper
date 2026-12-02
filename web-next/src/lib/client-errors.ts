@@ -36,6 +36,12 @@ function load() {
             delete event.request.query_string;
           }
           delete event.user;
+          // Scripts the browser injects into the page (Chrome on iOS, the
+          // Zalo and Facebook in-app browsers, extensions running in the page)
+          // report the page itself as their file. Our own code always runs
+          // from /_next/ chunks, so an error with no frame there is not ours.
+          const frames = event.exception?.values?.flatMap((v) => v.stacktrace?.frames ?? []) ?? [];
+          if (frames.length && !frames.some((f) => (f.filename ?? "").includes("/_next/"))) return null;
           return event;
         },
       });
@@ -48,7 +54,7 @@ function load() {
 /** Noise that is not the site's fault: extensions, ad scripts, old browsers. */
 function isNoise(error: unknown): boolean {
   const text = error instanceof Error ? `${error.message}\n${error.stack ?? ""}` : String(error);
-  return /ResizeObserver loop|chrome-extension:|moz-extension:|safari-extension:|adsbygoogle|googlesyndication|Script error\.?$|Load failed|NetworkError when attempting|Failed to fetch|AbortError|The operation was aborted/i.test(text);
+  return /ResizeObserver loop|zaloJSV2|__gCrWeb|chrome-extension:|moz-extension:|safari-extension:|adsbygoogle|googlesyndication|Script error\.?$|Load failed|NetworkError when attempting|Failed to fetch|AbortError|The operation was aborted/i.test(text);
 }
 
 export function reportClientError(error: unknown, context?: Record<string, string>) {

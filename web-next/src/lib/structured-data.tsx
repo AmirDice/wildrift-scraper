@@ -46,10 +46,24 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
 
 /** Renders one JSON-LD block. Next keeps this out of the React tree's text. */
 export function JsonLd({ data }: { data: object | object[] }) {
+  // A bare array is valid JSON-LD, but readers that expect one object (a
+  // Safari extension doing JSON.parse(block)["@context"].toLowerCase()) throw
+  // on it, and the error lands in our Sentry as ours. One object with a
+  // @graph says the same thing to search engines.
+  const body = Array.isArray(data)
+    ? {
+        "@context": "https://schema.org",
+        "@graph": data.map((node) => {
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
+          const { "@context": _ctx, ...rest } = node as Record<string, unknown>;
+          return rest;
+        }),
+      }
+    : data;
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(body) }}
     />
   );
 }
