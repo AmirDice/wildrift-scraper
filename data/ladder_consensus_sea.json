@@ -174,6 +174,12 @@
     "name": "Gunmetal Greaves",
     "count": 1,
     "of": 30
+   },
+   {
+    "slug": "youmuus-ghostblade",
+    "name": "Youmuu's Ghostblade",
+    "count": 1,
+    "of": 30
    }
   ],
   "order": [
@@ -616,8 +622,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 1,
     "of": 30
    },
@@ -898,8 +904,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 6,
     "of": 30
    },
@@ -1423,21 +1429,21 @@
     "name": "Stormrazor",
     "count": 22,
     "of": 30,
-    "slot": 2.95
+    "slot": 2.68
    },
    {
     "slug": "infinity-edge",
     "name": "Infinity Edge",
     "count": 19,
     "of": 30,
-    "slot": 3.95
+    "slot": 3.89
    },
    {
     "slug": "lord-dominiks-regard",
     "name": "Lord Dominik's Regards",
     "count": 17,
     "of": 30,
-    "slot": 4.12
+    "slot": 3.76
    },
    {
     "slug": "immortal-treads",
@@ -1451,7 +1457,7 @@
     "name": "Mortal Reminder",
     "count": 12,
     "of": 30,
-    "slot": 4.58
+    "slot": 4.5
    },
    {
     "slug": "blade-of-the-ruined-king",
@@ -1469,12 +1475,6 @@
     "slug": "guardian-angel",
     "name": "Guardian Angel",
     "count": 8,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
-    "count": 7,
     "of": 30
    },
    {
@@ -1980,8 +1980,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 3,
     "of": 30
    },
@@ -2451,14 +2451,14 @@
     "name": "Death's Dance",
     "count": 23,
     "of": 30,
-    "slot": 4.74
+    "slot": 4.7
    },
    {
     "slug": "guardian-angel",
     "name": "Guardian Angel",
     "count": 17,
     "of": 30,
-    "slot": 5.65
+    "slot": 5.59
    },
    {
     "slug": "spear-of-shojin",
@@ -2544,12 +2544,6 @@
     "slug": "steraks-gage",
     "name": "Sterak's Gage",
     "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
-    "count": 1,
     "of": 30
    },
    {
@@ -3473,18 +3467,18 @@
     "name": "Spellslinger's Shoes",
     "count": 27,
     "of": 30,
-    "slot": 2.26
+    "slot": 2.37
    },
    {
     "slug": "void-staff",
     "name": "Void Staff",
     "count": 25,
     "of": 30,
-    "slot": 5.48
+    "slot": 5.56
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 23,
     "of": 30,
     "slot": 3.26
@@ -3528,15 +3522,15 @@
     "of": 30
    },
    {
-    "slug": "boots-of-mana",
-    "name": "Boots of Mana",
+    "slug": "imperial-mandate",
+    "name": "Imperial Mandate",
     "count": 3,
     "of": 30
    },
    {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
-    "count": 1,
+    "slug": "boots-of-mana",
+    "name": "Boots of Mana",
+    "count": 3,
     "of": 30
    },
    {
@@ -3550,7 +3544,7 @@
    "spellslingers-shoes",
    "ludens-echo",
    "malignance",
-   "titanic-hydra",
+   "hextech-rocketbelt",
    "rabadons-deathcap",
    "void-staff"
   ],
@@ -4104,7 +4098,7 @@
     "name": "Spellslinger's Shoes",
     "count": 27,
     "of": 30,
-    "slot": 2.11
+    "slot": 2.07
    },
    {
     "slug": "liandrys-torment",
@@ -4167,12 +4161,6 @@
     "slug": "boots-of-mana",
     "name": "Boots of Mana",
     "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
-    "count": 1,
     "of": 30
    },
    {
@@ -4587,14 +4575,8 @@
     "of": 30
    },
    {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 1,
     "of": 30
    },
@@ -4863,7 +4845,7 @@
     "name": "Imperial Mandate",
     "count": 24,
     "of": 30,
-    "slot": 2.62
+    "slot": 2.58
    },
    {
     "slug": "black-mist-scythe",
@@ -4877,7 +4859,7 @@
     "name": "Spellslinger's Shoes",
     "count": 14,
     "of": 30,
-    "slot": 4.86
+    "slot": 4.71
    },
    {
     "slug": "bulwark-of-the-mountain",
@@ -4967,20 +4949,8 @@
     "of": 30
    },
    {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
-    "count": 3,
-    "of": 30
-   },
-   {
     "slug": "locket-of-the-iron-solari",
     "name": "Locket of the Iron Solari",
-    "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 2,
     "of": 30
    },
@@ -5852,20 +5822,20 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 2,
+    "of": 30
+   },
+   {
+    "slug": "imperial-mandate",
+    "name": "Imperial Mandate",
+    "count": 1,
     "of": 30
    },
    {
     "slug": "malignance",
     "name": "Malignance",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
     "count": 1,
     "of": 30
    },
@@ -6332,14 +6302,14 @@
     "name": "Knight's Vow",
     "count": 28,
     "of": 30,
-    "slot": 2.61
+    "slot": 2.57
    },
    {
     "slug": "amaranths-twinguard",
     "name": "Amaranth's Twinguard",
     "count": 21,
     "of": 30,
-    "slot": 4.05
+    "slot": 4.0
    },
    {
     "slug": "armored-advance",
@@ -6399,8 +6369,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 2,
     "of": 30
    },
@@ -6414,12 +6384,6 @@
     "slug": "dawnshroud",
     "name": "Dawnshroud",
     "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
-    "count": 1,
     "of": 30
    },
    {
@@ -6977,14 +6941,14 @@
     "name": "Guardian Angel",
     "count": 21,
     "of": 30,
-    "slot": 5.14
+    "slot": 5.1
    },
    {
     "slug": "deaths-dance",
     "name": "Death's Dance",
     "count": 18,
     "of": 30,
-    "slot": 3.89
+    "slot": 3.83
    },
    {
     "slug": "eclipse",
@@ -7100,12 +7064,6 @@
    {
     "slug": "experimental-hexplate",
     "name": "Experimental Hexplate",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 1,
     "of": 30
    },
@@ -7604,12 +7562,6 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
-    "count": 3,
-    "of": 30
-   },
-   {
     "slug": "dead-mans-plate",
     "name": "Dead Man's Plate",
     "count": 3,
@@ -7622,6 +7574,12 @@
     "of": 30
    },
    {
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
+    "count": 2,
+    "of": 30
+   },
+   {
     "slug": "sunfire-aegis",
     "name": "Sunfire Aegis",
     "count": 2,
@@ -7630,6 +7588,12 @@
    {
     "slug": "trinity-force",
     "name": "Trinity Force",
+    "count": 1,
+    "of": 30
+   },
+   {
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 1,
     "of": 30
    },
@@ -8674,8 +8638,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 1,
     "of": 30
    },
@@ -9181,9 +9145,9 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
-    "count": 12,
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
+    "count": 10,
     "of": 30
    },
    {
@@ -9214,6 +9178,12 @@
     "slug": "gargoyle-stoneplate",
     "name": "Gargoyle Stoneplate",
     "count": 3,
+    "of": 30
+   },
+   {
+    "slug": "titanic-hydra",
+    "name": "Titanic Hydra",
+    "count": 2,
     "of": 30
    },
    {
@@ -9457,21 +9427,21 @@
     "name": "Essence Reaver",
     "count": 30,
     "of": 30,
-    "slot": 1.23
+    "slot": 1.2
    },
    {
     "slug": "infinity-edge",
     "name": "Infinity Edge",
     "count": 27,
     "of": 30,
-    "slot": 3.7
+    "slot": 3.67
    },
    {
     "slug": "bloodthirster",
     "name": "Bloodthirster",
     "count": 16,
     "of": 30,
-    "slot": 5.19
+    "slot": 5.12
    },
    {
     "slug": "mortal-reminder",
@@ -9558,12 +9528,6 @@
     "slug": "edge-of-night",
     "name": "Edge of Night",
     "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
-    "count": 1,
     "of": 30
    },
    {
@@ -9886,8 +9850,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 6,
     "of": 30
    },
@@ -10216,8 +10180,8 @@
     "slot": 4.62
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 19,
     "of": 30,
     "slot": 3.68
@@ -10227,7 +10191,7 @@
     "name": "Void Staff",
     "count": 19,
     "of": 30,
-    "slot": 4.58
+    "slot": 4.53
    },
    {
     "slug": "banshees-veil",
@@ -10248,12 +10212,6 @@
     "of": 30
    },
    {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
-    "count": 1,
-    "of": 30
-   },
-   {
     "slug": "oceanids-trident",
     "name": "Oceanid's Trident",
     "count": 1,
@@ -10265,7 +10223,7 @@
    "rabadons-deathcap",
    "infinity-orb",
    "void-staff",
-   "titanic-hydra",
+   "hextech-rocketbelt",
    "spellslingers-shoes"
   ],
   "orderFrom": "same",
@@ -10780,12 +10738,12 @@
     "name": "Infinity Orb",
     "count": 29,
     "of": 30,
-    "slot": 3.45
+    "slot": 3.38
    },
    {
     "slug": "malignance",
     "name": "Malignance",
-    "count": 27,
+    "count": 26,
     "of": 30,
     "slot": 1.23
    },
@@ -10794,7 +10752,7 @@
     "name": "Rabadon's Deathcap",
     "count": 22,
     "of": 30,
-    "slot": 5.14
+    "slot": 5.09
    },
    {
     "slug": "seekers-armguard",
@@ -10808,7 +10766,7 @@
     "name": "Banshee's Veil",
     "count": 14,
     "of": 30,
-    "slot": 5.07
+    "slot": 5.0
    },
    {
     "slug": "boots-of-mana",
@@ -10836,8 +10794,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 6,
     "of": 30
    },
@@ -10880,12 +10838,6 @@
    {
     "slug": "crimson-lucidity",
     "name": "Crimson Lucidity",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "berserkers-greaves",
-    "name": "Berserker's Greaves",
     "count": 1,
     "of": 30
    },
@@ -11336,12 +11288,6 @@
    {
     "slug": "plated-steelcaps",
     "name": "Plated Steelcaps",
-    "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 2,
     "of": 30
    },
@@ -12120,13 +12066,6 @@
     "slot": 4.29
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
-    "count": 12,
-    "of": 30,
-    "slot": 1.75
-   },
-   {
     "slug": "stormsurge",
     "name": "Stormsurge",
     "count": 10,
@@ -12137,6 +12076,13 @@
     "slug": "zhonyas-hourglass",
     "name": "Zhonya's Hourglass",
     "count": 10,
+    "of": 30,
+    "slot": 5.1
+   },
+   {
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
+    "count": 8,
     "of": 30
    },
    {
@@ -12155,6 +12101,12 @@
     "slug": "frozen-heart",
     "name": "Frozen Heart",
     "count": 5,
+    "of": 30
+   },
+   {
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
+    "count": 4,
     "of": 30
    },
    {
@@ -12297,11 +12249,11 @@
    }
   ],
   "order": [
-   "titanic-hydra",
    "infinity-orb",
    "stormsurge",
    "rabadons-deathcap",
    "void-staff",
+   "zhonyas-hourglass",
    "spellslingers-shoes"
   ],
   "orderFrom": "same",
@@ -12681,21 +12633,21 @@
     "name": "Dead Man's Plate",
     "count": 16,
     "of": 30,
-    "slot": 3.12
+    "slot": 2.88
    },
    {
     "slug": "stridebreaker",
     "name": "Stridebreaker",
     "count": 14,
     "of": 30,
-    "slot": 2.57
+    "slot": 2.29
    },
    {
     "slug": "steraks-gage",
     "name": "Sterak's Gage",
     "count": 12,
     "of": 30,
-    "slot": 4.58
+    "slot": 4.33
    },
    {
     "slug": "spear-of-shojin",
@@ -12726,12 +12678,6 @@
     "slug": "thornmail",
     "name": "Thornmail",
     "count": 7,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
-    "count": 5,
     "of": 30
    },
    {
@@ -13822,14 +13768,21 @@
     "name": "Rabadon's Deathcap",
     "count": 13,
     "of": 30,
-    "slot": 3.92
+    "slot": 4.0
    },
    {
     "slug": "cosmic-drive",
     "name": "Cosmic Drive",
     "count": 11,
     "of": 30,
-    "slot": 3.36
+    "slot": 3.82
+   },
+   {
+    "slug": "imperial-mandate",
+    "name": "Imperial Mandate",
+    "count": 11,
+    "of": 30,
+    "slot": 2.91
    },
    {
     "slug": "infinity-orb",
@@ -13843,14 +13796,13 @@
     "name": "Winter's Approach",
     "count": 10,
     "of": 30,
-    "slot": 1.8
+    "slot": 2.2
    },
    {
     "slug": "lich-bane",
     "name": "Lich Bane",
     "count": 10,
-    "of": 30,
-    "slot": 1.7
+    "of": 30
    },
    {
     "slug": "spellslingers-shoes",
@@ -13884,12 +13836,6 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
-    "count": 6,
-    "of": 30
-   },
-   {
     "slug": "hollow-radiance",
     "name": "Hollow Radiance",
     "count": 5,
@@ -13898,6 +13844,12 @@
    {
     "slug": "zhonyas-hourglass",
     "name": "Zhonya's Hourglass",
+    "count": 5,
+    "of": 30
+   },
+   {
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 5,
     "of": 30
    },
@@ -13922,12 +13874,6 @@
    {
     "slug": "cryptbloom",
     "name": "Cryptbloom",
-    "count": 4,
-    "of": 30
-   },
-   {
-    "slug": "imperial-mandate",
-    "name": "Imperial Mandate",
     "count": 4,
     "of": 30
    },
@@ -14040,6 +13986,12 @@
     "of": 30
    },
    {
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
+    "count": 1,
+    "of": 30
+   },
+   {
     "slug": "ludens-echo",
     "name": "Luden's Echo",
     "count": 1,
@@ -14053,8 +14005,8 @@
    }
   ],
   "order": [
-   "lich-bane",
    "spellslingers-shoes",
+   "imperial-mandate",
    "winters-approach",
    "cosmic-drive",
    "rabadons-deathcap",
@@ -16113,6 +16065,12 @@
     "of": 30
    },
    {
+    "slug": "imperial-mandate",
+    "name": "Imperial Mandate",
+    "count": 2,
+    "of": 30
+   },
+   {
     "slug": "rod-of-ages",
     "name": "Rod of Ages",
     "count": 1,
@@ -17022,35 +16980,35 @@
     "name": "Blade of the Ruined King",
     "count": 29,
     "of": 30,
-    "slot": 1.45
+    "slot": 1.41
    },
    {
     "slug": "deaths-dance",
     "name": "Death's Dance",
     "count": 26,
     "of": 30,
-    "slot": 4.54
+    "slot": 4.46
    },
    {
     "slug": "guardian-angel",
     "name": "Guardian Angel",
     "count": 20,
     "of": 30,
-    "slot": 5.85
+    "slot": 5.75
    },
    {
     "slug": "hullbreaker",
     "name": "Hullbreaker",
     "count": 18,
     "of": 30,
-    "slot": 3.44
+    "slot": 3.33
    },
    {
     "slug": "kraken-slayer",
     "name": "Kraken Slayer",
     "count": 14,
     "of": 30,
-    "slot": 2.79
+    "slot": 2.71
    },
    {
     "slug": "immortal-treads",
@@ -17110,12 +17068,6 @@
    {
     "slug": "mortal-reminder",
     "name": "Mortal Reminder",
-    "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 2,
     "of": 30
    },
@@ -17385,7 +17337,7 @@
     "name": "Harmonic Echo",
     "count": 28,
     "of": 30,
-    "slot": 4.0
+    "slot": 3.96
    },
    {
     "slug": "ardent-censer",
@@ -17402,18 +17354,18 @@
     "slot": 1.0
    },
    {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
-    "count": 18,
-    "of": 30,
-    "slot": 5.5
-   },
-   {
     "slug": "ionian-boots-of-lucidity",
     "name": "Ionian Boots of Lucidity",
     "count": 17,
     "of": 30,
     "slot": 2.0
+   },
+   {
+    "slug": "staff-of-flowing-water",
+    "name": "Staff of Flowing Waters",
+    "count": 17,
+    "of": 30,
+    "slot": 5.59
    },
    {
     "slug": "radiant-virtue",
@@ -17477,8 +17429,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 1,
     "of": 30
    },
@@ -17790,7 +17742,7 @@
     "name": "Amaranth's Twinguard",
     "count": 26,
     "of": 30,
-    "slot": 4.27
+    "slot": 4.23
    },
    {
     "slug": "armored-advance",
@@ -17804,7 +17756,7 @@
     "name": "Frozen Heart",
     "count": 24,
     "of": 30,
-    "slot": 4.92
+    "slot": 4.88
    },
    {
     "slug": "force-of-nature",
@@ -17859,12 +17811,6 @@
    {
     "slug": "kaenic-rookern",
     "name": "Kaenic Rookern",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 1,
     "of": 30
    },
@@ -18152,14 +18098,14 @@
     "name": "Nashor's Tooth",
     "count": 27,
     "of": 30,
-    "slot": 2.81
+    "slot": 2.78
    },
    {
     "slug": "rabadons-deathcap",
     "name": "Rabadon's Deathcap",
     "count": 27,
     "of": 30,
-    "slot": 4.11
+    "slot": 4.07
    },
    {
     "slug": "dusk-and-dawn",
@@ -18180,7 +18126,7 @@
     "name": "Void Staff",
     "count": 14,
     "of": 30,
-    "slot": 4.79
+    "slot": 4.71
    },
    {
     "slug": "zhonyas-hourglass",
@@ -18190,8 +18136,8 @@
     "slot": 5.23
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 9,
     "of": 30
    },
@@ -18276,12 +18222,6 @@
    {
     "slug": "trinity-force",
     "name": "Trinity Force",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "berserkers-greaves",
-    "name": "Berserker's Greaves",
     "count": 1,
     "of": 30
    },
@@ -18574,7 +18514,7 @@
     "name": "Manamune",
     "count": 23,
     "of": 30,
-    "slot": 2.61
+    "slot": 2.78
    },
    {
     "slug": "eclipse",
@@ -18588,21 +18528,27 @@
     "name": "Guardian Angel",
     "count": 19,
     "of": 30,
-    "slot": 5.84
+    "slot": 5.95
    },
    {
     "slug": "seryldas-grudge",
     "name": "Serylda's Grudge",
     "count": 17,
     "of": 30,
-    "slot": 3.88
+    "slot": 4.0
    },
    {
     "slug": "edge-of-night",
     "name": "Edge of Night",
     "count": 14,
     "of": 30,
-    "slot": 4.57
+    "slot": 5.0
+   },
+   {
+    "slug": "youmuus-ghostblade",
+    "name": "Youmuu's Ghostblade",
+    "count": 10,
+    "of": 30
    },
    {
     "slug": "immortal-treads",
@@ -18650,12 +18596,6 @@
    {
     "slug": "infinity-edge",
     "name": "Infinity Edge",
-    "count": 3,
-    "of": 30
-   },
-   {
-    "slug": "youmuus-ghostblade",
-    "name": "Youmuu's Ghostblade",
     "count": 3,
     "of": 30
    },
@@ -19894,7 +19834,7 @@
     "name": "Amaranth's Twinguard",
     "count": 30,
     "of": 30,
-    "slot": 4.6
+    "slot": 4.57
    },
    {
     "slug": "unending-despair",
@@ -19908,14 +19848,14 @@
     "name": "Iceborn Gauntlet",
     "count": 27,
     "of": 30,
-    "slot": 1.89
+    "slot": 1.85
    },
    {
     "slug": "randuins-omen",
     "name": "Randuin's Omen",
     "count": 23,
     "of": 30,
-    "slot": 5.35
+    "slot": 5.3
    },
    {
     "slug": "thornmail",
@@ -19956,12 +19896,6 @@
     "of": 30
    },
    {
-    "slug": "malignance",
-    "name": "Malignance",
-    "count": 1,
-    "of": 30
-   },
-   {
     "slug": "hollow-radiance",
     "name": "Hollow Radiance",
     "count": 1,
@@ -19974,8 +19908,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 1,
     "of": 30
    },
@@ -20895,7 +20829,7 @@
     "name": "Echoes of Helia",
     "count": 19,
     "of": 30,
-    "slot": 2.89
+    "slot": 2.84
    },
    {
     "slug": "black-mist-scythe",
@@ -20933,7 +20867,7 @@
    {
     "slug": "staff-of-flowing-water",
     "name": "Staff of Flowing Waters",
-    "count": 9,
+    "count": 6,
     "of": 30
    },
    {
@@ -21766,7 +21700,7 @@
     "name": "Void Staff",
     "count": 25,
     "of": 30,
-    "slot": 4.4
+    "slot": 4.32
    },
    {
     "slug": "spellslingers-shoes",
@@ -21787,7 +21721,7 @@
     "name": "Zhonya's Hourglass",
     "count": 10,
     "of": 30,
-    "slot": 5.6
+    "slot": 5.5
    },
    {
     "slug": "oceanids-trident",
@@ -21832,12 +21766,6 @@
     "of": 30
    },
    {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
-    "count": 2,
-    "of": 30
-   },
-   {
     "slug": "cosmic-drive",
     "name": "Cosmic Drive",
     "count": 1,
@@ -21850,14 +21778,14 @@
     "of": 30
    },
    {
-    "slug": "rod-of-ages",
-    "name": "Rod of Ages",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 1,
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "rod-of-ages",
+    "name": "Rod of Ages",
     "count": 1,
     "of": 30
    }
@@ -22775,35 +22703,35 @@
     "name": "Serylda's Grudge",
     "count": 26,
     "of": 30,
-    "slot": 3.42
+    "slot": 3.58
    },
    {
     "slug": "serpents-fang",
     "name": "Serpent's Fang",
     "count": 25,
     "of": 30,
-    "slot": 2.76
+    "slot": 2.88
    },
    {
     "slug": "armorcrusher-boots",
     "name": "Armorcrusher Boots",
     "count": 21,
     "of": 30,
-    "slot": 3.95
+    "slot": 4.1
+   },
+   {
+    "slug": "youmuus-ghostblade",
+    "name": "Youmuu's Ghostblade",
+    "count": 17,
+    "of": 30,
+    "slot": 2.76
    },
    {
     "slug": "guardian-angel",
     "name": "Guardian Angel",
     "count": 16,
     "of": 30,
-    "slot": 4.88
-   },
-   {
-    "slug": "youmuus-ghostblade",
-    "name": "Youmuu's Ghostblade",
-    "count": 12,
-    "of": 30,
-    "slot": 3.33
+    "slot": 5.19
    },
    {
     "slug": "duskblade-of-draktharr",
@@ -22911,8 +22839,8 @@
   ],
   "order": [
    "duskblade-of-draktharr",
-   "serpents-fang",
    "youmuus-ghostblade",
+   "serpents-fang",
    "seryldas-grudge",
    "armorcrusher-boots",
    "guardian-angel"
@@ -23365,8 +23293,8 @@
     "slot": 4.24
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 20,
     "of": 30,
     "slot": 2.2
@@ -23462,12 +23390,6 @@
    {
     "slug": "infinity-edge",
     "name": "Infinity Edge",
-    "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 2,
     "of": 30
    },
@@ -23570,7 +23492,7 @@
   ],
   "order": [
    "spellslingers-shoes",
-   "titanic-hydra",
+   "hextech-rocketbelt",
    "stormsurge",
    "infinity-orb",
    "rabadons-deathcap",
@@ -24346,14 +24268,14 @@
     "name": "The Collector",
     "count": 28,
     "of": 30,
-    "slot": 2.86
+    "slot": 2.82
    },
    {
     "slug": "infinity-edge",
     "name": "Infinity Edge",
     "count": 25,
     "of": 30,
-    "slot": 4.4
+    "slot": 4.36
    },
    {
     "slug": "kraken-slayer",
@@ -24367,14 +24289,14 @@
     "name": "Lord Dominik's Regards",
     "count": 21,
     "of": 30,
-    "slot": 4.9
+    "slot": 4.86
    },
    {
     "slug": "hexoptics-c44",
     "name": "Hexoptics C44",
     "count": 18,
     "of": 30,
-    "slot": 5.94
+    "slot": 5.89
    },
    {
     "slug": "gunmetal-greaves",
@@ -24441,12 +24363,6 @@
     "slug": "immortal-treads",
     "name": "Immortal Treads",
     "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
-    "count": 1,
     "of": 30
    },
    {
@@ -26262,7 +26178,7 @@
    {
     "slug": "malignance",
     "name": "Malignance",
-    "count": 25,
+    "count": 24,
     "of": 30,
     "slot": 1.92
    },
@@ -26287,15 +26203,15 @@
     "of": 30
    },
    {
-    "slug": "cryptbloom",
-    "name": "Cryptbloom",
+    "slug": "imperial-mandate",
+    "name": "Imperial Mandate",
     "count": 4,
     "of": 30
    },
    {
-    "slug": "imperial-mandate",
-    "name": "Imperial Mandate",
-    "count": 3,
+    "slug": "cryptbloom",
+    "name": "Cryptbloom",
+    "count": 4,
     "of": 30
    },
    {
@@ -26329,8 +26245,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 2,
     "of": 30
    },
@@ -26914,7 +26830,7 @@
     "name": "Harmonic Echo",
     "count": 23,
     "of": 30,
-    "slot": 4.43
+    "slot": 4.39
    },
    {
     "slug": "black-mist-scythe",
@@ -26944,16 +26860,16 @@
     "of": 30
    },
    {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
-    "count": 15,
-    "of": 30,
-    "slot": 5.2
-   },
-   {
     "slug": "knights-vow",
     "name": "Knight's Vow",
     "count": 13,
+    "of": 30,
+    "slot": 4.54
+   },
+   {
+    "slug": "staff-of-flowing-water",
+    "name": "Staff of Flowing Waters",
+    "count": 12,
     "of": 30
    },
    {
@@ -27016,8 +26932,8 @@
    "ardent-censer",
    "mikaels-blessing",
    "ionian-boots-of-lucidity",
-   "harmonic-echo",
-   "staff-of-flowing-water"
+   "knights-vow",
+   "harmonic-echo"
   ],
   "orderFrom": "same",
   "keystones": [
@@ -27320,15 +27236,15 @@
     "of": 30
    },
    {
-    "slug": "malignance",
-    "name": "Malignance",
+    "slug": "boots-of-mana",
+    "name": "Boots of Mana",
     "count": 5,
     "of": 30
    },
    {
-    "slug": "boots-of-mana",
-    "name": "Boots of Mana",
-    "count": 5,
+    "slug": "malignance",
+    "name": "Malignance",
+    "count": 4,
     "of": 30
    },
    {
@@ -27374,8 +27290,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 1,
     "of": 30
    },
@@ -27920,8 +27836,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 1,
     "of": 30
    }
@@ -28214,7 +28130,7 @@
     "name": "Amaranth's Twinguard",
     "count": 23,
     "of": 30,
-    "slot": 5.48
+    "slot": 5.43
    },
    {
     "slug": "thornmail",
@@ -28235,7 +28151,7 @@
     "name": "Radiant Virtue",
     "count": 17,
     "of": 30,
-    "slot": 3.0
+    "slot": 2.94
    },
    {
     "slug": "armored-advance",
@@ -28293,14 +28209,14 @@
     "of": 30
    },
    {
-    "slug": "sunfire-aegis",
-    "name": "Sunfire Aegis",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 2,
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "sunfire-aegis",
+    "name": "Sunfire Aegis",
     "count": 2,
     "of": 30
    },
@@ -28313,12 +28229,6 @@
    {
     "slug": "imperial-mandate",
     "name": "Imperial Mandate",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 1,
     "of": 30
    },
@@ -28681,7 +28591,7 @@
     "name": "Guinsoo's Rageblade",
     "count": 26,
     "of": 30,
-    "slot": 2.65
+    "slot": 2.62
    },
    {
     "slug": "kraken-slayer",
@@ -28695,14 +28605,14 @@
     "name": "Death's Dance",
     "count": 20,
     "of": 30,
-    "slot": 4.55
+    "slot": 4.5
    },
    {
     "slug": "blade-of-the-ruined-king",
     "name": "Blade of the Ruined King",
     "count": 19,
     "of": 30,
-    "slot": 2.37
+    "slot": 2.32
    },
    {
     "slug": "gunmetal-greaves",
@@ -28716,7 +28626,7 @@
     "name": "Quicksilver Sash",
     "count": 8,
     "of": 30,
-    "slot": 4.5
+    "slot": 4.38
    },
    {
     "slug": "lord-dominiks-regard",
@@ -28812,12 +28722,6 @@
     "slug": "mercurys-treads",
     "name": "Mercury's Treads",
     "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
-    "count": 1,
     "of": 30
    },
    {
@@ -29629,14 +29533,14 @@
     "name": "Harmonic Echo",
     "count": 25,
     "of": 30,
-    "slot": 4.32
+    "slot": 4.28
    },
    {
     "slug": "crimson-lucidity",
     "name": "Crimson Lucidity",
     "count": 20,
     "of": 30,
-    "slot": 4.1
+    "slot": 4.0
    },
    {
     "slug": "knights-vow",
@@ -29650,7 +29554,7 @@
     "name": "Mikael's Blessing",
     "count": 18,
     "of": 30,
-    "slot": 4.5
+    "slot": 4.44
    },
    {
     "slug": "bulwark-of-the-mountain",
@@ -29674,7 +29578,7 @@
    {
     "slug": "staff-of-flowing-water",
     "name": "Staff of Flowing Waters",
-    "count": 8,
+    "count": 6,
     "of": 30
    },
    {
@@ -29746,12 +29650,6 @@
    {
     "slug": "amaranths-twinguard",
     "name": "Amaranth's Twinguard",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 1,
     "of": 30
    }
@@ -30261,18 +30159,18 @@
     "slot": 4.7
    },
    {
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
+    "count": 15,
+    "of": 30,
+    "slot": 2.47
+   },
+   {
     "slug": "thornmail",
     "name": "Thornmail",
     "count": 15,
     "of": 30,
     "slot": 5.4
-   },
-   {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
-    "count": 15,
-    "of": 30,
-    "slot": 2.47
    },
    {
     "slug": "cryptbloom",
@@ -30398,7 +30296,7 @@
   ],
   "order": [
    "riftmaker",
-   "titanic-hydra",
+   "hextech-rocketbelt",
    "amaranths-twinguard",
    "cryptbloom",
    "armored-advance",
@@ -31332,14 +31230,14 @@
     "name": "Ardent Censer",
     "count": 28,
     "of": 30,
-    "slot": 3.39
+    "slot": 3.36
    },
    {
     "slug": "harmonic-echo",
     "name": "Harmonic Echo",
     "count": 25,
     "of": 30,
-    "slot": 4.64
+    "slot": 4.6
    },
    {
     "slug": "black-mist-scythe",
@@ -31353,21 +31251,21 @@
     "name": "Ionian Boots of Lucidity",
     "count": 20,
     "of": 30,
-    "slot": 2.35
+    "slot": 2.3
    },
    {
     "slug": "echoes-of-helia",
     "name": "Echoes of Helia",
     "count": 18,
     "of": 30,
-    "slot": 3.39
+    "slot": 3.33
    },
    {
     "slug": "staff-of-flowing-water",
     "name": "Staff of Flowing Waters",
-    "count": 16,
+    "count": 15,
     "of": 30,
-    "slot": 5.25
+    "slot": 5.47
    },
    {
     "slug": "whispering-circlet",
@@ -31438,12 +31336,6 @@
    {
     "slug": "banshees-veil",
     "name": "Banshee's Veil",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 1,
     "of": 30
    },
@@ -32992,8 +32884,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 1,
     "of": 30
    },
@@ -33224,7 +33116,7 @@
     "name": "Infinity Edge",
     "count": 28,
     "of": 30,
-    "slot": 3.96
+    "slot": 3.93
    },
    {
     "slug": "essence-reaver",
@@ -33252,7 +33144,7 @@
     "name": "Duskblade of Draktharr",
     "count": 15,
     "of": 30,
-    "slot": 5.93
+    "slot": 5.87
    },
    {
     "slug": "immortal-treads",
@@ -33311,12 +33203,6 @@
    {
     "slug": "galeforce",
     "name": "Galeforce",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 1,
     "of": 30
    },
@@ -34144,6 +34030,12 @@
     "of": 30
    },
    {
+    "slug": "force-of-nature",
+    "name": "Force of Nature",
+    "count": 1,
+    "of": 30
+   },
+   {
     "slug": "frozen-heart",
     "name": "Frozen Heart",
     "count": 1,
@@ -34164,12 +34056,6 @@
    {
     "slug": "morellonomicon",
     "name": "Morellonomicon",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
     "count": 1,
     "of": 30
    }
@@ -34713,9 +34599,9 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
-    "count": 11,
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
+    "count": 10,
     "of": 30
    },
    {
@@ -34799,6 +34685,12 @@
    {
     "slug": "kaenic-rookern",
     "name": "Kaenic Rookern",
+    "count": 1,
+    "of": 30
+   },
+   {
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 1,
     "of": 30
    },
@@ -35265,7 +35157,7 @@
     "name": "Death's Dance",
     "count": 22,
     "of": 30,
-    "slot": 3.86
+    "slot": 3.77
    },
    {
     "slug": "trinity-force",
@@ -35286,7 +35178,7 @@
     "name": "Mortal Reminder",
     "count": 10,
     "of": 30,
-    "slot": 4.6
+    "slot": 4.5
    },
    {
     "slug": "randuins-omen",
@@ -35300,7 +35192,7 @@
     "name": "Zeke's Convergence",
     "count": 10,
     "of": 30,
-    "slot": 3.5
+    "slot": 3.4
    },
    {
     "slug": "armored-advance",
@@ -35401,12 +35293,6 @@
    {
     "slug": "frozen-heart",
     "name": "Frozen Heart",
-    "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 2,
     "of": 30
    },
@@ -36430,8 +36316,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 4,
     "of": 30
    },
@@ -37330,21 +37216,21 @@
     "name": "Amaranth's Twinguard",
     "count": 25,
     "of": 30,
-    "slot": 5.0
+    "slot": 4.92
    },
    {
     "slug": "thornmail",
     "name": "Thornmail",
     "count": 21,
     "of": 30,
-    "slot": 4.14
+    "slot": 4.05
    },
    {
     "slug": "unending-despair",
     "name": "Unending Despair",
     "count": 20,
     "of": 30,
-    "slot": 3.2
+    "slot": 3.1
    },
    {
     "slug": "armored-advance",
@@ -37371,7 +37257,7 @@
     "name": "Heartsteel",
     "count": 12,
     "of": 30,
-    "slot": 1.83
+    "slot": 1.67
    },
    {
     "slug": "sunfire-aegis",
@@ -37404,12 +37290,6 @@
     "of": 30
    },
    {
-    "slug": "malignance",
-    "name": "Malignance",
-    "count": 3,
-    "of": 30
-   },
-   {
     "slug": "eclipse",
     "name": "Eclipse",
     "count": 2,
@@ -37418,12 +37298,6 @@
    {
     "slug": "serpents-fang",
     "name": "Serpent's Fang",
-    "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
     "count": 2,
     "of": 30
    },
@@ -37464,8 +37338,20 @@
     "of": 30
    },
    {
+    "slug": "titanic-hydra",
+    "name": "Titanic Hydra",
+    "count": 1,
+    "of": 30
+   },
+   {
     "slug": "knights-vow",
     "name": "Knight's Vow",
+    "count": 1,
+    "of": 30
+   },
+   {
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 1,
     "of": 30
    },
@@ -37801,9 +37687,9 @@
    {
     "slug": "youmuus-ghostblade",
     "name": "Youmuu's Ghostblade",
-    "count": 28,
+    "count": 29,
     "of": 30,
-    "slot": 2.29
+    "slot": 2.24
    },
    {
     "slug": "guardian-angel",
@@ -37817,21 +37703,21 @@
     "name": "Serpent's Fang",
     "count": 21,
     "of": 30,
-    "slot": 3.71
+    "slot": 3.76
    },
    {
     "slug": "armorcrusher-boots",
     "name": "Armorcrusher Boots",
     "count": 20,
     "of": 30,
-    "slot": 2.45
+    "slot": 2.5
    },
    {
     "slug": "duskblade-of-draktharr",
     "name": "Duskblade of Draktharr",
     "count": 15,
     "of": 30,
-    "slot": 3.27
+    "slot": 3.33
    },
    {
     "slug": "edge-of-night",
@@ -37931,8 +37817,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 1,
     "of": 30
    }
@@ -38351,18 +38237,18 @@
     "slot": 1.0
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
-    "count": 22,
-    "of": 30,
-    "slot": 3.32
-   },
-   {
     "slug": "frozen-heart",
     "name": "Frozen Heart",
     "count": 20,
     "of": 30,
     "slot": 4.35
+   },
+   {
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
+    "count": 19,
+    "of": 30,
+    "slot": 3.26
    },
    {
     "slug": "zekes-convergence",
@@ -38440,8 +38326,8 @@
     "of": 30
    },
    {
-    "slug": "malignance",
-    "name": "Malignance",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 3,
     "of": 30
    },
@@ -38466,6 +38352,12 @@
    {
     "slug": "yordle-trap",
     "name": "Yordle Trap",
+    "count": 2,
+    "of": 30
+   },
+   {
+    "slug": "malignance",
+    "name": "Malignance",
     "count": 2,
     "of": 30
    },
@@ -38515,7 +38407,7 @@
   "order": [
    "bulwark-of-the-mountain",
    "zekes-convergence",
-   "titanic-hydra",
+   "hextech-rocketbelt",
    "frozen-heart",
    "warmogs-armor",
    "chainlaced-crushers"
@@ -38844,21 +38736,21 @@
     "name": "Thornmail",
     "count": 27,
     "of": 30,
-    "slot": 1.11
+    "slot": 1.04
    },
    {
     "slug": "iceborn-gauntlet",
     "name": "Iceborn Gauntlet",
     "count": 22,
     "of": 30,
-    "slot": 3.09
+    "slot": 3.05
    },
    {
     "slug": "hollow-radiance",
     "name": "Hollow Radiance",
     "count": 20,
     "of": 30,
-    "slot": 3.25
+    "slot": 3.15
    },
    {
     "slug": "unending-despair",
@@ -38879,7 +38771,7 @@
     "name": "Randuin's Omen",
     "count": 16,
     "of": 30,
-    "slot": 4.81
+    "slot": 4.75
    },
    {
     "slug": "amaranths-twinguard",
@@ -38920,12 +38812,6 @@
    {
     "slug": "radiant-virtue",
     "name": "Radiant Virtue",
-    "count": 4,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 4,
     "of": 30
    },
@@ -39194,7 +39080,7 @@
     "name": "Amaranth's Twinguard",
     "count": 17,
     "of": 30,
-    "slot": 5.06
+    "slot": 5.0
    },
    {
     "slug": "armored-advance",
@@ -39215,14 +39101,14 @@
     "name": "Warmog's Armor",
     "count": 14,
     "of": 30,
-    "slot": 4.0
+    "slot": 3.93
    },
    {
     "slug": "zekes-convergence",
     "name": "Zeke's Convergence",
     "count": 14,
     "of": 30,
-    "slot": 2.86
+    "slot": 2.79
    },
    {
     "slug": "dawnshroud",
@@ -39237,8 +39123,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 6,
     "of": 30
    },
@@ -39293,12 +39179,6 @@
    {
     "slug": "frozen-heart",
     "name": "Frozen Heart",
-    "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 2,
     "of": 30
    },
@@ -39745,8 +39625,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 1,
     "of": 30
    },
@@ -40292,6 +40172,12 @@
    {
     "slug": "overlords-bloodmail",
     "name": "Overlord's Bloodmail",
+    "count": 1,
+    "of": 30
+   },
+   {
+    "slug": "youmuus-ghostblade",
+    "name": "Youmuu's Ghostblade",
     "count": 1,
     "of": 30
    },
@@ -40879,12 +40765,6 @@
     "of": 30
    },
    {
-    "slug": "malignance",
-    "name": "Malignance",
-    "count": 1,
-    "of": 30
-   },
-   {
     "slug": "ionian-boots-of-lucidity",
     "name": "Ionian Boots of Lucidity",
     "count": 1,
@@ -41269,8 +41149,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 9,
     "of": 30
    },
@@ -41855,7 +41735,7 @@
     "name": "Rabadon's Deathcap",
     "count": 30,
     "of": 30,
-    "slot": 3.87
+    "slot": 3.83
    },
    {
     "slug": "rod-of-ages",
@@ -41869,7 +41749,7 @@
     "name": "Spellslinger's Shoes",
     "count": 26,
     "of": 30,
-    "slot": 2.54
+    "slot": 2.5
    },
    {
     "slug": "oceanids-trident",
@@ -41919,12 +41799,6 @@
     "slug": "blackfire-torch",
     "name": "Blackfire Torch",
     "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
-    "count": 1,
     "of": 30
    },
    {
@@ -42771,12 +42645,6 @@
     "of": 30
    },
    {
-    "slug": "malignance",
-    "name": "Malignance",
-    "count": 1,
-    "of": 30
-   },
-   {
     "slug": "youmuus-ghostblade",
     "name": "Youmuu's Ghostblade",
     "count": 1,
@@ -43319,12 +43187,6 @@
     "of": 30
    },
    {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
-    "count": 3,
-    "of": 30
-   },
-   {
     "slug": "malignance",
     "name": "Malignance",
     "count": 3,
@@ -43381,6 +43243,12 @@
    {
     "slug": "rod-of-ages",
     "name": "Rod of Ages",
+    "count": 1,
+    "of": 30
+   },
+   {
+    "slug": "staff-of-flowing-water",
+    "name": "Staff of Flowing Waters",
     "count": 1,
     "of": 30
    },
@@ -44812,7 +44680,7 @@
     "name": "Amaranth's Twinguard",
     "count": 23,
     "of": 30,
-    "slot": 4.74
+    "slot": 4.7
    },
    {
     "slug": "trinity-force",
@@ -44833,7 +44701,7 @@
     "name": "Guardian Angel",
     "count": 12,
     "of": 30,
-    "slot": 6.0
+    "slot": 5.92
    },
    {
     "slug": "wits-end",
@@ -44966,12 +44834,6 @@
    {
     "slug": "void-staff",
     "name": "Void Staff",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 1,
     "of": 30
    },
@@ -45484,35 +45346,35 @@
     "name": "Liandry's Torment",
     "count": 23,
     "of": 30,
-    "slot": 1.39
+    "slot": 1.35
    },
    {
     "slug": "rylais-crystal-scepter",
     "name": "Rylai's Crystal Scepter",
     "count": 23,
     "of": 30,
-    "slot": 2.83
+    "slot": 2.7
    },
    {
     "slug": "dead-mans-plate",
     "name": "Dead Man's Plate",
-    "count": 19,
+    "count": 18,
     "of": 30,
-    "slot": 3.78
+    "slot": 3.67
    },
    {
     "slug": "force-of-nature",
     "name": "Force of Nature",
     "count": 10,
     "of": 30,
-    "slot": 4.8
+    "slot": 4.6
    },
    {
     "slug": "amaranths-twinguard",
     "name": "Amaranth's Twinguard",
     "count": 9,
     "of": 30,
-    "slot": 4.56
+    "slot": 4.44
    },
    {
     "slug": "boots-of-mana",
@@ -45564,6 +45426,12 @@
     "of": 30
    },
    {
+    "slug": "quicksilver-sash",
+    "name": "Quicksilver Sash",
+    "count": 4,
+    "of": 30
+   },
+   {
     "slug": "riftmaker",
     "name": "Riftmaker",
     "count": 4,
@@ -45606,12 +45474,6 @@
     "of": 30
    },
    {
-    "slug": "malignance",
-    "name": "Malignance",
-    "count": 2,
-    "of": 30
-   },
-   {
     "slug": "zhonyas-hourglass",
     "name": "Zhonya's Hourglass",
     "count": 2,
@@ -45620,18 +45482,6 @@
    {
     "slug": "radiant-virtue",
     "name": "Radiant Virtue",
-    "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "quicksilver-sash",
-    "name": "Quicksilver Sash",
-    "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
     "count": 2,
     "of": 30
    },
@@ -45648,14 +45498,20 @@
     "of": 30
    },
    {
-    "slug": "berserkers-greaves",
-    "name": "Berserker's Greaves",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 1,
     "of": 30
    },
    {
     "slug": "blackfire-torch",
     "name": "Blackfire Torch",
+    "count": 1,
+    "of": 30
+   },
+   {
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 1,
     "of": 30
    },
@@ -46030,7 +45886,7 @@
     "name": "Thornmail",
     "count": 28,
     "of": 30,
-    "slot": 3.11
+    "slot": 3.07
    },
    {
     "slug": "unending-despair",
@@ -46044,7 +45900,7 @@
     "name": "Amaranth's Twinguard",
     "count": 20,
     "of": 30,
-    "slot": 4.65
+    "slot": 4.6
    },
    {
     "slug": "armored-advance",
@@ -46080,9 +45936,9 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
-    "count": 7,
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
+    "count": 6,
     "of": 30
    },
    {
@@ -46170,8 +46026,8 @@
     "of": 30
    },
    {
-    "slug": "malignance",
-    "name": "Malignance",
+    "slug": "titanic-hydra",
+    "name": "Titanic Hydra",
     "count": 1,
     "of": 30
    },
@@ -46993,8 +46849,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 1,
     "of": 30
    },
@@ -47422,7 +47278,7 @@
     "name": "Serylda's Grudge",
     "count": 29,
     "of": 30,
-    "slot": 2.97
+    "slot": 3.69
    },
    {
     "slug": "manamune",
@@ -47436,21 +47292,27 @@
     "name": "Spear of Shojin",
     "count": 28,
     "of": 30,
-    "slot": 4.21
+    "slot": 4.96
+   },
+   {
+    "slug": "iceborn-gauntlet",
+    "name": "Iceborn Gauntlet",
+    "count": 22,
+    "of": 30,
+    "slot": 2.73
    },
    {
     "slug": "guardian-angel",
     "name": "Guardian Angel",
     "count": 14,
     "of": 30,
-    "slot": 4.5
+    "slot": 5.29
    },
    {
     "slug": "amaranths-twinguard",
     "name": "Amaranth's Twinguard",
     "count": 10,
-    "of": 30,
-    "slot": 4.8
+    "of": 30
    },
    {
     "slug": "chainlaced-crushers",
@@ -47548,21 +47410,15 @@
     "name": "Statikk Shiv",
     "count": 1,
     "of": 30
-   },
-   {
-    "slug": "iceborn-gauntlet",
-    "name": "Iceborn Gauntlet",
-    "count": 1,
-    "of": 30
    }
   ],
   "order": [
    "chainlaced-crushers",
    "manamune",
+   "iceborn-gauntlet",
    "seryldas-grudge",
-   "spear-of-shojin",
    "guardian-angel",
-   "amaranths-twinguard"
+   "spear-of-shojin"
   ],
   "orderFrom": "same",
   "keystones": [
@@ -47939,8 +47795,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 1,
     "of": 30
    },
@@ -48402,8 +48258,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 1,
     "of": 30
    },
@@ -48919,8 +48775,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 1,
     "of": 30
    },
@@ -49291,21 +49147,21 @@
     "name": "Rabadon's Deathcap",
     "count": 23,
     "of": 30,
-    "slot": 3.48
+    "slot": 3.43
    },
    {
     "slug": "spellslingers-shoes",
     "name": "Spellslinger's Shoes",
     "count": 21,
     "of": 30,
-    "slot": 5.71
+    "slot": 5.67
    },
    {
     "slug": "void-staff",
     "name": "Void Staff",
     "count": 20,
     "of": 30,
-    "slot": 4.35
+    "slot": 4.3
    },
    {
     "slug": "lich-bane",
@@ -49319,7 +49175,7 @@
     "name": "Infinity Orb",
     "count": 16,
     "of": 30,
-    "slot": 3.0
+    "slot": 2.94
    },
    {
     "slug": "zhonyas-hourglass",
@@ -49335,8 +49191,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 8,
     "of": 30
    },
@@ -49397,12 +49253,6 @@
    {
     "slug": "dusk-and-dawn",
     "name": "Dusk and Dawn",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "iceborn-gauntlet",
-    "name": "Iceborn Gauntlet",
     "count": 1,
     "of": 30
    },
@@ -49856,14 +49706,14 @@
     "of": 30
    },
    {
-    "slug": "ludens-echo",
-    "name": "Luden's Echo",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 1,
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "ludens-echo",
+    "name": "Luden's Echo",
     "count": 1,
     "of": 30
    },
@@ -49876,12 +49726,6 @@
    {
     "slug": "seekers-armguard",
     "name": "Seeker's Armguard",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
     "count": 1,
     "of": 30
    },
@@ -50312,8 +50156,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 1,
     "of": 30
    },
@@ -51222,7 +51066,7 @@
     "name": "Spellslinger's Shoes",
     "count": 20,
     "of": 30,
-    "slot": 4.6
+    "slot": 4.55
    },
    {
     "slug": "nashors-tooth",
@@ -51236,7 +51080,7 @@
     "name": "Void Staff",
     "count": 11,
     "of": 30,
-    "slot": 5.91
+    "slot": 5.82
    },
    {
     "slug": "lich-bane",
@@ -51319,12 +51163,6 @@
    {
     "slug": "stormsurge",
     "name": "Stormsurge",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
     "count": 1,
     "of": 30
    },
@@ -51758,12 +51596,6 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
-    "count": 7,
-    "of": 30
-   },
-   {
     "slug": "thornmail",
     "name": "Thornmail",
     "count": 6,
@@ -51772,6 +51604,12 @@
    {
     "slug": "radiant-virtue",
     "name": "Radiant Virtue",
+    "count": 5,
+    "of": 30
+   },
+   {
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 5,
     "of": 30
    },
@@ -51820,6 +51658,12 @@
    {
     "slug": "dawnshroud",
     "name": "Dawnshroud",
+    "count": 2,
+    "of": 30
+   },
+   {
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 2,
     "of": 30
    },
@@ -53964,14 +53808,14 @@
     "name": "Black Cleaver",
     "count": 27,
     "of": 30,
-    "slot": 1.63
+    "slot": 1.67
    },
    {
     "slug": "amaranths-twinguard",
     "name": "Amaranth's Twinguard",
     "count": 26,
     "of": 30,
-    "slot": 4.92
+    "slot": 4.96
    },
    {
     "slug": "force-of-nature",
@@ -53999,7 +53843,7 @@
     "name": "Sterak's Gage",
     "count": 15,
     "of": 30,
-    "slot": 3.0
+    "slot": 3.07
    },
    {
     "slug": "stridebreaker",
@@ -54070,6 +53914,12 @@
    {
     "slug": "immortal-treads",
     "name": "Immortal Treads",
+    "count": 1,
+    "of": 30
+   },
+   {
+    "slug": "youmuus-ghostblade",
+    "name": "Youmuu's Ghostblade",
     "count": 1,
     "of": 30
    },
@@ -54613,6 +54463,12 @@
     "of": 30
    },
    {
+    "slug": "youmuus-ghostblade",
+    "name": "Youmuu's Ghostblade",
+    "count": 6,
+    "of": 30
+   },
+   {
     "slug": "seryldas-grudge",
     "name": "Serylda's Grudge",
     "count": 5,
@@ -54657,12 +54513,6 @@
    {
     "slug": "infinity-orb",
     "name": "Infinity Orb",
-    "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "youmuus-ghostblade",
-    "name": "Youmuu's Ghostblade",
     "count": 2,
     "of": 30
    },
@@ -55435,21 +55285,21 @@
     "name": "Rabadon's Deathcap",
     "count": 30,
     "of": 30,
-    "slot": 2.77
+    "slot": 2.73
    },
    {
     "slug": "spellslingers-shoes",
     "name": "Spellslinger's Shoes",
     "count": 29,
     "of": 30,
-    "slot": 3.52
+    "slot": 3.48
    },
    {
     "slug": "infinity-orb",
     "name": "Infinity Orb",
     "count": 27,
     "of": 30,
-    "slot": 3.59
+    "slot": 3.56
    },
    {
     "slug": "stormsurge",
@@ -55470,7 +55320,7 @@
     "name": "Banshee's Veil",
     "count": 13,
     "of": 30,
-    "slot": 5.62
+    "slot": 5.54
    },
    {
     "slug": "cryptbloom",
@@ -55527,20 +55377,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "iceborn-gauntlet",
-    "name": "Iceborn Gauntlet",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 1,
     "of": 30
    },
@@ -56674,28 +56512,28 @@
     "name": "Trinity Force",
     "count": 29,
     "of": 30,
-    "slot": 1.07
+    "slot": 1.03
    },
    {
     "slug": "amaranths-twinguard",
     "name": "Amaranth's Twinguard",
     "count": 25,
     "of": 30,
-    "slot": 5.2
+    "slot": 5.16
    },
    {
     "slug": "sundered-sky",
     "name": "Sundered Sky",
     "count": 23,
     "of": 30,
-    "slot": 2.83
+    "slot": 2.78
    },
    {
     "slug": "deaths-dance",
     "name": "Death's Dance",
     "count": 19,
     "of": 30,
-    "slot": 4.05
+    "slot": 4.0
    },
    {
     "slug": "armored-advance",
@@ -56769,12 +56607,6 @@
     "slug": "thornmail",
     "name": "Thornmail",
     "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
-    "count": 1,
     "of": 30
    },
    {
@@ -57200,7 +57032,7 @@
     "name": "The Collector",
     "count": 30,
     "of": 30,
-    "slot": 2.23
+    "slot": 2.2
    },
    {
     "slug": "essence-reaver",
@@ -57214,14 +57046,14 @@
     "name": "Infinity Edge",
     "count": 26,
     "of": 30,
-    "slot": 4.81
+    "slot": 4.77
    },
    {
     "slug": "guardian-angel",
     "name": "Guardian Angel",
     "count": 25,
     "of": 30,
-    "slot": 5.92
+    "slot": 5.88
    },
    {
     "slug": "lord-dominiks-regard",
@@ -57300,12 +57132,6 @@
    {
     "slug": "immortal-treads",
     "name": "Immortal Treads",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 1,
     "of": 30
    }
@@ -57633,8 +57459,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 1,
     "of": 30
    }
@@ -58024,8 +57850,8 @@
     "slot": 2.65
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 20,
     "of": 30,
     "slot": 2.85
@@ -58120,7 +57946,7 @@
   "order": [
    "stormsurge",
    "infinity-orb",
-   "titanic-hydra",
+   "hextech-rocketbelt",
    "spellslingers-shoes",
    "rabadons-deathcap",
    "void-staff"
@@ -58361,8 +58187,8 @@
     "slot": 5.94
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
+    "slug": "mantle-of-the-twelfth-hour",
+    "name": "Mantle of the Twelfth Hour",
     "count": 16,
     "of": 30,
     "slot": 5.0
@@ -58463,7 +58289,7 @@
    "riftmaker",
    "amaranths-twinguard",
    "thornmail",
-   "titanic-hydra",
+   "mantle-of-the-twelfth-hour",
    "chainlaced-crushers"
   ],
   "orderFrom": "same",
@@ -58826,14 +58652,14 @@
     "name": "Terminus",
     "count": 25,
     "of": 30,
-    "slot": 4.76
+    "slot": 4.72
    },
    {
     "slug": "seekers-armguard",
     "name": "Seeker's Armguard",
     "count": 22,
     "of": 30,
-    "slot": 3.45
+    "slot": 3.41
    },
    {
     "slug": "crimson-lucidity",
@@ -58874,12 +58700,6 @@
     "of": 30
    },
    {
-    "slug": "malignance",
-    "name": "Malignance",
-    "count": 2,
-    "of": 30
-   },
-   {
     "slug": "zhonyas-hourglass",
     "name": "Zhonya's Hourglass",
     "count": 2,
@@ -58889,6 +58709,12 @@
     "slug": "nashors-tooth",
     "name": "Nashor's Tooth",
     "count": 2,
+    "of": 30
+   },
+   {
+    "slug": "malignance",
+    "name": "Malignance",
+    "count": 1,
     "of": 30
    },
    {
@@ -59251,21 +59077,21 @@
     "name": "Trinity Force",
     "count": 22,
     "of": 30,
-    "slot": 1.23
+    "slot": 1.18
    },
    {
     "slug": "serpents-fang",
     "name": "Serpent's Fang",
     "count": 19,
     "of": 30,
-    "slot": 4.42
+    "slot": 4.32
    },
    {
     "slug": "sundered-sky",
     "name": "Sundered Sky",
     "count": 18,
     "of": 30,
-    "slot": 3.0
+    "slot": 2.94
    },
    {
     "slug": "armorcrusher-boots",
@@ -59286,7 +59112,7 @@
     "name": "Guardian Angel",
     "count": 9,
     "of": 30,
-    "slot": 5.67
+    "slot": 5.56
    },
    {
     "slug": "deaths-dance",
@@ -59405,12 +59231,6 @@
    {
     "slug": "boots-of-dynamism",
     "name": "Boots of Dynamism",
-    "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 2,
     "of": 30
    },
@@ -60175,21 +59995,21 @@
     "name": "Trinity Force",
     "count": 28,
     "of": 30,
-    "slot": 1.36
+    "slot": 1.29
    },
    {
     "slug": "guardian-angel",
     "name": "Guardian Angel",
     "count": 24,
     "of": 30,
-    "slot": 5.12
+    "slot": 5.08
    },
    {
     "slug": "sundered-sky",
     "name": "Sundered Sky",
     "count": 23,
     "of": 30,
-    "slot": 2.35
+    "slot": 2.3
    },
    {
     "slug": "immortal-treads",
@@ -60203,7 +60023,7 @@
     "name": "Serylda's Grudge",
     "count": 19,
     "of": 30,
-    "slot": 3.42
+    "slot": 3.37
    },
    {
     "slug": "amaranths-twinguard",
@@ -60269,12 +60089,6 @@
    {
     "slug": "mercurial-scimitar",
     "name": "Mercurial Scimitar",
-    "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "malignance",
-    "name": "Malignance",
     "count": 2,
     "of": 30
    },
@@ -61924,7 +61738,7 @@
     "name": "Ardent Censer",
     "count": 30,
     "of": 30,
-    "slot": 2.23
+    "slot": 2.2
    },
    {
     "slug": "black-mist-scythe",
@@ -61945,7 +61759,7 @@
     "name": "Mikael's Blessing",
     "count": 25,
     "of": 30,
-    "slot": 4.12
+    "slot": 4.08
    },
    {
     "slug": "crimson-lucidity",
@@ -62001,12 +61815,6 @@
     "slug": "boots-of-mana",
     "name": "Boots of Mana",
     "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "iceborn-gauntlet",
-    "name": "Iceborn Gauntlet",
-    "count": 1,
     "of": 30
    },
    {
@@ -63564,7 +63372,7 @@
     "name": "Oceanid's Trident",
     "count": 15,
     "of": 30,
-    "slot": 4.93
+    "slot": 4.87
    },
    {
     "slug": "banshees-veil",
@@ -63578,7 +63386,7 @@
     "name": "Horizon Focus",
     "count": 11,
     "of": 30,
-    "slot": 4.64
+    "slot": 4.55
    },
    {
     "slug": "imperial-mandate",
@@ -63626,12 +63434,6 @@
     "slug": "boots-of-mana",
     "name": "Boots of Mana",
     "count": 4,
-    "of": 30
-   },
-   {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
-    "count": 3,
     "of": 30
    },
    {
@@ -63685,6 +63487,12 @@
    {
     "slug": "liandrys-torment",
     "name": "Liandry's Torment",
+    "count": 1,
+    "of": 30
+   },
+   {
+    "slug": "staff-of-flowing-water",
+    "name": "Staff of Flowing Waters",
     "count": 1,
     "of": 30
    },
@@ -64095,7 +63903,7 @@
     "name": "Rabadon's Deathcap",
     "count": 30,
     "of": 30,
-    "slot": 3.83
+    "slot": 3.8
    },
    {
     "slug": "spellslingers-shoes",
@@ -64123,7 +63931,7 @@
     "name": "Infinity Orb",
     "count": 21,
     "of": 30,
-    "slot": 3.76
+    "slot": 3.71
    },
    {
     "slug": "banshees-veil",
@@ -64169,14 +63977,8 @@
     "of": 30
    },
    {
-    "slug": "titanic-hydra",
-    "name": "Titanic Hydra",
-    "count": 1,
-    "of": 30
-   },
-   {
-    "slug": "iceborn-gauntlet",
-    "name": "Iceborn Gauntlet",
+    "slug": "hextech-rocketbelt",
+    "name": "Hextech Rocketbelt",
     "count": 1,
     "of": 30
    },
@@ -64520,21 +64322,21 @@
     "name": "Spellslinger's Shoes",
     "count": 18,
     "of": 30,
-    "slot": 3.17
+    "slot": 3.06
    },
    {
     "slug": "cryptbloom",
     "name": "Cryptbloom",
     "count": 14,
     "of": 30,
-    "slot": 4.36
+    "slot": 4.29
    },
    {
     "slug": "rabadons-deathcap",
     "name": "Rabadon's Deathcap",
     "count": 13,
     "of": 30,
-    "slot": 5.62
+    "slot": 5.54
    },
    {
     "slug": "boots-of-mana",
@@ -64587,12 +64389,6 @@
    {
     "slug": "malignance",
     "name": "Malignance",
-    "count": 2,
-    "of": 30
-   },
-   {
-    "slug": "staff-of-flowing-water",
-    "name": "Staff of Flowing Waters",
     "count": 2,
     "of": 30
    },

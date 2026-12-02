@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02 13:31",
+ "generatedAt": "2026-12-03 00:41",
  "nChampions": 143,
  "nPlayers": 4212,
  "nBuilds": 4287,
@@ -62,7 +62,7 @@
   {
    "slug": "deaths-dance",
    "name": "Death's Dance",
-   "count": 443
+   "count": 444
   },
   {
    "slug": "the-collector",
@@ -702,10 +702,10 @@
   {
    "slug": "deaths-dance",
    "name": "Death's Dance",
-   "count": 443,
-   "wr": 57.4,
-   "games": 74020,
-   "wrGames": 4248817.299999998
+   "count": 444,
+   "wr": 57.42,
+   "games": 74112,
+   "wrGames": 4255321.699999998
   },
   {
    "slug": "the-collector",
@@ -844,14 +844,6 @@
    "wrGames": 2715029.5999999987
   },
   {
-   "slug": "malignance",
-   "name": "Malignance",
-   "count": 266,
-   "wr": 56.12,
-   "games": 47539,
-   "wrGames": 2667976.7000000007
-  },
-  {
    "slug": "bloodthirster",
    "name": "Bloodthirster",
    "count": 266,
@@ -862,10 +854,10 @@
   {
    "slug": "serpents-fang",
    "name": "Serpent's Fang",
-   "count": 264,
-   "wr": 59.06,
-   "games": 44792,
-   "wrGames": 2645512.299999999
+   "count": 265,
+   "wr": 59.07,
+   "games": 44952,
+   "wrGames": 2655304.299999999
   },
   {
    "slug": "seryldas-grudge",
@@ -884,20 +876,20 @@
    "wrGames": 2248927.4999999995
   },
   {
+   "slug": "force-of-nature",
+   "name": "Force of Nature",
+   "count": 247,
+   "wr": 56.76,
+   "games": 44411,
+   "wrGames": 2520895.0000000005
+  },
+  {
    "slug": "heartsteel",
    "name": "Heartsteel",
    "count": 247,
    "wr": 56.32,
    "games": 42472,
    "wrGames": 2391831.8000000003
-  },
-  {
-   "slug": "force-of-nature",
-   "name": "Force of Nature",
-   "count": 246,
-   "wr": 56.77,
-   "games": 44259,
-   "wrGames": 2512595.8000000003
   },
   {
    "slug": "riftmaker",
@@ -914,14 +906,6 @@
    "wr": 59.58,
    "games": 36576,
    "wrGames": 2179031.8
-  },
-  {
-   "slug": "titanic-hydra",
-   "name": "Titanic Hydra",
-   "count": 228,
-   "wr": 57.74,
-   "games": 34712,
-   "wrGames": 2004253.2999999993
   },
   {
    "slug": "runaans-hurricane",
@@ -964,6 +948,14 @@
    "wrGames": 2841374.0999999996
   },
   {
+   "slug": "malignance",
+   "name": "Malignance",
+   "count": 200,
+   "wr": 55.89,
+   "games": 34710,
+   "wrGames": 1940029.4
+  },
+  {
    "slug": "boots-of-mana",
    "name": "Boots of Mana",
    "count": 194,
@@ -990,7 +982,7 @@
   {
    "slug": "guinsoos-rageblade",
    "name": "Guinsoo's Rageblade",
-   "count": 172,
+   "count": 171,
    "wr": 57.07,
    "games": 29592,
    "wrGames": 1688812.500000001
@@ -1006,10 +998,10 @@
   {
    "slug": "berserkers-greaves",
    "name": "Berserker's Greaves",
-   "count": 162,
-   "wr": 56.89,
-   "games": 28287,
-   "wrGames": 1609160.0
+   "count": 161,
+   "wr": 56.87,
+   "games": 28137,
+   "wrGames": 1600055.0
   },
   {
    "slug": "spear-of-shojin",
@@ -1108,14 +1100,6 @@
    "wrGames": 1491774.7
   },
   {
-   "slug": "staff-of-flowing-water",
-   "name": "Staff of Flowing Waters",
-   "count": 143,
-   "wr": 57.61,
-   "games": 21849,
-   "wrGames": 1258703.1000000006
-  },
-  {
    "slug": "hollow-radiance",
    "name": "Hollow Radiance",
    "count": 141,
@@ -1138,6 +1122,22 @@
    "wr": 58.02,
    "games": 25122,
    "wrGames": 1457516.0999999996
+  },
+  {
+   "slug": "hextech-rocketbelt",
+   "name": "Hextech Rocketbelt",
+   "count": 136,
+   "wr": 58.67,
+   "games": 20446,
+   "wrGames": 1199499.8
+  },
+  {
+   "slug": "youmuus-ghostblade",
+   "name": "Youmuu's Ghostblade",
+   "count": 134,
+   "wr": 59.04,
+   "games": 24434,
+   "wrGames": 1442691.5000000002
   },
   {
    "slug": "dusk-and-dawn",
@@ -1172,14 +1172,6 @@
    "wrGames": 1271437.6000000006
   },
   {
-   "slug": "youmuus-ghostblade",
-   "name": "Youmuu's Ghostblade",
-   "count": 123,
-   "wr": 58.74,
-   "games": 22489,
-   "wrGames": 1320923.1
-  },
-  {
    "slug": "radiant-virtue",
    "name": "Radiant Virtue",
    "count": 122,
@@ -1196,14 +1188,6 @@
    "wrGames": 1108527.2999999998
   },
   {
-   "slug": "iceborn-gauntlet",
-   "name": "Iceborn Gauntlet",
-   "count": 114,
-   "wr": 58.51,
-   "games": 17280,
-   "wrGames": 1010981.3000000003
-  },
-  {
    "slug": "hexoptics-c44",
    "name": "Hexoptics C44",
    "count": 113,
@@ -1212,12 +1196,28 @@
    "wrGames": 1089479.0
   },
   {
+   "slug": "staff-of-flowing-water",
+   "name": "Staff of Flowing Waters",
+   "count": 113,
+   "wr": 57.1,
+   "games": 17563,
+   "wrGames": 1002827.9999999999
+  },
+  {
    "slug": "echoes-of-helia",
    "name": "Echoes of Helia",
    "count": 111,
    "wr": 55.25,
    "games": 34515,
    "wrGames": 1907035.4000000008
+  },
+  {
+   "slug": "iceborn-gauntlet",
+   "name": "Iceborn Gauntlet",
+   "count": 109,
+   "wr": 58.42,
+   "games": 16389,
+   "wrGames": 957485.5000000001
   },
   {
    "slug": "boots-of-dynamism",
@@ -1230,7 +1230,7 @@
   {
    "slug": "rylais-crystal-scepter",
    "name": "Rylai's Crystal Scepter",
-   "count": 107,
+   "count": 106,
    "wr": 56.72,
    "games": 17313,
    "wrGames": 982057.3999999998
@@ -1238,10 +1238,10 @@
   {
    "slug": "manamune",
    "name": "Manamune",
-   "count": 106,
-   "wr": 59.98,
-   "games": 14484,
-   "wrGames": 868720.9
+   "count": 105,
+   "wr": 59.91,
+   "games": 14392,
+   "wrGames": 862216.5
   },
   {
    "slug": "gargoyle-stoneplate",
@@ -1324,6 +1324,22 @@
    "wrGames": 817190.4999999999
   },
   {
+   "slug": "mantle-of-the-twelfth-hour",
+   "name": "Mantle of the Twelfth Hour",
+   "count": 74,
+   "wr": 56.65,
+   "games": 10847,
+   "wrGames": 614532.7000000003
+  },
+  {
+   "slug": "imperial-mandate",
+   "name": "Imperial Mandate",
+   "count": 71,
+   "wr": 57.54,
+   "games": 11102,
+   "wrGames": 638758.2000000001
+  },
+  {
    "slug": "galeforce",
    "name": "Galeforce",
    "count": 70,
@@ -1346,14 +1362,6 @@
    "wr": 56.71,
    "games": 12199,
    "wrGames": 691809.6000000001
-  },
-  {
-   "slug": "imperial-mandate",
-   "name": "Imperial Mandate",
-   "count": 68,
-   "wr": 57.76,
-   "games": 10514,
-   "wrGames": 607273.5
   },
   {
    "slug": "morellonomicon",
@@ -1470,10 +1478,10 @@
   {
    "slug": "experimental-hexplate",
    "name": "Experimental Hexplate",
-   "count": 34,
+   "count": 33,
    "wr": 57.65,
-   "games": 6180,
-   "wrGames": 356290.8
+   "games": 5950,
+   "wrGames": 342996.8
   },
   {
    "slug": "maw-of-malmortius",
@@ -1522,6 +1530,14 @@
    "wr": 56.53,
    "games": 3550,
    "wrGames": 200666.8
+  },
+  {
+   "slug": "titanic-hydra",
+   "name": "Titanic Hydra",
+   "count": 19,
+   "wr": 55.64,
+   "games": 3419,
+   "wrGames": 190220.80000000005
   },
   {
    "slug": "wits-end",
