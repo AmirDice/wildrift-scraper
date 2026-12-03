@@ -10,6 +10,10 @@ import { MatchCompanion, type PlayGuide } from "@/components/match-companion";
 import { DraftOutlookCard } from "@/components/draft-outlook-card";
 import { MatchReader, type SituationRead } from "@/lib/match-read";
 import { contentRect } from "@/lib/screen-read";
+import { TimerReader } from "@/lib/timer-read";
+
+/** How far the match clock on screen lags the real one when read. */
+const CLOCK_LAG_MS = 1000;
 
 /** Off champion select this long, with a pick set: the draft is over. */
 const DRAFT_GONE_MS = 8_000;
@@ -325,10 +329,25 @@ export function DraftAssistant({ reader }: {
     if (now - lastFrameReadRef.current < 1000) return true;
     lastFrameReadRef.current = now;
     try {
-      setSituation(matchReaderRef.current.read(ctx, contentRect(ctx)));
+      const rect = contentRect(ctx);
+      setSituation(matchReaderRef.current.read(ctx, rect));
+      // The real match clock, read off the screen. The frame is a moment old
+      // and the display rounds down, so the game began a second earlier than
+      // the reading alone says. Small drifts are ignored to avoid jitter.
+      const secs = timerReaderRef.current.read(ctx, rect, now);
+      if (secs >= 0) {
+        const zero = now - secs * 1000 - CLOCK_LAG_MS;
+        if (!clockReadRef.current || Math.abs(zero - (matchZeroRef.current ?? 0)) > 1500) {
+          clockReadRef.current = true;
+          matchZeroRef.current = zero;
+          setMatchZero(zero);
+        }
+      }
     } catch { /* a bad frame is skipped */ }
     return true;
   }, []);
+  const timerReaderRef = useRef(new TimerReader());
+  const clockReadRef = useRef(false);
   const [generating, setGenerating] = useState(false);
   const [genError, setGenError] = useState("");
   const [quota, setQuota] = useState<{ used?: number; limit?: number } | null>(null);
@@ -1079,7 +1098,7 @@ export function DraftAssistant({ reader }: {
           zeroAt={matchZero}
           situation={situation}
           onNudge={(d) => setMatchZero((z) => (z === null ? z : z + d))}
-          onEnd={() => { setMatchZero(null); setSituation(null); matchReaderRef.current.reset(); lastSelectRef.current = 0; notSelectSinceRef.current = 0; reset(); }}
+          onEnd={() => { setMatchZero(null); setSituation(null); matchReaderRef.current.reset(); timerReaderRef.current.reset(); clockReadRef.current = false; lastSelectRef.current = 0; notSelectSinceRef.current = 0; reset(); }}
         />
       )}
       {matchZero === null && (
