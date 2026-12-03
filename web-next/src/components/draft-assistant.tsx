@@ -7,6 +7,7 @@ import { VideoAdGate } from "@/components/video-ad-gate";
 import { ChampionAvatar, TierChip } from "@/components/ui";
 import { CounterReasoning, EnemyRead, type CounterSummary } from "@/components/counter-intel";
 import { MatchCompanion, type PlayGuide } from "@/components/match-companion";
+import { DraftOutlookCard } from "@/components/draft-outlook-card";
 
 /** Off champion select this long, with a pick set: the draft is over. */
 const DRAFT_GONE_MS = 8_000;
@@ -1060,6 +1061,15 @@ export function DraftAssistant({ reader }: {
           zeroAt={matchZero}
           onNudge={(d) => setMatchZero((z) => (z === null ? z : z + d))}
           onEnd={() => { setMatchZero(null); lastSelectRef.current = 0; notSelectSinceRef.current = 0; reset(); }}
+        />
+      )}
+      {matchZero === null && (
+        <DraftOutlookCard
+          me={state.me}
+          myRole={state.myRole}
+          allies={picked(state.allies)}
+          enemies={enemies}
+          bans={picked(state.bans)}
         />
       )}
       {reader && me && matchZero === null && (
