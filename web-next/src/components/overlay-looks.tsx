@@ -129,7 +129,10 @@ export function OverlayLooks() {
 
   return (
     <section className="glass rounded-2xl border border-white/10 p-4 sm:p-5">
-      <h2 className="text-lg font-semibold">Pick how it looks</h2>
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 className="text-lg font-semibold">Pick how it looks</h2>
+        <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-gold">Coming in the next app update</span>
+      </div>
       <p className="mt-1 text-sm text-muted">Choose a look and a layout in the app. They combine, so any look works with any layout, and the draft always uses the two small panels beside the title.</p>
 
       <div className="mt-4 flex flex-col gap-3">
