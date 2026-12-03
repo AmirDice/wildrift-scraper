@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { SecondScreenReader } from "@/components/second-screen-reader";
 import { SecondScreenGuide } from "@/components/second-screen-guide";
+import { FairPlayNote } from "@/components/fair-play-note";
 import { Container } from "@/components/ui";
 import { DRAFT_TOOL_LIVE } from "@/lib/flags";
 
@@ -31,6 +32,9 @@ export default function SecondScreenPage() {
             one setup (mirror, share, read) and left everyone else guessing. */}
         <div className="mt-5">
           <SecondScreenGuide />
+        </div>
+        <div className="mt-4 max-w-3xl">
+          <FairPlayNote variant="mirror" />
         </div>
         {/* The whole draft assistant, reading instead of tapping: same board,
             same suggestions, same counter build. Keeping a second readout here

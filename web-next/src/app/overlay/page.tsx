@@ -4,6 +4,7 @@ import { Container } from "@/components/ui";
 import { DISCORD_URL } from "@/components/discord";
 import { OVERLAY_APK, OVERLAY_DOWNLOAD_LIVE, OVERLAY_VERSION } from "@/lib/flags";
 import { OverlayLooks } from "@/components/overlay-looks";
+import { FairPlayNote } from "@/components/fair-play-note";
 
 export const metadata: Metadata = {
   title: "Wild Rift Draft Overlay | Counter Builds On Top Of The Game",
@@ -69,6 +70,10 @@ export default function OverlayPage() {
                   <p className="mt-1.5 text-xs leading-relaxed text-muted">{feature.body}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-4">
+              <FairPlayNote variant="app" />
             </div>
 
             <div className="glass mt-4 rounded-xl border border-white/10 p-4">
