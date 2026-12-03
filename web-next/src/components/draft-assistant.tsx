@@ -8,6 +8,8 @@ import { ChampionAvatar, TierChip } from "@/components/ui";
 import { CounterReasoning, EnemyRead, type CounterSummary } from "@/components/counter-intel";
 import { MatchCompanion, type PlayGuide } from "@/components/match-companion";
 import { DraftOutlookCard } from "@/components/draft-outlook-card";
+import { MatchReader, type SituationRead } from "@/lib/match-read";
+import { contentRect } from "@/lib/screen-read";
 
 /** Off champion select this long, with a pick set: the draft is over. */
 const DRAFT_GONE_MS = 8_000;
@@ -257,6 +259,8 @@ export function DraftAssistant({ reader }: {
     /** What the reader is looking at, shown in the board's middle: the live
      *  mirror's stream, or the screenshot it read. */
     setPreview: (preview: DraftPreview | null) => void,
+    /** Live frames during the match, for reading your own situation. */
+    onFrame: (ctx: CanvasRenderingContext2D) => boolean,
   ) => ReactNode;
 } = {}) {
   // Live champions without a collected ladder sample still belong in champ
@@ -311,6 +315,20 @@ export function DraftAssistant({ reader }: {
   const lastSelectRef = useRef(0);
   const notSelectSinceRef = useRef(0);
   const meRef = useRef<string | null>(null);
+  // Your own situation in the match, read off the mirror once a second.
+  const matchReaderRef = useRef(new MatchReader());
+  const lastFrameReadRef = useRef(0);
+  const [situation, setSituation] = useState<SituationRead | null>(null);
+  const onMatchFrame = useCallback((ctx: CanvasRenderingContext2D) => {
+    if (matchZeroRef.current === null) return false;
+    const now = Date.now();
+    if (now - lastFrameReadRef.current < 1000) return true;
+    lastFrameReadRef.current = now;
+    try {
+      setSituation(matchReaderRef.current.read(ctx, contentRect(ctx)));
+    } catch { /* a bad frame is skipped */ }
+    return true;
+  }, []);
   const [generating, setGenerating] = useState(false);
   const [genError, setGenError] = useState("");
   const [quota, setQuota] = useState<{ used?: number; limit?: number } | null>(null);
@@ -1049,7 +1067,7 @@ export function DraftAssistant({ reader }: {
 
   return (
     <div className="space-y-4">
-      {reader?.(applyScan, setPreview)}
+      {reader?.(applyScan, setPreview, onMatchFrame)}
 
       {reader && me && matchZero !== null && (
         <MatchCompanion
@@ -1059,8 +1077,9 @@ export function DraftAssistant({ reader }: {
           guide={advice?.playGuide ?? null}
           items={(advice?.items ?? []).map((i) => i.slug).concat(advice?.boots ? [advice.boots] : [])}
           zeroAt={matchZero}
+          situation={situation}
           onNudge={(d) => setMatchZero((z) => (z === null ? z : z + d))}
-          onEnd={() => { setMatchZero(null); lastSelectRef.current = 0; notSelectSinceRef.current = 0; reset(); }}
+          onEnd={() => { setMatchZero(null); setSituation(null); matchReaderRef.current.reset(); lastSelectRef.current = 0; notSelectSinceRef.current = 0; reset(); }}
         />
       )}
       {matchZero === null && (

@@ -51,7 +51,10 @@ const PHASE_LABEL: Record<Phase, string> = {
   waiting: "Waiting for others", preparation: "Preparation", unknown: "Not champion select",
 };
 
-export function SecondScreen({ onScan, onPreview }: {
+export function SecondScreen({ onScan, onPreview, onFrame }: {
+  /** Every live frame, before the draft reader. Return true to take it (the
+   *  in-match view reads your situation) and skip the draft read. */
+  onFrame?: (ctx: CanvasRenderingContext2D) => boolean;
   /** Called with every read: the second-screen page fills the draft board.
    *  `live` reads carry the whole tracked draft and are mirrored onto it; a
    *  screenshot only adds to what is already there. */
@@ -85,6 +88,8 @@ export function SecondScreen({ onScan, onPreview }: {
   const [showAlign, setShowAlign] = useState(false);
   const onScanRef = useRef(onScan);
   useEffect(() => { onScanRef.current = onScan; }, [onScan]);
+  const onFrameRef = useRef(onFrame);
+  useEffect(() => { onFrameRef.current = onFrame; }, [onFrame]);
   const setupRef = useRef<Setup | null>(null);
   useEffect(() => { setupRef.current = setup; }, [setup]);
   // Live measurements of the current screen shape, settled by median.
@@ -295,6 +300,7 @@ export function SecondScreen({ onScan, onPreview }: {
         frame.height = v.videoHeight;
         const ctx = frame.getContext("2d", { willReadFrequently: true })!;
         ctx.drawImage(v, 0, 0);
+        if (onFrameRef.current?.(ctx)) return;
         readCanvas(ctx, false);
       }, 600);
     } catch (err) {

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Champion } from "@/lib/data";
 import { playsRole } from "@/lib/draft";
 import spellsData from "@/data/spells.json";
+import type { SituationRead } from "@/lib/match-read";
 
 /**
  * The second screen after the draft: what the phone overlay's game card does,
@@ -73,7 +74,9 @@ function beep() {
   } catch { /* no audio: the visual reminder still shows */ }
 }
 
-export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, onNudge, onEnd }: {
+export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situation, onNudge, onEnd }: {
+  /** Your own position and Flash, read off the mirror (null until a frame). */
+  situation?: SituationRead | null;
   me: Champion;
   myRole: string | null;
   enemies: Champion[];
@@ -86,7 +89,9 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, onNu
 }) {
   const [now, setNow] = useState(() => Date.now());
   const [look, setLook] = useState<LookKey>("glass");
-  const [remind, setRemind] = useState({ map: false, mapEvery: 25, ward: false, sound: false });
+  const [remind, setRemind] = useState({ map: false, mapEvery: 25, ward: false, sound: false, noFlash: true });
+  const pushStreak = useRef(0);
+  const lastPushWarn = useRef(0);
   const [toast, setToast] = useState<{ text: string; until: number } | null>(null);
   const [timers, setTimers] = useState<Record<string, { spell: string; readyAt: number }>>({});
   const [spellOf, setSpellOf] = useState<Record<string, string>>({});
@@ -144,6 +149,19 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, onNu
     if (secs === 300 || secs === 600) show(`${STAGE_LABEL[stageAt(secs)]} starts: ${firstSentence(stageText(stageAt(secs)))}`);
   });
 
+  // Past the river with your Flash down, for three readings in a row: warn,
+  // at most once every 45 seconds. Reads only your own icon and Flash.
+  const pushed = Boolean(situation?.meFound && situation.progress > 1.15);
+  const flashDown = situation?.flashReady === false;
+  useEffect(() => {
+    if (!situation || !remind.noFlash) return;
+    pushStreak.current = pushed && flashDown ? pushStreak.current + 1 : 0;
+    if (pushStreak.current >= 3 && Date.now() - lastPushWarn.current > 45_000) {
+      lastPushWarn.current = Date.now();
+      show("Past the river without Flash: play safe");
+    }
+  }, [situation, pushed, flashDown, remind.noFlash, show]);
+
   function stageText(st: Stage): string {
     if (!guide) return "";
     if (st === "mid") return guide.midGame || guide.powerSpike || "";
@@ -173,6 +191,23 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, onNu
 
       {toast && toast.until > now && (
         <div role="status" className={`${card} mb-3 border-accent/50 text-base font-bold`}>{toast.text}</div>
+      )}
+
+      {situation && (
+        <div className={`${card} mb-3 flex-row flex-wrap items-center gap-x-6`}>
+          <span className={`text-xs font-bold uppercase tracking-wider ${muted}`}>Your situation</span>
+          <span className="text-sm font-semibold">
+            {!situation.meFound ? "Looking for your icon on the minimap…"
+              : situation.progress > 1.15 ? <span className="text-orange-400">Past the river</span>
+              : situation.progress > 0.85 ? "Near the river" : <span className="text-emerald-400">Your side of the map</span>}
+          </span>
+          <span className="text-sm font-semibold">
+            Flash: {situation.flashReady == null ? <span className={muted}>finding the button…</span>
+              : situation.flashReady ? <span className="text-emerald-400">ready</span>
+              : <span className="text-orange-400">down</span>}
+          </span>
+          <span className={`text-xs ${muted}`}>Read from your mirror once a second. Only your own icon and Flash button.</span>
+        </div>
       )}
 
       <div className="grid gap-3 md:grid-cols-[1.4fr_1fr]">
@@ -248,6 +283,7 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, onNu
           <button type="button" onClick={() => saveRemind({ ...remind, map: !remind.map })} className={`${btn} ${remind.map ? "ring-2 ring-accent/60" : ""}`}>Check map: {remind.map ? "on" : "off"}</button>
           <button type="button" onClick={() => saveRemind({ ...remind, mapEvery: remind.mapEvery >= 40 ? 15 : remind.mapEvery + 5 })} className={btn}>Every {remind.mapEvery}s</button>
           <button type="button" onClick={() => saveRemind({ ...remind, ward: !remind.ward })} className={`${btn} ${remind.ward ? "ring-2 ring-accent/60" : ""}`}>Ward up: {remind.ward ? "on" : "off"}</button>
+          <button type="button" onClick={() => saveRemind({ ...remind, noFlash: !remind.noFlash })} className={`${btn} ${remind.noFlash ? "ring-2 ring-accent/60" : ""}`}>No-Flash warning: {remind.noFlash ? "on" : "off"}</button>
           <button type="button" onClick={() => saveRemind({ ...remind, sound: !remind.sound })} className={`${btn} ${remind.sound ? "ring-2 ring-accent/60" : ""}`}>Sound: {remind.sound ? "on" : "off"}</button>
         </div>
         <p className={`text-xs ${muted}`}>Reminders show here, never on your game. Ward up comes every 2.5 minutes from 2:30 and cannot see whether you warded. The clock is estimated from when champion select ended.</p>
