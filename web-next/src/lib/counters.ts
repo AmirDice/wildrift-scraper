@@ -79,6 +79,13 @@ function measured(slug: string): ResolvedMatchup[] {
   return [...best.values()];
 }
 
+/** One measured matchup (China Legendary loadout capture), or null when the
+ *  pair is too rare to have a number worth showing. */
+export function matchupFor(slug: string, vs: string): { winRate: number; pickRate: number; lane: string } | null {
+  const row = measured(slug).find((m) => m.slug === vs);
+  return row ? { winRate: row.winRate, pickRate: row.pickRate, lane: row.lane } : null;
+}
+
 /** Champions this champion is strong / weak against, strongest edge first. */
 export function getMatchups(slug: string): { strong: ResolvedMatchup[]; weak: ResolvedMatchup[] } {
   const rows = measured(slug);

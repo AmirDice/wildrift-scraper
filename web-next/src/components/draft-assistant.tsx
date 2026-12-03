@@ -6,6 +6,12 @@ import { roster } from "@/lib/threat";
 import { VideoAdGate } from "@/components/video-ad-gate";
 import { ChampionAvatar, TierChip } from "@/components/ui";
 import { CounterReasoning, EnemyRead, type CounterSummary } from "@/components/counter-intel";
+import { MatchCompanion, type PlayGuide } from "@/components/match-companion";
+
+/** Off champion select this long, with a pick set: the draft is over. */
+const DRAFT_GONE_MS = 8_000;
+/** The loading screen between champion select and 0:00. */
+const MATCH_LOAD_MS = 35_000;
 import {
   buildEnemyTraits,
   type Slot,
@@ -152,6 +158,8 @@ interface V1Advice {
   summoners?: ({ name?: string; icon?: string } | string)[] | null;
   situational?: { slug?: string; name?: string; when?: string }[] | null;
   counterSummary?: CounterSummary | null;
+  /** Stage and lane advice, for the second screen's in-match view. */
+  playGuide?: PlayGuide | null;
 }
 interface V1Response {
   build?: V1Advice;
@@ -296,6 +304,12 @@ export function DraftAssistant({ reader }: {
 
   const [advice, setAdvice] = useState<V1Advice | null>(null);
   const [adviceFor, setAdviceFor] = useState("");
+  // The match after the draft (second screen only): wall-clock 0:00, or null.
+  const [matchZero, setMatchZero] = useState<number | null>(null);
+  const matchZeroRef = useRef<number | null>(null);
+  const lastSelectRef = useRef(0);
+  const notSelectSinceRef = useRef(0);
+  const meRef = useRef<string | null>(null);
   const [generating, setGenerating] = useState(false);
   const [genError, setGenError] = useState("");
   const [quota, setQuota] = useState<{ used?: number; limit?: number } | null>(null);
@@ -340,6 +354,9 @@ export function DraftAssistant({ reader }: {
 
   const gone = useMemo(() => unavailable(state), [state]);
   const me = state.me ? bySlug.get(state.me) : undefined;
+  // The scan handler is a stable callback, so it reads these through refs.
+  useEffect(() => { meRef.current = state.me; }, [state.me]);
+  useEffect(() => { matchZeroRef.current = matchZero; }, [matchZero]);
 
   // The board keeps empty seats; everything that reasons about a composition
   // wants the champions actually on it.
@@ -506,6 +523,22 @@ export function DraftAssistant({ reader }: {
     const slugOf = (name: string) =>
       champions.find((c) => c.name === name)?.slug ?? null;
     if (scan.live) {
+      // The end of the draft, the same rule as the phone overlay: champion
+      // select seen, then DRAFT_GONE_MS of anything else with your pick set.
+      const inSelect = Boolean(scan.phase) && scan.phase !== "unknown";
+      const at = Date.now();
+      if (inSelect) {
+        lastSelectRef.current = at;
+        notSelectSinceRef.current = 0;
+      } else if (lastSelectRef.current > 0) {
+        if (!notSelectSinceRef.current) notSelectSinceRef.current = at;
+        if (at - notSelectSinceRef.current > DRAFT_GONE_MS && meRef.current && matchZeroRef.current === null) {
+          setMatchZero(lastSelectRef.current + MATCH_LOAD_MS);
+        }
+      }
+      // During the match the reader sees the game, not a draft: leave the
+      // board as the draft ended.
+      if (matchZeroRef.current !== null) return;
       if (scan.phase) setLivePhase({ phase: scan.phase, at: Date.now() });
       // A live mirror sends the WHOLE draft as the reader tracks it, so the
       // board mirrors it: an enemy hovering Ezreal, then Corki, then locking
@@ -1016,6 +1049,28 @@ export function DraftAssistant({ reader }: {
   return (
     <div className="space-y-4">
       {reader?.(applyScan, setPreview)}
+
+      {reader && me && matchZero !== null && (
+        <MatchCompanion
+          me={me}
+          myRole={state.myRole}
+          enemies={enemies.map((s) => bySlug.get(s)).filter((c): c is NonNullable<typeof c> => Boolean(c))}
+          guide={advice?.playGuide ?? null}
+          items={(advice?.items ?? []).map((i) => i.slug).concat(advice?.boots ? [advice.boots] : [])}
+          zeroAt={matchZero}
+          onNudge={(d) => setMatchZero((z) => (z === null ? z : z + d))}
+          onEnd={() => { setMatchZero(null); lastSelectRef.current = 0; notSelectSinceRef.current = 0; reset(); }}
+        />
+      )}
+      {reader && me && matchZero === null && (
+        <div className="flex flex-wrap items-center gap-2 text-xs text-faint">
+          <span>The in-match view starts by itself when champion select ends.</span>
+          <button type="button" onClick={() => setMatchZero(Date.now())}
+            className="rounded-lg border border-white/10 bg-white/[0.05] px-3 py-1.5 font-semibold text-text hover:bg-white/10">
+            Start match now
+          </button>
+        </div>
+      )}
 
       {/* role + pool + reset */}
       <div className="flex flex-wrap items-center gap-2">
