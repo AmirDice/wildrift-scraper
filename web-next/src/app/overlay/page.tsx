@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui";
 import { DISCORD_URL } from "@/components/discord";
 import { OVERLAY_APK, OVERLAY_DOWNLOAD_LIVE, OVERLAY_VERSION } from "@/lib/flags";
+import { OverlayLooks } from "@/components/overlay-looks";
 
 export const metadata: Metadata = {
   title: "Wild Rift Draft Overlay | Counter Builds On Top Of The Game",
@@ -53,6 +54,10 @@ export default function OverlayPage() {
             side into a build before the loading screen is over. Nothing to alt-tab to, because
             there is nowhere to alt-tab to on a phone.
           </p>
+        </div>
+
+        <div className="mt-8">
+          <OverlayLooks />
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
