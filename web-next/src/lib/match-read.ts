@@ -30,6 +30,9 @@ export interface SituationRead {
   flashReady: boolean | null;
   /** True once the minimap box has been located on this screen. */
   mapLocked: boolean;
+  /** The locked minimap's frame is on screen this read (false after the
+   *  match, and while the shop or scoreboard covers it). */
+  mapVisible: boolean;
 }
 
 interface Rect { x: number; y: number; w: number; h: number }
@@ -220,32 +223,58 @@ export function yellowButtons(px: Uint8ClampedArray, aw: number, ah: number, H: 
 
 /** Template score a Flash must reach (measured: Flash 0.9+, other yellow HUD art well under). */
 export const FLASH_MIN_SCORE = 0.6;
+/** Mean saturation x value inside the button that counts as ready. */
+export const FLASH_READY_COLOUR = 0.2;
+
+/** Is the locked minimap's left frame line still on screen? */
+function frameStillThere(ctx: CanvasRenderingContext2D, m: Box, H: number): boolean {
+  const G = Math.max(2, Math.round(H * 0.0037));
+  if (m.x < G) return true;   // flush with the edge: cannot tell, assume yes
+  const y0 = m.y + Math.floor(m.h / 5), y1 = m.y + Math.floor((m.h * 4) / 5);
+  const w = G * 2 + 2, px = ctx.getImageData(m.x - G, y0, w, y1 - y0).data;
+  const lum = (x: number, y: number) => { const i = (y * w + x) * 4; return px[i] + px[i + 1] + px[i + 2]; };
+  let d = 0;
+  for (let y = 0; y < y1 - y0; y++) {
+    const c = Math.min(lum(G, y), lum(G + 1, y)), l = lum(0, y), r = lum(G * 2 + 1, y);
+    const lo = Math.min(l, r), hi = Math.max(l, r);
+    if (lo - c >= Math.max(30, lo * 0.25) || (c < 60 && hi - c > 120)) d++;
+  }
+  return y1 > y0 && d / (y1 - y0) > 0.5;
+}
 
 export class MatchReader {
   private map: Box | null = null;
   private flashBtn: Button | null = null;
   /** Best Flash candidate last read: it must hold still for a second read. */
   private flashSeen: Button | null = null;
-  private flashReadyColour = 0;
   private frameKey = "";
+  private lastProgress: number | null = null;
+  private missed = 0;
   /** Last calibration scores, for logging. */
   lastCandidates: { cx: number; cy: number; rad: number; score: number }[] = [];
 
-  reset() { this.map = null; this.flashBtn = null; this.flashSeen = null; this.flashReadyColour = 0; this.frameKey = ""; }
+  reset() {
+    this.map = null; this.flashBtn = null; this.flashSeen = null; this.frameKey = "";
+    this.lastProgress = null; this.missed = 0;
+  }
 
   /** What calibration found, for logging. */
   get calibration() { return { map: this.map, flash: this.flashBtn }; }
 
   read(ctx: CanvasRenderingContext2D, rect?: Rect): SituationRead {
     const r = rect ?? { x: 0, y: 0, w: ctx.canvas.width, h: ctx.canvas.height };
-    const out: SituationRead = { meFound: false, progress: 0, flashReady: null, mapLocked: false };
+    const out: SituationRead = { meFound: false, progress: 0, flashReady: null, mapLocked: false, mapVisible: false };
     if (r.w < 100 || r.h < 100) return out;
     // A different frame size means a different screen: calibrate again.
     const key = `${r.w}x${r.h}`;
     if (key !== this.frameKey) { this.reset(); this.frameKey = key; }
     const H = r.h;
     if (!this.map) this.map = this.locateMap(ctx, r);
-    if (this.map) { out.mapLocked = true; this.minimap(ctx, this.map, out); }
+    if (this.map) {
+      out.mapLocked = true;
+      out.mapVisible = frameStillThere(ctx, this.map, H);
+      if (out.mapVisible) this.minimap(ctx, this.map, out);
+    }
     if (!this.flashBtn) this.locateFlash(ctx, r);
     if (this.flashBtn) this.flash(ctx, this.flashBtn, out);
     return out;
@@ -301,7 +330,9 @@ export class MatchReader {
       green[i] = gg > 120 && gg - rr > 40 && gg - bb > 30 ? 1 : 0;
     }
     // Ring size relative to the map, so a resized minimap still matches.
-    const ringMin = Math.round(m.h * 0.077), ringMax = Math.round(m.h * 0.143);
+    // The direction arrow on the ring and other icons overlapping it stretch
+    // or clip the blob, so the size and roundness bounds are generous.
+    const ringMin = Math.round(m.h * 0.06), ringMax = Math.round(m.h * 0.19);
     const seen = new Uint8Array(n), queue = new Int32Array(n);
     let best = 0, bx = 0, by = 0;
     for (let s = 0; s < n; s++) {
@@ -324,14 +355,25 @@ export class MatchReader {
       }
       const bw = maxX - minX + 1, bh = maxY - minY + 1;
       const iconSized = bw >= ringMin && bw <= ringMax && bh >= ringMin && bh <= ringMax;
-      const round = Math.abs(bw - bh) <= Math.max(3, bw / 4);
-      if (iconSized && round && count > best) { best = count; bx = x0 + (minX + maxX) / 2; by = y0 + (minY + maxY) / 2; }
+      const round = Math.abs(bw - bh) <= Math.max(3, Math.min(bw, bh) * 0.35);
+      // The ring's centre must be on the map itself: the scan margin reaches
+      // the item slots below it, and a green item icon there is not you.
+      const cx = x0 + (minX + maxX) / 2, cy = y0 + (minY + maxY) / 2, mg = m.h * 0.04;
+      const onMap = cx >= m.x - mg && cx <= m.x + m.w + mg && cy >= m.y - mg && cy <= m.y + m.h + mg;
+      if (iconSized && round && onMap && count > best) { best = count; bx = cx; by = cy; }
     }
-    if (!best) return;
+    if (!best) {
+      // Another icon passing over yours hides the ring for a read or two:
+      // hold the last position briefly rather than report "unknown".
+      if (this.lastProgress != null && this.missed < 3) { this.missed++; out.meFound = true; out.progress = this.lastProgress; }
+      return;
+    }
     out.meFound = true;
     const u = Math.min(1, Math.max(0, (bx - m.x) / m.w));
     const v = Math.min(1, Math.max(0, 1 - (by - m.y) / m.h));
     out.progress = u + v;
+    this.lastProgress = out.progress;
+    this.missed = 0;
   }
 
   private flash(ctx: CanvasRenderingContext2D, b: Button, out: SituationRead) {
@@ -345,9 +387,9 @@ export class MatchReader {
       colour += sat * val;
       n++;
     }
-    const c = colour / Math.max(1, n);
-    if (c > this.flashReadyColour) this.flashReadyColour = c;
-    // On cooldown the game greys the button: well under its ready colour.
-    out.flashReady = this.flashReadyColour > 0.2 && c >= this.flashReadyColour * 0.55;
+    // Measured on three phones and two layouts: ready reads 0.45-0.47, the
+    // greyed cooldown button 0.02-0.05. A fixed cut sits far from both; the
+    // old "under 55% of the brightest seen" rule could be thrown by one glow.
+    out.flashReady = colour / Math.max(1, n) >= FLASH_READY_COLOUR;
   }
 }
