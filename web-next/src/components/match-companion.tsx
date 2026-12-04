@@ -102,7 +102,10 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situ
 }) {
   const [now, setNow] = useState(() => Date.now());
   const [look, setLook] = useState<LookKey>("glass");
-  const [remind, setRemind] = useState({ map: false, mapEvery: 25, ward: false, sound: false, noFlash: true, recall: true, standing: true });
+  // Every feature is a switch. The plan and lane cards are on out of the
+  // box; everything that reads the match or interrupts you is off until
+  // turned on, the same rule as the phone overlay.
+  const [remind, setRemind] = useState({ map: false, mapEvery: 25, ward: false, sound: false, noFlash: false, recall: false, standing: false, deaths: false, plan: true, lane: true });
   const pushStreak = useRef(0);
   const lastPushWarn = useRef(0);
   const [toast, setToast] = useState<{ text: string; until: number } | null>(null);
@@ -206,6 +209,8 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situ
           if (!shown && st.state !== "even" && t - seen.at > 90_000) { seen.at = t; show(st.line); shown = true; }
         }
       }
+    }
+    if (remind.deaths) {
       const dw = deathWarning(hud.kills, hud.deaths);
       if (!shown && dw && hud.deaths >= lastDeath.current.deaths + 2 && t - lastDeath.current.at > 120_000) {
         lastDeath.current = { deaths: hud.deaths, at: t };
@@ -217,7 +222,7 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situ
   const next = plan.nextStep;
 
   function stageText(st: Stage): string {
-    if (!guide) return "";
+    if (!guide || !remind.plan) return "";
     if (st === "mid") return guide.midGame || guide.powerSpike || "";
     if (st === "late") return guide.lateGame || guide.teamfight || "";
     return guide.earlyGame || "";
@@ -299,10 +304,12 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situ
             <button type="button" onClick={() => onNudge(30_000)} className={btn}>-30s</button>
             <button type="button" onClick={() => onNudge(-30_000)} className={btn}>+30s</button>
           </div>
-          <p className="text-lg font-semibold leading-snug">
-            {stageText(stage) || (guide ? "No advice for this stage." : "The game plan comes with the counter build. Generate it from the draft board.")}
-          </p>
-          {guide?.pitfall && <p className={`text-sm ${muted}`}>Avoid: {guide.pitfall}</p>}
+          {remind.plan && (
+            <p className="text-lg font-semibold leading-snug">
+              {stageText(stage) || (guide ? "No advice for this stage." : "The game plan comes with the counter build. Generate it from the draft board.")}
+            </p>
+          )}
+          {remind.plan && guide?.pitfall && <p className={`text-sm ${muted}`}>Avoid: {guide.pitfall}</p>}
           {items.length > 0 && (
             <div className="flex flex-wrap gap-2 pt-1">
               {items.map((slug) => (
@@ -314,7 +321,7 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situ
           )}
         </div>
 
-        <div className={card}>
+        {remind.lane && <div className={card}>
           <span className={`text-xs font-bold uppercase tracking-wider ${muted}`}>{foe ? `Lane · vs ${foe.name}` : "Your lane"}</span>
           {foe && matchup?.winRate != null && (
             <p className="text-2xl font-bold">
@@ -325,7 +332,7 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situ
           <p className="text-sm leading-relaxed">
             {guide?.laneMatchup || (foe ? "No lane notes yet: they come with the counter build." : "Set your role on the draft board to see your lane opponent.")}
           </p>
-        </div>
+        </div>}
       </div>
 
       <div className={`${card} mt-3`}>
@@ -358,12 +365,15 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situ
       </div>
 
       <div className={`${card} mt-3`}>
-        <span className={`text-xs font-bold uppercase tracking-wider ${muted}`}>Reminders</span>
+        <span className={`text-xs font-bold uppercase tracking-wider ${muted}`}>Features</span>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => saveRemind({ ...remind, map: !remind.map })} className={`${btn} ${remind.map ? "ring-2 ring-accent/60" : ""}`}>Check map: {remind.map ? "on" : "off"}</button>
           <button type="button" onClick={() => saveRemind({ ...remind, mapEvery: remind.mapEvery >= 40 ? 15 : remind.mapEvery + 5 })} className={btn}>Every {remind.mapEvery}s</button>
           <button type="button" onClick={() => saveRemind({ ...remind, ward: !remind.ward })} className={`${btn} ${remind.ward ? "ring-2 ring-accent/60" : ""}`}>Ward up: {remind.ward ? "on" : "off"}</button>
           <button type="button" onClick={() => saveRemind({ ...remind, noFlash: !remind.noFlash })} className={`${btn} ${remind.noFlash ? "ring-2 ring-accent/60" : ""}`}>No-Flash warning: {remind.noFlash ? "on" : "off"}</button>
+          <button type="button" onClick={() => saveRemind({ ...remind, plan: !remind.plan })} className={`${btn} ${remind.plan ? "ring-2 ring-accent/60" : ""}`}>Game plan: {remind.plan ? "on" : "off"}</button>
+          <button type="button" onClick={() => saveRemind({ ...remind, lane: !remind.lane })} className={`${btn} ${remind.lane ? "ring-2 ring-accent/60" : ""}`}>Lane card: {remind.lane ? "on" : "off"}</button>
+          <button type="button" onClick={() => saveRemind({ ...remind, deaths: !remind.deaths })} className={`${btn} ${remind.deaths ? "ring-2 ring-accent/60" : ""}`}>Death warning: {remind.deaths ? "on" : "off"}</button>
           <button type="button" onClick={() => saveRemind({ ...remind, recall: !remind.recall })} className={`${btn} ${remind.recall ? "ring-2 ring-accent/60" : ""}`}>Recall prompt: {remind.recall ? "on" : "off"}</button>
           <button type="button" onClick={() => saveRemind({ ...remind, standing: !remind.standing })} className={`${btn} ${remind.standing ? "ring-2 ring-accent/60" : ""}`}>Ahead/behind: {remind.standing ? "on" : "off"}</button>
           <button type="button" onClick={() => saveRemind({ ...remind, sound: !remind.sound })} className={`${btn} ${remind.sound ? "ring-2 ring-accent/60" : ""}`}>Sound: {remind.sound ? "on" : "off"}</button>
