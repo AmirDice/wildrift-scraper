@@ -107,7 +107,13 @@ export function FeatureBanner() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined" || localStorage.getItem(DISMISS_KEY)) return;
+    if (typeof window === "undefined") return;
+    // Reading storage throws where the browser blocks it (Safari private
+    // mode: "SecurityError: The operation is insecure", Sentry SERVER-T).
+    // Treat that as "not dismissed" and show the banner.
+    let dismissed = false;
+    try { dismissed = Boolean(localStorage.getItem(DISMISS_KEY)); } catch { /* storage blocked */ }
+    if (dismissed) return;
     const frame = requestAnimationFrame(() => setShow(true));
     return () => cancelAnimationFrame(frame);
   }, []);

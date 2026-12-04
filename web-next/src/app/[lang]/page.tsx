@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { languageAlternates } from "@/lib/i18n";
 import Link from "next/link";
 import { site, getChampions, tierLabel, type Champion, regionBoard } from "@/lib/data";
+import { getSkillCeilingRows } from "@/lib/regions";
 import { BUILD_TOOLS_LIVE } from "@/lib/flags";
 import { getCnChampions, getGlobalChampions } from "@/lib/cn";
 import { risingPicks, overratedInEu } from "@/lib/gap";
@@ -46,16 +47,18 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
   if (!isPageLang(lang)) notFound();
   const champions = getChampions();
   const naBoard = regionBoard("NA");
-  const totalTrackedPlayers = site.nPlayers + naBoard.nPlayers;
+  const seaBoard = regionBoard("SEA");
+  const totalTrackedPlayers = site.nPlayers + naBoard.nPlayers + seaBoard.nPlayers;
   const bySlug = new Map(champions.map((c) => [c.slug, c]));
   const byName = new Map(champions.map((c) => [c.name, c]));
   const ranked = champions.filter((c) => (c.nPlayers ?? 0) >= 20);
 
   const globalChamps = getGlobalChampions();
   const globalBySlug = new Map(globalChamps.map((c) => [c.slug, c]));
-  // Global nPlayers is the SUM of both boards, so the old EU threshold of 20
-  // doubles to keep the same bar: roughly a full board on each server.
-  const globalRanked = globalChamps.filter((c) => (c.nPlayers ?? 0) >= 40);
+  // Global nPlayers is the SUM of the EU, NA and SEA boards, so the old EU
+  // threshold of 20 triples to keep the same bar: roughly a full board on
+  // each server.
+  const globalRanked = globalChamps.filter((c) => (c.nPlayers ?? 0) >= 60);
   const globalWeakestFirst = [...globalRanked].sort((a, b) => a.wr - b.wr);
   const globalBest = globalChamps.slice(0, 5);
   const globalWorst = [...globalChamps].slice(-5).reverse();
@@ -101,9 +104,13 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
     .filter((c) => c.isOtp && c.otpScore != null)
     .sort((left, right) => (right.otpScore ?? 0) - (left.otpScore ?? 0))
     .slice(0, 5);
-  // EU only, deliberately: the blend nulls skillSpread and winrateStd because
-  // pooling a spread needs the per-player rows, not two summary figures.
-  const skillCeiling = [...ranked].filter((c) => c.skillSpread != null).sort((a, b) => (b.skillSpread ?? 0) - (a.skillSpread ?? 0)).slice(0, 5);
+  // Skill ceiling: the regional gaps blended across EU, NA and SEA where the
+  // regions agree (lib/regions.ts), the same ranking as /meta. Consistency
+  // stays EU only: pooling a spread needs the per-player rows, not summaries.
+  const skillCeiling = getSkillCeilingRows()
+    .filter((r) => r.agree && bySlug.has(r.slug))
+    .slice(0, 5)
+    .map((r) => ({ ...bySlug.get(r.slug)!, skillSpread: r.blended }));
   const consistent = [...ranked].filter((c) => c.winrateStd != null).sort((a, b) => (a.winrateStd ?? 99) - (b.winrateStd ?? 99)).slice(0, 5);
   const longestUnchanged = getChampionChangeRanking(champions)
     .filter((entry) => entry.daysSinceBalanceChange != null)
@@ -154,7 +161,7 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
             )}
           </div>
           <p className="mx-auto mt-4 max-w-6xl text-left text-xs text-faint sm:text-sm">
-            <T vars={{ c: site.nChampions, p: totalTrackedPlayers.toLocaleString() }}>{"Every recommendation is grounded in {c} champions and {p} player records across EU and NA."}</T>
+            <T vars={{ c: site.nChampions, p: totalTrackedPlayers.toLocaleString() }}>{"Every recommendation is grounded in {c} champions and {p} player records across EU, NA and SEA."}</T>
             
           </p>
 
@@ -254,11 +261,11 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
                   spark="blue"
                 />
               )}
-              <StatCard label="Champions tracked" value={champions.length.toLocaleString()} sub="EU + NA profiles" href={lp(lang, "/champions")} spark="cyan" />
+              <StatCard label="Champions tracked" value={champions.length.toLocaleString()} sub="EU, NA + SEA profiles" href={lp(lang, "/champions")} spark="cyan" />
               <StatCard
                 label="Players tracked"
                 value={totalTrackedPlayers.toLocaleString()}
-                sub={`${site.nPlayers.toLocaleString()} EU · ${naBoard.nPlayers.toLocaleString()} NA`}
+                sub={`${site.nPlayers.toLocaleString()} EU · ${naBoard.nPlayers.toLocaleString()} NA · ${seaBoard.nPlayers.toLocaleString()} SEA`}
                 href="/leaderboard"
                 valueClass="text-gold"
                 spark="gold"

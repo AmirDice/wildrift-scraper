@@ -11,7 +11,7 @@ import { CURRENT_PATCH } from "@/lib/patch";
  * same footer voice, same full-bleed splash treatment, same "download OR
  * unfurl" size.
  *
- * GET /api/tier-card?region=Global|EU|NA|CN&role=Baron|Jungle|Mid|Dragon|Support
+ * GET /api/tier-card?region=Global|EU|NA|SEA|CN&role=Baron|Jungle|Mid|Dragon|Support
  *
  * Both params are validated against closed sets -- nothing caller-supplied is
  * ever fetched. Pool depth and the raw-number toggle are deliberately absent:
@@ -24,7 +24,7 @@ import { CURRENT_PATCH } from "@/lib/patch";
 export const runtime = "nodejs";
 
 const PUBLIC_DIR = path.join(process.cwd(), "public");
-const REGIONS = ["Global", "EU", "NA", "CN"] as const;
+const REGIONS = ["Global", "EU", "NA", "SEA", "CN"] as const;
 type RegionKey = (typeof REGIONS)[number];
 const ROLES = ["Baron", "Jungle", "Mid", "Dragon", "Support"] as const;
 
@@ -110,6 +110,7 @@ export async function GET(request: Request) {
     region === "Global" ? getGlobalChampions()
     : region === "EU" ? getChampions()
     : region === "NA" ? regionBoard("NA").champions
+    : region === "SEA" ? regionBoard("SEA").champions
     : getCnChampionsBySample()[CN_DEFAULT_BRACKET];
 
   // Same bucketing as the page: role boards re-tier within the role.

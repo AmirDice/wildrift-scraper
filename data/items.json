@@ -4053,5 +4053,33 @@
     ],
     "icon": "/items/echoes-of-helia.png",
     "addedIn": "7.3"
+  },
+  {
+    "id": 259,
+    "slug": "mejais-soulstealer",
+    "name": "Mejai's Soulstealer",
+    "category": "Magic",
+    "categories": [
+      "Magic"
+    ],
+    "cost": 1800,
+    "stats": {
+      "ap": {
+        "value": 25,
+        "percent": false
+      },
+      "hp": {
+        "value": 70,
+        "percent": false
+      }
+    },
+    "passives": [
+      "Glory: Gain Glory stacks when engaging in taking down enemy champions, up to a maximum of 30 stacks. Lose 10 stacks on Death. Melee champions gain 3 stacks for each champion kill and 2 stacks for each assist. Ranged champions gain 4 stacks for each champion kill and 2 stacks for each assist.",
+      "Fear: Gain 5 Ability Power for each stack of Glory, and 10% bonus movement speed once you reach at least 10 stacks of Glory."
+    ],
+    "tags": [
+      "mobility"
+    ],
+    "icon": "/items/mejais-soulstealer.webp"
   }
 ]

@@ -7,8 +7,8 @@ import { WinrateScatter } from "@/components/winrate-scatter";
 
 
 export function ConsistencySection() {
-  // EU and NA blended, the same rule the videos use: a champion's ceiling is
-  // the mean of its two regional gaps, and only where the two regions agree.
+  // EU, NA and SEA blended, the same rule the videos use: a champion's ceiling
+  // is the mean of its regional gaps, and only where the regions agree.
   // The EU-only chart put Lillia on top at a 48% win rate because one NA
   // account set her ceiling; blended and agreement-gated, she is not a data
   // point at all.
@@ -24,8 +24,8 @@ export function ConsistencySection() {
       <p className="mt-2 max-w-2xl text-muted">
         Every champion by <span className="text-text">win rate</span> (how strong) and{" "}
         <span className="text-text">skill ceiling</span> (how much a champion&rsquo;s top mains
-        out-perform the average). Win rate is averaged across <span className="text-text">EU and NA</span>;
-        skill ceiling across <span className="text-text">EU and NA</span>, where the player-level data lives.{" "}
+        out-perform the average). Win rate is averaged across <span className="text-text">EU, NA and SEA</span>;
+        skill ceiling across the same three boards, where the player-level data lives.{" "}
         <span className="text-accent">Bottom-right</span> = reliably strong;{" "}
         <span className="text-gold">top-right</span> = strong but rewards mastery;
         the higher a champion sits, the more its win rate depends on the player. Hover any dot.
@@ -33,7 +33,7 @@ export function ConsistencySection() {
       <div className="glass mt-8 rounded-2xl border border-line p-4 sm:p-5">
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="text-lg font-semibold">Highest skill ceilings</h2>
-          <span className="text-xs text-muted">EU + NA · wins above average on both boards</span>
+          <span className="text-xs text-muted">EU + NA + SEA · wins above average on every board</span>
         </div>
         <ol className="mt-3 grid gap-2 sm:grid-cols-5">
           {top.map((r, i) => (
@@ -43,7 +43,7 @@ export function ConsistencySection() {
                 {bySlug.get(r.slug) && <ChampionAvatar champion={bySlug.get(r.slug)!} size={36} showBadges={false} />}
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold">{r.name}</span>
-                  <span className="block text-xs text-muted">+{r.blended.toFixed(1)} · EU +{r.eu.toFixed(1)} · NA +{r.na.toFixed(1)}</span>
+                  <span className="block text-xs text-muted">+{r.blended.toFixed(1)} · EU +{r.eu.toFixed(1)} · NA +{r.na.toFixed(1)}{r.sea != null ? ` · SEA +${r.sea.toFixed(1)}` : ""}</span>
                 </span>
               </Link>
             </li>
@@ -55,7 +55,7 @@ export function ConsistencySection() {
       </div>
       {dropped > 0 && (
         <p className="mt-3 text-xs text-muted">
-          {dropped} champion{dropped === 1 ? "" : "s"} left off the chart: EU and NA measured
+          {dropped} champion{dropped === 1 ? "" : "s"} left off the chart: the regions measured
           ceilings more than 8 points apart, which on a 50-player board is one outlier account,
           not a ceiling.
         </p>

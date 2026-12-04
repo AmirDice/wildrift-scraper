@@ -1,11 +1,19 @@
 {
   "source": "https://www.wildriftguides.com/items (per-item build path)",
-  "generatedAt": "2026-12-04T02:20:50Z",
+  "generatedAt": "2026-12-04T02:46:31Z",
   "items": {
     "abyssal-mask": {
       "name": "Abyssal Mask",
       "cost": 2400,
       "category": "completed",
+      "stats": [
+        "+350 Health",
+        "+45 Magic Resistance",
+        "+10 Ability Haste"
+      ],
+      "effects": [
+        "Unmake: Enemy champions within 6.5 meters take 12% increased magic damage."
+      ],
       "from": [
         "kindlegem",
         "negatron-cloak"
@@ -54,6 +62,11 @@
       "name": "Aether Wisp",
       "cost": 950,
       "category": "basic",
+      "stats": [
+        "+35 Ability Power",
+        "+4% Movement Speed"
+      ],
+      "effects": [],
       "from": [
         "amplifying-tome"
       ],
@@ -78,6 +91,14 @@
       "name": "Amaranth's Twinguard",
       "cost": 3200,
       "category": "completed",
+      "stats": [
+        "+50 Armor",
+        "+50 Magic Resistance",
+        "+300 Health"
+      ],
+      "effects": [
+        "Endurance: Combat with enemy champions grants 1 stack per second, up to 5. At full stacks, gain 20% size, 20% Tenacity, 30% bonus Armor, and 30% bonus Magic Resistance until leaving champion combat."
+      ],
       "from": [
         "giants-belt",
         "chain-vest",
@@ -142,6 +163,10 @@
       "name": "Amplifying Tome",
       "cost": 500,
       "category": "basic",
+      "stats": [
+        "+20 Ability Power"
+      ],
+      "effects": [],
       "from": [],
       "tree": {
         "slug": "amplifying-tome",
@@ -156,6 +181,17 @@
       "name": "Archangel's Staff",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+60 Ability Power",
+        "+500 Mana",
+        "+25 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - AWE: Grants bonus Ability Power equal to 1% maximum mana. Refunds 25% of mana spent.",
+        "UNIQUE - MANA CHARGE: Grants a charge every 3.3 seconds, up to 3 charges. Each mana expenditure consumes a charge and grants +14 mana, up to a maximum of 700 mana.",
+        "Transforms into Seraph's Embrace at +700 Mana.",
+        "Limited to 1 AWE item."
+      ],
       "from": [
         "tear-of-the-goddess",
         "lost-chapter",
@@ -219,6 +255,15 @@
       "name": "Ardent Censer",
       "cost": 2400,
       "category": "completed",
+      "stats": [
+        "+50 Ability Power",
+        "+4% Movement Speed",
+        "+8% Heal and Shield Power",
+        "+50% Base Mana Regeneration"
+      ],
+      "effects": [
+        "Censer: Healing or shielding another allied champion grants both of you 25% Attack Speed and 25 on-hit magic damage for 6 seconds."
+      ],
       "from": [
         "forbidden-idol",
         "aether-wisp"
@@ -259,6 +304,16 @@
       "name": "Armorcrusher Boots",
       "cost": 2200,
       "category": "boots",
+      "stats": [
+        "+20 Attack Damage",
+        "+10 Armor Penetration",
+        "+6% Armor Penetration",
+        "+45 Move Speed"
+      ],
+      "effects": [
+        "UNIQUE - CLOUDWALKER: Gain 20 out-of-combat Movement Speed.",
+        "Limited to 1 Boots item."
+      ],
       "from": [
         "boots-of-dynamism"
       ],
@@ -298,6 +353,16 @@
       "name": "Armored Advance",
       "cost": 2200,
       "category": "boots",
+      "stats": [
+        "+150 Health",
+        "+30 Armor",
+        "+45 Move Speed"
+      ],
+      "effects": [
+        "UNIQUE - BLOCK: Basic attacks from champions deal 10% reduced damage to you.",
+        "UNIQUE - NOXIAN ENDURANCE: Taking physical damage from champions grants a physical shield equal to 20-140 (based on level) + 5% of your maximum Health. (12 second cooldown)",
+        "Limited to 1 Boots item."
+      ],
       "from": [
         "plated-steelcaps"
       ],
@@ -337,6 +402,11 @@
       "name": "Bami's Cinder",
       "cost": 1200,
       "category": "basic",
+      "stats": [
+        "+250 Health",
+        "+5 Ability Haste"
+      ],
+      "effects": [],
       "from": [
         "ring-of-revelation",
         "ruby-crystal"
@@ -369,6 +439,12 @@
       "name": "Bandleglass Mirror",
       "cost": 900,
       "category": "basic",
+      "stats": [
+        "+20 Ability Power",
+        "+50% Base Mana Regeneration",
+        "+10 Ability Haste"
+      ],
+      "effects": [],
       "from": [
         "amplifying-tome",
         "ring-of-revelation"
@@ -393,14 +469,21 @@
             "icon": "/items/ring-of-revelation.webp"
           }
         ],
-        "icon": null
+        "icon": "/items/bandleglass-mirror.png"
       },
-      "icon": null
+      "icon": "/items/bandleglass-mirror.png"
     },
     "banshees-veil": {
       "name": "Banshee's Veil",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+105 Ability Power",
+        "+40 Magic Resistance"
+      ],
+      "effects": [
+        "UNIQUE PASSIVE - NULLIFY: Grants a spell shield that blocks the next enemy ability. (30 second cooldown)"
+      ],
       "from": [
         "verdant-barrier",
         "blasting-wand"
@@ -456,6 +539,13 @@
       "name": "Berserker's Greaves",
       "cost": 1200,
       "category": "boots",
+      "stats": [
+        "+30% Attack Speed",
+        "+45 Move Speed"
+      ],
+      "effects": [
+        "UNIQUE - BLESSED BLADE: Attacks restore 5 Health on hit."
+      ],
       "from": [
         "boots-of-speed",
         "dagger"
@@ -488,20 +578,33 @@
       "name": "B.F. Sword",
       "cost": 1500,
       "category": "basic",
+      "stats": [
+        "+40 Attack Damage"
+      ],
+      "effects": [],
       "from": [],
       "tree": {
         "slug": "bf-sword",
         "name": "B.F. Sword",
         "cost": 1500,
         "from": [],
-        "icon": null
+        "icon": "/items/bf-sword.png"
       },
-      "icon": null
+      "icon": "/items/bf-sword.png"
     },
     "black-cleaver": {
       "name": "Black Cleaver",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+400 Health",
+        "+40 Attack Damage",
+        "+20 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - SUNDER: Dealing physical damage to a champion reduces their Armor by 6% for 6 seconds, stacking up to 5 times for 30% reduction.",
+        "UNIQUE - CHASE: Gain 20 Movement Speed when you deal physical damage, and gain 40 Movement Speed when moving toward enemy champions with 5 Sunder stacks. Ranged champions gain halved values."
+      ],
       "from": [
         "kindlegem",
         "long-sword",
@@ -558,6 +661,13 @@
       "name": "Black Mist Scythe",
       "cost": 500,
       "category": "completed",
+      "stats": [
+        "+10 Ability Haste",
+        "+14 Attack Damage"
+      ],
+      "effects": [
+        "UNIQUE - SOULCAST: Gain 60 gold per minute."
+      ],
       "from": [],
       "tree": {
         "slug": "black-mist-scythe",
@@ -572,6 +682,15 @@
       "name": "Blackfire Torch",
       "cost": 2800,
       "category": "completed",
+      "stats": [
+        "+80 Ability Power",
+        "+500 Mana",
+        "+20 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE PASSIVE - BLACK FLAME: Damaging abilities deal 20 (+2% AP) magic damage per second for 3 seconds (40 (+2% AP) per second against monsters).",
+        "UNIQUE PASSIVE - DARK FLAME: Gain 4% AP for every enemy champion, epic monster, or large monster affected by Black Flame."
+      ],
       "from": [
         "lost-chapter",
         "fated-ashes"
@@ -627,6 +746,15 @@
       "name": "Blade of the Ruined King",
       "cost": 3100,
       "category": "completed",
+      "stats": [
+        "+40 Attack Damage",
+        "+30% Attack Speed",
+        "+12% Lifesteal"
+      ],
+      "effects": [
+        "Ruined Strike: Basic attacks add physical damage equal to 8.5% of current target Health for melee champions or 7% for ranged champions. Minimum damage is 15; damage against monsters is capped at 100.",
+        "Drain: Three hits from attacks or abilities against the same enemy champion slow them by 30% for 1.5 seconds. (30 second cooldown)"
+      ],
       "from": [
         "vampiric-scepter",
         "pickaxe",
@@ -665,7 +793,7 @@
                 "icon": "/items/long-sword.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/pickaxe.png"
           },
           {
             "slug": "recurve-bow",
@@ -691,6 +819,10 @@
       "name": "Blasting Wand",
       "cost": 800,
       "category": "basic",
+      "stats": [
+        "+40 Ability Power"
+      ],
+      "effects": [],
       "from": [
         "amplifying-tome"
       ],
@@ -715,6 +847,14 @@
       "name": "Bloodletter's Curse",
       "cost": 2900,
       "category": "completed",
+      "stats": [
+        "+65 Ability Power",
+        "+350 Health",
+        "+15 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE PASSIVE - WICKED DECAY: Dealing magic damage with abilities or passives reduces the target's Magic Resistance by 7.5% for 6 seconds, stacking up to a maximum of 30% reduction."
+      ],
       "from": [
         "haunting-guise",
         "fiendish-codex"
@@ -770,6 +910,13 @@
       "name": "Bloodthirster",
       "cost": 3200,
       "category": "completed",
+      "stats": [
+        "+75 Attack Damage",
+        "+15% Lifesteal"
+      ],
+      "effects": [
+        "Ichorshield: Excess healing from Lifesteal becomes a shield, capped at 165-345 Health depending on level."
+      ],
       "from": [
         "vampiric-scepter",
         "bf-sword"
@@ -799,7 +946,7 @@
             "name": "B.F. Sword",
             "cost": 1500,
             "from": [],
-            "icon": null
+            "icon": "/items/bf-sword.png"
           }
         ],
         "icon": "/items/bloodthirster.webp"
@@ -810,6 +957,15 @@
       "name": "Boots of Dynamism",
       "cost": 1200,
       "category": "boots",
+      "stats": [
+        "+15 Attack Damage",
+        "+10 Armor Penetration",
+        "+45 Move Speed"
+      ],
+      "effects": [
+        "UNIQUE - STRIKE: +10 Armor penetration.",
+        "Limited to 1 Boots item."
+      ],
       "from": [
         "boots-of-speed",
         "long-sword"
@@ -842,6 +998,19 @@
       "name": "Boots of Mana",
       "cost": 1200,
       "category": "boots",
+      "stats": [
+        "+25 Ability Power",
+        "+75% Base Mana Regeneration",
+        "+8 Magic Penetration",
+        "+45 Move Speed",
+        "+75% Mana Regeneration"
+      ],
+      "effects": [
+        "UNIQUE - MAGIC BREAK: +8 Magic penetration.",
+        "UNIQUE - BIG BULLY: Attacks and active abilities deal 18 bonus physical damage to minions.",
+        "UNIQUE - EQUILIBRIUM: Champions without Mana gain 50% Base Health Regen.",
+        "Limited to 1 Boots item."
+      ],
       "from": [
         "boots-of-speed",
         "amplifying-tome"
@@ -874,6 +1043,10 @@
       "name": "Boots of Speed",
       "cost": 400,
       "category": "boots",
+      "stats": [
+        "+25 Move Speed"
+      ],
+      "effects": [],
       "from": [],
       "tree": {
         "slug": "boots-of-speed",
@@ -888,6 +1061,10 @@
       "name": "Bramble Vest",
       "cost": 1000,
       "category": "basic",
+      "stats": [
+        "+30 Armor"
+      ],
+      "effects": [],
       "from": [
         "cloth-armor"
       ],
@@ -912,6 +1089,10 @@
       "name": "Brawler's Gloves",
       "cost": 500,
       "category": "basic",
+      "stats": [
+        "+10% Critical Strike Chance"
+      ],
+      "effects": [],
       "from": [],
       "tree": {
         "slug": "brawlers-gloves",
@@ -926,6 +1107,13 @@
       "name": "Bulwark of the Mountain",
       "cost": 500,
       "category": "completed",
+      "stats": [
+        "+175 Health",
+        "+10 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - SOULCAST: Gain 60 gold per minute."
+      ],
       "from": [],
       "tree": {
         "slug": "bulwark-of-the-mountain",
@@ -940,6 +1128,11 @@
       "name": "Catalyst of Aeons",
       "cost": 1100,
       "category": "basic",
+      "stats": [
+        "+200 Health",
+        "+300 Mana"
+      ],
+      "effects": [],
       "from": [
         "ruby-crystal"
       ],
@@ -964,6 +1157,11 @@
       "name": "Caulfield's Warhammer",
       "cost": 1200,
       "category": "basic",
+      "stats": [
+        "+25 Attack Damage",
+        "+10 Ability Haste"
+      ],
+      "effects": [],
       "from": [
         "long-sword"
       ],
@@ -988,6 +1186,10 @@
       "name": "Chain Vest",
       "cost": 900,
       "category": "basic",
+      "stats": [
+        "+40 Armor"
+      ],
+      "effects": [],
       "from": [
         "cloth-armor"
       ],
@@ -1012,6 +1214,16 @@
       "name": "Chainlaced Crushers",
       "cost": 2200,
       "category": "boots",
+      "stats": [
+        "+150 Health",
+        "+30 Magic Resistance",
+        "+30% Tenacity",
+        "+45 Move Speed"
+      ],
+      "effects": [
+        "UNIQUE - NOXIAN PERSISTENCE: Taking magic damage from champions grants a magic shield equal to 20-140 (based on level) + 5% of your maximum Health. (12 second cooldown)",
+        "Limited to 1 Boots item."
+      ],
       "from": [
         "mercurys-treads"
       ],
@@ -1051,6 +1263,14 @@
       "name": "Chempunk Chainsword",
       "cost": 2800,
       "category": "completed",
+      "stats": [
+        "+400 Health",
+        "+45 Attack Damage",
+        "+15 Ability Haste"
+      ],
+      "effects": [
+        "Punishment: Dealing physical damage to enemy champions applies 50% Grievous Wounds for 3 seconds."
+      ],
       "from": [
         "caulfields-warhammer",
         "executioners-calling"
@@ -1099,6 +1319,10 @@
       "name": "Cloth Armor",
       "cost": 500,
       "category": "basic",
+      "stats": [
+        "+20 Armor"
+      ],
+      "effects": [],
       "from": [],
       "tree": {
         "slug": "cloth-armor",
@@ -1113,6 +1337,15 @@
       "name": "Cosmic Drive",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+70 Ability Power",
+        "+300 Health",
+        "+25 Ability Haste",
+        "+4% Movement Speed"
+      ],
+      "effects": [
+        "UNIQUE PASSIVE - SPELL DANCE: Dealing magic or true damage to enemy champions grants 30 bonus Movement Speed for 4 seconds."
+      ],
       "from": [
         "aether-wisp",
         "fiendish-codex",
@@ -1177,6 +1410,16 @@
       "name": "Crimson Lucidity",
       "cost": 2000,
       "category": "boots",
+      "stats": [
+        "+25 Ability Haste",
+        "+75% Base Mana Regeneration",
+        "+45 Move Speed"
+      ],
+      "effects": [
+        "UNIQUE - SUMMON: Gain 20% Summoner Spell Haste.",
+        "UNIQUE - NOXIAN HASTE: Dealing ability damage to an enemy champion, shielding or healing an allied champion, or casting a summoner spell grants 10% (melee) / 8% (ranged) Movement Speed for 4 seconds. The same ability can only trigger this once every 4 seconds.",
+        "Limited to 1 Boots item."
+      ],
       "from": [
         "ionian-boots-of-lucidity"
       ],
@@ -1216,6 +1459,14 @@
       "name": "Cryptbloom",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+75 Ability Power",
+        "+30% Magic Penetration",
+        "+20 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE PASSIVE - LIFE FROM DEATH: When an enemy champion dies within 3 seconds of taking damage from you, create a nova at their location that heals nearby allied champions for 100 (+20% AP) Health. (60 second cooldown)"
+      ],
       "from": [
         "void-amethyst",
         "fiendish-codex",
@@ -1272,6 +1523,10 @@
       "name": "Dagger",
       "cost": 400,
       "category": "basic",
+      "stats": [
+        "+12% Attack Speed"
+      ],
+      "effects": [],
       "from": [],
       "tree": {
         "slug": "dagger",
@@ -1286,6 +1541,14 @@
       "name": "Dawnshroud",
       "cost": 2700,
       "category": "completed",
+      "stats": [
+        "+250 Health",
+        "+50 Armor",
+        "+30 Magic Resistance"
+      ],
+      "effects": [
+        "UNIQUE - DAWNBRINGER: When you immobilize a champion or are immobilized within 400 units of an enemy champion, reveal all nearby enemy champions for 3 seconds, deal magic damage equal to 40 plus 2.5% bonus health, and gain 20% Armor and Magic Resist. (3 second cooldown)"
+      ],
       "from": [
         "spectres-cowl",
         "chain-vest"
@@ -1334,6 +1597,16 @@
       "name": "Dead Man's Plate",
       "cost": 2800,
       "category": "completed",
+      "stats": [
+        "+350 Health",
+        "+70 Armor",
+        "+4% Movement Speed"
+      ],
+      "effects": [
+        "UNIQUE - RELENTLESS: +5% movement speed",
+        "UNIQUE - MOMENTUM: Moving builds Momentum, granting up to 40 Move Speed at 100 stacks. Attacking removes all Momentum. Stacks decay when movement is impaired.",
+        "UNIQUE - CRUSHING BLOW: Attacks deal up to 100 bonus magic damage based on Momentum removed. Melee attacks with max Momentum slow by 75% for 1 second."
+      ],
       "from": [
         "winged-moonplate",
         "chain-vest",
@@ -1390,6 +1663,15 @@
       "name": "Death's Dance",
       "cost": 3300,
       "category": "completed",
+      "stats": [
+        "+50 Attack Damage",
+        "+45 Armor",
+        "+15 Ability Haste"
+      ],
+      "effects": [
+        "Cauterize: Store 30% of incoming physical and magic damage, or 12% for ranged champions, then take the stored amount as true damage over 3 seconds.",
+        "Defy: When a champion dies within 3 seconds of taking your damage, clear the remaining stored damage and heal for 90% bonus Attack Damage over 2 seconds."
+      ],
       "from": [
         "caulfields-warhammer",
         "chain-vest",
@@ -1443,7 +1725,7 @@
                 "icon": "/items/long-sword.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/pickaxe.png"
           }
         ],
         "icon": "/items/deaths-dance.webp"
@@ -1454,6 +1736,17 @@
       "name": "Diadem of Songs",
       "cost": 2400,
       "category": "completed",
+      "stats": [
+        "+200 Health",
+        "+1200 Mana",
+        "+50% Base Mana Regeneration",
+        "+6% Heal and Shield Power"
+      ],
+      "effects": [
+        "Harmony: Gain Heal and Shield Power equal to 0.25% maximum Mana and refund 25% of Mana spent.",
+        "Diadem: While you, or an ally you healed or shielded in the last 3 seconds, are in combat, heal the nearby allied champion with the lowest Health within 800 units each second for 0.8% of your maximum Mana.",
+        "Transforms from Whispering Circlet at 700 Mana Charge."
+      ],
       "from": [
         "whispering-circlet"
       ],
@@ -1500,6 +1793,14 @@
       "name": "Divine Sunderer",
       "cost": 3300,
       "category": "completed",
+      "stats": [
+        "+425 Health",
+        "+25 Attack Damage",
+        "+25 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE PASSIVE - SPELLBLADE: After using an ability, your next attack within 10 seconds will deal 10% of target's maximum health as bonus physical damage (7% if the attack is ranged). If the target is a champion, heal for 6% of the target's maximum health (2.5% if the attack is ranged). (1.5 second Cooldown) Damage is reduced vs structures."
+      ],
       "from": [
         "sheen",
         "jaurims-fist",
@@ -1571,6 +1872,15 @@
       "name": "Dusk and Dawn",
       "cost": 3100,
       "category": "completed",
+      "stats": [
+        "+60 Ability Power",
+        "+300 Health",
+        "+20 Ability Haste",
+        "+20% Attack Speed"
+      ],
+      "effects": [
+        "Spellblade: After casting an ability, your next attack adds magic damage equal to 75% base Attack Damage + 10% Ability Power and heals you for 10% Ability Power + 3% bonus Health. A short time later, apply an extra on-hit effect. (1.5 second cooldown) Damage to structures is reduced."
+      ],
       "from": [
         "sheen",
         "blasting-wand",
@@ -1635,6 +1945,15 @@
       "name": "Duskblade of Draktharr",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+55 Attack Damage",
+        "+10 Ability Haste",
+        "+18 Armor Penetration"
+      ],
+      "effects": [
+        "UNIQUE - RAZOR: +18 armor penetration",
+        "UNIQUE - NIGHTSTALKER: First basic attack against an enemy champion causes 60 - 160 bonus physical damage and slows enemies by 99% for 0.35 seconds. Cooldown will be refreshed when an enemy has been taken down."
+      ],
       "from": [
         "serrated-dirk",
         "caulfields-warhammer"
@@ -1683,6 +2002,15 @@
       "name": "Echoes of Helia",
       "cost": 2400,
       "category": "completed",
+      "stats": [
+        "+200 Health",
+        "+40 Ability Power",
+        "+20 Ability Haste",
+        "+50% Base Mana Regeneration"
+      ],
+      "effects": [
+        "Soul Siphon: Store 30% of pre-mitigation damage dealt to champions as Soul Fragments, capped at 80-250 based on level. Healing or shielding another allied champion spends all fragments to heal that ally for the stored amount."
+      ],
       "from": [
         "bandleglass-mirror",
         "kindlegem"
@@ -1712,7 +2040,7 @@
                 "icon": "/items/ring-of-revelation.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/bandleglass-mirror.png"
           },
           {
             "slug": "kindlegem",
@@ -1738,6 +2066,13 @@
       "name": "Eclipse",
       "cost": 2900,
       "category": "completed",
+      "stats": [
+        "+60 Attack Damage",
+        "+20 Ability Haste"
+      ],
+      "effects": [
+        "Ever Rising Moon - Hitting an enemy champion with 2 separate attacks or abilities within 1.8 seconds deals bonus physical damage equal to 7% of the target's Max Health (3% for ranged champions), and grants you a shield that absorbs damage equal to 150 + 40% bonus Attack Damage (70 + 18% bonus Attack Damage for ranged champions) for 2 seconds. (6s cooldown)"
+      ],
       "from": [
         "caulfields-warhammer",
         "caulfields-warhammer"
@@ -1786,6 +2121,15 @@
       "name": "Edge of Night",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+250 Health",
+        "+50 Attack Damage",
+        "+12 Armor Penetration"
+      ],
+      "effects": [
+        "UNIQUE PASSIVE - ANNUL: Grants a spell shield that blocks the next enemy ability.",
+        "PASSIVE - GOUGE: +12 Armor Penetration."
+      ],
       "from": [
         "jaurims-fist",
         "long-sword",
@@ -1849,6 +2193,14 @@
       "name": "Essence Reaver",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+55 Attack Damage",
+        "+25% Critical Strike Chance",
+        "+20 Ability Haste"
+      ],
+      "effects": [
+        "Spellblade: After an ability, your next basic attack within 10 seconds adds physical damage equal to 135% base Attack Damage plus 0-80 based on Critical Strike Chance. It restores Mana equal to half that damage. (1.5 second cooldown)"
+      ],
       "from": [
         "sheen",
         "caulfields-warhammer",
@@ -1905,6 +2257,10 @@
       "name": "Executioner's Calling",
       "cost": 800,
       "category": "basic",
+      "stats": [
+        "+15 Attack Damage"
+      ],
+      "effects": [],
       "from": [
         "long-sword"
       ],
@@ -1929,6 +2285,15 @@
       "name": "Experimental Hexplate",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+400 Health",
+        "+35 Attack Damage",
+        "+20% Attack Speed"
+      ],
+      "effects": [
+        "HEXCHARGED: Gain 20 Ultimate Ability Haste.",
+        "OVERDRIVE: After casting the ultimate ability, gain 40% (20% for ranged) Attack Speed and 20% (10% for ranged) Move Speed for 8 seconds. (30 second cooldown)"
+      ],
       "from": [
         "dagger",
         "jaurims-fist",
@@ -1992,6 +2357,12 @@
       "name": "Fated Ashes",
       "cost": 900,
       "category": "basic",
+      "stats": [
+        "+40 Ability Power"
+      ],
+      "effects": [
+        "UNIQUE PASSIVE - KINDLE: Damaging abilities deal an additional 15 magic damage over 3 seconds (45 bonus magic damage against monsters)."
+      ],
       "from": [
         "amplifying-tome"
       ],
@@ -2016,6 +2387,15 @@
       "name": "Fiendhunter Bolts",
       "cost": 2650,
       "category": "completed",
+      "stats": [
+        "+25% Critical Strike Chance",
+        "+45% Attack Speed",
+        "+4% Movement Speed"
+      ],
+      "effects": [
+        "Night Vigil: Gain 20 Ultimate Ability Haste.",
+        "Opening Barrage: For 8 seconds after casting your ultimate, your next 3 attacks gain 50% Attack Speed and guaranteed critical strikes at 85% of normal critical damage. An attack that would already crit instead gains 17.5% bonus true damage. (45 second cooldown)"
+      ],
       "from": [
         "zeal",
         "kircheis-shard"
@@ -2071,6 +2451,11 @@
       "name": "Fiendish Codex",
       "cost": 900,
       "category": "basic",
+      "stats": [
+        "+25 Ability Power",
+        "+10 Ability Haste"
+      ],
+      "effects": [],
       "from": [
         "amplifying-tome"
       ],
@@ -2095,6 +2480,16 @@
       "name": "Fimbulwinter",
       "cost": 2600,
       "category": "completed",
+      "stats": [
+        "+500 Health",
+        "+15 Ability Haste",
+        "+1200 Mana"
+      ],
+      "effects": [
+        "Awe: Gain bonus Health equal to 15% maximum Mana and refund 15% of Mana spent.",
+        "Frozen Colossus: Impairing an enemy champion's movement grants a 3-second shield for 120 + 4.5% maximum Mana. The shield is 80% stronger with more than one enemy champion nearby. Ranged champions receive half the shielding. (8 second cooldown)",
+        "Transforms from Winter's Approach at 700 Mana Charge."
+      ],
       "from": [],
       "tree": {
         "slug": "fimbulwinter",
@@ -2109,6 +2504,11 @@
       "name": "Forbidden Idol",
       "cost": 700,
       "category": "basic",
+      "stats": [
+        "+6% Heal and Shield Power",
+        "+25% Base Mana Regeneration"
+      ],
+      "effects": [],
       "from": [],
       "tree": {
         "slug": "forbidden-idol",
@@ -2123,6 +2523,14 @@
       "name": "Force of Nature",
       "cost": 2800,
       "category": "completed",
+      "stats": [
+        "+400 Health",
+        "+60 Magic Resistance",
+        "+5% Movement Speed"
+      ],
+      "effects": [
+        "Absorb: Taking magic damage from enemy champions grants a Steadfast stack for 7 seconds, up to 4 stacks. Damaging champions refreshes the duration. At full stacks, gain 6% Movement Speed and 70 Magic Resistance."
+      ],
       "from": [
         "winged-moonplate",
         "negatron-cloak",
@@ -2179,6 +2587,14 @@
       "name": "Frozen Heart",
       "cost": 2550,
       "category": "completed",
+      "stats": [
+        "+80 Armor",
+        "+400 Mana",
+        "+20 Ability Haste"
+      ],
+      "effects": [
+        "Winter's Caress: Enemy champions within 650 units have their Attack Speed reduced by 25%."
+      ],
       "from": [
         "wardens-mail",
         "glacial-shroud"
@@ -2227,6 +2643,14 @@
       "name": "Galeforce",
       "cost": 3100,
       "category": "completed",
+      "stats": [
+        "+60 Attack Damage",
+        "+25% Critical Strike Chance",
+        "+4% Movement Speed"
+      ],
+      "effects": [
+        "UNIQUE - ACTIVE - GALE VOLLEY: Dash in a chosen direction and fire 3 projectiles at the lowest-Health nearby enemy, each dealing 40-125 (based on level) plus 35% bonus AD physical damage. (60 second cooldown)"
+      ],
       "from": [
         "noonquiver",
         "pickaxe",
@@ -2272,7 +2696,7 @@
                 "icon": "/items/long-sword.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/pickaxe.png"
           },
           {
             "slug": "long-sword",
@@ -2290,6 +2714,15 @@
       "name": "Gargoyle Stoneplate",
       "cost": 2900,
       "category": "completed",
+      "stats": [
+        "+45 Armor",
+        "+45 Magic Resistance",
+        "+200 Health",
+        "+10 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - ACTIVE - GARGOYLE: Gain a shield equal to 100 + 90% bonus Health that decays over 2.5 seconds."
+      ],
       "from": [
         "chain-vest",
         "negatron-cloak",
@@ -2346,6 +2779,10 @@
       "name": "Giant's Belt",
       "cost": 1000,
       "category": "basic",
+      "stats": [
+        "+300 Health"
+      ],
+      "effects": [],
       "from": [
         "ruby-crystal"
       ],
@@ -2370,6 +2807,12 @@
       "name": "Glacial Shroud",
       "cost": 1000,
       "category": "basic",
+      "stats": [
+        "+20 Armor",
+        "+150 Mana",
+        "+10 Ability Haste"
+      ],
+      "effects": [],
       "from": [
         "cloth-armor"
       ],
@@ -2394,6 +2837,16 @@
       "name": "Gluttonous Greaves",
       "cost": 1000,
       "category": "boots",
+      "stats": [
+        "+12 Attack Damage",
+        "+5% Omnivamp",
+        "+45 Move Speed"
+      ],
+      "effects": [
+        "UNIQUE - BALANCE OF POWER: Gain 12 Attack Damage or 20 Ability Power.",
+        "UNIQUE - CONVERSION: Gain 5% Omnivamp, plus 0.5% Omnivamp per takedown participation, up to an additional 5% (maximum 10% Omnivamp).",
+        "Limited to 1 Boots item."
+      ],
       "from": [
         "boots-of-speed"
       ],
@@ -2418,6 +2871,15 @@
       "name": "Goredrinker",
       "cost": 3100,
       "category": "completed",
+      "stats": [
+        "+45 Attack Damage",
+        "+400 Health",
+        "+15 Ability Haste",
+        "+8% Omnivamp"
+      ],
+      "effects": [
+        "UNIQUE - ACTIVE - THIRSTING SLASH: Deal physical damage equal to 175% AD to nearby enemies, healing for 20% AD plus 10% missing Health for each enemy hit. (12 second cooldown)"
+      ],
       "from": [
         "jaurims-fist",
         "phage",
@@ -2481,6 +2943,13 @@
       "name": "Guardian Angel",
       "cost": 3200,
       "category": "completed",
+      "stats": [
+        "+45 Attack Damage",
+        "+40 Armor"
+      ],
+      "effects": [
+        "UNIQUE - RESURRECT: Upon taking lethal damage, resurrect and restore 50% of base Health and 100% of maximum mana after 4 seconds of stasis. (180 second cooldown)"
+      ],
       "from": [
         "bf-sword",
         "chain-vest"
@@ -2495,7 +2964,7 @@
             "name": "B.F. Sword",
             "cost": 1500,
             "from": [],
-            "icon": null
+            "icon": "/items/bf-sword.png"
           },
           {
             "slug": "chain-vest",
@@ -2521,6 +2990,15 @@
       "name": "Guinsoo's Rageblade",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+25% Attack Speed",
+        "+30 Ability Power",
+        "+35 Attack Damage"
+      ],
+      "effects": [
+        "Wrath: Basic attacks add 30 magic damage on hit.",
+        "Seething Strike: Basic attacks grant 8% Attack Speed per stack, up to 4 stacks. At full stacks, every third attack applies on-hit effects one additional time."
+      ],
       "from": [
         "amplifying-tome",
         "recurve-bow",
@@ -2566,7 +3044,7 @@
                 "icon": "/items/long-sword.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/pickaxe.png"
           }
         ],
         "icon": "/items/guinsoos-rageblade.webp"
@@ -2577,6 +3055,16 @@
       "name": "Gunmetal Greaves",
       "cost": 2200,
       "category": "boots",
+      "stats": [
+        "+45% Attack Speed",
+        "+45 Move Speed",
+        "+5% Lifesteal"
+      ],
+      "effects": [
+        "UNIQUE - BLESSED BLADE: Basic attacks restore 5 Health on hit.",
+        "UNIQUE - NOXIAN GAIT: When your basic attacks hit champions, gain burst Movement Speed for 2 seconds (10% melee / 7% ranged).",
+        "Limited to 1 Boots item."
+      ],
       "from": [
         "berserkers-greaves"
       ],
@@ -2616,6 +3104,15 @@
       "name": "Harmonic Echo",
       "cost": 2500,
       "category": "completed",
+      "stats": [
+        "+200 Health",
+        "+25 Ability Power",
+        "+20 Ability Haste",
+        "+50% Base Mana Regeneration"
+      ],
+      "effects": [
+        "Harmonic Echo: Healing or shielding an allied champion links 30% of the heal or 35% of the shield to the nearest eligible allied champion with the lowest percentage Health, excluding yourself. If no other ally is in range, the original recipient receives the additional healing or shielding."
+      ],
       "from": [
         "bandleglass-mirror",
         "kindlegem"
@@ -2645,7 +3142,7 @@
                 "icon": "/items/ring-of-revelation.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/bandleglass-mirror.png"
           },
           {
             "slug": "kindlegem",
@@ -2671,6 +3168,14 @@
       "name": "Haunting Guise",
       "cost": 1300,
       "category": "basic",
+      "stats": [
+        "+200 Health",
+        "+30 Ability Power",
+        "+15 Magic Penetration"
+      ],
+      "effects": [
+        "UNIQUE PASSIVE - MADNESS: While in combat with enemy champions, gain 2% increased damage every second, up to 6%."
+      ],
       "from": [
         "amplifying-tome",
         "ruby-crystal"
@@ -2703,6 +3208,13 @@
       "name": "Hearthbound Axe",
       "cost": 1200,
       "category": "basic",
+      "stats": [
+        "+20 Attack Damage",
+        "+15% Attack Speed"
+      ],
+      "effects": [
+        "An Attack Damage and Attack Speed component for items including Trinity Force, Kraken Slayer, Terminus, and Stridebreaker."
+      ],
       "from": [
         "long-sword",
         "dagger"
@@ -2727,14 +3239,22 @@
             "icon": "/items/dagger.webp"
           }
         ],
-        "icon": null
+        "icon": "/items/hearthbound-axe.png"
       },
-      "icon": null
+      "icon": "/items/hearthbound-axe.png"
     },
     "heartsteel": {
       "name": "Heartsteel",
       "cost": 2800,
       "category": "completed",
+      "stats": [
+        "+700 Health",
+        "+150% Base Health Regeneration",
+        "+20 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - COLOSSAL CONSUMPTION: While within 700 units of an enemy champion, charges for 2.5 seconds before dealing a huge strike against the enemy champion. This charged attack deals bonus physical damage equal to 140 + 3.5% of maximum Health, and grants maximum Health equal to 15% of the damage dealt. The charge for each target has a 20-second cooldown."
+      ],
       "from": [
         "giants-belt",
         "kindlegem"
@@ -2783,6 +3303,11 @@
       "name": "Hexdrinker",
       "cost": 1200,
       "category": "basic",
+      "stats": [
+        "+20 Attack Damage",
+        "+20 Magic Resistance"
+      ],
+      "effects": [],
       "from": [
         "long-sword",
         "null-magic-mantle"
@@ -2815,6 +3340,14 @@
       "name": "Hexoptics C44",
       "cost": 2900,
       "category": "completed",
+      "stats": [
+        "+55 Attack Damage",
+        "+25% Critical Strike Chance"
+      ],
+      "effects": [
+        "Magnification: Basic attacks gain up to 10% damage with distance from the target, reaching the full bonus at 550 units.",
+        "Arcane Aim: An enemy champion dying within 3 seconds of your damage grants 100 Attack Range for 8 seconds."
+      ],
       "from": [
         "pickaxe",
         "noonquiver",
@@ -2838,7 +3371,7 @@
                 "icon": "/items/long-sword.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/pickaxe.png"
           },
           {
             "slug": "noonquiver",
@@ -2878,6 +3411,10 @@
       "name": "Hextech Alternator",
       "cost": 1100,
       "category": "basic",
+      "stats": [
+        "+45 Ability Power"
+      ],
+      "effects": [],
       "from": [
         "amplifying-tome"
       ],
@@ -2902,6 +3439,14 @@
       "name": "Hextech Rocketbelt",
       "cost": 2650,
       "category": "completed",
+      "stats": [
+        "+70 Ability Power",
+        "+300 Health",
+        "+20 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - ACTIVE - ROCKET DASH: Dash in a target direction and fire 7 magic missiles, each dealing 110 (+15% AP) magic damage. Missiles after the first to hit the same target or monster deal 10% damage. (30 second cooldown)"
+      ],
       "from": [
         "hextech-alternator",
         "amplifying-tome",
@@ -2958,6 +3503,15 @@
       "name": "Hollow Radiance",
       "cost": 2800,
       "category": "completed",
+      "stats": [
+        "+400 Health",
+        "+40 Magic Resistance",
+        "+15 Ability Haste"
+      ],
+      "effects": [
+        "IMMOLATE: While in combat, deal Magic Damage equal to (20 ~ 30 + 1% Bonus Health) per second for 5s. Deals 125% Damage against monsters and 200% Damage against minions.",
+        "DESOLATE: Killing a neutral monster or an enemy deals Magic Damage equal to (30 + 2% Bonus Health) in an area around them."
+      ],
       "from": [
         "bamis-cinder",
         "negatron-cloak"
@@ -3013,6 +3567,14 @@
       "name": "Horizon Focus",
       "cost": 2700,
       "category": "completed",
+      "stats": [
+        "+80 Ability Power",
+        "+25 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - HYPERSHOT: Damaging an enemy champion with an ability from 600 units away reveals them for 8 seconds and increases damage dealt to them by 10%.",
+        "UNIQUE - FOCUS: When Hypershot is triggered, reveal all enemy champions within 1200 units of the target for 3 seconds. (12 second cooldown)"
+      ],
       "from": [
         "fiendish-codex",
         "fiendish-codex",
@@ -3069,6 +3631,16 @@
       "name": "Hullbreaker",
       "cost": 3100,
       "category": "completed",
+      "stats": [
+        "+400 Health",
+        "+50 Attack Damage",
+        "+5% Movement Speed"
+      ],
+      "effects": [
+        "UNIQUE - SET SAIL: +5% Movement Speed.",
+        "UNIQUE - BOARDING PARTY: Nearby allied siege and super minions gain 20~130 Armor and 10~120 Magic Resist (25% if you are a ranged champion)",
+        "UNIQUE - SKIPPER: Every 4th attack against champions and epic monsters deals bonus physical damage equal to 160% base Attack Damage + 5% max Health (ranged champions deal 40% of the damage), increased to 240% Attack Damage + 9% Max Health Bonus as Physical Damage against structures (ranged champions deal 40% of the damage)."
+      ],
       "from": [
         "jaurims-fist",
         "jaurims-fist"
@@ -3131,6 +3703,15 @@
       "name": "Iceborn Gauntlet",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+300 Health",
+        "+50 Armor",
+        "+250 Mana",
+        "+30 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - SPELLBLADE: After using an ability, your next basic attack within 10 seconds deals 100% base AD bonus physical damage + 25% bonus armor on-hit. It also deals 100% base AD physical damage to enemies surrounding the target and creates an icy zone for 2 seconds, which slows enemies within by 30%. The zone has a radius of 180 (+55% bonus armor) units. The damage is reduced against structures. (1.5 second cooldown which begins after using the empowered attack)."
+      ],
       "from": [
         "sheen",
         "glacial-shroud",
@@ -3195,6 +3776,13 @@
       "name": "Immortal Shieldbow",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+55 Attack Damage",
+        "+25% Critical Strike Chance"
+      ],
+      "effects": [
+        "Lifeline: Damage that would take you below 35% Health grants a 3-second shield. Shield strength scales with level: 380-700 for melee champions or 320-550 for ranged champions. (70 second cooldown)"
+      ],
       "from": [
         "noonquiver",
         "pickaxe"
@@ -3239,7 +3827,7 @@
                 "icon": "/items/long-sword.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/pickaxe.png"
           }
         ],
         "icon": "/items/immortal-shieldbow.png"
@@ -3250,6 +3838,17 @@
       "name": "Immortal Treads",
       "cost": 2000,
       "category": "boots",
+      "stats": [
+        "+12 Attack Damage",
+        "+5% Omnivamp",
+        "+45 Move Speed"
+      ],
+      "effects": [
+        "UNIQUE - BALANCE OF POWER: Gain 12 Attack Damage or 20 Ability Power.",
+        "UNIQUE - CONVERSION: Gain 5% Omnivamp, plus 0.5% Omnivamp per takedown participation, up to an additional 5% (maximum 10% Omnivamp).",
+        "UNIQUE - NOW AND FOREVER: While above 50% Health, deal 5% bonus damage. While below 50% Health, gain 12% increased Healing and Shielding.",
+        "Limited to 1 Boots item."
+      ],
       "from": [
         "gluttonous-greaves"
       ],
@@ -3282,6 +3881,15 @@
       "name": "Imperial Mandate",
       "cost": 2600,
       "category": "completed",
+      "stats": [
+        "+60 Ability Power",
+        "+20 Ability Haste",
+        "+50% Base Mana Regeneration"
+      ],
+      "effects": [
+        "Control: Crowd-control abilities gain 20 Ability Haste.",
+        "Command: Applying crowd control to an enemy champion marks them for 4 seconds, increasing the damage they take by 7%."
+      ],
       "from": [
         "bandleglass-mirror",
         "blasting-wand"
@@ -3311,7 +3919,7 @@
                 "icon": "/items/ring-of-revelation.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/bandleglass-mirror.png"
           },
           {
             "slug": "blasting-wand",
@@ -3337,6 +3945,13 @@
       "name": "Infinity Edge",
       "cost": 3500,
       "category": "completed",
+      "stats": [
+        "+75 Attack Damage",
+        "+25% Critical Strike Chance"
+      ],
+      "effects": [
+        "Infinity: Critical strikes deal 230% damage instead of the 200% base critical damage."
+      ],
       "from": [
         "bf-sword",
         "pickaxe",
@@ -3352,7 +3967,7 @@
             "name": "B.F. Sword",
             "cost": 1500,
             "from": [],
-            "icon": null
+            "icon": "/items/bf-sword.png"
           },
           {
             "slug": "pickaxe",
@@ -3367,7 +3982,7 @@
                 "icon": "/items/long-sword.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/pickaxe.png"
           },
           {
             "slug": "brawlers-gloves",
@@ -3385,6 +4000,14 @@
       "name": "Infinity Orb",
       "cost": 3100,
       "category": "completed",
+      "stats": [
+        "+110 Ability Power",
+        "+15 Magic Penetration"
+      ],
+      "effects": [
+        "UNIQUE - BALANCE: +15 Magic Penetration.",
+        "UNIQUE - INEVITABLE DEMISE: Abilities and empowered attacks Critically Strike for 20% bonus damage against enemies below 40% Health."
+      ],
       "from": [
         "hextech-alternator",
         "needlessly-large-rod"
@@ -3433,6 +4056,16 @@
       "name": "Ionian Boots of Lucidity",
       "cost": 1000,
       "category": "boots",
+      "stats": [
+        "+15 Ability Haste",
+        "+50% Base Mana Regeneration",
+        "+45 Move Speed",
+        "+50% Mana Regeneration"
+      ],
+      "effects": [
+        "UNIQUE - SUMMONED: Reduce Summoner Spell cooldowns by 15%.",
+        "Limited to 1 Boots item."
+      ],
       "from": [
         "boots-of-speed",
         "ring-of-revelation"
@@ -3465,6 +4098,11 @@
       "name": "Jaurim's Fist",
       "cost": 1100,
       "category": "basic",
+      "stats": [
+        "+175 Health",
+        "+15 Attack Damage"
+      ],
+      "effects": [],
       "from": [
         "long-sword",
         "ruby-crystal"
@@ -3497,6 +4135,14 @@
       "name": "Kaenic Rookern",
       "cost": 2800,
       "category": "completed",
+      "stats": [
+        "+350 Health",
+        "+80 Magic Resistance",
+        "+100% Base Health Regeneration"
+      ],
+      "effects": [
+        "Magebane - After not taking magic damage for 12 seconds, gain a magic shield that absorbs damage (equal to 50-150+14% of max Health)."
+      ],
       "from": [
         "negatron-cloak",
         "spectres-cowl"
@@ -3545,6 +4191,11 @@
       "name": "Kindlegem",
       "cost": 1000,
       "category": "basic",
+      "stats": [
+        "+175 Health",
+        "+10 Ability Haste"
+      ],
+      "effects": [],
       "from": [
         "ruby-crystal"
       ],
@@ -3569,6 +4220,12 @@
       "name": "Kircheis Shard",
       "cost": 800,
       "category": "basic",
+      "stats": [
+        "+20% Attack Speed"
+      ],
+      "effects": [
+        "Shock: Damaging a champion adds 40 magic damage (25 second cooldown). Each basic attack reduces the remaining cooldown by 1 second."
+      ],
       "from": [
         "dagger"
       ],
@@ -3593,6 +4250,15 @@
       "name": "Knight's Vow",
       "cost": 2450,
       "category": "completed",
+      "stats": [
+        "+40 Armor",
+        "+200 Health",
+        "+10 Ability Haste"
+      ],
+      "effects": [
+        "SACRIFICE: When your Worthy ally is nearby, 12% of the damage they take is redirected to you, and you are healed for 10% of the damage they deal to champions.",
+        "PLEDGE: When you buy the item, you can designate an ally champion who is Worthy. (You can re-designate another champion by selling and repurchasing the item)"
+      ],
       "from": [
         "kindlegem",
         "chain-vest"
@@ -3641,6 +4307,14 @@
       "name": "Kraken Slayer",
       "cost": 2900,
       "category": "completed",
+      "stats": [
+        "+45 Attack Damage",
+        "+35% Attack Speed",
+        "+4% Movement Speed"
+      ],
+      "effects": [
+        "Bring It Down: Every third basic attack adds 150-210 physical damage for melee champions or 120-168 for ranged champions, scaling with level. Each 1% of the target's missing Health increases this damage by 0.75%, up to 75% bonus damage."
+      ],
       "from": [
         "recurve-bow",
         "hearthbound-axe",
@@ -3686,7 +4360,7 @@
                 "icon": "/items/dagger.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/hearthbound-axe.png"
           },
           {
             "slug": "long-sword",
@@ -3704,6 +4378,11 @@
       "name": "Last Whisper",
       "cost": 1200,
       "category": "basic",
+      "stats": [
+        "+15% Armor Penetration",
+        "+15 Attack Damage"
+      ],
+      "effects": [],
       "from": [
         "long-sword"
       ],
@@ -3728,6 +4407,14 @@
       "name": "Liandry's Torment",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+300 Health",
+        "+60 Ability Power"
+      ],
+      "effects": [
+        "UNIQUE PASSIVE - TORMENT: Damaging abilities or empowered attacks deal 2% of the target's max Health as bonus magic damage each second, over 3 seconds.",
+        "UNIQUE PASSIVE - SUFFERING: While in combat with enemy champions, gain 2% increased damage every second, up to 6%."
+      ],
       "from": [
         "haunting-guise",
         "fated-ashes"
@@ -3783,6 +4470,15 @@
       "name": "Lich Bane",
       "cost": 2800,
       "category": "completed",
+      "stats": [
+        "+100 Ability Power",
+        "+10 Ability Haste",
+        "+6% Movement Speed"
+      ],
+      "effects": [
+        "UNIQUE - SPELLBLADE: After using an ability, your next basic attack within 10 seconds deals 75% base AD (+50% AP) bonus magic damage on-hit. (1.5 second cooldown which begins after the empowered attack)",
+        "UNIQUE - BANE: +6% Movement Speed."
+      ],
       "from": [
         "aether-wisp",
         "amplifying-tome",
@@ -3839,6 +4535,15 @@
       "name": "Locket of the Iron Solari",
       "cost": 2500,
       "category": "completed",
+      "stats": [
+        "+300 Health",
+        "+30 Armor",
+        "+30 Magic Resistance",
+        "+10 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - ACTIVE - LOCKET: Grant yourself and nearby allied champions a shield that absorbs 250-370 damage for 2.5 seconds. If a target has received this shield within the last 20 seconds, its value is halved. (60 second cooldown)"
+      ],
       "from": [
         "kindlegem",
         "cloth-armor",
@@ -3887,6 +4592,10 @@
       "name": "Long Sword",
       "cost": 500,
       "category": "basic",
+      "stats": [
+        "+12 Attack Damage"
+      ],
+      "effects": [],
       "from": [],
       "tree": {
         "slug": "long-sword",
@@ -3901,6 +4610,14 @@
       "name": "Lord Dominik's Regard",
       "cost": 3300,
       "category": "completed",
+      "stats": [
+        "+35 Attack Damage",
+        "+25% Critical Strike Chance",
+        "+35% Armor Penetration"
+      ],
+      "effects": [
+        "PASSIVE - GIANT SLAYER: Deal bonus damage based on the enemy champion's bonus Health, up to 12% bonus damage when the enemy champion has 1200 bonus Health."
+      ],
       "from": [
         "last-whisper",
         "noonquiver"
@@ -3956,6 +4673,14 @@
       "name": "Lost Chapter",
       "cost": 1200,
       "category": "basic",
+      "stats": [
+        "+35 Ability Power",
+        "+200 Mana",
+        "+10 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE PASSIVE - ENLIGHTENMENT: Upon leveling up, restore 20% of maximum mana over 3 seconds."
+      ],
       "from": [
         "amplifying-tome",
         "ring-of-revelation"
@@ -3988,6 +4713,14 @@
       "name": "Luden's Echo",
       "cost": 2800,
       "category": "completed",
+      "stats": [
+        "+100 Ability Power",
+        "+500 Mana",
+        "+10 Ability Haste"
+      ],
+      "effects": [
+        "Echo: Your next damaging ability or empowered attack deals 80 (+9% AP) magic damage to its main target and up to 5 nearby enemies. Each unused secondary target adds 22.5 (+1.4% AP) damage to the main target. (9 second cooldown)"
+      ],
       "from": [
         "lost-chapter",
         "hextech-alternator"
@@ -4043,6 +4776,15 @@
       "name": "Malignance",
       "cost": 2700,
       "category": "completed",
+      "stats": [
+        "+90 Ability Power",
+        "+500 Mana",
+        "+15 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - SCORN: Your ultimate abilities gain 20 Ability Haste.",
+        "UNIQUE - HATEFOG: Damaging a champion with your ultimate burns the ground beneath them for 3s, dealing magic damage equal to 60 plus 5% Ability Power per second and reducing their Magic Resist by 10."
+      ],
       "from": [
         "lost-chapter",
         "blasting-wand"
@@ -4098,6 +4840,16 @@
       "name": "Manamune",
       "cost": 2900,
       "category": "completed",
+      "stats": [
+        "+40 Attack Damage",
+        "+500 Mana",
+        "+15 Ability Haste"
+      ],
+      "effects": [
+        "Awe: Gain Attack Damage equal to 2% maximum Mana and refund 15% of Mana spent.",
+        "Mana Charge: Basic attacks and Mana expenditure grant 14 maximum Mana, up to 700. This can trigger 3 times per 10 seconds. At full stacks, transform into Muramana.",
+        "Limited to one Tear of the Goddess item."
+      ],
       "from": [
         "caulfields-warhammer",
         "tear-of-the-goddess",
@@ -4146,6 +4898,13 @@
       "name": "Mantle of the Twelfth Hour",
       "cost": 2550,
       "category": "completed",
+      "stats": [
+        "+600 Health",
+        "+20 Ability Haste"
+      ],
+      "effects": [
+        "Lifeline: Falling below 30% Health grants 200-300 bonus Health for 5 seconds, based on level. Over those 5 seconds, heal for 200-400 + 120% bonus Armor + 120% bonus Magic Resistance + 15% bonus Health. Also gain 10% size, 10% Movement Speed, and 20% Tenacity during the effect."
+      ],
       "from": [
         "kindlegem",
         "giants-belt"
@@ -4194,6 +4953,14 @@
       "name": "Maw of Malmortius",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+55 Attack Damage",
+        "+45 Magic Resistance",
+        "+10 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - LIFELINE: Upon taking magic damage that would reduce your Health below 35%, gain 10% Omnivamp until the end of combat and a magic shield that absorbs 220-530 magic damage for 3 seconds. (75 second cooldown)"
+      ],
       "from": [
         "hexdrinker",
         "hexdrinker"
@@ -4256,6 +5023,14 @@
       "name": "Mejai's Soulstealer",
       "cost": 1800,
       "category": "completed",
+      "stats": [
+        "+70 Health",
+        "+25 Ability Power"
+      ],
+      "effects": [
+        "Glory: Gain Glory stacks when engaging in taking down enemy champions, up to a maximum of 30 stacks. Lose 10 stacks on Death. Melee champions gain 3 stacks for each champion kill and 2 stacks for each assist. Ranged champions gain 4 stacks for each champion kill and 2 stacks for each assist.",
+        "Fear: Gain 5 Ability Power for each stack of Glory, and 10% bonus movement speed once you reach at least 10 stacks of Glory."
+      ],
       "from": [
         "amplifying-tome"
       ],
@@ -4280,6 +5055,14 @@
       "name": "Mercurial Scimitar",
       "cost": 3100,
       "category": "completed",
+      "stats": [
+        "+45 Attack Damage",
+        "+40 Magic Resistance",
+        "+12% Lifesteal"
+      ],
+      "effects": [
+        "UNIQUE - ACTIVE - QUICKSILVER: Remove all crowd-control effects and gain control immunity for 0.25 seconds, then gain 30% Tenacity and 30% Slow Resistance for 1.5 seconds. (60 second cooldown)"
+      ],
       "from": [
         "quicksilver-sash",
         "vampiric-scepter",
@@ -4336,6 +5119,15 @@
       "name": "Mercury's Treads",
       "cost": 1200,
       "category": "boots",
+      "stats": [
+        "+150 Health",
+        "+25 Magic Resistance",
+        "+30% Tenacity",
+        "+45 Move Speed"
+      ],
+      "effects": [
+        "Limited to 1 Boots item."
+      ],
       "from": [
         "boots-of-speed",
         "ruby-crystal"
@@ -4368,6 +5160,15 @@
       "name": "Mikael's Blessing",
       "cost": 2500,
       "category": "completed",
+      "stats": [
+        "+300 Health",
+        "+15 Ability Haste",
+        "+9% Heal and Shield Power",
+        "+50% Base Mana Regeneration"
+      ],
+      "effects": [
+        "UNIQUE - ACTIVE - CLEANSE: Remove all crowd control effects from an allied champion and make them immune to all crowd control except suppression and airborne effects for 0.2 seconds. Also heals the target for 150-250 Health. (75 second cooldown)"
+      ],
       "from": [
         "forbidden-idol",
         "kindlegem"
@@ -4408,6 +5209,14 @@
       "name": "Morellonomicon",
       "cost": 2550,
       "category": "completed",
+      "stats": [
+        "+300 Health",
+        "+75 Ability Power",
+        "+15 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - AFFLICTION: Dealing magic damage to enemy champions inflicts 50% Grievous Wounds for 3 seconds."
+      ],
       "from": [
         "kindlegem",
         "oblivion-orb",
@@ -4464,6 +5273,14 @@
       "name": "Mortal Reminder",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+35 Attack Damage",
+        "+25% Critical Strike Chance",
+        "+30% Armor Penetration"
+      ],
+      "effects": [
+        "Sepsis: Physical damage to enemy champions applies 50% Grievous Wounds for 3 seconds."
+      ],
       "from": [
         "last-whisper",
         "executioners-calling",
@@ -4520,6 +5337,16 @@
       "name": "Muramana",
       "cost": 2900,
       "category": "completed",
+      "stats": [
+        "+40 Attack Damage",
+        "+15 Ability Haste",
+        "+1200 Mana"
+      ],
+      "effects": [
+        "Awe: Gain Attack Damage equal to 2% maximum Mana and refund 15% of Mana spent.",
+        "Shock: Basic attacks add physical damage equal to 1.5% maximum Mana. Abilities add physical damage equal to 3.5% maximum Mana for melee champions or 3% for ranged champions. Shock does not spend Mana.",
+        "Transforms from Manamune at 700 Mana Charge."
+      ],
       "from": [],
       "tree": {
         "slug": "muramana",
@@ -4534,6 +5361,14 @@
       "name": "Nashor's Tooth",
       "cost": 2900,
       "category": "completed",
+      "stats": [
+        "+50% Attack Speed",
+        "+15 Ability Haste",
+        "+80 Ability Power"
+      ],
+      "effects": [
+        "Gnaw: Basic attacks add magic damage equal to 15 + 20% bonus Ability Power."
+      ],
       "from": [
         "recurve-bow",
         "blasting-wand",
@@ -4598,6 +5433,14 @@
       "name": "Navori Quickblades",
       "cost": 2650,
       "category": "completed",
+      "stats": [
+        "+25% Critical Strike Chance",
+        "+40% Attack Speed",
+        "+4% Movement Speed"
+      ],
+      "effects": [
+        "UNIQUE - DEFT STRIKES: Attacks reduce the remaining cooldowns of your basic abilities by 15%."
+      ],
       "from": [
         "dagger",
         "dagger",
@@ -4653,6 +5496,10 @@
       "name": "Needlessly Large Rod",
       "cost": 1400,
       "category": "basic",
+      "stats": [
+        "+65 Ability Power"
+      ],
+      "effects": [],
       "from": [
         "amplifying-tome"
       ],
@@ -4677,6 +5524,10 @@
       "name": "Negatron Cloak",
       "cost": 900,
       "category": "basic",
+      "stats": [
+        "+40 Magic Resistance"
+      ],
+      "effects": [],
       "from": [
         "null-magic-mantle"
       ],
@@ -4701,6 +5552,11 @@
       "name": "Noonquiver",
       "cost": 1300,
       "category": "basic",
+      "stats": [
+        "+20 Attack Damage",
+        "+15% Critical Strike Chance"
+      ],
+      "effects": [],
       "from": [
         "long-sword",
         "brawlers-gloves"
@@ -4733,6 +5589,10 @@
       "name": "Null-Magic Mantle",
       "cost": 500,
       "category": "basic",
+      "stats": [
+        "+20 Magic Resistance"
+      ],
+      "effects": [],
       "from": [],
       "tree": {
         "slug": "null-magic-mantle",
@@ -4747,6 +5607,10 @@
       "name": "Oblivion Orb",
       "cost": 800,
       "category": "basic",
+      "stats": [
+        "+35 Ability Power"
+      ],
+      "effects": [],
       "from": [
         "amplifying-tome"
       ],
@@ -4771,6 +5635,14 @@
       "name": "Oceanid's Trident",
       "cost": 2600,
       "category": "completed",
+      "stats": [
+        "+200 Health",
+        "+80 Ability Power",
+        "+10 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - LETHAL WEAPON: Dealing ability damage to an enemy champion reduces shields they gain for 3s (area abilities apply 5% bonus AP + 25% shield reduction, capped at 45%; single-target abilities apply 5% bonus AP + 40% shield reduction, capped at 60%)."
+      ],
       "from": [
         "fiendish-codex",
         "blasting-wand",
@@ -4827,6 +5699,14 @@
       "name": "Overlord's Bloodmail",
       "cost": 3200,
       "category": "completed",
+      "stats": [
+        "+30 Attack Damage",
+        "+450 Health"
+      ],
+      "effects": [
+        "TYRANNY: Gain Attack Damage equal to 2.5% of your bonus Health.",
+        "RETRIBUTION: Gain up to 9% increased Attack Damage based on your missing Health. Reaches the maximum value when below 30% Health."
+      ],
       "from": [
         "jaurims-fist",
         "jaurims-fist"
@@ -4889,6 +5769,13 @@
       "name": "Phage",
       "cost": 1000,
       "category": "basic",
+      "stats": [
+        "+150 Health",
+        "+15 Attack Damage"
+      ],
+      "effects": [
+        "Rage: A basic attack grants 20 Movement Speed for 2 seconds, reduced to 10 for ranged champions. Repeated hits refresh rather than stack the speed bonus."
+      ],
       "from": [
         "long-sword"
       ],
@@ -4913,6 +5800,14 @@
       "name": "Phantom Dancer",
       "cost": 2650,
       "category": "completed",
+      "stats": [
+        "+25% Critical Strike Chance",
+        "+40% Attack Speed",
+        "+7% Movement Speed"
+      ],
+      "effects": [
+        "Spectral Waltz: Attacking a champion grants 6% Attack Speed and 1% Movement Speed for 6 seconds per stack, stacking up to 5 times."
+      ],
       "from": [
         "zeal",
         "dagger",
@@ -4968,6 +5863,10 @@
       "name": "Pickaxe",
       "cost": 800,
       "category": "basic",
+      "stats": [
+        "+20 Attack Damage"
+      ],
+      "effects": [],
       "from": [
         "long-sword"
       ],
@@ -4984,14 +5883,23 @@
             "icon": "/items/long-sword.webp"
           }
         ],
-        "icon": null
+        "icon": "/items/pickaxe.png"
       },
-      "icon": null
+      "icon": "/items/pickaxe.png"
     },
     "plated-steelcaps": {
       "name": "Plated Steelcaps",
       "cost": 1200,
       "category": "boots",
+      "stats": [
+        "+150 Health",
+        "+25 Armor",
+        "+45 Move Speed"
+      ],
+      "effects": [
+        "UNIQUE - BLOCK: Basic attacks from champions deal 10% reduced damage to you.",
+        "Limited to 1 Boots item."
+      ],
       "from": [
         "boots-of-speed",
         "ruby-crystal"
@@ -5024,6 +5932,12 @@
       "name": "Quicksilver Sash",
       "cost": 1100,
       "category": "basic",
+      "stats": [
+        "+30 Magic Resistance"
+      ],
+      "effects": [
+        "UNIQUE - ACTIVE - QUICKSILVER: Remove all crowd-control effects and gain control immunity for 0.25 seconds, then gain 30% Tenacity and 30% Slow Resistance for 1.5 seconds. (60 second cooldown)"
+      ],
       "from": [
         "null-magic-mantle"
       ],
@@ -5048,6 +5962,12 @@
       "name": "Rabadon's Deathcap",
       "cost": 3400,
       "category": "completed",
+      "stats": [
+        "+130 Ability Power"
+      ],
+      "effects": [
+        "UNIQUE - OVERKILL: Increases Ability Power by 30%."
+      ],
       "from": [
         "needlessly-large-rod",
         "blasting-wand"
@@ -5096,6 +6016,15 @@
       "name": "Radiant Virtue",
       "cost": 2650,
       "category": "completed",
+      "stats": [
+        "+300 Health",
+        "+30 Armor",
+        "+10 Ability Haste",
+        "+30 Magic Resistance"
+      ],
+      "effects": [
+        "Guiding Light: Upon Casting your ultimate ability, you Transcend, increasing your Max Health by 10% for 6s. While Transcended, you and allied champions within 1200 units of you heal for 2.5% of your max Health per second over the duration (60s Cooldown). ( Heals reduced by 50% for ranged champions)"
+      ],
       "from": [
         "giants-belt",
         "cloth-armor",
@@ -5144,6 +6073,14 @@
       "name": "Randuin's Omen",
       "cost": 2800,
       "category": "completed",
+      "stats": [
+        "+400 Health",
+        "+75 Armor"
+      ],
+      "effects": [
+        "UNIQUE - COUNTERCURRENT: Gain 1 stack of Countercurrent when Critically Struck by physical damage. Each stack grants 5% Movement Speed and 5% Slow Resist. Max 4 stacks.",
+        "UNIQUE - RESILIENCE: Critical Strikes deal 30% less physical damage to you."
+      ],
       "from": [
         "wardens-mail",
         "giants-belt"
@@ -5192,6 +6129,15 @@
       "name": "Rapid Firecannon",
       "cost": 2650,
       "category": "completed",
+      "stats": [
+        "+25% Critical Strike Chance",
+        "+40% Attack Speed",
+        "+4% Movement Speed"
+      ],
+      "effects": [
+        "Energized: Movement and basic attacks charge an empowered attack.",
+        "Sharpshooter: The Energized attack adds 80 magic damage and gains 35% Attack Range, capped at 150 additional range."
+      ],
       "from": [
         "zeal",
         "kircheis-shard"
@@ -5247,6 +6193,10 @@
       "name": "Recurve Bow",
       "cost": 900,
       "category": "basic",
+      "stats": [
+        "+20% Attack Speed"
+      ],
+      "effects": [],
       "from": [
         "dagger"
       ],
@@ -5271,6 +6221,16 @@
       "name": "Redemption",
       "cost": 2450,
       "category": "completed",
+      "stats": [
+        "+40 Ability Power",
+        "+10 Ability Haste",
+        "+8% Heal and Shield Power",
+        "+50% Base Mana Regeneration"
+      ],
+      "effects": [
+        "UNIQUE - ACTIVE - SALVATION: Select a large area. After 2.5 seconds, call down a beam of light that heals allied champions for 150-350 Health (based on ally level) and burns enemy champions for true damage equal to 10% of their maximum Health. (60 second cooldown)",
+        "Can be activated while dead."
+      ],
       "from": [
         "fiendish-codex",
         "forbidden-idol"
@@ -5311,6 +6271,10 @@
       "name": "Relic Shield",
       "cost": 500,
       "category": "basic",
+      "stats": [
+        "+125 Health"
+      ],
+      "effects": [],
       "from": [],
       "tree": {
         "slug": "relic-shield",
@@ -5325,6 +6289,15 @@
       "name": "Riftmaker",
       "cost": 3100,
       "category": "completed",
+      "stats": [
+        "+350 Health",
+        "+70 Ability Power",
+        "+15 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - VOID CORRUPTION: While in combat with enemy champions, deal 2% bonus damage per second, up to 8%. At maximum strength, gain 10% (melee) / 6% (ranged) Omnivamp.",
+        "UNIQUE - VOID INFUSION: Gain Ability Power equal to 2% of your bonus Health."
+      ],
       "from": [
         "haunting-guise",
         "fiendish-codex"
@@ -5380,6 +6353,10 @@
       "name": "Ring of Revelation",
       "cost": 300,
       "category": "basic",
+      "stats": [
+        "+5 Ability Haste"
+      ],
+      "effects": [],
       "from": [],
       "tree": {
         "slug": "ring-of-revelation",
@@ -5394,6 +6371,15 @@
       "name": "Rod of Ages",
       "cost": 2600,
       "category": "completed",
+      "stats": [
+        "+350 Health",
+        "+50 Ability Power",
+        "+400 Mana"
+      ],
+      "effects": [
+        "UNIQUE - ETERNITY: Restore mana equal to 20% of damage taken from champions. Restore health equal to 20% of mana spent, up to 25 per cast.",
+        "UNIQUE - VETERAN: Every 45 seconds gain 20 Health, 40 Mana, and 4 Ability Power, stacking up to 10 times (maximum 200 Health, 400 Mana, 40 Ability Power)."
+      ],
       "from": [
         "catalyst-of-aeons",
         "blasting-wand"
@@ -5442,6 +6428,10 @@
       "name": "Ruby Crystal",
       "cost": 500,
       "category": "basic",
+      "stats": [
+        "+150 Health"
+      ],
+      "effects": [],
       "from": [],
       "tree": {
         "slug": "ruby-crystal",
@@ -5456,6 +6446,14 @@
       "name": "Runaan's Hurricane",
       "cost": 2650,
       "category": "completed",
+      "stats": [
+        "+40% Attack Speed",
+        "+25% Critical Strike Chance",
+        "+4% Movement Speed"
+      ],
+      "effects": [
+        "Wind's Fury: Basic attacks fire bolts at 2 nearby enemies. Each bolt deals 55% Attack Damage as physical damage, can critically strike, and applies on-hit effects."
+      ],
       "from": [
         "zeal",
         "kircheis-shard"
@@ -5511,6 +6509,13 @@
       "name": "Rylai's Crystal Scepter",
       "cost": 2700,
       "category": "completed",
+      "stats": [
+        "+350 Health",
+        "+65 Ability Power"
+      ],
+      "effects": [
+        "UNIQUE - ICY: Damaging active abilities slow enemies by 30% for 0.75 seconds."
+      ],
       "from": [
         "giants-belt",
         "blasting-wand",
@@ -5567,6 +6572,13 @@
       "name": "Seeker's Armguard",
       "cost": 1400,
       "category": "basic",
+      "stats": [
+        "+20 Armor",
+        "+35 Ability Power"
+      ],
+      "effects": [
+        "UNIQUE - ACTIVE - STASIS: Become untargetable and immune to all damage for 2.5 seconds, but cannot move, attack, cast abilities, or use items. (150 second cooldown)"
+      ],
       "from": [
         "blasting-wand",
         "cloth-armor"
@@ -5607,6 +6619,15 @@
       "name": "Seraph's Embrace",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+60 Ability Power",
+        "+25 Ability Haste",
+        "+1200 Mana"
+      ],
+      "effects": [
+        "UNIQUE - AWE: Grants bonus Ability Power equal to 2% maximum mana. Refunds 25% of mana spent.",
+        "UNIQUE - LIFELINE: Upon taking damage that would reduce Health below 30%, gain a shield equal to 16% of maximum mana for 3 seconds. (70 second cooldown)"
+      ],
       "from": [],
       "tree": {
         "slug": "seraphs-embrace",
@@ -5621,6 +6642,15 @@
       "name": "Serpent's Fang",
       "cost": 2800,
       "category": "completed",
+      "stats": [
+        "+50 Attack Damage",
+        "+10 Ability Haste",
+        "+15 Armor Penetration"
+      ],
+      "effects": [
+        "Armor penetration: 15",
+        "Shield Reaver: Dealing damage to an enemy champion reduces any shields they gain for 3s. Melee champions apply (10% of bonus Attack Damage + 40)% shield reduction, capped at 60%; while ranged champions apply (10% of bonus Attack Damage + 25)% shield reduction, capped at 45%. When you damage an enemy who is unaffected by Shield Reaver, all shields on them are reduced by the same values."
+      ],
       "from": [
         "caulfields-warhammer",
         "serrated-dirk"
@@ -5669,6 +6699,11 @@
       "name": "Serrated Dirk",
       "cost": 1000,
       "category": "basic",
+      "stats": [
+        "+20 Attack Damage",
+        "+8 Armor Penetration"
+      ],
+      "effects": [],
       "from": [
         "long-sword"
       ],
@@ -5693,6 +6728,14 @@
       "name": "Serylda's Grudge",
       "cost": 3100,
       "category": "completed",
+      "stats": [
+        "+50 Attack Damage",
+        "+15 Ability Haste",
+        "+35% Armor Penetration"
+      ],
+      "effects": [
+        "Icy: Damaging active abilities and empowered attacks slow enemies below 60% Health by 30% for 1 second."
+      ],
       "from": [
         "caulfields-warhammer",
         "last-whisper"
@@ -5741,6 +6784,10 @@
       "name": "Sheen",
       "cost": 800,
       "category": "basic",
+      "stats": [
+        "+10 Ability Haste"
+      ],
+      "effects": [],
       "from": [
         "ring-of-revelation"
       ],
@@ -5765,6 +6812,15 @@
       "name": "Shurelya's Battlesong",
       "cost": 2450,
       "category": "completed",
+      "stats": [
+        "+35 Ability Power",
+        "+20 Ability Haste",
+        "+50% Base Mana Regeneration",
+        "+4% Movement Speed"
+      ],
+      "effects": [
+        "UNIQUE - ACTIVE - INSPIRING SPEECH: Grant nearby allied champions 30% Movement Speed for 4 seconds. (60 second cooldown)"
+      ],
       "from": [
         "bandleglass-mirror",
         "aether-wisp"
@@ -5794,7 +6850,7 @@
                 "icon": "/items/ring-of-revelation.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/bandleglass-mirror.png"
           },
           {
             "slug": "aether-wisp",
@@ -5820,6 +6876,15 @@
       "name": "Spear of Shojin",
       "cost": 3100,
       "category": "completed",
+      "stats": [
+        "+450 Health",
+        "+40 Attack Damage",
+        "+20 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - DRAGONFORCE: Gain 20 Basic Ability Haste.",
+        "UNIQUE - FOCUSED WILL: Dealing damage to monsters or enemies with abilities increases your champion’s ability and passive damage by 3% for 6s. (Stacks 4 times)"
+      ],
       "from": [
         "jaurims-fist",
         "jaurims-fist"
@@ -5882,6 +6947,10 @@
       "name": "Spectral Sickle",
       "cost": 500,
       "category": "basic",
+      "stats": [
+        "+10 Attack Damage"
+      ],
+      "effects": [],
       "from": [],
       "tree": {
         "slug": "spectral-sickle",
@@ -5896,6 +6965,11 @@
       "name": "Spectre's Cowl",
       "cost": 1100,
       "category": "basic",
+      "stats": [
+        "+175 Health",
+        "+20 Magic Resistance"
+      ],
+      "effects": [],
       "from": [
         "null-magic-mantle"
       ],
@@ -5920,6 +6994,17 @@
       "name": "Spellslinger's Shoes",
       "cost": 2200,
       "category": "boots",
+      "stats": [
+        "+35 Ability Power",
+        "+18 Magic Penetration",
+        "+8% Magic Penetration",
+        "+100% Base Mana Regeneration",
+        "+45 Move Speed"
+      ],
+      "effects": [
+        "UNIQUE - BULLY: Auto attacks and active abilities deal an additional 18 true damage to minions.",
+        "Limited to 1 Boots item."
+      ],
       "from": [
         "boots-of-mana"
       ],
@@ -5959,6 +7044,15 @@
       "name": "Staff of Flowing Waters",
       "cost": 2400,
       "category": "completed",
+      "stats": [
+        "+50 Ability Power",
+        "+10 Ability Haste",
+        "+8% Heal and Shield Power",
+        "+50% Base Mana Regeneration"
+      ],
+      "effects": [
+        "Rapids: Healing or shielding another allied champion grants both of you 40 Ability Power and 15 Ability Haste for 6 seconds."
+      ],
       "from": [
         "fiendish-codex",
         "forbidden-idol"
@@ -5999,6 +7093,17 @@
       "name": "Statikk Shiv",
       "cost": 2900,
       "category": "completed",
+      "stats": [
+        "+40 Attack Damage",
+        "+40 Ability Power",
+        "+30% Attack Speed",
+        "+4% Movement Speed"
+      ],
+      "effects": [
+        "Energized: Movement and basic attacks charge an empowered attack.",
+        "Electrospark: The Energized attack chains lightning to 3/4/5/6 additional targets at levels 1/5/9/13. Lightning deals 60 magic damage, or 90 against minions and monsters, and applies on-hit effects to secondary targets.",
+        "ElectroShock: Basic attacks generate 7 additional Energized stacks."
+      ],
       "from": [
         "aether-wisp",
         "pickaxe",
@@ -6037,7 +7142,7 @@
                 "icon": "/items/long-sword.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/pickaxe.png"
           },
           {
             "slug": "kircheis-shard",
@@ -6063,6 +7168,15 @@
       "name": "Sterak's Gage",
       "cost": 3200,
       "category": "completed",
+      "stats": [
+        "+400 Health",
+        "+20% Tenacity"
+      ],
+      "effects": [
+        "UNIQUE - STERAK'S FURY: Triggering LIFELINE increases size for 3 seconds.",
+        "UNIQUE - LIFELINE: If you would take damage that would reduce maximum Health below 35%, you first gain a shield that absorbs 75% of your bonus Health that decays over 3 seconds. (75 second cooldown)",
+        "Can only be purchased on melee champions."
+      ],
       "from": [
         "jaurims-fist",
         "bf-sword"
@@ -6099,7 +7213,7 @@
             "name": "B.F. Sword",
             "cost": 1500,
             "from": [],
-            "icon": null
+            "icon": "/items/bf-sword.png"
           }
         ],
         "icon": "/items/steraks-gage.webp"
@@ -6110,6 +7224,15 @@
       "name": "Stormrazor",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+50 Attack Damage",
+        "+25% Critical Strike Chance",
+        "+20% Attack Speed"
+      ],
+      "effects": [
+        "Energized: Movement and basic attacks charge an empowered attack.",
+        "Bolt: The Energized attack adds 100 magic damage and grants 35% Movement Speed for 1.5 seconds."
+      ],
       "from": [
         "bf-sword",
         "kircheis-shard",
@@ -6125,7 +7248,7 @@
             "name": "B.F. Sword",
             "cost": 1500,
             "from": [],
-            "icon": null
+            "icon": "/items/bf-sword.png"
           },
           {
             "slug": "kircheis-shard",
@@ -6158,6 +7281,15 @@
       "name": "Stormsurge",
       "cost": 2800,
       "category": "completed",
+      "stats": [
+        "+90 Ability Power",
+        "+15 Magic Penetration",
+        "+6% Movement Speed"
+      ],
+      "effects": [
+        "UNIQUE PASSIVE - STORMRAIDER: Dealing 25% of a champion's max Health in damage within 2.5 seconds applies Squall to them and grants you 25% Movement Speed for 2.5 seconds. (25 second cooldown)",
+        "UNIQUE PASSIVE - SQUALL: After 2 seconds, strike the target with lightning for 125 (+10% AP) magic damage. If the target dies before Squall triggers, it deals the same damage to nearby enemies and grants you 25 gold."
+      ],
       "from": [
         "hextech-alternator",
         "aether-wisp"
@@ -6206,6 +7338,15 @@
       "name": "Stridebreaker",
       "cost": 3100,
       "category": "completed",
+      "stats": [
+        "+40 Attack Damage",
+        "+400 Health",
+        "+25% Attack Speed"
+      ],
+      "effects": [
+        "UNIQUE - ACTIVE - BREAKING WAVE: Dash a short distance, dealing physical damage equal to 100% AD and slowing enemies by 40% for 3 seconds. (25 second cooldown)",
+        "UNIQUE PASSIVE - STRIDE: Dealing physical damage grants 20 Move Speed for 2 seconds."
+      ],
       "from": [
         "jaurims-fist",
         "phage",
@@ -6269,6 +7410,14 @@
       "name": "Sundered Sky",
       "cost": 2900,
       "category": "completed",
+      "stats": [
+        "+40 Attack Damage",
+        "+15 Ability Haste",
+        "+350 Health"
+      ],
+      "effects": [
+        "Lightshield Strike - The first attack against an enemy champion Critically Strikes (6s cooldown per target), dealing 160% damage and restoring Health (equal to 125% of base Attack Damage + 5% of missing Health) to you."
+      ],
       "from": [
         "caulfields-warhammer",
         "jaurims-fist"
@@ -6324,6 +7473,14 @@
       "name": "Sunfire Aegis",
       "cost": 2900,
       "category": "completed",
+      "stats": [
+        "+350 Health",
+        "+40 Armor",
+        "+15 Ability Haste"
+      ],
+      "effects": [
+        "Immolate: In combat, deal 20 + 1.5% bonus Health magic damage each second to nearby enemies. Damage is increased to 175%-250% against minions and 130% against monsters."
+      ],
       "from": [
         "bamis-cinder",
         "chain-vest"
@@ -6379,6 +7536,12 @@
       "name": "Tear of the Goddess",
       "cost": 400,
       "category": "basic",
+      "stats": [
+        "+200 Mana"
+      ],
+      "effects": [
+        "UNIQUE - MANA CHARGE: Grants a charge every 3.3 seconds, up to 3 charges. Each basic attack on-hit or mana expenditure consumes a charge and grants +5 maximum mana, up to a maximum of 700 mana."
+      ],
       "from": [],
       "tree": {
         "slug": "tear-of-the-goddess",
@@ -6393,6 +7556,14 @@
       "name": "Terminus",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+35 Attack Damage",
+        "+35% Attack Speed"
+      ],
+      "effects": [
+        "Shadow: Basic attacks add 30 magic damage on hit.",
+        "Juxtaposition: Attacks alternate Light and Dark effects. Light grants 5-8 Armor and Magic Resistance per stack, based on level; Dark grants 10% Armor Penetration and Magic Penetration per stack. Each effect stacks up to 3 times."
+      ],
       "from": [
         "recurve-bow",
         "hearthbound-axe"
@@ -6437,7 +7608,7 @@
                 "icon": "/items/dagger.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/hearthbound-axe.png"
           }
         ],
         "icon": "/items/terminus.webp"
@@ -6448,6 +7619,14 @@
       "name": "The Collector",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+50 Attack Damage",
+        "+25% Critical Strike Chance",
+        "+10 Armor Penetration"
+      ],
+      "effects": [
+        "Death and Taxes: Your damage executes enemy champions left below 5% maximum Health. Each execution permanently raises the threshold by 0.1 percentage points and awards 25 additional gold."
+      ],
       "from": [
         "serrated-dirk",
         "noonquiver"
@@ -6503,6 +7682,14 @@
       "name": "Thornmail",
       "cost": 2850,
       "category": "completed",
+      "stats": [
+        "+200 Health",
+        "+75 Armor"
+      ],
+      "effects": [
+        "UNIQUE - THORNS: When struck by an attack, deal 20 + 6% Bonus Armor + 1% Bonus Health magic damage to the attacker.",
+        "UNIQUE - ENTWINE: Apply Grievous Wounds to enemy champions for 3s when struck by their attacks or when dealing damage to them."
+      ],
       "from": [
         "bramble-vest",
         "chain-vest"
@@ -6551,6 +7738,13 @@
       "name": "Titanic Hydra",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+450 Health",
+        "+40 Attack Damage"
+      ],
+      "effects": [
+        "UNIQUE - CLEAVE: Every 1.75 seconds, your next attack deals bonus physical damage equal to 25 + 3% bonus Health (also applies to turrets), creating a shockwave (550 range) that deals physical damage equal to 80 + 10% bonus Health to enemies behind the target. (Ranged champions deal 75% of the damage.)"
+      ],
       "from": [
         "pickaxe",
         "jaurims-fist",
@@ -6574,7 +7768,7 @@
                 "icon": "/items/long-sword.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/pickaxe.png"
           },
           {
             "slug": "jaurims-fist",
@@ -6614,6 +7808,16 @@
       "name": "Trinity Force",
       "cost": 3333,
       "category": "completed",
+      "stats": [
+        "+333 Health",
+        "+36 Attack Damage",
+        "+30% Attack Speed",
+        "+15 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - SPELLBLADE: After using an ability, your next basic attack within 10 seconds deals 200% base AD bonus physical damage on-hit. (1.5 second cooldown which begins after using the empowered attack)",
+        "UNIQUE - VALOR: Basic attacks (on-hit) grant +(20 Melee / 10 Ranged) flat movement speed for 2 seconds. Bonuses do not stack."
+      ],
       "from": [
         "sheen",
         "phage",
@@ -6674,7 +7878,7 @@
                 "icon": "/items/dagger.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/hearthbound-axe.png"
           }
         ],
         "icon": "/items/trinity-force.webp"
@@ -6685,6 +7889,15 @@
       "name": "Unending Despair",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+300 Health",
+        "+40 Armor",
+        "+40 Magic Resistance",
+        "+10 Ability Haste"
+      ],
+      "effects": [
+        "ANGUISH: While in combat with champions, every 4 seconds deal magic damage equal to 3% of your maximum Health to nearby enemy champions, and heal yourself for 250% of the damage dealt, Anguish is not affected by item Ability Haste."
+      ],
       "from": [
         "chain-vest",
         "negatron-cloak",
@@ -6749,6 +7962,11 @@
       "name": "Vampiric Scepter",
       "cost": 1200,
       "category": "basic",
+      "stats": [
+        "+20 Attack Damage",
+        "+8% Lifesteal"
+      ],
+      "effects": [],
       "from": [
         "long-sword"
       ],
@@ -6773,6 +7991,13 @@
       "name": "Verdant Barrier",
       "cost": 1600,
       "category": "basic",
+      "stats": [
+        "+40 Ability Power",
+        "+25 Magic Resistance"
+      ],
+      "effects": [
+        "UNIQUE PASSIVE - NULLIFY: Grants a spell shield that blocks the next enemy ability. (65 second cooldown)"
+      ],
       "from": [
         "amplifying-tome",
         "null-magic-mantle"
@@ -6805,6 +8030,13 @@
       "name": "Void Amethyst",
       "cost": 1000,
       "category": "basic",
+      "stats": [
+        "+20 Ability Power",
+        "+10% Magic Penetration"
+      ],
+      "effects": [
+        "The source of percentage magic penetration. Builds into Void Staff and Cryptbloom for anti-tank mages."
+      ],
       "from": [
         "amplifying-tome"
       ],
@@ -6829,6 +8061,13 @@
       "name": "Void Staff",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+95 Ability Power",
+        "+40% Magic Penetration"
+      ],
+      "effects": [
+        "UNIQUE - DISSOLVE: +40% Magic Penetration."
+      ],
       "from": [
         "void-amethyst",
         "needlessly-large-rod"
@@ -6877,6 +8116,10 @@
       "name": "Warden's Mail",
       "cost": 1050,
       "category": "basic",
+      "stats": [
+        "+35 Armor"
+      ],
+      "effects": [],
       "from": [
         "cloth-armor"
       ],
@@ -6901,6 +8144,15 @@
       "name": "Warmog's Armor",
       "cost": 2850,
       "category": "completed",
+      "stats": [
+        "+700 Health",
+        "+100% Base Health Regeneration",
+        "+20 Ability Haste"
+      ],
+      "effects": [
+        "UNIQUE - WARMOG'S HEART: If you have at least 1250 bonus health, regenerate 3.5% maximum health per second if you haven't taken damage within the last 5 seconds.",
+        "UNIQUE - BLESSED: Increases all healing and shielding effects on you by 30%."
+      ],
       "from": [
         "giants-belt",
         "kindlegem"
@@ -6949,6 +8201,17 @@
       "name": "Whispering Circlet",
       "cost": 2400,
       "category": "completed",
+      "stats": [
+        "+200 Health",
+        "+500 Mana",
+        "+50% Base Mana Regeneration",
+        "+6% Heal and Shield Power"
+      ],
+      "effects": [
+        "Harmony: Gain Heal and Shield Power equal to 0.25% maximum Mana and refund 25% of Mana spent.",
+        "Mana Charge: Spending Mana grants 14 maximum Mana, up to 700, with up to 2 triggers per 10 seconds. At full stacks, transform into Diadem of Songs.",
+        "Limited to one Tear of the Goddess item."
+      ],
       "from": [
         "forbidden-idol",
         "tear-of-the-goddess",
@@ -6989,6 +8252,11 @@
       "name": "Winged Moonplate",
       "cost": 900,
       "category": "basic",
+      "stats": [
+        "+150 Health",
+        "+4% Movement Speed"
+      ],
+      "effects": [],
       "from": [
         "ruby-crystal"
       ],
@@ -7013,6 +8281,16 @@
       "name": "Winter's Approach",
       "cost": 2600,
       "category": "completed",
+      "stats": [
+        "+500 Health",
+        "+500 Mana",
+        "+15 Ability Haste"
+      ],
+      "effects": [
+        "Awe: Gain bonus Health equal to 15% maximum Mana and refund 15% of Mana spent.",
+        "Mana Charge: Basic attacks, spending Mana, or taking damage from champions, structures, or epic monsters grants 14 maximum Mana, up to 700. Triggers at most 3 times per 10 seconds. At full stacks, transform into Fimbulwinter.",
+        "Limited to one Tear of the Goddess item."
+      ],
       "from": [
         "tear-of-the-goddess",
         "giants-belt",
@@ -7069,6 +8347,14 @@
       "name": "Wit's End",
       "cost": 2800,
       "category": "completed",
+      "stats": [
+        "+50% Attack Speed",
+        "+45 Magic Resistance",
+        "+20% Tenacity"
+      ],
+      "effects": [
+        "At Wit's End: Basic attacks add 40 magic damage on hit."
+      ],
       "from": [
         "recurve-bow",
         "negatron-cloak",
@@ -7125,6 +8411,15 @@
       "name": "Yordle Trap",
       "cost": 2400,
       "category": "completed",
+      "stats": [
+        "+200 Health",
+        "+20 Armor",
+        "+15 Ability Haste",
+        "+20 Magic Resistance"
+      ],
+      "effects": [
+        "Catcher: Slowing or immobilizing a champion empowers you for 8 seconds (melee) or 4 seconds (ranged), granting 20 Movement Speed. During the effect, you and nearby allies gain 30% Attack Speed (melee) or 20% (ranged). You receive 20 gold when an empowered ally, including yourself, gets a kill."
+      ],
       "from": [
         "kindlegem",
         "cloth-armor",
@@ -7173,6 +8468,15 @@
       "name": "Youmuu's Ghostblade",
       "cost": 2900,
       "category": "completed",
+      "stats": [
+        "+55 Attack Damage",
+        "+15 Ability Haste",
+        "+15 Armor Penetration",
+        "+4% Movement Speed"
+      ],
+      "effects": [
+        "Momentum: After 3 seconds out of combat with enemy champions, gain 30 Movement Speed for melee champions or 20 for ranged champions."
+      ],
       "from": [
         "serrated-dirk",
         "caulfields-warhammer"
@@ -7221,6 +8525,14 @@
       "name": "Yun Tal Wildarrows",
       "cost": 3000,
       "category": "completed",
+      "stats": [
+        "+50 Attack Damage",
+        "+35% Attack Speed"
+      ],
+      "effects": [
+        "Practice Makes Perfect: Each basic attack permanently adds 0.4% Critical Strike Chance for melee champions or 0.2% for ranged champions, capped at 25%. The item starts with no Critical Strike Chance.",
+        "Flurry: Attacking a champion grants 35% Attack Speed for 6 seconds (25 second cooldown). Basic attacks reduce the cooldown by 1 second, or 2 seconds when they crit."
+      ],
       "from": [
         "noonquiver",
         "pickaxe",
@@ -7266,7 +8578,7 @@
                 "icon": "/items/long-sword.webp"
               }
             ],
-            "icon": null
+            "icon": "/items/pickaxe.png"
           },
           {
             "slug": "kircheis-shard",
@@ -7292,6 +8604,12 @@
       "name": "Zeal",
       "cost": 1400,
       "category": "basic",
+      "stats": [
+        "+15% Critical Strike Chance",
+        "+15% Attack Speed",
+        "+4% Movement Speed"
+      ],
+      "effects": [],
       "from": [
         "brawlers-gloves",
         "dagger"
@@ -7324,6 +8642,16 @@
       "name": "Zeke's Convergence",
       "cost": 2400,
       "category": "completed",
+      "stats": [
+        "+300 Health",
+        "+25 Armor",
+        "+10 Ability Haste",
+        "+25 Magic Resistance"
+      ],
+      "effects": [
+        "Converge: Gain 10 Ultimate Ability Haste.",
+        "Frostfire Tempest: Casting your ultimate deals 150 magic damage and slows nearby enemies by 30% over 5 seconds. If no enemy champion is nearby at cast time, activation waits until an enemy enters range or up to 5 seconds have passed."
+      ],
       "from": [
         "kindlegem",
         "cloth-armor",
@@ -7372,6 +8700,13 @@
       "name": "Zhonya's Hourglass",
       "cost": 3300,
       "category": "completed",
+      "stats": [
+        "+110 Ability Power",
+        "+40 Armor"
+      ],
+      "effects": [
+        "UNIQUE - ACTIVE - STASIS: Become untargetable and immune to all damage for 2.5 seconds, but cannot move, attack, cast abilities, or use items. (90 second cooldown)"
+      ],
       "from": [
         "seekers-armguard",
         "needlessly-large-rod"

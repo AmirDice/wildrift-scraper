@@ -9,7 +9,7 @@ import { currentPatchDate } from "@/lib/patch-freshness";
  *
  * The rule, set by the owner on 2026-10-25: a patch lands on a Tuesday, and
  * the week after it NA is collected on the Monday, EU on the Tuesday and the
- * China ladder on the Wednesday. NA and EU are collected every patch. China's
+ * China ladder on the Wednesday (SEA took that Wednesday on 2026-12-04). NA and EU are collected every patch. China's
  * ladder was every other patch until 2026-11-24, when it stopped being
  * collected and left this schedule. The 7.3b cycle already ran this way (patch on
  * 14 Oct, NA on the 19th, EU on the 20th, China skipped after collecting
@@ -78,6 +78,9 @@ function schedule(): { patch: string; patchOn: Date | null; rows: Row[] } {
     rows: [
       { region: "NA", when: "Monday", cadence: "Every patch", status: statusFor(regionBoard("NA").collectedOn, 0) },
       { region: "EU", when: "Tuesday", cadence: "Every patch", status: statusFor(site.collectedOn, 1) },
+      // SEA (collected from 2026-11-29) takes Wednesday, the slot China's
+      // ladder left; set 2026-12-04, pending the owner's confirmation.
+      { region: "SEA", when: "Wednesday", cadence: "Every patch", status: statusFor(regionBoard("SEA").collectedOn, 2) },
     ],
   };
 }
@@ -106,7 +109,7 @@ export function CollectionSchedule({ className = "" }: { className?: string }) {
           {patch && patchOn ? <> <T>{"Patch"}</T> {patch} <T>{"went live"}</T> {fmt(patchOn)}.</> : null}
         </p>
       </div>
-      <ol className="mt-3 grid gap-2 sm:grid-cols-2">
+      <ol className="mt-3 grid gap-2 sm:grid-cols-3">
         {rows.map((row) => (
           <li key={row.region} className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.035] px-3 py-2.5 sm:flex-col sm:items-stretch sm:gap-1.5">
             <div className="min-w-0">

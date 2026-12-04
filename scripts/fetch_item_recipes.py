@@ -115,6 +115,25 @@ class TreeParser(HTMLParser):
                 self.current["cost"] = int(digits)
 
 
+def _text(fragment: str) -> str:
+    import html as _html
+    return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
+
+
+def page_details(page: str) -> tuple[list[str], list[str]]:
+    """The item page's "Stats" list ("+400 Health") and "Official Effects"
+    paragraphs, as plain text. Components are not in our item catalogue, so
+    this is where the items page gets their stats from."""
+    stats, effects = [], []
+    m = re.search(r"<h2[^>]*>Stats</h2>\s*<ul[^>]*>(.*?)</ul>", page, re.S)
+    if m:
+        stats = [t for t in (_text(li) for li in re.findall(r"<li[^>]*>(.*?)</li>", m.group(1), re.S)) if t]
+    m = re.search(r"<h2[^>]*>Official Effects</h2>\s*<div[^>]*>(.*?)</div>", page, re.S)
+    if m:
+        effects = [t for t in (_text(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", m.group(1), re.S)) if t]
+    return stats, effects
+
+
 def ours(slug: str) -> str:
     return ALIASES.get(slug, slug)
 
@@ -140,6 +159,8 @@ def attach_icons(out: dict) -> int:
             walk(child)
 
     for slug, item in out["items"].items():
+        # The source prints a placeholder where it has no effect text yet.
+        item["effects"] = [e for e in item.get("effects") or [] if e != "No effect details available yet."]
         item["icon"] = have.get(slug)
         missing += item["icon"] is None
         walk(item["tree"])
@@ -152,7 +173,7 @@ def write(out: dict) -> None:
     entry, so the tree can still be walked one level at a time)."""
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     slim = {"source": out["source"], "generatedAt": out["generatedAt"],
-            "items": {slug: {k: item.get(k) for k in ("name", "cost", "category", "from", "icon")}
+            "items": {slug: {k: item.get(k) for k in ("name", "cost", "category", "from", "icon", "stats", "effects")}
                       for slug, item in out["items"].items()}}
     WEB_OUT.write_text(json.dumps(slim, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
@@ -178,9 +199,11 @@ def main() -> int:
     items, failed, flat = {}, [], []
     for i, slug in enumerate(slugs, 1):
         try:
+            page = get(f"{BASE}/items/{slug}")
             p = TreeParser()
-            p.feed(get(f"{BASE}/items/{slug}"))
+            p.feed(page)
             tree = p.root
+            stats, effects = page_details(page)
         except Exception as error:  # noqa: BLE001 - report and continue
             failed.append(f"{slug} ({error})")
             continue
@@ -193,6 +216,7 @@ def main() -> int:
         tree = remap(tree)
         items[ours(slug)] = {"name": tree["name"], "cost": tree["cost"],
                              "category": (meta.get(slug) or {}).get("category"),
+                             "stats": stats, "effects": effects,
                              "from": [child["slug"] for child in tree["from"]], "tree": tree}
         if not tree["from"]:
             flat.append(slug)

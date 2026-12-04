@@ -2205,7 +2205,7 @@ def _engine_request_evidence(champion: str, build: dict, *, game_phase: str,
         "componentPlan": component_plan,
         "recipeCoverage": (sum(row["known"] for row in component_plan)
                             / len(component_plan) if component_plan else 0.0),
-        "recipeSource": "data/item_recipes.json (official patch 7.3 paths; missing entries are unknown)",
+        "recipeSource": "data/item_build_paths.json (every item, wildriftguides.com), falling back to data/item_recipes.json (7.3 patch-note paths)",
         "bootsPurchaseAfter": boots_purchase_after,
         "bootsTiming": {
             "tier2": f"after {boots_purchase_after} completed core items",

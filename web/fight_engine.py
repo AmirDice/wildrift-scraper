@@ -358,6 +358,10 @@ ITEMS = {i["slug"]: i for i in _load("items.json")}
 # `components`/`from` fields, or data/item_recipes.json is populated, every
 # consumer can use the same recipe source without changing the fight math.
 ITEM_RECIPES = _load("item_recipes.json") or {}
+# The complete build paths (every item, crawled from wildriftguides.com by
+# scripts/fetch_item_recipes.py, 2026-12-04). Preferred over the patch-note
+# file above, which only holds the paths 7.3's notes happened to print.
+ITEM_BUILD_PATHS = (_load("item_build_paths.json") or {}).get("items") or {}
 
 
 def item_components(slug: str) -> list[str]:
@@ -369,6 +373,9 @@ def item_components(slug: str) -> list[str]:
     """
     item = ITEMS.get(slug) or {}
     raw = item.get("components") or item.get("from") or item.get("recipe")
+    if raw is None and (ITEM_BUILD_PATHS.get(slug) or {}).get("from"):
+        # Component NAMES, as every consumer of this function expects.
+        raw = [(ITEM_BUILD_PATHS.get(c) or {}).get("name") or c for c in ITEM_BUILD_PATHS[slug]["from"]]
     if raw is None:
         raw = ITEM_RECIPES.get(slug)
     if isinstance(raw, dict):

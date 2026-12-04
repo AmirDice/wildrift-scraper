@@ -80,6 +80,16 @@ const naBySlug = (() => {
   };
 })();
 
+const seaBySlug = (() => {
+  let cache: Map<string, Champion> | null = null;
+  return (slug: string): Champion | undefined => {
+    if (!cache) {
+      cache = new Map(regionBoard("SEA").champions.map((c) => [c.slug, c]));
+    }
+    return cache.get(slug);
+  };
+})();
+
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
 export function getRegionRows(): RegionRow[] {
@@ -149,27 +159,36 @@ export interface SkillCeilingRow {
    *  top-50 player. */
   eu: number;
   na: number;
-  /** Mean of the two gaps. */
+  /** SEA's gap, when SEA's board measured the champion (from 2026-11-29). */
+  sea: number | null;
+  /** Mean of the regional gaps (EU, NA and SEA where measured). */
   blended: number;
-  /** EU + NA win rate (centred), for the gate. */
+  /** Mean regional win rate (centred), for the gate. */
   wr: number;
   euWr: number;
   naWr: number;
-  /** The two regions measured a similar gap (within 8 points). For a champion
-   *  few people play, one outlier account sets the "ceiling" on one board
-   *  and not the other; a gap the regions disagree on that much is noise. */
+  seaWr: number | null;
+  /** Every region measured a similar gap (all within 8 points). For a
+   *  champion few people play, one outlier account sets the "ceiling" on one
+   *  board and not another; a gap the regions disagree on that much is noise. */
   agree: boolean;
 }
 
 const CEILING_AGREEMENT = 8;
 
-/** Every champion with a gap on both boards, blended. */
+/** Every champion with a gap on the EU and NA boards, blended with SEA's
+ *  where SEA measured it too. */
 export function getSkillCeilingRows(): SkillCeilingRow[] {
   const rows: SkillCeilingRow[] = [];
+  const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
   for (const eu of getChampions()) {
     const na = naBySlug(eu.slug);
     if (!na || eu.skillSpread == null || na.skillSpread == null) continue;
     if (!Number.isFinite(eu.wr) || !Number.isFinite(na.wr)) continue;
+    const s = seaBySlug(eu.slug);
+    const seaOk = Boolean(s && s.skillSpread != null && Number.isFinite(s.wr));
+    const gaps = [eu.skillSpread, na.skillSpread, ...(seaOk ? [s!.skillSpread as number] : [])];
+    const wrs = [eu.wr, na.wr, ...(seaOk ? [s!.wr] : [])];
     rows.push({
       slug: eu.slug,
       name: eu.name,
@@ -177,21 +196,23 @@ export function getSkillCeilingRows(): SkillCeilingRow[] {
       role: eu.role,
       eu: eu.skillSpread,
       na: na.skillSpread,
-      blended: round1((eu.skillSpread + na.skillSpread) / 2),
-      wr: round1((eu.wr + na.wr) / 2),
+      sea: seaOk ? (s!.skillSpread as number) : null,
+      blended: round1(mean(gaps)),
+      wr: round1(mean(wrs)),
       euWr: eu.wr,
       naWr: na.wr,
-      agree: Math.abs(eu.skillSpread - na.skillSpread) <= CEILING_AGREEMENT,
+      seaWr: seaOk ? s!.wr : null,
+      agree: Math.max(...gaps) - Math.min(...gaps) <= CEILING_AGREEMENT,
     });
   }
   return rows.sort((a, b) => b.blended - a.blended);
 }
 
 /** The ranking the shorts show: regions agree, and the champion wins at or
- *  above average on both boards -- a "skill ceiling" on a champion whose
+ *  above average on every board -- a "skill ceiling" on a champion whose
  *  best players still lose is not a ceiling worth climbing. */
 export function topSkillCeilings(n = 5): SkillCeilingRow[] {
   return getSkillCeilingRows()
-    .filter((r) => r.agree && r.euWr >= 50 && r.naWr >= 50)
+    .filter((r) => r.agree && r.euWr >= 50 && r.naWr >= 50 && (r.seaWr == null || r.seaWr >= 50))
     .slice(0, n);
 }
