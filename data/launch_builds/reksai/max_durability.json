@@ -2,190 +2,204 @@
   "candidateItemScores": [
     {
       "item": "sundered-sky",
-      "score": 94.0,
-      "reason": "Early HP, AD, haste, and crit-heal sustain win first-item skirmishes.",
+      "score": 95.0,
+      "reason": "Guaranteed crit heal, AD, HP, and haste; ideal durable first spike.",
       "synergyWith": [
         "black-cleaver",
         "goredrinker",
-        "steraks-gage",
-        "deaths-dance"
+        "steraks-gage"
       ]
     },
     {
       "item": "black-cleaver",
-      "score": 93.0,
-      "reason": "400 HP, haste, and fast armor shred from Q-autos.",
+      "score": 94.0,
+      "reason": "Queen's Wrath stacks 30% armor shred fast; 400 HP and haste.",
       "synergyWith": [
         "sundered-sky",
         "goredrinker",
-        "steraks-gage",
         "deaths-dance"
       ]
     },
     {
       "item": "goredrinker",
       "score": 91.0,
-      "reason": "Best durability active; omnivamp and AoE missing-HP heal sustain dives.",
+      "reason": "Active AoE heal, 400 HP, AD, and omnivamp sustain melee dives.",
       "synergyWith": [
         "sundered-sky",
         "black-cleaver",
-        "steraks-gage",
-        "deaths-dance"
+        "steraks-gage"
       ]
     },
     {
       "item": "steraks-gage",
       "score": 90.0,
-      "reason": "Massive Lifeline shield, tenacity, and bonus AD scale with HP.",
+      "reason": "Massive bonus-HP Lifeline shield, tenacity, and CC cleanse for diving.",
       "synergyWith": [
         "sundered-sky",
         "black-cleaver",
-        "goredrinker",
-        "deaths-dance"
+        "goredrinker"
       ]
     },
     {
       "item": "deaths-dance",
       "score": 89.0,
-      "reason": "Armor and damage deferral prevent burst; Defy heals on takedowns.",
+      "reason": "Defers 30% burst damage and heals on takedowns with armor and AD.",
       "synergyWith": [
-        "sundered-sky",
         "black-cleaver",
         "goredrinker",
         "steraks-gage"
       ]
     },
     {
-      "item": "spear-of-shojin",
+      "item": "amaranths-twinguard",
+      "score": 86.0,
+      "reason": "Scaling armor, MR, and tenacity for extended frontline teamfights.",
+      "synergyWith": []
+    },
+    {
+      "item": "trinity-force",
       "score": 82.0,
-      "reason": "Strong HP, AD, and basic haste, but lacks defensive passives.",
-      "synergyWith": [
-        "sundered-sky",
-        "black-cleaver"
-      ]
+      "reason": "Strong Spellblade and attack speed, but less HP than Cleaver.",
+      "synergyWith": []
     },
     {
       "item": "eclipse",
       "score": 80.0,
-      "reason": "Cheap early spike with shield, but lacks HP for max durability.",
-      "synergyWith": [
-        "black-cleaver"
-      ]
+      "reason": "Cheap early shield and %HP burst, but lacks raw health.",
+      "synergyWith": []
     },
     {
-      "item": "amaranths-twinguard",
+      "item": "spear-of-shojin",
+      "score": 79.0,
+      "reason": "Good HP and ability haste, but passive ramps slower than Cleaver.",
+      "synergyWith": []
+    },
+    {
+      "item": "titanic-hydra",
       "score": 78.0,
-      "reason": "Great mixed resistances late, but zero AD slows clear.",
-      "synergyWith": [
-        "steraks-gage"
-      ]
+      "reason": "Converts bonus HP into cleave damage, but lacks ability haste.",
+      "synergyWith": []
+    },
+    {
+      "item": "stridebreaker",
+      "score": 77.0,
+      "reason": "Good stickiness active, but Goredrinker offers superior dive durability.",
+      "synergyWith": []
     },
     {
       "item": "maw-of-malmortius",
       "score": 76.0,
-      "reason": "Strong anti-magic Lifeline, but exclusive with Sterak's Gage.",
-      "synergyWith": [
-        "black-cleaver",
-        "deaths-dance"
-      ]
+      "reason": "Strong anti-magic Lifeline shield, but shares group with Sterak's.",
+      "synergyWith": []
     },
     {
       "item": "chempunk-chainsword",
       "score": 75.0,
-      "reason": "Cheap HP, AD, and Grievous Wounds when healing threatens.",
-      "synergyWith": [
-        "sundered-sky",
-        "black-cleaver"
-      ]
+      "reason": "Cheap HP, AD, and Grievous Wounds when anti-heal is needed.",
+      "synergyWith": []
     },
     {
       "item": "guardian-angel",
       "score": 74.0,
-      "reason": "Late revive protects shutdowns, but delays core HP stacking.",
-      "synergyWith": [
-        "deaths-dance"
-      ]
-    },
-    {
-      "item": "trinity-force",
-      "score": 72.0,
-      "reason": "Expensive and less durable than Sundered Sky or Cleaver.",
-      "synergyWith": [
-        "steraks-gage"
-      ]
-    },
-    {
-      "item": "titanic-hydra",
-      "score": 71.0,
-      "reason": "High HP and cleave, but lacks ability haste for rotations.",
-      "synergyWith": [
-        "steraks-gage"
-      ]
-    },
-    {
-      "item": "stridebreaker",
-      "score": 70.0,
-      "reason": "Good stickiness active, but Goredrinker offers superior dive sustain.",
-      "synergyWith": [
-        "black-cleaver"
-      ]
-    },
-    {
-      "item": "edge-of-night",
-      "score": 66.0,
-      "reason": "Spell shield helps engage, but flat pen falls off.",
+      "reason": "Late-game revive for risky dives, but offers no health.",
       "synergyWith": []
     },
     {
-      "item": "gargoyle-stoneplate",
-      "score": 65.0,
-      "reason": "Big shield active, but zero AD hurts jungle clear.",
-      "synergyWith": [
-        "steraks-gage"
-      ]
+      "item": "overlords-bloodmail",
+      "score": 72.0,
+      "reason": "Scales AD from bonus HP, but lacks haste and defensive passives.",
+      "synergyWith": []
+    },
+    {
+      "item": "mantle-of-the-twelfth-hour",
+      "score": 70.0,
+      "reason": "Pure tank Lifeline heal; sacrifices too much AD compared to Sterak's.",
+      "synergyWith": []
     }
   ],
   "mandatoryAuditScores": [
     {
-      "item": "galeforce",
+      "item": "blade-of-the-ruined-king",
+      "score": 45.0,
+      "reason": "No HP or resistances; too squishy for Maximum Durability.",
+      "synergyWith": []
+    },
+    {
+      "item": "dusk-and-dawn",
+      "score": 10.0,
+      "reason": "AP item; Ability Power is forbidden on Rek'Sai.",
+      "synergyWith": []
+    },
+    {
+      "item": "essence-reaver",
       "score": 15.0,
-      "reason": "Wasted crit stats and fragile profile for a melee bruiser.",
+      "reason": "Wastes mana and crit; Rek'Sai is manaless and non-crit.",
+      "synergyWith": []
+    },
+    {
+      "item": "galeforce",
+      "score": 20.0,
+      "reason": "Crit marksman item; zero durability and forbidden crit focus.",
       "synergyWith": []
     },
     {
       "item": "gargoyle-stoneplate",
-      "score": 65.0,
-      "reason": "Strong durability active, but zero AD and blocks Goredrinker.",
+      "score": 55.0,
+      "reason": "Pure tank active; Goredrinker better serves bruiser AD and healing.",
       "synergyWith": []
     },
     {
-      "item": "goredrinker",
-      "score": 91.0,
-      "reason": "Ideal bruiser active; omnivamp and AoE heal maximize dive durability.",
+      "item": "guinsoos-rageblade",
+      "score": 18.0,
+      "reason": "Zero durability and wasted AP; leaves Rek'Sai too fragile.",
+      "synergyWith": []
+    },
+    {
+      "item": "iceborn-gauntlet",
+      "score": 30.0,
+      "reason": "Wastes gold on mana and lacks AD scaling.",
+      "synergyWith": []
+    },
+    {
+      "item": "lich-bane",
+      "score": 5.0,
+      "reason": "Pure AP Spellblade; Ability Power is forbidden on Rek'Sai.",
       "synergyWith": []
     },
     {
       "item": "locket-of-the-iron-solari",
-      "score": 30.0,
-      "reason": "Support team-shield wastes gold better spent on bruiser stats.",
-      "synergyWith": []
-    },
-    {
-      "item": "mercurial-scimitar",
-      "score": 45.0,
-      "reason": "Situational cleanse active, but lacks HP for frontline survival.",
+      "score": 25.0,
+      "reason": "Support active with no AD or bruiser scaling.",
       "synergyWith": []
     },
     {
       "item": "mikaels-blessing",
-      "score": 10.0,
-      "reason": "Dead mana regen and heal power on manaless Rek'Sai.",
+      "score": 5.0,
+      "reason": "Support mana-regen and heal-power item; completely dead stats.",
       "synergyWith": []
     },
     {
-      "item": "stridebreaker",
-      "score": 70.0,
-      "reason": "Decent active slow, but less durable than Goredrinker.",
+      "item": "nashors-tooth",
+      "score": 10.0,
+      "reason": "AP on-hit item; Ability Power is forbidden on Rek'Sai.",
+      "synergyWith": []
+    },
+    {
+      "item": "statikk-shiv",
+      "score": 15.0,
+      "reason": "Wastes AP and provides zero bruiser durability.",
+      "synergyWith": []
+    },
+    {
+      "item": "terminus",
+      "score": 40.0,
+      "reason": "Lacks HP and haste; Black Cleaver is far more durable.",
+      "synergyWith": []
+    },
+    {
+      "item": "wits-end",
+      "score": 48.0,
+      "reason": "Decent MR and AS, but lacks AD, HP, and haste.",
       "synergyWith": []
     }
   ],
@@ -196,33 +210,33 @@
     "steraks-gage",
     "deaths-dance"
   ],
-  "boots": "ionian-boots-of-lucidity",
+  "boots": "gluttonous-greaves",
   "bootsPurchaseAfter": 1,
-  "bootsUpgrade": "crimson-lucidity",
+  "bootsUpgrade": "immortal-treads",
   "bootsUpgradeAfter": 3,
-  "bootsUpgradeReason": "Upgrading after Goredrinker adds haste and speed to stick in mid-late fights.",
+  "bootsUpgradeReason": "Upgrading after Goredrinker amplifies healing and damage for mid-game teamfights.",
   "situationalBoots": [
     {
       "boots": "plated-steelcaps",
       "bootsUpgrade": "armored-advance",
-      "when": "Enemy team has heavy physical auto-attackers like multiple marksmen or AD fighters."
+      "when": "Enemy team has heavy physical auto-attackers or multiple marksmen."
     },
     {
       "boots": "mercurys-treads",
       "bootsUpgrade": "chainlaced-crushers",
-      "when": "Enemy team has heavy magic damage and hard crowd control."
+      "when": "Enemy team has heavy magic damage or chaining crowd control."
     }
   ],
   "buildScore": {
-    "overall": 88.0,
-    "burst": 74.0,
-    "sustainedDamage": 82.0,
-    "survivability": 92.0,
-    "mobility": 76.0,
-    "utility": 70.0,
-    "earlyPower": 86.0,
+    "overall": 89.0,
+    "burst": 76.0,
+    "sustainedDamage": 84.0,
+    "survivability": 94.0,
+    "mobility": 78.0,
+    "utility": 74.0,
+    "earlyPower": 88.0,
     "confidence": 75.0,
-    "reason": "Stacking HP, haste, healing, and damage deferral maximizes Rek'Sai's frontline uptime while keeping early skirmish threat."
+    "reason": "High-HP AD bruiser core with Sundered Sky, Goredrinker, Sterak's, and Death's Dance maximizes dive durability."
   },
   "runes": {
     "keystone": "Conqueror",
@@ -244,18 +258,33 @@
       "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/spell/SummonerSmite.png"
     }
   ],
-  "summonerReason": "Smite is mandatory for jungle; Flash enables instant Unburrow knockups on priority targets.",
-  "bootsReason": "Ability haste and Summoner Spell haste give faster Tunnel rotations and more Flash engages.",
+  "summonerReason": "Smite is mandatory for jungle; Flash enables instant Unburrow knockups and escape.",
+  "bootsReason": "Gluttonous Greaves add AD and omnivamp for healthy jungle clears and skirmishing.",
   "runeReasons": {
-    "keystone": "Stacks fast on Unburrow-Q-E combos, adding AD and 9% healing for sustained durability.",
+    "keystone": "Conqueror stacks rapidly on Queen's Wrath and grants 9% omnivamp for durability.",
     "minors": [
-      "Restores 10% lost health on takedowns to survive deep dives.",
-      "Boosts damage at low HP alongside Sterak's Gage and Goredrinker.",
-      "Grants up to 8% omnivamp for sustained jungle and fight healing."
+      "Triumph restores 10% missing health on takedowns to survive deep dives.",
+      "Last Stand boosts damage below 60% HP, pairing with Sterak's and Goredrinker.",
+      "Legend: Bloodline adds stacking omnivamp to sustain through extended melee fights."
     ],
-    "flex": "Reduces initial enemy burst when diving into melee range."
+    "flex": "Bone Plating blunts initial burst when engaging with Unburrow."
   },
   "situational": [
+    {
+      "item": "amaranths-twinguard",
+      "insertAtPosition": 5,
+      "removedItem": "deaths-dance",
+      "resultingOrder": [
+        "sundered-sky",
+        "black-cleaver",
+        "goredrinker",
+        "steraks-gage",
+        "amaranths-twinguard"
+      ],
+      "when": "Enemy team has heavy magic damage or mixed sustained threats.",
+      "replaces": "deaths-dance",
+      "atPosition": 5
+    },
     {
       "item": "chempunk-chainsword",
       "insertAtPosition": 5,
@@ -282,24 +311,9 @@
         "maw-of-malmortius",
         "deaths-dance"
       ],
-      "when": "Enemy team has double AP threats or fed burst mages.",
+      "when": "Enemy team hasfed AP burst threats.",
       "replaces": "steraks-gage",
       "atPosition": 4
-    },
-    {
-      "item": "amaranths-twinguard",
-      "insertAtPosition": 5,
-      "removedItem": "deaths-dance",
-      "resultingOrder": [
-        "sundered-sky",
-        "black-cleaver",
-        "goredrinker",
-        "steraks-gage",
-        "amaranths-twinguard"
-      ],
-      "when": "Facing heavy mixed damage where flat armor is insufficient.",
-      "replaces": "deaths-dance",
-      "atPosition": 5
     }
   ],
   "situationalRunes": [
@@ -308,190 +322,222 @@
       "replaces": "Bone Plating",
       "replacesType": "rune",
       "replacesLabel": "Bone Plating",
-      "when": "Facing heavy crowd control where extra tenacity and resists matter."
+      "when": "Enemy team has heavy crowd control and lockdown."
     }
   ],
   "snowballSwap": null,
   "playGuide": {
-    "earlyGame": "Clear camps fast using Burrow regen and look for early scuttle skirmishes. With Conqueror and Flash, force ganks with Tunnel into Unburrow.",
-    "powerSpike": "Completing Sundered Sky turns on your first-item spike for Rift Herald and dragon fights. Its guaranteed crit-heal lets you win extended melee trades.",
-    "midGame": "With Black Cleaver and Ionian Boots, shadow side lanes and contest objectives. Shred frontline armor with Queen's Wrath while saving Void Rush to finish targets.",
-    "lateGame": "With Goredrinker, Sterak's Gage, and Death's Dance, act as a durable playmaker around Baron and Elder. Absorb burst with Lifeline and heal back with Thirsting Slash.",
-    "teamfight": "Flank from fog with Tunnel, Flash-Unburrow a carry, trigger Sundered Sky and Queen's Wrath, then use Goredrinker at low HP and Void Rush to dodge burst.",
-    "pitfall": "Diving without Fury or Tunnel escape wastes your sustain. Never burn Goredrinker at full health or engage before Bone Plating is ready."
+    "earlyGame": "Use Burrow and Tunnel to gank early, relying on Bone Plating and Flash-Unburrow to force kills. Sustain between camps with Fury and rush Sundered Sky.",
+    "powerSpike": "Completing Sundered Sky and Gluttonous Greaves turns on your skirmish sustain. Look for Scuttle and first Dragon fights where Lightshield Strike wins trades.",
+    "midGame": "With Black Cleaver and Goredrinker, group for objectives and dive backlines. Shred frontline armor with Queen's Wrath and pop Goredrinker in clumps.",
+    "lateGame": "Sterak's Gage and Death's Dance let you absorb burst while executing carries with Void Rush. Swap to Amaranth's Twinguard if magic threats dominate.",
+    "teamfight": "Tunnel or Flash-Unburrow onto a priority carry, trigger Sundered Sky and Queen's Wrath to stack Conqueror, then use Goredrinker and Void Rush to survive.",
+    "pitfall": "Diving without Burrow or Tunnel up leaves you kited before Sterak's Gage and Death's Dance can save you."
   },
   "why": [
-    "Sundered Sky and Black Cleaver deliver early HP, AD, and haste for skirmishes.",
-    "Goredrinker, Sterak's Gage, and Death's Dance maximize melee durability and burst survival.",
-    "Conqueror, Triumph, Bloodline, and Bone Plating sustain extended dives."
+    "Sundered Sky, Goredrinker, Sterak's, and Death's Dance maximize dive survivability without sacrificing AD.",
+    "Black Cleaver shreds 30% armor rapidly via Queen's Wrath while adding 400 HP.",
+    "Conqueror, Triumph, Bloodline, and Gluttonous Greaves layer omnivamp for sustained frontline brawling."
   ],
   "itemScores": [
     {
       "item": "sundered-sky",
-      "score": 94.0,
-      "reason": "Early HP, AD, haste, and crit-heal sustain win first-item skirmishes.",
+      "score": 95.0,
+      "reason": "Guaranteed crit heal, AD, HP, and haste; ideal durable first spike.",
       "synergyWith": [
         "black-cleaver",
         "goredrinker",
-        "steraks-gage",
-        "deaths-dance"
+        "steraks-gage"
       ]
     },
     {
       "item": "black-cleaver",
-      "score": 93.0,
-      "reason": "400 HP, haste, and fast armor shred from Q-autos.",
+      "score": 94.0,
+      "reason": "Queen's Wrath stacks 30% armor shred fast; 400 HP and haste.",
       "synergyWith": [
         "sundered-sky",
         "goredrinker",
-        "steraks-gage",
         "deaths-dance"
       ]
     },
     {
       "item": "goredrinker",
       "score": 91.0,
-      "reason": "Best durability active; omnivamp and AoE missing-HP heal sustain dives.",
+      "reason": "Active AoE heal, 400 HP, AD, and omnivamp sustain melee dives.",
       "synergyWith": [
         "sundered-sky",
         "black-cleaver",
-        "steraks-gage",
-        "deaths-dance"
+        "steraks-gage"
       ]
     },
     {
       "item": "steraks-gage",
       "score": 90.0,
-      "reason": "Massive Lifeline shield, tenacity, and bonus AD scale with HP.",
+      "reason": "Massive bonus-HP Lifeline shield, tenacity, and CC cleanse for diving.",
       "synergyWith": [
         "sundered-sky",
         "black-cleaver",
-        "goredrinker",
-        "deaths-dance"
+        "goredrinker"
       ]
     },
     {
       "item": "deaths-dance",
       "score": 89.0,
-      "reason": "Armor and damage deferral prevent burst; Defy heals on takedowns.",
+      "reason": "Defers 30% burst damage and heals on takedowns with armor and AD.",
       "synergyWith": [
-        "sundered-sky",
         "black-cleaver",
         "goredrinker",
         "steraks-gage"
       ]
     },
     {
-      "item": "spear-of-shojin",
+      "item": "amaranths-twinguard",
+      "score": 86.0,
+      "reason": "Scaling armor, MR, and tenacity for extended frontline teamfights.",
+      "synergyWith": []
+    },
+    {
+      "item": "trinity-force",
       "score": 82.0,
-      "reason": "Strong HP, AD, and basic haste, but lacks defensive passives.",
-      "synergyWith": [
-        "sundered-sky",
-        "black-cleaver"
-      ]
+      "reason": "Strong Spellblade and attack speed, but less HP than Cleaver.",
+      "synergyWith": []
     },
     {
       "item": "eclipse",
       "score": 80.0,
-      "reason": "Cheap early spike with shield, but lacks HP for max durability.",
-      "synergyWith": [
-        "black-cleaver"
-      ]
+      "reason": "Cheap early shield and %HP burst, but lacks raw health.",
+      "synergyWith": []
     },
     {
-      "item": "amaranths-twinguard",
+      "item": "spear-of-shojin",
+      "score": 79.0,
+      "reason": "Good HP and ability haste, but passive ramps slower than Cleaver.",
+      "synergyWith": []
+    },
+    {
+      "item": "titanic-hydra",
       "score": 78.0,
-      "reason": "Great mixed resistances late, but zero AD slows clear.",
-      "synergyWith": [
-        "steraks-gage"
-      ]
+      "reason": "Converts bonus HP into cleave damage, but lacks ability haste.",
+      "synergyWith": []
+    },
+    {
+      "item": "stridebreaker",
+      "score": 77.0,
+      "reason": "Good stickiness active, but Goredrinker offers superior dive durability.",
+      "synergyWith": []
     },
     {
       "item": "maw-of-malmortius",
       "score": 76.0,
-      "reason": "Strong anti-magic Lifeline, but exclusive with Sterak's Gage.",
-      "synergyWith": [
-        "black-cleaver",
-        "deaths-dance"
-      ]
+      "reason": "Strong anti-magic Lifeline shield, but shares group with Sterak's.",
+      "synergyWith": []
     },
     {
       "item": "chempunk-chainsword",
       "score": 75.0,
-      "reason": "Cheap HP, AD, and Grievous Wounds when healing threatens.",
-      "synergyWith": [
-        "sundered-sky",
-        "black-cleaver"
-      ]
+      "reason": "Cheap HP, AD, and Grievous Wounds when anti-heal is needed.",
+      "synergyWith": []
     },
     {
       "item": "guardian-angel",
       "score": 74.0,
-      "reason": "Late revive protects shutdowns, but delays core HP stacking.",
-      "synergyWith": [
-        "deaths-dance"
-      ]
+      "reason": "Late-game revive for risky dives, but offers no health.",
+      "synergyWith": []
     },
     {
-      "item": "trinity-force",
+      "item": "overlords-bloodmail",
       "score": 72.0,
-      "reason": "Expensive and less durable than Sundered Sky or Cleaver.",
-      "synergyWith": [
-        "steraks-gage"
-      ]
+      "reason": "Scales AD from bonus HP, but lacks haste and defensive passives.",
+      "synergyWith": []
     },
     {
-      "item": "titanic-hydra",
-      "score": 71.0,
-      "reason": "High HP and cleave, but lacks ability haste for rotations.",
-      "synergyWith": [
-        "steraks-gage"
-      ]
-    },
-    {
-      "item": "stridebreaker",
+      "item": "mantle-of-the-twelfth-hour",
       "score": 70.0,
-      "reason": "Good stickiness active, but Goredrinker offers superior dive sustain.",
-      "synergyWith": [
-        "black-cleaver"
-      ]
+      "reason": "Pure tank Lifeline heal; sacrifices too much AD compared to Sterak's.",
+      "synergyWith": []
     },
     {
-      "item": "edge-of-night",
-      "score": 66.0,
-      "reason": "Spell shield helps engage, but flat pen falls off.",
+      "item": "blade-of-the-ruined-king",
+      "score": 45.0,
+      "reason": "No HP or resistances; too squishy for Maximum Durability.",
+      "synergyWith": []
+    },
+    {
+      "item": "dusk-and-dawn",
+      "score": 10.0,
+      "reason": "AP item; Ability Power is forbidden on Rek'Sai.",
+      "synergyWith": []
+    },
+    {
+      "item": "essence-reaver",
+      "score": 15.0,
+      "reason": "Wastes mana and crit; Rek'Sai is manaless and non-crit.",
+      "synergyWith": []
+    },
+    {
+      "item": "galeforce",
+      "score": 20.0,
+      "reason": "Crit marksman item; zero durability and forbidden crit focus.",
       "synergyWith": []
     },
     {
       "item": "gargoyle-stoneplate",
-      "score": 65.0,
-      "reason": "Big shield active, but zero AD hurts jungle clear.",
-      "synergyWith": [
-        "steraks-gage"
-      ]
+      "score": 55.0,
+      "reason": "Pure tank active; Goredrinker better serves bruiser AD and healing.",
+      "synergyWith": []
     },
     {
-      "item": "galeforce",
-      "score": 15.0,
-      "reason": "Wasted crit stats and fragile profile for a melee bruiser.",
+      "item": "guinsoos-rageblade",
+      "score": 18.0,
+      "reason": "Zero durability and wasted AP; leaves Rek'Sai too fragile.",
+      "synergyWith": []
+    },
+    {
+      "item": "iceborn-gauntlet",
+      "score": 30.0,
+      "reason": "Wastes gold on mana and lacks AD scaling.",
+      "synergyWith": []
+    },
+    {
+      "item": "lich-bane",
+      "score": 5.0,
+      "reason": "Pure AP Spellblade; Ability Power is forbidden on Rek'Sai.",
       "synergyWith": []
     },
     {
       "item": "locket-of-the-iron-solari",
-      "score": 30.0,
-      "reason": "Support team-shield wastes gold better spent on bruiser stats.",
-      "synergyWith": []
-    },
-    {
-      "item": "mercurial-scimitar",
-      "score": 45.0,
-      "reason": "Situational cleanse active, but lacks HP for frontline survival.",
+      "score": 25.0,
+      "reason": "Support active with no AD or bruiser scaling.",
       "synergyWith": []
     },
     {
       "item": "mikaels-blessing",
+      "score": 5.0,
+      "reason": "Support mana-regen and heal-power item; completely dead stats.",
+      "synergyWith": []
+    },
+    {
+      "item": "nashors-tooth",
       "score": 10.0,
-      "reason": "Dead mana regen and heal power on manaless Rek'Sai.",
+      "reason": "AP on-hit item; Ability Power is forbidden on Rek'Sai.",
+      "synergyWith": []
+    },
+    {
+      "item": "statikk-shiv",
+      "score": 15.0,
+      "reason": "Wastes AP and provides zero bruiser durability.",
+      "synergyWith": []
+    },
+    {
+      "item": "terminus",
+      "score": 40.0,
+      "reason": "Lacks HP and haste; Black Cleaver is far more durable.",
+      "synergyWith": []
+    },
+    {
+      "item": "wits-end",
+      "score": 48.0,
+      "reason": "Decent MR and AS, but lacks AD, HP, and haste.",
       "synergyWith": []
     }
   ],
@@ -506,7 +552,7 @@
     ],
     "buildOrder": [
       "sundered-sky",
-      "ionian-boots-of-lucidity",
+      "gluttonous-greaves",
       "black-cleaver",
       "goredrinker",
       "steraks-gage",
@@ -535,15 +581,11 @@
       },
       {
         "item": "deaths-dance",
-        "components": [
-          "Caulfield's Warhammer",
-          "Chain Vest",
-          "Pickaxe"
-        ],
-        "known": true
+        "components": [],
+        "known": false
       }
     ],
-    "recipeCoverage": 0.2,
+    "recipeCoverage": 0.0,
     "recipeSource": "data/item_recipes.json (official patch 7.3 paths; missing entries are unknown)",
     "bootsPurchaseAfter": 1,
     "bootsTiming": {
@@ -558,11 +600,11 @@
           "sundered-sky"
         ],
         "bootsOwned": true,
-        "dps": 47,
-        "burst": 227,
-        "damageBeforeDeath": 59,
-        "timeToDie": 1.25,
-        "ehp": 2475
+        "dps": 188,
+        "burst": 684,
+        "damageBeforeDeath": 273,
+        "timeToDie": 1.45,
+        "ehp": 2814
       },
       {
         "itemsCompleted": 2,
@@ -572,11 +614,11 @@
           "black-cleaver"
         ],
         "bootsOwned": true,
-        "dps": 73,
-        "burst": 315,
-        "damageBeforeDeath": 145,
-        "timeToDie": 1.99,
-        "ehp": 3955
+        "dps": 264,
+        "burst": 872,
+        "damageBeforeDeath": 619,
+        "timeToDie": 2.34,
+        "ehp": 4570
       },
       {
         "itemsCompleted": 3,
@@ -587,11 +629,11 @@
           "goredrinker"
         ],
         "bootsOwned": true,
-        "dps": 117,
-        "burst": 655,
-        "damageBeforeDeath": 278,
-        "timeToDie": 2.38,
-        "ehp": 4634
+        "dps": 378,
+        "burst": 1315,
+        "damageBeforeDeath": 1057,
+        "timeToDie": 2.8,
+        "ehp": 5257
       },
       {
         "itemsCompleted": 5,
@@ -604,26 +646,26 @@
           "deaths-dance"
         ],
         "bootsOwned": true,
-        "dps": 176,
-        "burst": 911,
-        "damageBeforeDeath": 862,
-        "timeToDie": 4.9,
-        "ehp": 9661
+        "dps": 533,
+        "burst": 1753,
+        "damageBeforeDeath": 2974,
+        "timeToDie": 5.58,
+        "ehp": 10732
       }
     ],
     "objective": "balanced",
     "objectiveEvidence": {
       "dps": {
-        "5": 189,
-        "10": 176,
-        "20": 176
+        "5": 553,
+        "10": 501,
+        "20": 497
       },
       "survivalTime": {
-        "adc": 11.5,
-        "bruiser": 15.92,
-        "tank": 25.87
+        "adc": 12.78,
+        "bruiser": 17.69,
+        "tank": 28.75
       },
-      "damageBeforeDeath": 862
+      "damageBeforeDeath": 2974
     }
   },
   "ladderAgreement": null,

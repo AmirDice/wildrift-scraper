@@ -2,221 +2,260 @@
   "candidateItemScores": [
     {
       "item": "eclipse",
-      "score": 96.0,
-      "reason": "2900g early spike; Unburrow-Q-auto procs 7% max HP burst and shield.",
+      "score": 94.0,
+      "reason": "Cheap 2900g first-item spike with 60 AD, haste, and burst.",
       "synergyWith": [
-        "youmuus-ghostblade",
-        "seryldas-grudge"
-      ]
-    },
-    {
-      "item": "youmuus-ghostblade",
-      "score": 92.0,
-      "reason": "2900g flat pen, haste, and map speed for early jungle snowball.",
-      "synergyWith": [
-        "eclipse",
-        "seryldas-grudge"
-      ]
-    },
-    {
-      "item": "seryldas-grudge",
-      "score": 90.0,
-      "reason": "35% armor pen and slow maximize mid-game ability and E/R burst.",
-      "synergyWith": [
-        "eclipse",
-        "youmuus-ghostblade"
-      ]
-    },
-    {
-      "item": "deaths-dance",
-      "score": 88.0,
-      "reason": "50 AD, haste, and Defy reset let Rek'Sai dive and survive.",
-      "synergyWith": [
-        "steraks-gage"
-      ]
-    },
-    {
-      "item": "steraks-gage",
-      "score": 86.0,
-      "reason": "50% base AD, tenacity, and Lifeline shield prevent burst during dives.",
-      "synergyWith": [
-        "deaths-dance"
-      ]
-    },
-    {
-      "item": "sundered-sky",
-      "score": 83.0,
-      "reason": "Guaranteed crit and heal on first attack, but less burst than Ghostblade.",
-      "synergyWith": [
-        "eclipse",
-        "deaths-dance"
-      ]
-    },
-    {
-      "item": "edge-of-night",
-      "score": 82.0,
-      "reason": "Spell shield protects Unburrow engage; flat pen fits burst profile.",
-      "synergyWith": [
-        "youmuus-ghostblade",
-        "seryldas-grudge"
-      ]
-    },
-    {
-      "item": "black-cleaver",
-      "score": 80.0,
-      "reason": "Good bruiser stats, but Serylda's Grudge offers higher immediate burst.",
-      "synergyWith": [
-        "eclipse",
-        "deaths-dance"
-      ]
-    },
-    {
-      "item": "duskblade-of-draktharr",
-      "score": 79.0,
-      "reason": "High flat pen and Nightstalker burst, but lacks Ghostblade's map tempo.",
-      "synergyWith": [
-        "eclipse",
-        "seryldas-grudge"
+        "trinity-force",
+        "black-cleaver"
       ]
     },
     {
       "item": "trinity-force",
-      "score": 77.0,
-      "reason": "3333g is too slow for an early-game curve compared to Eclipse.",
+      "score": 93.0,
+      "reason": "Spellblade, AS, and haste maximize Rek'Sai's Q auto-weaving.",
       "synergyWith": [
-        "steraks-gage"
+        "eclipse",
+        "black-cleaver",
+        "stridebreaker"
+      ]
+    },
+    {
+      "item": "black-cleaver",
+      "score": 90.0,
+      "reason": "Q stacks 30% armor shred fast while adding HP and haste.",
+      "synergyWith": [
+        "eclipse",
+        "trinity-force",
+        "stridebreaker"
+      ]
+    },
+    {
+      "item": "stridebreaker",
+      "score": 88.0,
+      "reason": "Active dash-slow sticks to targets after Unburrow and Void Rush.",
+      "synergyWith": [
+        "trinity-force",
+        "black-cleaver"
+      ]
+    },
+    {
+      "item": "deaths-dance",
+      "score": 87.0,
+      "reason": "Load-bearing dive survivability with AD, haste, and takedown resets.",
+      "synergyWith": [
+        "eclipse",
+        "stridebreaker"
+      ]
+    },
+    {
+      "item": "sundered-sky",
+      "score": 84.0,
+      "reason": "Strong burst-heal engage, though Eclipse spikes earlier.",
+      "synergyWith": [
+        "trinity-force"
+      ]
+    },
+    {
+      "item": "youmuus-ghostblade",
+      "score": 82.0,
+      "reason": "Great gank tempo and flat pen, but lacks durability.",
+      "synergyWith": [
+        "eclipse"
       ]
     },
     {
       "item": "spear-of-shojin",
-      "score": 76.0,
-      "reason": "Strong haste and ability amp, but lacks penetration for maximum damage.",
+      "score": 81.0,
+      "reason": "Strong haste and ability amp, but slower than Cleaver.",
       "synergyWith": [
-        "eclipse",
-        "deaths-dance"
+        "trinity-force"
       ]
     },
     {
-      "item": "serpents-fang",
-      "score": 75.0,
-      "reason": "Cheap flat pen and anti-shield, situational vs heavy shielding comps.",
+      "item": "steraks-gage",
+      "score": 80.0,
+      "reason": "High base AD synergy and Lifeline shield for heavy burst.",
       "synergyWith": [
-        "youmuus-ghostblade",
-        "seryldas-grudge"
+        "trinity-force"
       ]
     },
     {
-      "item": "maw-of-malmortius",
-      "score": 74.0,
-      "reason": "Strong AD and magic shield, but conflicts with Sterak's Gage Lifeline.",
+      "item": "edge-of-night",
+      "score": 78.0,
+      "reason": "Spell shield protects Tunnel engages into heavy CC.",
       "synergyWith": [
-        "deaths-dance"
+        "eclipse"
       ]
     },
     {
-      "item": "guardian-angel",
-      "score": 72.0,
-      "reason": "Late-game revive for diving, but sacrifices raw damage and haste.",
-      "synergyWith": [
-        "deaths-dance"
-      ]
-    },
-    {
-      "item": "chempunk-chainsword",
-      "score": 70.0,
-      "reason": "Situational 50% Grievous Wounds with solid AD, HP, and haste.",
+      "item": "seryldas-grudge",
+      "score": 77.0,
+      "reason": "High % pen for max damage, competes with Black Cleaver.",
       "synergyWith": [
         "eclipse"
       ]
     },
     {
       "item": "goredrinker",
-      "score": 68.0,
-      "reason": "Sustain active, but 3100g delays burst compared to Eclipse/Ghostblade.",
+      "score": 75.0,
+      "reason": "Good crowd sustain, but Stridebreaker offers better stickiness.",
       "synergyWith": [
-        "deaths-dance",
-        "steraks-gage"
+        "black-cleaver"
+      ]
+    },
+    {
+      "item": "guardian-angel",
+      "score": 74.0,
+      "reason": "Late-game dive insurance to protect a lead.",
+      "synergyWith": [
+        "deaths-dance"
+      ]
+    },
+    {
+      "item": "serpents-fang",
+      "score": 72.0,
+      "reason": "Cheap flat pen and anti-shield vs enchanter comps.",
+      "synergyWith": [
+        "eclipse"
+      ]
+    },
+    {
+      "item": "chempunk-chainsword",
+      "score": 70.0,
+      "reason": "Reliable Grievous Wounds with AD, HP, and haste.",
+      "synergyWith": [
+        "black-cleaver"
+      ]
+    },
+    {
+      "item": "maw-of-malmortius",
+      "score": 68.0,
+      "reason": "Situational anti-magic Lifeline when facing heavy AP.",
+      "synergyWith": [
+        "deaths-dance"
       ]
     }
   ],
   "mandatoryAuditScores": [
     {
+      "item": "blade-of-the-ruined-king",
+      "score": 58.0,
+      "reason": "Decent on-hit, but lacks ability haste and early burst.",
+      "synergyWith": []
+    },
+    {
+      "item": "dusk-and-dawn",
+      "score": 15.0,
+      "reason": "AP stats are wasted on Rek'Sai's physical kit.",
+      "synergyWith": []
+    },
+    {
+      "item": "essence-reaver",
+      "score": 10.0,
+      "reason": "Crit and mana are dead stats on Rek'Sai.",
+      "synergyWith": []
+    },
+    {
       "item": "galeforce",
-      "score": 25.0,
-      "reason": "Crit stat is wasted on Rek'Sai's ability-and-bite burst kit.",
+      "score": 15.0,
+      "reason": "Crit item; Rek'Sai is not a crit champion.",
       "synergyWith": []
     },
     {
       "item": "gargoyle-stoneplate",
-      "score": 35.0,
-      "reason": "Pure tank active wastes maximum-damage budget; low offensive value.",
+      "score": 30.0,
+      "reason": "Pure defense active wastes Maximum Damage objective.",
       "synergyWith": []
     },
     {
-      "item": "goredrinker",
-      "score": 68.0,
-      "reason": "Usable bruiser active, but Eclipse and Ghostblade spike faster for burst.",
+      "item": "guinsoos-rageblade",
+      "score": 25.0,
+      "reason": "AP wasted and too slow to stack in burst dives.",
+      "synergyWith": []
+    },
+    {
+      "item": "iceborn-gauntlet",
+      "score": 30.0,
+      "reason": "Mana wasted and far lower damage than Trinity Force.",
+      "synergyWith": []
+    },
+    {
+      "item": "lich-bane",
+      "score": 5.0,
+      "reason": "AP item; Rek'Sai has zero AP scaling.",
       "synergyWith": []
     },
     {
       "item": "locket-of-the-iron-solari",
-      "score": 20.0,
-      "reason": "Supportive team shield offers zero damage for a jungle diver.",
-      "synergyWith": []
-    },
-    {
-      "item": "mercurial-scimitar",
-      "score": 45.0,
-      "reason": "Lifesteal is weak on low-attack-frequency kit; QSS is purely situational.",
+      "score": 10.0,
+      "reason": "Support active with no offensive bruiser stats.",
       "synergyWith": []
     },
     {
       "item": "mikaels-blessing",
-      "score": 10.0,
-      "reason": "Support stats and mana regen are dead on manaless Rek'Sai.",
+      "score": 5.0,
+      "reason": "Support item with wasted mana regen and heal power.",
       "synergyWith": []
     },
     {
-      "item": "stridebreaker",
-      "score": 62.0,
-      "reason": "Decent utility slow, but lacks penetration and burst for maximum damage.",
+      "item": "nashors-tooth",
+      "score": 5.0,
+      "reason": "AP item; forbidden build path for Rek'Sai.",
+      "synergyWith": []
+    },
+    {
+      "item": "statikk-shiv",
+      "score": 20.0,
+      "reason": "AP and energized proc are inferior to AD/haste items.",
+      "synergyWith": []
+    },
+    {
+      "item": "terminus",
+      "score": 42.0,
+      "reason": "Lacks HP and haste; too slow to stack.",
+      "synergyWith": []
+    },
+    {
+      "item": "wits-end",
+      "score": 40.0,
+      "reason": "No AD or HP; only niche vs heavy magic.",
       "synergyWith": []
     }
   ],
   "items": [
     "eclipse",
-    "youmuus-ghostblade",
-    "seryldas-grudge",
-    "deaths-dance",
-    "steraks-gage"
+    "trinity-force",
+    "black-cleaver",
+    "stridebreaker",
+    "deaths-dance"
   ],
   "boots": "boots-of-dynamism",
   "bootsPurchaseAfter": 1,
   "bootsUpgrade": "armorcrusher-boots",
-  "bootsUpgradeAfter": 3,
-  "bootsUpgradeReason": "6% armor pen and 20 out-of-combat move speed amplify mid-game Serylda's burst and map tempo.",
+  "bootsUpgradeAfter": 2,
+  "bootsUpgradeReason": "Upgrading after Trinity Force adds 6% pen and out-of-combat speed for mid-game picks.",
   "situationalBoots": [
     {
       "boots": "plated-steelcaps",
       "bootsUpgrade": "armored-advance",
-      "when": "Against heavy physical damage or auto-attack-reliant carries."
+      "when": "Against heavy physical or auto-attack focused enemy compositions."
     },
     {
       "boots": "mercurys-treads",
       "bootsUpgrade": "chainlaced-crushers",
-      "when": "Against heavy magic damage or hard crowd control that stops Unburrow."
+      "when": "Against heavy magic damage or high crowd-control compositions."
     }
   ],
   "buildScore": {
-    "overall": 86.0,
-    "burst": 92.0,
-    "sustainedDamage": 74.0,
-    "survivability": 72.0,
-    "mobility": 85.0,
-    "utility": 65.0,
-    "earlyPower": 93.0,
-    "confidence": 75.0,
-    "reason": "Aggressive early-game burst and penetration core with load-bearing dive survivability; confidence moderated by unknown enemy comp."
+    "overall": 88.0,
+    "burst": 90.0,
+    "sustainedDamage": 85.0,
+    "survivability": 74.0,
+    "mobility": 86.0,
+    "utility": 68.0,
+    "earlyPower": 94.0,
+    "confidence": 78.0,
+    "reason": "Eclipse and Trinity Force deliver an explosive early-mid spike with Cleaver shred, Stridebreaker stickiness, and Death's Dance reset survivability."
   },
   "runes": {
     "keystone": "Electrocute",
@@ -238,275 +277,305 @@
       "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/spell/SummonerSmite.png"
     }
   ],
-  "summonerReason": "Smite is mandatory for jungle; Flash enables instant Flash-Unburrow engages on priority targets.",
-  "bootsReason": "Flat armor penetration and AD maximize early-game ability and Furious Bite burst.",
+  "summonerReason": "Smite is mandatory for jungle; Flash enables instant Flash-Unburrow engages to win early skirmishes.",
+  "bootsReason": "Flat armor pen and AD maximize early gank burst and Void Rush execute damage.",
   "runeReasons": {
-    "keystone": "Electrocute procs off Unburrow-Q-E in 1.5s, maximizing early-game gank burst.",
+    "keystone": "Electrocute triggers instantly on Unburrow-Q-E for maximum early-game pick burst.",
     "minors": [
-      "Sudden Impact triggers on Tunnel and Void Rush for true damage and level 9 speed.",
-      "Chain Assault adds adaptive damage to the two hits following Unburrow.",
-      "Eyeball Collector rewards early jungle takedowns with permanent AD."
+      "Sudden Impact procs off Tunnel and Unburrow for extra true damage.",
+      "Chain Assault amps the next two attacks after landing Unburrow.",
+      "Eyeball Collector snowballs bonus AD from early jungle takedowns."
     ],
-    "flex": "Triumph restores lost health on takedowns to survive dives and chain kills."
+    "flex": "Triumph restores missing health on takedowns to sustain aggressive dives."
   },
   "situational": [
     {
       "item": "serpents-fang",
-      "insertAtPosition": 2,
-      "removedItem": "youmuus-ghostblade",
+      "insertAtPosition": 3,
+      "removedItem": "black-cleaver",
       "resultingOrder": [
         "eclipse",
+        "trinity-force",
         "serpents-fang",
-        "seryldas-grudge",
-        "deaths-dance",
-        "steraks-gage"
+        "stridebreaker",
+        "deaths-dance"
       ],
-      "when": "Against heavy shielding enchanters or barrier carries.",
-      "replaces": "youmuus-ghostblade",
-      "atPosition": 2
-    },
-    {
-      "item": "edge-of-night",
-      "insertAtPosition": 2,
-      "removedItem": "youmuus-ghostblade",
-      "resultingOrder": [
-        "eclipse",
-        "edge-of-night",
-        "seryldas-grudge",
-        "deaths-dance",
-        "steraks-gage"
-      ],
-      "when": "Against single-spell peel that interrupts Unburrow.",
-      "replaces": "youmuus-ghostblade",
-      "atPosition": 2
+      "when": "Enemy team relies on heavy shielding from enchanters or items.",
+      "replaces": "black-cleaver",
+      "atPosition": 3
     },
     {
       "item": "chempunk-chainsword",
       "insertAtPosition": 5,
-      "removedItem": "steraks-gage",
+      "removedItem": "deaths-dance",
       "resultingOrder": [
         "eclipse",
-        "youmuus-ghostblade",
-        "seryldas-grudge",
-        "deaths-dance",
+        "trinity-force",
+        "black-cleaver",
+        "stridebreaker",
         "chempunk-chainsword"
       ],
-      "when": "Against heavy healing compositions requiring Grievous Wounds.",
-      "replaces": "steraks-gage",
+      "when": "Enemy team has high healing or drain-tanking threats.",
+      "replaces": "deaths-dance",
       "atPosition": 5
     },
     {
       "item": "maw-of-malmortius",
       "insertAtPosition": 5,
-      "removedItem": "steraks-gage",
+      "removedItem": "deaths-dance",
       "resultingOrder": [
         "eclipse",
-        "youmuus-ghostblade",
-        "seryldas-grudge",
-        "deaths-dance",
+        "trinity-force",
+        "black-cleaver",
+        "stridebreaker",
         "maw-of-malmortius"
       ],
-      "when": "Against double AP or fed burst mages.",
-      "replaces": "steraks-gage",
+      "when": "Enemy team is heavily magic-damage skewed with burst mages.",
+      "replaces": "deaths-dance",
       "atPosition": 5
     }
   ],
   "situationalRunes": [
     {
-      "rune": "Tyrant",
-      "replaces": "Chain Assault",
+      "rune": "Conqueror",
+      "replaces": "Electrocute",
       "replacesType": "rune",
-      "replacesLabel": "Chain Assault",
-      "when": "When prioritizing execute damage alongside Void Rush against tankier targets."
+      "replacesLabel": "Electrocute",
+      "when": "Enemy team has multiple tanky bruisers where fights last longer."
     }
   ],
   "snowballSwap": null,
   "playGuide": {
-    "earlyGame": "Full-clear or three-camp into an early gank using Tunnel, Sudden Impact, and Flash-Unburrow. Electrocute and Chain Assault give you lethal burst at level 3 before enemies respect your range.",
-    "powerSpike": "Completing Eclipse and Boots of Dynamism turns you into a lethal early skirmisher. Look to invade, contest first Scuttle, and force early dragon or herald fights.",
-    "midGame": "With Youmuu's Ghostblade and Serylda's Grudge, sweep vision and use Burrow movement speed to ambush rotating carries. Focus on picks before objectives rather than front-to-back tanking.",
-    "lateGame": "With Death's Dance and Sterak's Gage, you can survive initial focus when diving the backline around Baron or Elder. Swap Sterak's for Maw if magic burst threatens you.",
-    "teamfight": "Flank from fog of war using Tunnel, Flash-Unburrow onto the carry, Q-E with max Fury to proc Electrocute and Eclipse, then Void Rush to dodge retaliation and finish.",
-    "pitfall": "Engaging head-on without Tunnel or Flash wastes your burst window; getting kited above ground with Burrow on cooldown leaves this low-HP build vulnerable."
+    "earlyGame": "Clear camps fast with Queen's Wrath and look for level 3 Tunnel ganks. Use Flash-Unburrow with Electrocute and Sudden Impact to burst overextended laners before finishing Eclipse.",
+    "powerSpike": "The build turns on at Eclipse (2900g) for immediate river skirmishes, and spikes hard at two items with Trinity Force's Spellblade.",
+    "midGame": "Use Armorcrusher Boots and Tunnels to invade and contest Rift Herald and Dragons. Look for isolated picks on squishy targets with Eclipse and Trinity Force.",
+    "lateGame": "With Black Cleaver, Stridebreaker, and Death's Dance, flank around Baron or Elder. Shred frontline armor if needed, or dive the backline and reset with Triumph.",
+    "teamfight": "Burrow behind vision, Tunnel in, and Unburrow onto a priority carry. Weave Queen's Wrath autos, Stridebreaker active to stick, and finish with Furious Bite and Void Rush.",
+    "pitfall": "Engaging without Burrow or Tunnel available leaves you kited and unable to trigger Sudden Impact or reach backline targets."
   },
   "why": [
-    "Eclipse and Youmuu's Ghostblade deliver a cheap, high-tempo early-game burst spike.",
-    "Serylda's Grudge and Boots of Dynamism maximize armor penetration for ability and E/R damage.",
-    "No active item is taken because Eclipse/Ghostblade/Serylda's out-damage Goredrinker for single-target picks."
+    "Eclipse into Trinity Force maximizes early-game burst and repeated Q Spellblade damage.",
+    "Black Cleaver shreds frontline armor while Stridebreaker's active prevents kiting after Unburrow.",
+    "Electrocute, Domination minors, and Boots of Dynamism push maximum early pick pressure."
   ],
   "itemScores": [
     {
       "item": "eclipse",
-      "score": 96.0,
-      "reason": "2900g early spike; Unburrow-Q-auto procs 7% max HP burst and shield.",
+      "score": 94.0,
+      "reason": "Cheap 2900g first-item spike with 60 AD, haste, and burst.",
       "synergyWith": [
-        "youmuus-ghostblade",
-        "seryldas-grudge"
-      ]
-    },
-    {
-      "item": "youmuus-ghostblade",
-      "score": 92.0,
-      "reason": "2900g flat pen, haste, and map speed for early jungle snowball.",
-      "synergyWith": [
-        "eclipse",
-        "seryldas-grudge"
-      ]
-    },
-    {
-      "item": "seryldas-grudge",
-      "score": 90.0,
-      "reason": "35% armor pen and slow maximize mid-game ability and E/R burst.",
-      "synergyWith": [
-        "eclipse",
-        "youmuus-ghostblade"
-      ]
-    },
-    {
-      "item": "deaths-dance",
-      "score": 88.0,
-      "reason": "50 AD, haste, and Defy reset let Rek'Sai dive and survive.",
-      "synergyWith": [
-        "steraks-gage"
-      ]
-    },
-    {
-      "item": "steraks-gage",
-      "score": 86.0,
-      "reason": "50% base AD, tenacity, and Lifeline shield prevent burst during dives.",
-      "synergyWith": [
-        "deaths-dance"
-      ]
-    },
-    {
-      "item": "sundered-sky",
-      "score": 83.0,
-      "reason": "Guaranteed crit and heal on first attack, but less burst than Ghostblade.",
-      "synergyWith": [
-        "eclipse",
-        "deaths-dance"
-      ]
-    },
-    {
-      "item": "edge-of-night",
-      "score": 82.0,
-      "reason": "Spell shield protects Unburrow engage; flat pen fits burst profile.",
-      "synergyWith": [
-        "youmuus-ghostblade",
-        "seryldas-grudge"
-      ]
-    },
-    {
-      "item": "black-cleaver",
-      "score": 80.0,
-      "reason": "Good bruiser stats, but Serylda's Grudge offers higher immediate burst.",
-      "synergyWith": [
-        "eclipse",
-        "deaths-dance"
-      ]
-    },
-    {
-      "item": "duskblade-of-draktharr",
-      "score": 79.0,
-      "reason": "High flat pen and Nightstalker burst, but lacks Ghostblade's map tempo.",
-      "synergyWith": [
-        "eclipse",
-        "seryldas-grudge"
+        "trinity-force",
+        "black-cleaver"
       ]
     },
     {
       "item": "trinity-force",
-      "score": 77.0,
-      "reason": "3333g is too slow for an early-game curve compared to Eclipse.",
+      "score": 93.0,
+      "reason": "Spellblade, AS, and haste maximize Rek'Sai's Q auto-weaving.",
       "synergyWith": [
-        "steraks-gage"
+        "eclipse",
+        "black-cleaver",
+        "stridebreaker"
+      ]
+    },
+    {
+      "item": "black-cleaver",
+      "score": 90.0,
+      "reason": "Q stacks 30% armor shred fast while adding HP and haste.",
+      "synergyWith": [
+        "eclipse",
+        "trinity-force",
+        "stridebreaker"
+      ]
+    },
+    {
+      "item": "stridebreaker",
+      "score": 88.0,
+      "reason": "Active dash-slow sticks to targets after Unburrow and Void Rush.",
+      "synergyWith": [
+        "trinity-force",
+        "black-cleaver"
+      ]
+    },
+    {
+      "item": "deaths-dance",
+      "score": 87.0,
+      "reason": "Load-bearing dive survivability with AD, haste, and takedown resets.",
+      "synergyWith": [
+        "eclipse",
+        "stridebreaker"
+      ]
+    },
+    {
+      "item": "sundered-sky",
+      "score": 84.0,
+      "reason": "Strong burst-heal engage, though Eclipse spikes earlier.",
+      "synergyWith": [
+        "trinity-force"
+      ]
+    },
+    {
+      "item": "youmuus-ghostblade",
+      "score": 82.0,
+      "reason": "Great gank tempo and flat pen, but lacks durability.",
+      "synergyWith": [
+        "eclipse"
       ]
     },
     {
       "item": "spear-of-shojin",
-      "score": 76.0,
-      "reason": "Strong haste and ability amp, but lacks penetration for maximum damage.",
+      "score": 81.0,
+      "reason": "Strong haste and ability amp, but slower than Cleaver.",
       "synergyWith": [
-        "eclipse",
-        "deaths-dance"
+        "trinity-force"
       ]
     },
     {
-      "item": "serpents-fang",
-      "score": 75.0,
-      "reason": "Cheap flat pen and anti-shield, situational vs heavy shielding comps.",
+      "item": "steraks-gage",
+      "score": 80.0,
+      "reason": "High base AD synergy and Lifeline shield for heavy burst.",
       "synergyWith": [
-        "youmuus-ghostblade",
-        "seryldas-grudge"
+        "trinity-force"
       ]
     },
     {
-      "item": "maw-of-malmortius",
-      "score": 74.0,
-      "reason": "Strong AD and magic shield, but conflicts with Sterak's Gage Lifeline.",
+      "item": "edge-of-night",
+      "score": 78.0,
+      "reason": "Spell shield protects Tunnel engages into heavy CC.",
       "synergyWith": [
-        "deaths-dance"
+        "eclipse"
       ]
     },
     {
-      "item": "guardian-angel",
-      "score": 72.0,
-      "reason": "Late-game revive for diving, but sacrifices raw damage and haste.",
-      "synergyWith": [
-        "deaths-dance"
-      ]
-    },
-    {
-      "item": "chempunk-chainsword",
-      "score": 70.0,
-      "reason": "Situational 50% Grievous Wounds with solid AD, HP, and haste.",
+      "item": "seryldas-grudge",
+      "score": 77.0,
+      "reason": "High % pen for max damage, competes with Black Cleaver.",
       "synergyWith": [
         "eclipse"
       ]
     },
     {
       "item": "goredrinker",
-      "score": 68.0,
-      "reason": "Sustain active, but 3100g delays burst compared to Eclipse/Ghostblade.",
+      "score": 75.0,
+      "reason": "Good crowd sustain, but Stridebreaker offers better stickiness.",
       "synergyWith": [
-        "deaths-dance",
-        "steraks-gage"
+        "black-cleaver"
       ]
     },
     {
+      "item": "guardian-angel",
+      "score": 74.0,
+      "reason": "Late-game dive insurance to protect a lead.",
+      "synergyWith": [
+        "deaths-dance"
+      ]
+    },
+    {
+      "item": "serpents-fang",
+      "score": 72.0,
+      "reason": "Cheap flat pen and anti-shield vs enchanter comps.",
+      "synergyWith": [
+        "eclipse"
+      ]
+    },
+    {
+      "item": "chempunk-chainsword",
+      "score": 70.0,
+      "reason": "Reliable Grievous Wounds with AD, HP, and haste.",
+      "synergyWith": [
+        "black-cleaver"
+      ]
+    },
+    {
+      "item": "maw-of-malmortius",
+      "score": 68.0,
+      "reason": "Situational anti-magic Lifeline when facing heavy AP.",
+      "synergyWith": [
+        "deaths-dance"
+      ]
+    },
+    {
+      "item": "blade-of-the-ruined-king",
+      "score": 58.0,
+      "reason": "Decent on-hit, but lacks ability haste and early burst.",
+      "synergyWith": []
+    },
+    {
+      "item": "dusk-and-dawn",
+      "score": 15.0,
+      "reason": "AP stats are wasted on Rek'Sai's physical kit.",
+      "synergyWith": []
+    },
+    {
+      "item": "essence-reaver",
+      "score": 10.0,
+      "reason": "Crit and mana are dead stats on Rek'Sai.",
+      "synergyWith": []
+    },
+    {
       "item": "galeforce",
-      "score": 25.0,
-      "reason": "Crit stat is wasted on Rek'Sai's ability-and-bite burst kit.",
+      "score": 15.0,
+      "reason": "Crit item; Rek'Sai is not a crit champion.",
       "synergyWith": []
     },
     {
       "item": "gargoyle-stoneplate",
-      "score": 35.0,
-      "reason": "Pure tank active wastes maximum-damage budget; low offensive value.",
+      "score": 30.0,
+      "reason": "Pure defense active wastes Maximum Damage objective.",
+      "synergyWith": []
+    },
+    {
+      "item": "guinsoos-rageblade",
+      "score": 25.0,
+      "reason": "AP wasted and too slow to stack in burst dives.",
+      "synergyWith": []
+    },
+    {
+      "item": "iceborn-gauntlet",
+      "score": 30.0,
+      "reason": "Mana wasted and far lower damage than Trinity Force.",
+      "synergyWith": []
+    },
+    {
+      "item": "lich-bane",
+      "score": 5.0,
+      "reason": "AP item; Rek'Sai has zero AP scaling.",
       "synergyWith": []
     },
     {
       "item": "locket-of-the-iron-solari",
-      "score": 20.0,
-      "reason": "Supportive team shield offers zero damage for a jungle diver.",
-      "synergyWith": []
-    },
-    {
-      "item": "mercurial-scimitar",
-      "score": 45.0,
-      "reason": "Lifesteal is weak on low-attack-frequency kit; QSS is purely situational.",
+      "score": 10.0,
+      "reason": "Support active with no offensive bruiser stats.",
       "synergyWith": []
     },
     {
       "item": "mikaels-blessing",
-      "score": 10.0,
-      "reason": "Support stats and mana regen are dead on manaless Rek'Sai.",
+      "score": 5.0,
+      "reason": "Support item with wasted mana regen and heal power.",
       "synergyWith": []
     },
     {
-      "item": "stridebreaker",
-      "score": 62.0,
-      "reason": "Decent utility slow, but lacks penetration and burst for maximum damage.",
+      "item": "nashors-tooth",
+      "score": 5.0,
+      "reason": "AP item; forbidden build path for Rek'Sai.",
+      "synergyWith": []
+    },
+    {
+      "item": "statikk-shiv",
+      "score": 20.0,
+      "reason": "AP and energized proc are inferior to AD/haste items.",
+      "synergyWith": []
+    },
+    {
+      "item": "terminus",
+      "score": 42.0,
+      "reason": "Lacks HP and haste; too slow to stack.",
+      "synergyWith": []
+    },
+    {
+      "item": "wits-end",
+      "score": 40.0,
+      "reason": "No AD or HP; only niche vs heavy magic.",
       "synergyWith": []
     }
   ],
@@ -522,10 +591,10 @@
     "buildOrder": [
       "eclipse",
       "boots-of-dynamism",
-      "youmuus-ghostblade",
-      "seryldas-grudge",
-      "deaths-dance",
-      "steraks-gage"
+      "trinity-force",
+      "black-cleaver",
+      "stridebreaker",
+      "deaths-dance"
     ],
     "componentPlan": [
       {
@@ -534,39 +603,32 @@
         "known": false
       },
       {
-        "item": "youmuus-ghostblade",
+        "item": "trinity-force",
         "components": [],
         "known": false
       },
       {
-        "item": "seryldas-grudge",
-        "components": [
-          "Caulfield's Warhammer",
-          "Last Whisper"
-        ],
-        "known": true
+        "item": "black-cleaver",
+        "components": [],
+        "known": false
+      },
+      {
+        "item": "stridebreaker",
+        "components": [],
+        "known": false
       },
       {
         "item": "deaths-dance",
-        "components": [
-          "Caulfield's Warhammer",
-          "Chain Vest",
-          "Pickaxe"
-        ],
-        "known": true
-      },
-      {
-        "item": "steraks-gage",
         "components": [],
         "known": false
       }
     ],
-    "recipeCoverage": 0.4,
+    "recipeCoverage": 0.0,
     "recipeSource": "data/item_recipes.json (official patch 7.3 paths; missing entries are unknown)",
     "bootsPurchaseAfter": 1,
     "bootsTiming": {
       "tier2": "after 1 completed core items",
-      "tier3": 3
+      "tier3": 2
     },
     "spikes": [
       {
@@ -576,72 +638,72 @@
           "eclipse"
         ],
         "bootsOwned": true,
-        "dps": 89,
-        "burst": 442,
-        "damageBeforeDeath": 88,
-        "timeToDie": 0.99,
-        "ehp": 2079
+        "dps": 236,
+        "burst": 923,
+        "damageBeforeDeath": 270,
+        "timeToDie": 1.15,
+        "ehp": 2399
       },
       {
         "itemsCompleted": 2,
         "level": 11,
         "items": [
           "eclipse",
-          "youmuus-ghostblade"
+          "trinity-force"
         ],
         "bootsOwned": true,
-        "dps": 122,
-        "burst": 615,
-        "damageBeforeDeath": 168,
-        "timeToDie": 1.37,
-        "ehp": 2854
+        "dps": 377,
+        "burst": 1432,
+        "damageBeforeDeath": 719,
+        "timeToDie": 1.91,
+        "ehp": 3959
       },
       {
         "itemsCompleted": 3,
         "level": 11,
         "items": [
           "eclipse",
-          "youmuus-ghostblade",
-          "seryldas-grudge"
+          "trinity-force",
+          "black-cleaver"
         ],
         "bootsOwned": true,
-        "dps": 175,
-        "burst": 822,
-        "damageBeforeDeath": 243,
-        "timeToDie": 1.39,
-        "ehp": 2882
+        "dps": 514,
+        "burst": 1707,
+        "damageBeforeDeath": 1148,
+        "timeToDie": 2.23,
+        "ehp": 4635
       },
       {
         "itemsCompleted": 5,
         "level": 15,
         "items": [
           "eclipse",
-          "youmuus-ghostblade",
-          "seryldas-grudge",
-          "deaths-dance",
-          "steraks-gage"
+          "trinity-force",
+          "black-cleaver",
+          "stridebreaker",
+          "deaths-dance"
         ],
         "bootsOwned": true,
-        "dps": 227,
-        "burst": 1033,
-        "damageBeforeDeath": 630,
-        "timeToDie": 2.78,
-        "ehp": 5702
+        "dps": 732,
+        "burst": 2199,
+        "damageBeforeDeath": 2678,
+        "timeToDie": 3.66,
+        "ehp": 7513
       }
     ],
     "objective": "balanced",
     "objectiveEvidence": {
       "dps": {
-        "5": 234,
-        "10": 238,
-        "20": 235
+        "5": 780,
+        "10": 699,
+        "20": 674
       },
       "survivalTime": {
-        "adc": 6.79,
-        "bruiser": 9.4,
-        "tank": 15.27
+        "adc": 8.94,
+        "bruiser": 12.38,
+        "tank": 20.12
       },
-      "damageBeforeDeath": 630
+      "damageBeforeDeath": 2678
     }
   },
   "ladderAgreement": null,

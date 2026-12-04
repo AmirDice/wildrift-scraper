@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Card } from "@/components/ui";
 import { T } from "@/components/t";
 import type { Build, ChampionBuilds, Rune } from "@/lib/builds";
@@ -8,15 +9,19 @@ import type { Build, ChampionBuilds, Rune } from "@/lib/builds";
  * page has something real to try on release day instead of an empty "stats
  * pending" card. Added for Rek'Sai, 2026-12-04 (scripts/add_reksai.py).
  *
- * Self-contained on purpose: Build Studio only lists champions whose kit the
- * engine can simulate, and a champion released without published ability
- * numbers is not one yet, so a "open in Build Studio" link would land on a
- * different champion.
+ * Build Studio only lists champions whose kit the engine can simulate, so the
+ * "Open in Build Studio" link is passed in only for those: a champion released
+ * without published ability numbers would otherwise land on another one.
  */
 
 const ORDER = ["damage", "standard", "tanky"];
 
-export function LaunchBuilds({ name, builds }: { name: string; builds: ChampionBuilds }) {
+export function LaunchBuilds({ name, builds, studioSlug }: {
+  name: string;
+  builds: ChampionBuilds;
+  /** Set only when Build Studio can open this champion (its kit simulates). */
+  studioSlug?: string | null;
+}) {
   if (!builds.launch) return null;
   const keys = [...builds.variants].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
   const date = new Date(`${builds.launch.generatedAt}T12:00:00Z`).toLocaleDateString("en-GB", {
@@ -32,20 +37,24 @@ export function LaunchBuilds({ name, builds }: { name: string; builds: ChampionB
       </div>
       <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted">
         <T vars={{ name }}>
-          {"{name} has no ladder data yet, so our build generator made three builds to try: one for the most damage, one balanced, one that leans defensive. Her ability numbers are not published yet, so they rest on the items and the generator's read of her kit. They are replaced by real builds once ranked games come in."}
+          {"{name} has no ladder data yet, so our build generator made three builds to try: one for the most damage, one balanced, one that leans defensive. They are replaced by ladder builds once ranked games come in."}
         </T>
+        {builds.launch.note ? <> {builds.launch.note}</> : null}
       </p>
       <div className="mt-5 grid gap-4 md:grid-cols-3">
         {keys.map((key) => {
           const build = builds.builds[key];
-          return build ? <LaunchBuild key={key} build={build} /> : null;
+          return build ? (
+            <LaunchBuild key={key} build={build}
+              studioHref={studioSlug ? `/build?champion=${studioSlug}&variant=${key}` : null} />
+          ) : null;
         })}
       </div>
     </Card>
   );
 }
 
-function LaunchBuild({ build }: { build: Build }) {
+function LaunchBuild({ build, studioHref }: { build: Build; studioHref: string | null }) {
   const runes = [build.runes.keystone, ...build.runes.treeMinors, build.runes.flexMinor]
     .filter((rune): rune is Rune => Boolean(rune));
   return (
@@ -103,6 +112,12 @@ function LaunchBuild({ build }: { build: Build }) {
           ))}
         </ul>
       ) : null}
+
+      {studioHref && (
+        <Link href={studioHref} className="mt-auto pt-3 text-xs font-semibold text-accent hover:underline">
+          <T>{"Open in Build Studio"}</T> <span aria-hidden>→</span>
+        </Link>
+      )}
     </section>
   );
 }

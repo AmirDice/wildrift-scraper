@@ -3,8 +3,39 @@
 import { useMemo, useState } from "react";
 import { ITEMS, ITEM_CATEGORIES, statLines, type Item } from "@/lib/items";
 import { itemMatches } from "@/lib/item-search";
+import { recipeFor } from "@/lib/item-build-paths";
 
 /* eslint-disable @next/next/no-img-element */
+
+/** "Builds from": the components and the gold to combine them. */
+function RecipeRow({ slug }: { slug: string }) {
+  const recipe = recipeFor(slug);
+  if (!recipe) return null;
+  return (
+    <div className="mt-3 border-t border-line/60 pt-3">
+      <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-faint">Builds from</p>
+      <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-muted">
+        {recipe.components.map((c, i) => (
+          <span key={`${c.slug}-${i}`} className="flex items-center gap-1.5">
+            {i > 0 && <span aria-hidden className="text-faint">+</span>}
+            <span className="flex items-center gap-1 rounded-md bg-white/[0.05] py-0.5 pl-0.5 pr-1.5" title={`${c.name}, ${c.cost}g`}>
+              {c.icon ? (
+                <img src={c.icon} alt="" width={22} height={22} className="rounded" />
+              ) : (
+                <span aria-hidden className="h-[22px] w-[22px] rounded bg-white/[0.08]" />
+              )}
+              <span className="text-text">{c.name}</span>
+              <span className="tabular-nums text-gold">{c.cost}</span>
+            </span>
+          </span>
+        ))}
+        {recipe.combineCost > 0 && (
+          <span className="tabular-nums text-faint">+ {recipe.combineCost}g to combine</span>
+        )}
+      </div>
+    </div>
+  );
+}
 
 function ItemCard({ it }: { it: Item }) {
   const lines = statLines(it.stats);
@@ -42,6 +73,8 @@ function ItemCard({ it }: { it: Item }) {
           ))}
         </div>
       )}
+
+      <RecipeRow slug={it.slug} />
 
       {it.passives.length > 0 && (
         <ul className="mt-3 space-y-1.5 border-t border-line/60 pt-3 text-sm text-muted">

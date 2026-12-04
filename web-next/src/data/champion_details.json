@@ -6431,8 +6431,8 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.8571428571,
+        "lvl15": 20
       },
       "armor": {
         "base": 40,
@@ -6451,13 +6451,28 @@
       },
       "ad": {
         "base": 70,
-        "perLevel": 3,
-        "lvl15": 112
+        "perLevel": 4,
+        "lvl15": 126
       },
       "attackSpeed": {
         "base": 0.804,
         "perLevel": 0.01206,
         "lvl15": 0.9728
+      },
+      "mana": {
+        "base": 420,
+        "perLevel": 60,
+        "lvl15": 1260
+      },
+      "manaRegen": {
+        "base": 12,
+        "perLevel": 1,
+        "lvl15": 26
+      },
+      "tenacity": {
+        "base": 3,
+        "perLevel": 0,
+        "lvl15": 3
       }
     },
     "abilities": [
@@ -7719,18 +7734,18 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.8571428571,
+        "lvl15": 21
       },
       "mana": {
         "base": 390,
-        "perLevel": 37,
-        "lvl15": 908
+        "perLevel": 49,
+        "lvl15": 1076
       },
       "manaRegen": {
-        "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "base": 12,
+        "perLevel": 1.1428571429,
+        "lvl15": 28
       },
       "armor": {
         "base": 35,
@@ -7739,8 +7754,8 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.5,
+        "lvl15": 51
       },
       "moveSpeed": {
         "base": 345,
@@ -10551,23 +10566,23 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.7142857143,
+        "lvl15": 19
       },
       "mana": {
         "base": 420,
-        "perLevel": 25,
-        "lvl15": 770
+        "perLevel": 33,
+        "lvl15": 882
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.7142857143,
+        "lvl15": 22
       },
       "armor": {
         "base": 48,
-        "perLevel": 4,
-        "lvl15": 104
+        "perLevel": 4.7,
+        "lvl15": 113.8
       },
       "mr": {
         "base": 40,
@@ -10581,8 +10596,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 3,
-        "lvl15": 106
+        "perLevel": 3.6,
+        "lvl15": 114.4
       },
       "attackSpeed": {
         "base": 0.8028,
@@ -18283,24 +18298,24 @@
     "name": "Rek'Sai",
     "baseStats": {
       "hp": {
-        "base": 630.0,
-        "perLevel": 95.0,
-        "lvl15": 1960.0
+        "base": 630,
+        "perLevel": 128.0,
+        "lvl15": 2422
       },
       "hpRegen": {
-        "base": 7.0,
-        "perLevel": 1.0,
-        "lvl15": 21.0
+        "base": 7,
+        "perLevel": 0.5714285714,
+        "lvl15": 15
       },
       "armor": {
-        "base": 46.0,
-        "perLevel": 4.0,
-        "lvl15": 102.0
+        "base": 46,
+        "perLevel": 4.5,
+        "lvl15": 109
       },
       "mr": {
-        "base": 38.0,
+        "base": 38,
         "perLevel": 2.0,
-        "lvl15": 66.0
+        "lvl15": 66
       },
       "moveSpeed": {
         "base": 345.0,
@@ -18308,9 +18323,9 @@
         "lvl15": 345.0
       },
       "ad": {
-        "base": 62.0,
-        "perLevel": 3.0,
-        "lvl15": 104.0
+        "base": 62,
+        "perLevel": 4.0,
+        "lvl15": 118
       },
       "attackSpeed": {
         "base": 0.8,
@@ -18334,9 +18349,10 @@
         "name": "Queen's Wrath / Prey Seeker",
         "text": "Rek'Sai's next 3 basic attacks deal bonus physical damage to nearby enemies. While Burrowed, Rek'Sai launches a burst of void-charged earth that deals physical damage and reveals enemies hit.",
         "cooldowns": [
-          "0",
-          "0",
-          "0"
+          "3",
+          "3",
+          "3",
+          "3"
         ],
         "damageTypes": [
           "physical"
@@ -18349,9 +18365,10 @@
         "name": "Burrow / Unburrow",
         "text": "Rek'Sai burrows into the ground, gaining new abilities and increased movement speed. Her vision range is reduced and she cannot use basic attacks. While Burrowed, Rek'Sai may cast Un-burrow to knock up and damage nearby enemies.",
         "cooldowns": [
-          "0",
-          "0",
-          "0"
+          "4",
+          "4",
+          "4",
+          "4"
         ],
         "damageTypes": [],
         "icon": "/abilities/reksai-burrow-unburrow.png"
@@ -18362,9 +18379,10 @@
         "name": "Furious Bite / Tunnel",
         "text": "Rek'Sai bites her target, dealing double and True Damage if she has max Fury. While Burrowed, Rek'Sai creates a re-usable, long lasting tunnel. Enemies can destroy it by standing on top of either entrance.",
         "cooldowns": [
-          "0",
-          "0",
-          "0"
+          "6",
+          "6",
+          "6",
+          "6"
         ],
         "damageTypes": [
           "true"
@@ -18377,9 +18395,9 @@
         "name": "Void Rush",
         "text": "Rek'Sai marks champions she damages and can dash to a marked target, dealing damage based off their missing health.",
         "cooldowns": [
-          "0",
-          "0",
-          "0"
+          "70",
+          "60",
+          "50"
         ],
         "damageTypes": [],
         "icon": "/abilities/reksai-void-rush.png"
@@ -18397,8 +18415,8 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.8571428571,
+        "lvl15": 20
       },
       "armor": {
         "base": 40,
@@ -18417,13 +18435,28 @@
       },
       "ad": {
         "base": 70,
-        "perLevel": 3,
-        "lvl15": 112
+        "perLevel": 4,
+        "lvl15": 126
       },
       "attackSpeed": {
-        "base": 0.8,
-        "perLevel": 0.015,
-        "lvl15": 1
+        "base": 0.804,
+        "perLevel": 0.01206,
+        "lvl15": 0.9728
+      },
+      "mana": {
+        "base": 420,
+        "perLevel": 60,
+        "lvl15": 1260
+      },
+      "manaRegen": {
+        "base": 12,
+        "perLevel": 1,
+        "lvl15": 26
+      },
+      "tenacity": {
+        "base": 3,
+        "perLevel": 0,
+        "lvl15": 3
       }
     },
     "abilities": [

@@ -29,6 +29,10 @@ script only converts them. Generated with:
     ADVISOR_MODEL=gemini-4-hydrogen python -m web.build_advisor \\
         --champion "Rek'Sai" --role Jungle --mode studio --build-bias <bias>
 
+Regenerated the same day once the owner sent the client's ability numbers
+(Tencent hero page screenshots): with real damage the engine reshaped Max
+damage around Trinity Force and Stridebreaker.
+
 Offline and idempotent:
     python -m scripts.add_reksai
 """
@@ -153,9 +157,9 @@ def build_record() -> dict:
         "launch": {
             "generatedAt": GENERATED_AT,
             "model": MODEL,
-            "note": "Three builds from our build generator for release day, before any "
-                    "ladder data exists. Her ability numbers were not published yet, so "
-                    "the engine scored items and basic attacks only.",
+            "note": "Her ability numbers come from the in-game hero page, so the engine "
+                    "scored her real damage; the Burrowed abilities' numbers are not "
+                    "published yet and are left out.",
         },
         "synergyNotes": [
             "Burrow and Tunnel move her under the map; Unburrow is her engage and her knock-up.",

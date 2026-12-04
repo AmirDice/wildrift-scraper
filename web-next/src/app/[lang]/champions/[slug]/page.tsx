@@ -15,6 +15,7 @@ import { getMatchups, hasCounterPage, matchupsCapturedOn, type ResolvedMatchup }
 import { getSkewBySlug } from "@/lib/skew";
 import { getBuild, getBuildsFor, type Build } from "@/lib/builds";
 import { LaunchBuilds } from "@/components/launch-builds";
+import { hasSimulatableKit } from "@/lib/customizer-data";
 import { BUILD_TOOLS_LIVE, recommendedBuildsLive } from "@/lib/flags";
 import { roster, type RosterChampion } from "@/lib/threat";
 import { ChampionCombo } from "@/components/champion-combo";
@@ -273,7 +274,8 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
   const launchBuilds = champion.statsPending ? getBuildsFor(champion.name) : null;
   const pendingOverview = (
     <div className="space-y-6">
-      {launchBuilds?.launch && <LaunchBuilds name={displayName(champion.name, lang)} builds={launchBuilds} />}
+      {launchBuilds?.launch && <LaunchBuilds name={displayName(champion.name, lang)} builds={launchBuilds}
+        studioSlug={BUILD_TOOLS_LIVE && hasSimulatableKit(champion.name) ? champion.slug : null} />}
       {serverBuildCard}
       <ChampionLoadouts champion={champion.name} loadouts={cnLoadouts} partners={partners} pageLinks={pageLinks} displayName={displayName(champion.name, lang)} />
       <Card className="p-5 sm:p-6">

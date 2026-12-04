@@ -206,6 +206,36 @@
         }
       },
       "_source": "Owner-read in-game values, 2026-07-29 (corrected). Ability haste is genuinely 0 at every level, so no entry is carried. The scrape was RIGHT about hp, armor, mr, move speed and the attack-speed base; it understated level-15 AD by 14, had hpRegen and attack speed slightly wrong at 15, and carried no mana, mana regen or tenacity at all. Both forms share base stats."
+    },
+    "Rek'Sai": {
+      "baseStats": {
+        "ad": {
+          "base": 62,
+          "perLevel": 4.0,
+          "lvl15": 118
+        },
+        "hp": {
+          "base": 630,
+          "perLevel": 128.0,
+          "lvl15": 2422
+        },
+        "armor": {
+          "base": 46,
+          "perLevel": 4.5,
+          "lvl15": 109
+        },
+        "mr": {
+          "base": 38,
+          "perLevel": 2.0,
+          "lvl15": 66
+        },
+        "hpRegen": {
+          "base": 7,
+          "perLevel": 0.5714285714,
+          "lvl15": 15
+        }
+      },
+      "_source": "Tencent client hero page (英雄详情), owner screenshots 2026-12-04: level 1/5/10/15 = AD 62/74/94/118, HP 630/1039/1666/2422, armor 46/60/82/109, MR 38/44/54/66, regen 7/8/11/15. Linear fit through levels 1 and 15 (the engine's model); wildriftfire's growth was a placeholder (AD 104, HP 1960 at 15)."
     }
   },
   "items": {

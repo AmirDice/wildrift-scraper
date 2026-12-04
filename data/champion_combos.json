@@ -1836,6 +1836,20 @@
    ],
    "confidence": "medium",
    "why": "Abscond/Abduct in, Chain Lash, Kingslayer, weaving a Petricite Burst attack after each. Hijack is listed for timing only: the stolen ultimate is not modelled."
+  },
+  "Rek'Sai": {
+   "combo": [
+    "2",
+    "1",
+    "auto",
+    "auto",
+    "auto",
+    "3",
+    "4",
+    "auto"
+   ],
+   "confidence": "medium",
+   "why": "Unburrow under the target (knock-up, not modelled), Queen's Wrath for three empowered attacks, Furious Bite, then Void Rush on the marked target once it is low."
   }
  }
 }

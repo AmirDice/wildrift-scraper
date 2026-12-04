@@ -177,6 +177,16 @@ def _wiki_form_icons(champion: str, halves: list[str]) -> dict[str, str]:
     return out
 
 
+def _cooldowns(scraped: dict, formula: dict) -> list:
+    """wildriftfire's cooldowns, unless they are all zero/empty and the formula
+    file (client-sourced) has real ones."""
+    cds = scraped.get("cooldowns", [])
+    if any(str(x).strip() not in ("", "0", "0.0") for x in cds):
+        return cds
+    real = formula.get("cooldowns") or []
+    return [f"{x:g}" for x in real] if real else cds
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-download", action="store_true",
@@ -184,6 +194,13 @@ def main() -> None:
     args = ap.parse_args()
 
     champs = json.loads((DATA / "champions_wr.json").read_text(encoding="utf-8"))
+    # A champion added on release day can have wildriftfire's kit text with
+    # placeholder numbers (every cooldown "0", growth guessed). Cooldowns then
+    # fall back to ability_formulas.json and base stats take the owner's
+    # champion_stat_overrides.json, both filled from the game client (Rek'Sai,
+    # 2026-12-04), so the page does not show "0 / 0 / 0".
+    formulas = json.loads((DATA / "ability_formulas.json").read_text(encoding="utf-8"))
+    stat_over = json.loads((DATA / "champion_stat_overrides.json").read_text(encoding="utf-8")).get("champions", {})
     wrmeta = json.loads((DATA / "wrmeta_champions.json").read_text(encoding="utf-8"))
     wrmeta_by_canon = {_canon(k): v for k, v in wrmeta.items()}
 
@@ -213,7 +230,7 @@ def main() -> None:
                 "key": SLOT_KEY.get(slot, slot),
                 "name": a.get("name", ""),
                 "text": a.get("text", ""),
-                "cooldowns": a.get("cooldowns", []),
+                "cooldowns": _cooldowns(a, formulas.get(c["name"], {}).get("abilities", {}).get(slot, {})),
                 "damageTypes": a.get("damageTypes", []),
                 "icon": icon,
             }
@@ -234,7 +251,8 @@ def main() -> None:
         prio = [SLOT_KEY.get(s, s) for s in (wm.get("skillPriority") or []) if s in ("1", "2", "3")]
         out[slug] = {
             "name": c["name"],
-            "baseStats": c.get("baseStats", {}),
+            "baseStats": {**c.get("baseStats", {}),
+                          **(stat_over.get(c["name"], {}).get("baseStats") or {})},
             "abilities": abilities,
             "skillPriority": prio,
         }

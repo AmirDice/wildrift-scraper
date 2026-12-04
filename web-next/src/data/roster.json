@@ -9489,6 +9489,7 @@
     "mechanics": [
       "onHit",
       "dash",
+      "heal",
       "cc"
     ],
     "ccDepth": 1,
@@ -9513,24 +9514,24 @@
     "ccImmune": false,
     "baseStats": {
       "hp": {
-        "base": 630.0,
-        "perLevel": 95.0,
-        "lvl15": 1960.0
+        "base": 630,
+        "perLevel": 128.0,
+        "lvl15": 2422
       },
       "armor": {
-        "base": 46.0,
-        "perLevel": 4.0,
-        "lvl15": 102.0
+        "base": 46,
+        "perLevel": 4.5,
+        "lvl15": 109
       },
       "mr": {
-        "base": 38.0,
+        "base": 38,
         "perLevel": 2.0,
-        "lvl15": 66.0
+        "lvl15": 66
       },
       "ad": {
-        "base": 62.0,
-        "perLevel": 3.0,
-        "lvl15": 104.0
+        "base": 62,
+        "perLevel": 4.0,
+        "lvl15": 118
       }
     }
   }

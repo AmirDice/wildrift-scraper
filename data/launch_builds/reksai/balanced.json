@@ -2,170 +2,231 @@
   "candidateItemScores": [
     {
       "item": "eclipse",
-      "score": 95.0,
-      "reason": "Cheap 2900g spike; AD, haste, %HP burst, and shield win early skirmishes.",
+      "score": 94.0,
+      "reason": "Cheap 2900g spike; AD, haste, burst, and shield win early skirmishes.",
       "synergyWith": [
         "black-cleaver",
-        "sundered-sky"
+        "stridebreaker"
       ]
     },
     {
       "item": "black-cleaver",
-      "score": 93.0,
-      "reason": "Core bruiser HP, haste, AD, and fast armor shred via Q.",
+      "score": 92.0,
+      "reason": "Queen's Wrath stacks shred fast; HP, haste, and Rage aid sticking.",
       "synergyWith": [
         "eclipse",
-        "sundered-sky",
-        "steraks-gage"
+        "stridebreaker",
+        "deaths-dance"
       ]
     },
     {
-      "item": "sundered-sky",
-      "score": 90.0,
-      "reason": "Guaranteed crit and heal on Unburrow auto-attack boosts dive sustain.",
+      "item": "stridebreaker",
+      "score": 89.0,
+      "reason": "Active dash-slow locks targets after Unburrow; AS speeds Q combo.",
       "synergyWith": [
         "eclipse",
-        "black-cleaver",
-        "steraks-gage"
+        "black-cleaver"
       ]
     },
     {
       "item": "steraks-gage",
       "score": 88.0,
-      "reason": "Lifeline shield, tenacity, and base AD keep Rek'Sai alive in dives.",
+      "reason": "Lifeline shield and CC cleanse keep dives alive in mid-late fights.",
       "synergyWith": [
         "black-cleaver",
-        "sundered-sky",
         "deaths-dance"
       ]
     },
     {
       "item": "deaths-dance",
-      "score": 87.0,
-      "reason": "Armor, haste, and Defy reset healing enable multi-kill teamfight dives.",
+      "score": 86.0,
+      "reason": "Armor, haste, and Defy heal let Rek'Sai chain dive resets.",
       "synergyWith": [
+        "black-cleaver",
         "steraks-gage"
       ]
     },
     {
-      "item": "guardian-angel",
-      "score": 82.0,
-      "reason": "Strong late-game dive insurance to protect shutdowns and re-engage.",
-      "synergyWith": []
+      "item": "sundered-sky",
+      "score": 84.0,
+      "reason": "Strong skirmish heal and guaranteed crit, but Eclipse spikes faster.",
+      "synergyWith": [
+        "black-cleaver",
+        "steraks-gage"
+      ]
     },
     {
       "item": "spear-of-shojin",
       "score": 80.0,
-      "reason": "High HP and basic haste, though lacks Eclipse's early burst.",
+      "reason": "Great HP and basic haste, though slower than Eclipse-Cleaver.",
       "synergyWith": [
-        "black-cleaver"
+        "black-cleaver",
+        "steraks-gage"
       ]
     },
     {
-      "item": "maw-of-malmortius",
-      "score": 79.0,
-      "reason": "Strong anti-magic Lifeline alternative when facing heavy AP burst.",
-      "synergyWith": []
-    },
-    {
-      "item": "chempunk-chainsword",
-      "score": 78.0,
-      "reason": "Cheap bruiser stats with Grievous Wounds when enemy healing is high.",
-      "synergyWith": []
-    },
-    {
       "item": "youmuus-ghostblade",
-      "score": 76.0,
-      "reason": "Great early roam tempo and burst, but too squishy for teamfights.",
+      "score": 78.0,
+      "reason": "High tempo and flat pen, but leaves Rek'Sai too squishy.",
       "synergyWith": [
         "eclipse"
       ]
     },
     {
       "item": "edge-of-night",
-      "score": 75.0,
-      "reason": "Spell shield protects Unburrow engage against single-target peel.",
-      "synergyWith": []
+      "score": 77.0,
+      "reason": "Spell shield protects Tunnel engages against heavy pick compositions.",
+      "synergyWith": [
+        "eclipse"
+      ]
     },
     {
       "item": "trinity-force",
-      "score": 74.0,
-      "reason": "Good all-around stats, but 3333g delays early jungle spike.",
-      "synergyWith": []
+      "score": 76.0,
+      "reason": "Strong Spellblade synergy, but 3333g delays early-game jungle spikes.",
+      "synergyWith": [
+        "steraks-gage"
+      ]
     },
     {
-      "item": "stridebreaker",
-      "score": 73.0,
-      "reason": "Active slow helps stick, but Rek'Sai already has Tunnel and Unburrow.",
-      "synergyWith": []
+      "item": "maw-of-malmortius",
+      "score": 75.0,
+      "reason": "Strong anti-magic Lifeline option when facing heavy AP burst.",
+      "synergyWith": [
+        "black-cleaver",
+        "deaths-dance"
+      ]
+    },
+    {
+      "item": "chempunk-chainsword",
+      "score": 74.0,
+      "reason": "Cheap bruiser stats with Grievous Wounds against sustain comps.",
+      "synergyWith": [
+        "black-cleaver"
+      ]
+    },
+    {
+      "item": "serpents-fang",
+      "score": 72.0,
+      "reason": "Efficient flat pen and shield-cut into enchanter-heavy teams.",
+      "synergyWith": [
+        "eclipse"
+      ]
+    },
+    {
+      "item": "guardian-angel",
+      "score": 71.0,
+      "reason": "Late dive insurance to protect leads, but lacks early combat stats.",
+      "synergyWith": [
+        "deaths-dance"
+      ]
     },
     {
       "item": "goredrinker",
-      "score": 72.0,
-      "reason": "Decent AoE heal active, but outperformed by Sundered Sky and Eclipse.",
-      "synergyWith": []
-    },
-    {
-      "item": "seryldas-grudge",
       "score": 70.0,
-      "reason": "High armor pen, but Black Cleaver's HP and team shred fit better.",
-      "synergyWith": []
+      "reason": "Good AoE heal active, but Stridebreaker's slow offers better pick.",
+      "synergyWith": [
+        "black-cleaver",
+        "steraks-gage"
+      ]
     },
     {
-      "item": "titanic-hydra",
-      "score": 68.0,
-      "reason": "Good HP-to-AD conversion, but lacks ability haste for Tunnel uptime.",
+      "item": "experimental-hexplate",
+      "score": 66.0,
+      "reason": "Decent HP and ult haste, but passive is tied to long ult cooldown.",
       "synergyWith": []
     }
   ],
   "mandatoryAuditScores": [
     {
-      "item": "galeforce",
+      "item": "blade-of-the-ruined-king",
+      "score": 60.0,
+      "reason": "On-hit helps vs tanks, but lacks HP and haste for bruiser dives.",
+      "synergyWith": []
+    },
+    {
+      "item": "dusk-and-dawn",
+      "score": 15.0,
+      "reason": "AP stats are wasted on Rek'Sai's purely physical/true kit.",
+      "synergyWith": []
+    },
+    {
+      "item": "essence-reaver",
       "score": 20.0,
-      "reason": "Crit stat is wasted; Rek'Sai's damage comes from abilities and bruiser autos.",
+      "reason": "Crit and mana restore are wasted; Rek'Sai uses Fury.",
+      "synergyWith": []
+    },
+    {
+      "item": "galeforce",
+      "score": 15.0,
+      "reason": "Crit is forbidden on this kit and active wastes bruiser slot.",
       "synergyWith": []
     },
     {
       "item": "gargoyle-stoneplate",
-      "score": 55.0,
-      "reason": "Decent defensive active, but Rek'Sai needs AD bruiser items first.",
+      "score": 45.0,
+      "reason": "Pure tank active without AD delays Rek'Sai's early kill threat.",
       "synergyWith": []
     },
     {
-      "item": "goredrinker",
-      "score": 72.0,
-      "reason": "Usable omnivamp and heal active, but Sundered Sky offers better burst sustain.",
+      "item": "guinsoos-rageblade",
+      "score": 30.0,
+      "reason": "AP is wasted and zero HP/haste leaves dives too fragile.",
+      "synergyWith": []
+    },
+    {
+      "item": "iceborn-gauntlet",
+      "score": 35.0,
+      "reason": "Mana is dead stat and zero AD hurts Void Rush scaling.",
+      "synergyWith": []
+    },
+    {
+      "item": "lich-bane",
+      "score": 5.0,
+      "reason": "Pure AP item; Rek'Sai has zero AP ratios.",
       "synergyWith": []
     },
     {
       "item": "locket-of-the-iron-solari",
-      "score": 25.0,
-      "reason": "Support active wastes jungle carry gold on low-impact team shielding.",
-      "synergyWith": []
-    },
-    {
-      "item": "mercurial-scimitar",
-      "score": 40.0,
-      "reason": "Lifesteal and QSS are niche; Sterak's Gage provides better tenacity and HP.",
+      "score": 20.0,
+      "reason": "Support tank item with no AD for jungle skirmishing.",
       "synergyWith": []
     },
     {
       "item": "mikaels-blessing",
-      "score": 10.0,
-      "reason": "Support stats and heal/shield power are useless on Rek'Sai.",
+      "score": 5.0,
+      "reason": "Support stats and mana regen are completely dead on Rek'Sai.",
       "synergyWith": []
     },
     {
-      "item": "stridebreaker",
-      "score": 73.0,
-      "reason": "Active slow is nice, but Tunnel and Unburrow already provide engage.",
+      "item": "nashors-tooth",
+      "score": 10.0,
+      "reason": "AP scaling is wasted on Rek'Sai's physical kit.",
+      "synergyWith": []
+    },
+    {
+      "item": "statikk-shiv",
+      "score": 25.0,
+      "reason": "AP and squishy AS profile do not fit bruiser Rek'Sai.",
+      "synergyWith": []
+    },
+    {
+      "item": "terminus",
+      "score": 40.0,
+      "reason": "Magic pen is wasted and no HP/haste hurts early dives.",
+      "synergyWith": []
+    },
+    {
+      "item": "wits-end",
+      "score": 50.0,
+      "reason": "Situational MR/AS, but lacks AD and HP for core.",
       "synergyWith": []
     }
   ],
   "items": [
     "eclipse",
     "black-cleaver",
-    "sundered-sky",
+    "stridebreaker",
     "steraks-gage",
     "deaths-dance"
   ],
@@ -173,35 +234,35 @@
   "bootsPurchaseAfter": 1,
   "bootsUpgrade": "armorcrusher-boots",
   "bootsUpgradeAfter": 3,
-  "bootsUpgradeReason": "Finish after 3 core items for 6% armor pen and map speed without delaying spikes.",
+  "bootsUpgradeReason": "Armorcrusher-boots add % pen and out-of-combat speed after Stridebreaker without delaying core.",
   "situationalBoots": [
     {
       "boots": "plated-steelcaps",
       "bootsUpgrade": "armored-advance",
-      "when": "Enemy team has heavy physical auto-attackers or multiple marksmen."
+      "when": "Against heavy physical damage or multiple auto-attackers."
     },
     {
       "boots": "mercurys-treads",
       "bootsUpgrade": "chainlaced-crushers",
-      "when": "Enemy team has heavy magic damage or chaining crowd control."
+      "when": "Against heavy magic damage or high crowd-control compositions."
     }
   ],
   "buildScore": {
     "overall": 86.0,
-    "burst": 84.0,
-    "sustainedDamage": 80.0,
-    "survivability": 82.0,
+    "burst": 82.0,
+    "sustainedDamage": 84.0,
+    "survivability": 85.0,
     "mobility": 80.0,
-    "utility": 70.0,
-    "earlyPower": 90.0,
-    "confidence": 75.0,
-    "reason": "Strong early Eclipse spike into durable bruiser scaling; confidence moderated by unknown enemy comp."
+    "utility": 74.0,
+    "earlyPower": 92.0,
+    "confidence": 72.0,
+    "reason": "Eclipse into Black Cleaver and Stridebreaker maximizes early jungle skirmish spikes, sticking power, and bruiser durability."
   },
   "runes": {
     "keystone": "Conqueror",
     "primaryTree": "Precision",
     "minors": [
-      "Triumph",
+      "Brutal",
       "Coup de Grace",
       "Legend: Alacrity"
     ],
@@ -218,15 +279,15 @@
     }
   ],
   "summonerReason": "Smite is mandatory for jungle; Flash enables instant Flash-Unburrow engages on priority targets.",
-  "bootsReason": "Flat armor pen and AD amplify early gank burst and Void Rush execute.",
+  "bootsReason": "Boots of Dynamism give early AD and flat armor pen for ganks and first-objective skirmishes.",
   "runeReasons": {
-    "keystone": "Conqueror stacks rapidly via Unburrow, Q autos, and E for sustained skirmish healing.",
+    "keystone": "Conqueror stacks rapidly via Unburrow and Queen's Wrath, boosting AD and skirmish healing.",
     "minors": [
-      "Triumph restores lost health on takedowns to survive deep tower or backline dives.",
-      "Coup de Grace amplifies damage below 40% HP, pairing with Void Rush execute.",
-      "Legend: Alacrity speeds up Q empowered attacks and Fury generation."
+      "Brutal adds early adaptive damage to every empowered Queen's Wrath attack.",
+      "Coup de Grace amplifies burst on low-HP targets before Void Rush executes.",
+      "Legend: Alacrity speeds up jungle clears and Queen's Wrath auto-attack combos."
     ],
-    "flex": "Sudden Impact triggers on Tunnel and Void Rush for bonus true damage."
+    "flex": "Sudden Impact triggers off Tunnel, Unburrow, and Void Rush for early true damage."
   },
   "situational": [
     {
@@ -236,206 +297,302 @@
       "resultingOrder": [
         "eclipse",
         "black-cleaver",
-        "sundered-sky",
+        "stridebreaker",
         "maw-of-malmortius",
         "deaths-dance"
       ],
-      "when": "Enemy team has heavy magic burst threats.",
+      "when": "Against heavy AP burst threats where magic shield outweighs general Lifeline.",
       "replaces": "steraks-gage",
       "atPosition": 4
     },
     {
       "item": "chempunk-chainsword",
-      "insertAtPosition": 3,
-      "removedItem": "sundered-sky",
-      "resultingOrder": [
-        "eclipse",
-        "black-cleaver",
-        "chempunk-chainsword",
-        "steraks-gage",
-        "deaths-dance"
-      ],
-      "when": "Enemy team has high healing from enchanters or sustain fighters.",
-      "replaces": "sundered-sky",
-      "atPosition": 3
-    },
-    {
-      "item": "guardian-angel",
       "insertAtPosition": 5,
       "removedItem": "deaths-dance",
       "resultingOrder": [
         "eclipse",
         "black-cleaver",
-        "sundered-sky",
+        "stridebreaker",
         "steraks-gage",
-        "guardian-angel"
+        "chempunk-chainsword"
       ],
-      "when": "You hold a large shutdown and need a revive for final fights.",
+      "when": "Against heavy healing or enchanter compositions requiring Grievous Wounds.",
       "replaces": "deaths-dance",
       "atPosition": 5
+    },
+    {
+      "item": "edge-of-night",
+      "insertAtPosition": 4,
+      "removedItem": "steraks-gage",
+      "resultingOrder": [
+        "eclipse",
+        "black-cleaver",
+        "stridebreaker",
+        "edge-of-night",
+        "deaths-dance"
+      ],
+      "when": "When a single key CC ability blocks your Tunnel engage.",
+      "replaces": "steraks-gage",
+      "atPosition": 4
+    },
+    {
+      "item": "serpents-fang",
+      "insertAtPosition": 3,
+      "removedItem": "stridebreaker",
+      "resultingOrder": [
+        "eclipse",
+        "black-cleaver",
+        "serpents-fang",
+        "steraks-gage",
+        "deaths-dance"
+      ],
+      "when": "Against heavy shielding compositions where shield-cut outweighs the slow active.",
+      "replaces": "stridebreaker",
+      "atPosition": 3
     }
   ],
-  "situationalRunes": [],
+  "situationalRunes": [
+    {
+      "rune": "Electrocute",
+      "replaces": "Conqueror",
+      "replacesType": "rune",
+      "replacesLabel": "Conqueror",
+      "when": "Against five squishy targets where short burst trades matter more than extended skirmishes."
+    }
+  ],
   "snowballSwap": null,
   "playGuide": {
-    "earlyGame": "Full clear or level 3 gank using Tunnel and Flash-Unburrow to proc Sudden Impact. Rush Eclipse for an immediate 2900g skirmish spike at first scuttle and Dragon.",
-    "powerSpike": "Completing Eclipse and Boots of Dynamism turns on your one-shot combo. Look for aggressive invades and ganks whenever Void Rush is available.",
-    "midGame": "With Black Cleaver and Sundered Sky, group for Rift Herald and Dragon fights. Use Burrow tremor sense to spot flanks and shred frontline armor for your team.",
-    "lateGame": "Sterak's Gage and Death's Dance let you survive initial focus around Baron and Elder. Look for flank Tunnels onto the enemy backline rather than front-to-back.",
-    "teamfight": "Tunnel into range, Flash-Unburrow the carry to proc Sudden Impact and Sundered Sky, weave Q autos for Conqueror and Eclipse, then finish with Furious Bite and Void Rush.",
-    "pitfall": "Do not engage without Tunnel or Flash ready; getting kited above ground with Burrow on cooldown wastes Eclipse and Sundered Sky."
+    "earlyGame": "Clear fast with Queen's Wrath and Legend: Alacrity, then look for early ganks using Tunnel and Flash-Unburrow. Brutal and Sudden Impact give you immediate skirmish lethality before Eclipse finishes.",
+    "powerSpike": "Your build turns on at 1 item with Eclipse plus Boots of Dynamism. Use the shield and percent-health proc to force first Scuttle, Dragon, or Herald fights.",
+    "midGame": "With Black Cleaver and Stridebreaker complete between minutes 5 and 10, invade with your support or shadow side lanes. Use Stridebreaker's slow after Unburrow to guarantee full Fury for Furious Bite.",
+    "lateGame": "After minute 10, Sterak's Gage and Death's Dance let you survive initial focus at Baron and Elder. Look for flank Tunnels onto carries rather than front-to-back tanking.",
+    "teamfight": "Burrow to flank, Flash-Unburrow onto the carry, weave 3 Queen's Wrath autos with Stridebreaker to stack Conqueror and Black Cleaver, then finish with Furious Bite and Void Rush.",
+    "pitfall": "Do not Tunnel into five enemies without Flash or Sterak's Gage ready, and never waste Void Rush before stacking Fury for Furious Bite."
   },
   "why": [
-    "Eclipse into Black Cleaver delivers the fastest early-game jungle spike with AD, haste, and shred.",
-    "Sundered Sky, Sterak's Gage, and Death's Dance provide dive survivability without sacrificing physical damage.",
-    "Skipped active items because Tunnel, Unburrow, and Void Rush already cover engage and sticking."
+    "Eclipse gives the strongest 2900g early-game jungle spike with AD, haste, and shield.",
+    "Black Cleaver and Stridebreaker lock down targets and shred armor during Queen's Wrath.",
+    "Sterak's Gage and Death's Dance provide mid-late dive survivability and reset sustain."
   ],
   "itemScores": [
     {
       "item": "eclipse",
-      "score": 95.0,
-      "reason": "Cheap 2900g spike; AD, haste, %HP burst, and shield win early skirmishes.",
+      "score": 94.0,
+      "reason": "Cheap 2900g spike; AD, haste, burst, and shield win early skirmishes.",
       "synergyWith": [
         "black-cleaver",
-        "sundered-sky"
+        "stridebreaker"
       ]
     },
     {
       "item": "black-cleaver",
-      "score": 93.0,
-      "reason": "Core bruiser HP, haste, AD, and fast armor shred via Q.",
+      "score": 92.0,
+      "reason": "Queen's Wrath stacks shred fast; HP, haste, and Rage aid sticking.",
       "synergyWith": [
         "eclipse",
-        "sundered-sky",
-        "steraks-gage"
+        "stridebreaker",
+        "deaths-dance"
       ]
     },
     {
-      "item": "sundered-sky",
-      "score": 90.0,
-      "reason": "Guaranteed crit and heal on Unburrow auto-attack boosts dive sustain.",
+      "item": "stridebreaker",
+      "score": 89.0,
+      "reason": "Active dash-slow locks targets after Unburrow; AS speeds Q combo.",
       "synergyWith": [
         "eclipse",
-        "black-cleaver",
-        "steraks-gage"
+        "black-cleaver"
       ]
     },
     {
       "item": "steraks-gage",
       "score": 88.0,
-      "reason": "Lifeline shield, tenacity, and base AD keep Rek'Sai alive in dives.",
+      "reason": "Lifeline shield and CC cleanse keep dives alive in mid-late fights.",
       "synergyWith": [
         "black-cleaver",
-        "sundered-sky",
         "deaths-dance"
       ]
     },
     {
       "item": "deaths-dance",
-      "score": 87.0,
-      "reason": "Armor, haste, and Defy reset healing enable multi-kill teamfight dives.",
+      "score": 86.0,
+      "reason": "Armor, haste, and Defy heal let Rek'Sai chain dive resets.",
       "synergyWith": [
+        "black-cleaver",
         "steraks-gage"
       ]
     },
     {
-      "item": "guardian-angel",
-      "score": 82.0,
-      "reason": "Strong late-game dive insurance to protect shutdowns and re-engage.",
-      "synergyWith": []
+      "item": "sundered-sky",
+      "score": 84.0,
+      "reason": "Strong skirmish heal and guaranteed crit, but Eclipse spikes faster.",
+      "synergyWith": [
+        "black-cleaver",
+        "steraks-gage"
+      ]
     },
     {
       "item": "spear-of-shojin",
       "score": 80.0,
-      "reason": "High HP and basic haste, though lacks Eclipse's early burst.",
+      "reason": "Great HP and basic haste, though slower than Eclipse-Cleaver.",
       "synergyWith": [
-        "black-cleaver"
+        "black-cleaver",
+        "steraks-gage"
       ]
     },
     {
-      "item": "maw-of-malmortius",
-      "score": 79.0,
-      "reason": "Strong anti-magic Lifeline alternative when facing heavy AP burst.",
-      "synergyWith": []
-    },
-    {
-      "item": "chempunk-chainsword",
-      "score": 78.0,
-      "reason": "Cheap bruiser stats with Grievous Wounds when enemy healing is high.",
-      "synergyWith": []
-    },
-    {
       "item": "youmuus-ghostblade",
-      "score": 76.0,
-      "reason": "Great early roam tempo and burst, but too squishy for teamfights.",
+      "score": 78.0,
+      "reason": "High tempo and flat pen, but leaves Rek'Sai too squishy.",
       "synergyWith": [
         "eclipse"
       ]
     },
     {
       "item": "edge-of-night",
-      "score": 75.0,
-      "reason": "Spell shield protects Unburrow engage against single-target peel.",
-      "synergyWith": []
+      "score": 77.0,
+      "reason": "Spell shield protects Tunnel engages against heavy pick compositions.",
+      "synergyWith": [
+        "eclipse"
+      ]
     },
     {
       "item": "trinity-force",
-      "score": 74.0,
-      "reason": "Good all-around stats, but 3333g delays early jungle spike.",
-      "synergyWith": []
+      "score": 76.0,
+      "reason": "Strong Spellblade synergy, but 3333g delays early-game jungle spikes.",
+      "synergyWith": [
+        "steraks-gage"
+      ]
     },
     {
-      "item": "stridebreaker",
-      "score": 73.0,
-      "reason": "Active slow helps stick, but Rek'Sai already has Tunnel and Unburrow.",
-      "synergyWith": []
+      "item": "maw-of-malmortius",
+      "score": 75.0,
+      "reason": "Strong anti-magic Lifeline option when facing heavy AP burst.",
+      "synergyWith": [
+        "black-cleaver",
+        "deaths-dance"
+      ]
+    },
+    {
+      "item": "chempunk-chainsword",
+      "score": 74.0,
+      "reason": "Cheap bruiser stats with Grievous Wounds against sustain comps.",
+      "synergyWith": [
+        "black-cleaver"
+      ]
+    },
+    {
+      "item": "serpents-fang",
+      "score": 72.0,
+      "reason": "Efficient flat pen and shield-cut into enchanter-heavy teams.",
+      "synergyWith": [
+        "eclipse"
+      ]
+    },
+    {
+      "item": "guardian-angel",
+      "score": 71.0,
+      "reason": "Late dive insurance to protect leads, but lacks early combat stats.",
+      "synergyWith": [
+        "deaths-dance"
+      ]
     },
     {
       "item": "goredrinker",
-      "score": 72.0,
-      "reason": "Decent AoE heal active, but outperformed by Sundered Sky and Eclipse.",
-      "synergyWith": []
-    },
-    {
-      "item": "seryldas-grudge",
       "score": 70.0,
-      "reason": "High armor pen, but Black Cleaver's HP and team shred fit better.",
+      "reason": "Good AoE heal active, but Stridebreaker's slow offers better pick.",
+      "synergyWith": [
+        "black-cleaver",
+        "steraks-gage"
+      ]
+    },
+    {
+      "item": "experimental-hexplate",
+      "score": 66.0,
+      "reason": "Decent HP and ult haste, but passive is tied to long ult cooldown.",
       "synergyWith": []
     },
     {
-      "item": "titanic-hydra",
-      "score": 68.0,
-      "reason": "Good HP-to-AD conversion, but lacks ability haste for Tunnel uptime.",
+      "item": "blade-of-the-ruined-king",
+      "score": 60.0,
+      "reason": "On-hit helps vs tanks, but lacks HP and haste for bruiser dives.",
+      "synergyWith": []
+    },
+    {
+      "item": "dusk-and-dawn",
+      "score": 15.0,
+      "reason": "AP stats are wasted on Rek'Sai's purely physical/true kit.",
+      "synergyWith": []
+    },
+    {
+      "item": "essence-reaver",
+      "score": 20.0,
+      "reason": "Crit and mana restore are wasted; Rek'Sai uses Fury.",
       "synergyWith": []
     },
     {
       "item": "galeforce",
-      "score": 20.0,
-      "reason": "Crit stat is wasted; Rek'Sai's damage comes from abilities and bruiser autos.",
+      "score": 15.0,
+      "reason": "Crit is forbidden on this kit and active wastes bruiser slot.",
       "synergyWith": []
     },
     {
       "item": "gargoyle-stoneplate",
-      "score": 55.0,
-      "reason": "Decent defensive active, but Rek'Sai needs AD bruiser items first.",
+      "score": 45.0,
+      "reason": "Pure tank active without AD delays Rek'Sai's early kill threat.",
+      "synergyWith": []
+    },
+    {
+      "item": "guinsoos-rageblade",
+      "score": 30.0,
+      "reason": "AP is wasted and zero HP/haste leaves dives too fragile.",
+      "synergyWith": []
+    },
+    {
+      "item": "iceborn-gauntlet",
+      "score": 35.0,
+      "reason": "Mana is dead stat and zero AD hurts Void Rush scaling.",
+      "synergyWith": []
+    },
+    {
+      "item": "lich-bane",
+      "score": 5.0,
+      "reason": "Pure AP item; Rek'Sai has zero AP ratios.",
       "synergyWith": []
     },
     {
       "item": "locket-of-the-iron-solari",
-      "score": 25.0,
-      "reason": "Support active wastes jungle carry gold on low-impact team shielding.",
-      "synergyWith": []
-    },
-    {
-      "item": "mercurial-scimitar",
-      "score": 40.0,
-      "reason": "Lifesteal and QSS are niche; Sterak's Gage provides better tenacity and HP.",
+      "score": 20.0,
+      "reason": "Support tank item with no AD for jungle skirmishing.",
       "synergyWith": []
     },
     {
       "item": "mikaels-blessing",
+      "score": 5.0,
+      "reason": "Support stats and mana regen are completely dead on Rek'Sai.",
+      "synergyWith": []
+    },
+    {
+      "item": "nashors-tooth",
       "score": 10.0,
-      "reason": "Support stats and heal/shield power are useless on Rek'Sai.",
+      "reason": "AP scaling is wasted on Rek'Sai's physical kit.",
+      "synergyWith": []
+    },
+    {
+      "item": "statikk-shiv",
+      "score": 25.0,
+      "reason": "AP and squishy AS profile do not fit bruiser Rek'Sai.",
+      "synergyWith": []
+    },
+    {
+      "item": "terminus",
+      "score": 40.0,
+      "reason": "Magic pen is wasted and no HP/haste hurts early dives.",
+      "synergyWith": []
+    },
+    {
+      "item": "wits-end",
+      "score": 50.0,
+      "reason": "Situational MR/AS, but lacks AD and HP for core.",
       "synergyWith": []
     }
   ],
@@ -452,7 +609,7 @@
       "eclipse",
       "boots-of-dynamism",
       "black-cleaver",
-      "sundered-sky",
+      "stridebreaker",
       "steraks-gage",
       "deaths-dance"
     ],
@@ -468,7 +625,7 @@
         "known": false
       },
       {
-        "item": "sundered-sky",
+        "item": "stridebreaker",
         "components": [],
         "known": false
       },
@@ -479,15 +636,11 @@
       },
       {
         "item": "deaths-dance",
-        "components": [
-          "Caulfield's Warhammer",
-          "Chain Vest",
-          "Pickaxe"
-        ],
-        "known": true
+        "components": [],
+        "known": false
       }
     ],
-    "recipeCoverage": 0.2,
+    "recipeCoverage": 0.0,
     "recipeSource": "data/item_recipes.json (official patch 7.3 paths; missing entries are unknown)",
     "bootsPurchaseAfter": 1,
     "bootsTiming": {
@@ -502,11 +655,11 @@
           "eclipse"
         ],
         "bootsOwned": true,
-        "dps": 88,
-        "burst": 326,
-        "damageBeforeDeath": 88,
-        "timeToDie": 1.0,
-        "ehp": 2079
+        "dps": 240,
+        "burst": 826,
+        "damageBeforeDeath": 281,
+        "timeToDie": 1.17,
+        "ehp": 2398
       },
       {
         "itemsCompleted": 2,
@@ -516,11 +669,11 @@
           "black-cleaver"
         ],
         "bootsOwned": true,
-        "dps": 121,
-        "burst": 430,
-        "damageBeforeDeath": 205,
-        "timeToDie": 1.69,
-        "ehp": 3491
+        "dps": 331,
+        "burst": 1034,
+        "damageBeforeDeath": 660,
+        "timeToDie": 2.0,
+        "ehp": 4072
       },
       {
         "itemsCompleted": 3,
@@ -528,14 +681,14 @@
         "items": [
           "eclipse",
           "black-cleaver",
-          "sundered-sky"
+          "stridebreaker"
         ],
         "bootsOwned": true,
-        "dps": 156,
-        "burst": 586,
-        "damageBeforeDeath": 321,
-        "timeToDie": 2.06,
-        "ehp": 4078
+        "dps": 430,
+        "burst": 1299,
+        "damageBeforeDeath": 1002,
+        "timeToDie": 2.33,
+        "ehp": 4747
       },
       {
         "itemsCompleted": 5,
@@ -543,31 +696,31 @@
         "items": [
           "eclipse",
           "black-cleaver",
-          "sundered-sky",
+          "stridebreaker",
           "steraks-gage",
           "deaths-dance"
         ],
         "bootsOwned": true,
-        "dps": 211,
-        "burst": 763,
-        "damageBeforeDeath": 873,
-        "timeToDie": 4.14,
-        "ehp": 8265
+        "dps": 647,
+        "burst": 1688,
+        "damageBeforeDeath": 3021,
+        "timeToDie": 4.67,
+        "ehp": 9451
       }
     ],
     "objective": "balanced",
     "objectiveEvidence": {
       "dps": {
-        "5": 214,
-        "10": 214,
-        "20": 216
+        "5": 665,
+        "10": 627,
+        "20": 577
       },
       "survivalTime": {
-        "adc": 9.84,
-        "bruiser": 13.62,
-        "tank": 22.13
+        "adc": 11.25,
+        "bruiser": 15.58,
+        "tank": 25.32
       },
-      "damageBeforeDeath": 873
+      "damageBeforeDeath": 3021
     }
   },
   "ladderAgreement": null,

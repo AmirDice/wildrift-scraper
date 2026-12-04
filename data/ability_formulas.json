@@ -31494,58 +31494,171 @@
         "cooldowns": [],
         "damage": [],
         "steroids": [],
-        "defensive": [],
+        "defensive": [
+          {
+            "kind": "heal",
+            "base": [
+              0
+            ],
+            "ratios": [
+              {
+                "stat": "ownMaxHp",
+                "pct": {
+                  "lvlRange": [
+                    9,
+                    18
+                  ]
+                }
+              }
+            ],
+            "note": "while Burrowed, spends current Fury over 3s; the full 9-18% at 100 Fury, stops at full Health"
+          }
+        ],
         "unmodeled": [
-          "Rek'sai generates Fury by attack and hitting with basic abilities. She consumes this Fury while Burrowed to restore health. (no numbers published yet: wildriftfire lists the kit without values, 2026-12-04)"
+          "Basic attacks on champions or monsters grant 25 Fury (4 on minions and wards); abilities other than Queen's Wrath grant 25 Fury per cast that hits",
+          "Loses 20 Fury per second after 5s out of combat"
         ]
       },
       "1": {
         "name": "Queen's Wrath / Prey Seeker",
-        "cooldowns": [],
-        "damage": [],
-        "steroids": [],
+        "cooldowns": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "damage": [
+          {
+            "name": "Queen's Wrath empowered attack",
+            "type": "physical",
+            "base": [
+              25,
+              25,
+              25,
+              25
+            ],
+            "ratios": [
+              {
+                "stat": "ad",
+                "pct": [
+                  40,
+                  45,
+                  50,
+                  55
+                ]
+              }
+            ],
+            "hits": 3,
+            "when": "per cast",
+            "note": "bonus damage on each of the next 3 basic attacks, to the target and enemies around it"
+          }
+        ],
+        "steroids": [
+          {
+            "stat": "attackSpeed",
+            "pct": 35,
+            "note": "for 3s, refreshed by each empowered attack"
+          }
+        ],
         "defensive": [],
         "unmodeled": [
-          "Rek'Sai's next 3 basic attacks deal bonus physical damage to nearby enemies. While Burrowed, Rek'Sai launches a burst of void-charged earth that deals physical damage and reveals enemies hit. (no numbers published yet: wildriftfire lists the kit without values, 2026-12-04)"
+          "The bonus can critically strike the primary target",
+          "Cooldown: the page's ability line says 3/3/3/3, its generic cd line 4/3/3/2; 3 is used",
+          "Prey Seeker (Burrowed): numbers not on the client page yet"
         ]
       },
       "2": {
         "name": "Burrow / Unburrow",
-        "cooldowns": [],
+        "cooldowns": [
+          4,
+          4,
+          4,
+          4
+        ],
         "damage": [],
         "steroids": [],
         "defensive": [],
         "unmodeled": [
-          "Rek'Sai burrows into the ground, gaining new abilities and increased movement speed. Her vision range is reduced and she cannot use basic attacks. While Burrowed, Rek'Sai may cast Un-burrow to knock up and damage nearby enemies. (no numbers published yet: wildriftfire lists the kit without values, 2026-12-04)"
+          "Burrowed: +25/30/35/40 Movement Speed and tremor sense (reveals moving unseen enemies nearby every 1s)",
+          "Unburrow knock-up and damage: numbers not on the client page yet"
         ]
       },
       "3": {
         "name": "Furious Bite / Tunnel",
-        "cooldowns": [],
-        "damage": [],
+        "cooldowns": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "damage": [
+          {
+            "name": "Furious Bite",
+            "type": "physical",
+            "base": [
+              80,
+              110,
+              140,
+              170
+            ],
+            "ratios": [],
+            "hits": 1,
+            "when": "per cast"
+          }
+        ],
         "steroids": [],
         "defensive": [],
         "unmodeled": [
-          "Rek'Sai bites her target, dealing double and True Damage if she has max Fury. While Burrowed, Rek'Sai creates a re-usable, long lasting tunnel. Enemies can destroy it by standing on top of either entrance. (no numbers published yet: wildriftfire lists the kit without values, 2026-12-04)"
+          "At full Fury deals 150% damage, all of it true damage",
+          "No AD ratio is shown on the client page (its ratio line reads 0)",
+          "Tunnel (Burrowed): numbers not on the client page yet"
         ]
       },
       "4": {
         "name": "Void Rush",
-        "cooldowns": [],
-        "damage": [],
+        "cooldowns": [
+          70,
+          60,
+          50
+        ],
+        "damage": [
+          {
+            "name": "Void Rush",
+            "type": "physical",
+            "base": [
+              150,
+              250,
+              350
+            ],
+            "ratios": [
+              {
+                "stat": "targetMissingHp",
+                "pct": [
+                  15,
+                  17.5,
+                  20
+                ]
+              }
+            ],
+            "hits": 1,
+            "when": "per cast"
+          }
+        ],
         "steroids": [],
         "defensive": [],
         "unmodeled": [
-          "Rek'Sai marks champions she damages and can dash to a marked target, dealing damage based off their missing health. (no numbers published yet: wildriftfire lists the kit without values, 2026-12-04)"
+          "Only castable on a champion she damaged in the last 5s (Prey mark); untargetable for 0.9s while travelling",
+          "Cast while Burrowed: no Unburrow damage or knock-up on arrival, Burrow goes on a 1s cooldown"
         ]
       }
     },
     "combo": [],
     "knowledge": {
-      "source": "pending",
+      "source": "client",
       "resource": "none",
-      "confidence": "low",
-      "note": "Kit added on release day (2026-12-04) from wildriftfire, which has no ability numbers yet. Only basic attacks and base stats are simulated; re-run scrape_champions --only reksai --refresh and extract_formulas --only \"Rek'Sai\" once the values are published."
+      "abilitiesCanCrit": false,
+      "confidence": "high",
+      "note": "Tencent client hero page (英雄详情), owner screenshots 2026-12-04. Unburrowed forms are numbered; the Burrowed forms (Prey Seeker, Unburrow, Tunnel) are not on that page and stay unmodelled."
     }
   }
 }
