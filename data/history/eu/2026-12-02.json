@@ -213,6 +213,12 @@
       "tierRole": "S",
       "role": "Baron"
     },
+    "nami": {
+      "wr": 59.3,
+      "tier": "A",
+      "tierRole": "S",
+      "role": "Support"
+    },
     "fiora": {
       "wr": 59.3,
       "tier": "A",
@@ -314,12 +320,6 @@
       "tier": "B",
       "tierRole": "A",
       "role": "Baron"
-    },
-    "nami": {
-      "wr": 58.5,
-      "tier": "B",
-      "tierRole": "S",
-      "role": "Support"
     },
     "draven": {
       "wr": 58.5,

@@ -1,0 +1,865 @@
+{
+  "date": "2026-12-04",
+  "region": "na",
+  "wrOffset": -7.7,
+  "champions": {
+    "kassadin": {
+      "wr": 64.3,
+      "tier": "GOD",
+      "tierRole": "GOD",
+      "role": "Mid"
+    },
+    "kindred": {
+      "wr": 63.7,
+      "tier": "GOD",
+      "tierRole": "GOD",
+      "role": "Jungle"
+    },
+    "nidalee": {
+      "wr": 62.7,
+      "tier": "S",
+      "tierRole": "GOD",
+      "role": "Jungle"
+    },
+    "nilah": {
+      "wr": 62.7,
+      "tier": "S",
+      "tierRole": "GOD",
+      "role": "Jungle"
+    },
+    "gwen": {
+      "wr": 62.7,
+      "tier": "S",
+      "tierRole": "GOD",
+      "role": "Baron"
+    },
+    "rengar": {
+      "wr": 62.4,
+      "tier": "S",
+      "tierRole": "S",
+      "role": "Jungle"
+    },
+    "nunu-and-willump": {
+      "wr": 61.9,
+      "tier": "S",
+      "tierRole": "S",
+      "role": "Jungle"
+    },
+    "jax": {
+      "wr": 61.7,
+      "tier": "S",
+      "tierRole": "GOD",
+      "role": "Baron"
+    },
+    "rammus": {
+      "wr": 61.6,
+      "tier": "S",
+      "tierRole": "S",
+      "role": "Jungle"
+    },
+    "amumu": {
+      "wr": 61.4,
+      "tier": "S",
+      "tierRole": "S",
+      "role": "Jungle"
+    },
+    "kayn": {
+      "wr": 61.1,
+      "tier": "S",
+      "tierRole": "S",
+      "role": "Jungle"
+    },
+    "khazix": {
+      "wr": 61.1,
+      "tier": "S",
+      "tierRole": "A",
+      "role": "Jungle"
+    },
+    "pantheon": {
+      "wr": 60.9,
+      "tier": "A",
+      "tierRole": "A",
+      "role": "Jungle"
+    },
+    "senna": {
+      "wr": 60.9,
+      "tier": "A",
+      "tierRole": "GOD",
+      "role": "Support"
+    },
+    "chogath": {
+      "wr": 60.7,
+      "tier": "A",
+      "tierRole": "GOD",
+      "role": "Baron"
+    },
+    "aatrox": {
+      "wr": 60.7,
+      "tier": "A",
+      "tierRole": "S",
+      "role": "Baron"
+    },
+    "lee-sin": {
+      "wr": 60.6,
+      "tier": "A",
+      "tierRole": "A",
+      "role": "Jungle"
+    },
+    "talon": {
+      "wr": 60.3,
+      "tier": "A",
+      "tierRole": "A",
+      "role": "Jungle"
+    },
+    "jayce": {
+      "wr": 60.3,
+      "tier": "A",
+      "tierRole": "S",
+      "role": "Baron"
+    },
+    "hecarim": {
+      "wr": 60.2,
+      "tier": "A",
+      "tierRole": "A",
+      "role": "Jungle"
+    },
+    "evelynn": {
+      "wr": 60.1,
+      "tier": "A",
+      "tierRole": "A",
+      "role": "Jungle"
+    },
+    "syndra": {
+      "wr": 59.7,
+      "tier": "A",
+      "tierRole": "GOD",
+      "role": "Mid"
+    },
+    "sona": {
+      "wr": 59.7,
+      "tier": "A",
+      "tierRole": "GOD",
+      "role": "Support"
+    },
+    "zed": {
+      "wr": 59.7,
+      "tier": "A",
+      "tierRole": "GOD",
+      "role": "Mid"
+    },
+    "vladimir": {
+      "wr": 59.4,
+      "tier": "A",
+      "tierRole": "S",
+      "role": "Mid"
+    },
+    "aurelion-sol": {
+      "wr": 59.4,
+      "tier": "A",
+      "tierRole": "S",
+      "role": "Mid"
+    },
+    "shen": {
+      "wr": 59.3,
+      "tier": "A",
+      "tierRole": "S",
+      "role": "Baron"
+    },
+    "ahri": {
+      "wr": 59.3,
+      "tier": "A",
+      "tierRole": "S",
+      "role": "Mid"
+    },
+    "lillia": {
+      "wr": 59.3,
+      "tier": "A",
+      "tierRole": "A",
+      "role": "Jungle"
+    },
+    "skarner": {
+      "wr": 59.2,
+      "tier": "A",
+      "tierRole": "S",
+      "role": "Baron"
+    },
+    "darius": {
+      "wr": 59.2,
+      "tier": "A",
+      "tierRole": "S",
+      "role": "Baron"
+    },
+    "annie": {
+      "wr": 59.2,
+      "tier": "A",
+      "tierRole": "S",
+      "role": "Mid"
+    },
+    "kaisa": {
+      "wr": 59.2,
+      "tier": "A",
+      "tierRole": "GOD",
+      "role": "Dragon"
+    },
+    "pyke": {
+      "wr": 59.2,
+      "tier": "A",
+      "tierRole": "S",
+      "role": "Support"
+    },
+    "kogmaw": {
+      "wr": 59.2,
+      "tier": "A",
+      "tierRole": "GOD",
+      "role": "Dragon"
+    },
+    "nocturne": {
+      "wr": 59.1,
+      "tier": "A",
+      "tierRole": "B",
+      "role": "Jungle"
+    },
+    "ksante": {
+      "wr": 59.1,
+      "tier": "A",
+      "tierRole": "S",
+      "role": "Baron"
+    },
+    "ekko": {
+      "wr": 59.0,
+      "tier": "A",
+      "tierRole": "B",
+      "role": "Jungle"
+    },
+    "ashe": {
+      "wr": 59.0,
+      "tier": "A",
+      "tierRole": "S",
+      "role": "Dragon"
+    },
+    "hwei": {
+      "wr": 59.0,
+      "tier": "A",
+      "tierRole": "S",
+      "role": "Mid"
+    },
+    "sivir": {
+      "wr": 58.9,
+      "tier": "B",
+      "tierRole": "S",
+      "role": "Dragon"
+    },
+    "riven": {
+      "wr": 58.8,
+      "tier": "B",
+      "tierRole": "B",
+      "role": "Jungle"
+    },
+    "yone": {
+      "wr": 58.7,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Baron"
+    },
+    "braum": {
+      "wr": 58.7,
+      "tier": "B",
+      "tierRole": "S",
+      "role": "Support"
+    },
+    "xayah": {
+      "wr": 58.7,
+      "tier": "B",
+      "tierRole": "S",
+      "role": "Dragon"
+    },
+    "xin-zhao": {
+      "wr": 58.6,
+      "tier": "B",
+      "tierRole": "B",
+      "role": "Jungle"
+    },
+    "fiddlesticks": {
+      "wr": 58.6,
+      "tier": "B",
+      "tierRole": "B",
+      "role": "Jungle"
+    },
+    "lulu": {
+      "wr": 58.6,
+      "tier": "B",
+      "tierRole": "S",
+      "role": "Support"
+    },
+    "katarina": {
+      "wr": 58.5,
+      "tier": "B",
+      "tierRole": "S",
+      "role": "Mid"
+    },
+    "zoe": {
+      "wr": 58.5,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Mid"
+    },
+    "corki": {
+      "wr": 58.5,
+      "tier": "B",
+      "tierRole": "S",
+      "role": "Dragon"
+    },
+    "shyvana": {
+      "wr": 58.4,
+      "tier": "B",
+      "tierRole": "B",
+      "role": "Jungle"
+    },
+    "olaf": {
+      "wr": 58.4,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Baron"
+    },
+    "orianna": {
+      "wr": 58.3,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Mid"
+    },
+    "gnar": {
+      "wr": 58.3,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Baron"
+    },
+    "mordekaiser": {
+      "wr": 58.3,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Baron"
+    },
+    "heimerdinger": {
+      "wr": 58.3,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Mid"
+    },
+    "dr-mundo": {
+      "wr": 58.2,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Baron"
+    },
+    "akali": {
+      "wr": 58.1,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Mid"
+    },
+    "nami": {
+      "wr": 58.1,
+      "tier": "B",
+      "tierRole": "S",
+      "role": "Support"
+    },
+    "bard": {
+      "wr": 58.1,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Support"
+    },
+    "aurora": {
+      "wr": 58.0,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Mid"
+    },
+    "ezreal": {
+      "wr": 58.0,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Dragon"
+    },
+    "samira": {
+      "wr": 58.0,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Dragon"
+    },
+    "fiora": {
+      "wr": 57.9,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Baron"
+    },
+    "singed": {
+      "wr": 57.9,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Baron"
+    },
+    "ornn": {
+      "wr": 57.8,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Baron"
+    },
+    "jinx": {
+      "wr": 57.8,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Dragon"
+    },
+    "smolder": {
+      "wr": 57.8,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Dragon"
+    },
+    "soraka": {
+      "wr": 57.8,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Support"
+    },
+    "sylas": {
+      "wr": 57.6,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Mid"
+    },
+    "diana": {
+      "wr": 57.6,
+      "tier": "B",
+      "tierRole": "B",
+      "role": "Jungle"
+    },
+    "leona": {
+      "wr": 57.6,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Support"
+    },
+    "kennen": {
+      "wr": 57.5,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Mid"
+    },
+    "janna": {
+      "wr": 57.4,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Support"
+    },
+    "lissandra": {
+      "wr": 57.4,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Mid"
+    },
+    "norra": {
+      "wr": 57.4,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Mid"
+    },
+    "poppy": {
+      "wr": 57.4,
+      "tier": "B",
+      "tierRole": "B",
+      "role": "Baron"
+    },
+    "thresh": {
+      "wr": 57.3,
+      "tier": "B",
+      "tierRole": "A",
+      "role": "Support"
+    },
+    "malphite": {
+      "wr": 57.2,
+      "tier": "B",
+      "tierRole": "B",
+      "role": "Baron"
+    },
+    "taliyah": {
+      "wr": 57.1,
+      "tier": "B",
+      "tierRole": "B",
+      "role": "Mid"
+    },
+    "volibear": {
+      "wr": 57.1,
+      "tier": "B",
+      "tierRole": "B",
+      "role": "Baron"
+    },
+    "karma": {
+      "wr": 57.1,
+      "tier": "B",
+      "tierRole": "B",
+      "role": "Support"
+    },
+    "wukong": {
+      "wr": 57.0,
+      "tier": "B",
+      "tierRole": "B",
+      "role": "Baron"
+    },
+    "vayne": {
+      "wr": 56.9,
+      "tier": "C",
+      "tierRole": "A",
+      "role": "Dragon"
+    },
+    "camille": {
+      "wr": 56.9,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Baron"
+    },
+    "jarvan-iv": {
+      "wr": 56.8,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Jungle"
+    },
+    "gragas": {
+      "wr": 56.8,
+      "tier": "C",
+      "tierRole": "C",
+      "role": "Jungle"
+    },
+    "tristana": {
+      "wr": 56.8,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Dragon"
+    },
+    "sion": {
+      "wr": 56.8,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Baron"
+    },
+    "rakan": {
+      "wr": 56.8,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Support"
+    },
+    "ambessa": {
+      "wr": 56.7,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Baron"
+    },
+    "zilean": {
+      "wr": 56.7,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Support"
+    },
+    "lux": {
+      "wr": 56.6,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Mid"
+    },
+    "zeri": {
+      "wr": 56.5,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Dragon"
+    },
+    "nasus": {
+      "wr": 56.5,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Baron"
+    },
+    "swain": {
+      "wr": 56.5,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Mid"
+    },
+    "teemo": {
+      "wr": 56.4,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Baron"
+    },
+    "varus": {
+      "wr": 56.4,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Dragon"
+    },
+    "twitch": {
+      "wr": 56.3,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Dragon"
+    },
+    "viktor": {
+      "wr": 56.3,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Mid"
+    },
+    "master-yi": {
+      "wr": 56.3,
+      "tier": "C",
+      "tierRole": "C",
+      "role": "Jungle"
+    },
+    "yasuo": {
+      "wr": 56.2,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Mid"
+    },
+    "sett": {
+      "wr": 56.2,
+      "tier": "C",
+      "tierRole": "C",
+      "role": "Baron"
+    },
+    "yunara": {
+      "wr": 56.1,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Dragon"
+    },
+    "ryze": {
+      "wr": 56.1,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Mid"
+    },
+    "nautilus": {
+      "wr": 56.1,
+      "tier": "C",
+      "tierRole": "B",
+      "role": "Support"
+    },
+    "viego": {
+      "wr": 56.0,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Jungle"
+    },
+    "tryndamere": {
+      "wr": 55.9,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Baron"
+    },
+    "warwick": {
+      "wr": 55.9,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Jungle"
+    },
+    "rell": {
+      "wr": 55.9,
+      "tier": "Ass",
+      "tierRole": "B",
+      "role": "Support"
+    },
+    "rumble": {
+      "wr": 55.8,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Baron"
+    },
+    "velkoz": {
+      "wr": 55.8,
+      "tier": "Ass",
+      "tierRole": "B",
+      "role": "Mid"
+    },
+    "milio": {
+      "wr": 55.7,
+      "tier": "Ass",
+      "tierRole": "B",
+      "role": "Support"
+    },
+    "vi": {
+      "wr": 55.7,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Jungle"
+    },
+    "twisted-fate": {
+      "wr": 55.7,
+      "tier": "Ass",
+      "tierRole": "B",
+      "role": "Mid"
+    },
+    "zyra": {
+      "wr": 55.7,
+      "tier": "Ass",
+      "tierRole": "B",
+      "role": "Mid"
+    },
+    "jhin": {
+      "wr": 55.6,
+      "tier": "Ass",
+      "tierRole": "B",
+      "role": "Dragon"
+    },
+    "brand": {
+      "wr": 55.6,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Mid"
+    },
+    "draven": {
+      "wr": 55.4,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Dragon"
+    },
+    "lucian": {
+      "wr": 55.4,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Dragon"
+    },
+    "caitlyn": {
+      "wr": 55.4,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Dragon"
+    },
+    "morgana": {
+      "wr": 55.4,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Mid"
+    },
+    "blitzcrank": {
+      "wr": 55.2,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Support"
+    },
+    "kayle": {
+      "wr": 55.1,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Baron"
+    },
+    "renekton": {
+      "wr": 55.1,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Baron"
+    },
+    "kalista": {
+      "wr": 55.1,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Dragon"
+    },
+    "galio": {
+      "wr": 54.9,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Mid"
+    },
+    "graves": {
+      "wr": 54.8,
+      "tier": "Ass",
+      "tierRole": "Ass",
+      "role": "Jungle"
+    },
+    "akshan": {
+      "wr": 54.7,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Mid"
+    },
+    "seraphine": {
+      "wr": 54.5,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Support"
+    },
+    "alistar": {
+      "wr": 54.4,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Support"
+    },
+    "irelia": {
+      "wr": 54.4,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Baron"
+    },
+    "vex": {
+      "wr": 54.3,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Mid"
+    },
+    "yuumi": {
+      "wr": 54.2,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Support"
+    },
+    "veigar": {
+      "wr": 54.1,
+      "tier": "Ass",
+      "tierRole": "C",
+      "role": "Mid"
+    },
+    "garen": {
+      "wr": 54.1,
+      "tier": "Ass",
+      "tierRole": "Ass",
+      "role": "Baron"
+    },
+    "maokai": {
+      "wr": 54.0,
+      "tier": "Ass",
+      "tierRole": "Ass",
+      "role": "Support"
+    },
+    "fizz": {
+      "wr": 53.9,
+      "tier": "Ass",
+      "tierRole": "Ass",
+      "role": "Jungle"
+    },
+    "ziggs": {
+      "wr": 53.9,
+      "tier": "Ass",
+      "tierRole": "Ass",
+      "role": "Mid"
+    },
+    "urgot": {
+      "wr": 53.1,
+      "tier": "Ass",
+      "tierRole": "Ass",
+      "role": "Baron"
+    },
+    "mel": {
+      "wr": 52.7,
+      "tier": "Ass",
+      "tierRole": "Ass",
+      "role": "Mid"
+    },
+    "miss-fortune": {
+      "wr": 51.9,
+      "tier": "Ass",
+      "tierRole": "Ass",
+      "role": "Dragon"
+    }
+  }
+}

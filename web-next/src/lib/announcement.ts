@@ -40,7 +40,7 @@ export const IMPACT_PATCH = "7.3f";
  * reader of it meant.
  */
 export const EU_WINRATE_PATCH = "7.3g";   // re-collected 2026-12-01/02
-export const NA_WINRATE_PATCH = "7.3f";
+export const NA_WINRATE_PATCH = "7.3g";   // re-collected 2026-12-03/04
 export const SEA_WINRATE_PATCH = "7.3g";  // first collection 2026-11-29 to 12-01
 export const WINRATE_PATCH = EU_WINRATE_PATCH;
 
@@ -62,7 +62,9 @@ export const NOT_RECAPTURED: Record<"EU" | "NA", string[]> = {
   // Vel'Koz read no win rates in the first 2026-12-02 EU pass and was
   // recaptured cleanly the same day.
   EU: [],
-  NA: [],
+  // 2026-12-03/04 NA run: the player stats panel never loaded for most of
+  // Galio's and Graves's ranks, so they keep their 24 November NA rows.
+  NA: ["Galio", "Graves"],
 };
 
 /** The patch the next collection and the next round of work is aimed at. */
@@ -128,6 +130,19 @@ export const ANNOUNCEMENT = {
  * trustworthy, "improvements to our algorithm" does not.
  */
 export const CHANGELOG: { date: string; title: string; body: string }[] = [
+  {
+    date: "4 December 2026",
+    title: "NA win rates are on patch 7.3g",
+    body:
+      "The NA ladder was re-collected on 3 and 4 December, the top 30 players on "
+      + "every champion with their win rates, ranks and the builds they had "
+      + "equipped, so every server's win rates are now on 7.3g. Kassadin leads "
+      + "NA, ahead of Kindred. Xin Zhao and Kog'Maw rose the most since the 24 "
+      + "November board, and Talon and Volibear fell the furthest. Galio and "
+      + "Graves keep their 24 November NA rows: their player stats did not load "
+      + "during this capture, and they are recaptured next. Global, which "
+      + "averages EU, NA and SEA, moves with it.",
+  },
   {
     date: "4 December 2026",
     title: "Rek'Sai added, with launch builds",
