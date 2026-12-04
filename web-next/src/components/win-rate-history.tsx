@@ -86,7 +86,7 @@ export function WinRateHistory({ champion, history }: { champion: string; histor
         <div>
           <h2 className="text-sm font-semibold sm:text-base"><T vars={{ name: champion }}>{"{name} win rate over time"}</T></h2>
           <p className="mt-0.5 text-xs text-faint">
-            {`${REGION_LONG[region]} top-player boards, one point per collection.`}
+            <T vars={{ region: REGION_LONG[region] }}>{"{region} top-player boards, one point per collection."}</T>
           </p>
         </div>
         <div className="text-right">

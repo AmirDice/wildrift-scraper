@@ -14,6 +14,7 @@ import { JsonLd, breadcrumbJsonLd } from "@/lib/structured-data";
 import { getChampionLoadouts } from "@/lib/cn-loadouts";
 import { LANE_LABEL, championSubpages, hasRunesPage, ladderRunes, runeInfo, usableRows, type Faq, type Lane } from "@/lib/champion-seo";
 import { ChampionPageLinks, FaqSection, LoadoutRows } from "@/components/champion-seo-parts";
+import { tc } from "@/lib/content-i18n";
 
 /**
  * "<champion> runes wild rift": the runes the champion's top EU/NA players
@@ -112,7 +113,7 @@ export default async function RunesPage(props: Props) {
                       <p className="text-xs text-muted"><T vars={{ count: k.count, n: ladder.players }}>{"{count} of {n} players"}</T></p>
                     </div>
                   </div>
-                  {info?.description && <p className="mt-3 text-xs leading-relaxed text-muted">{info.description}</p>}
+                  {info?.description && <p className="mt-3 text-xs leading-relaxed text-muted">{tc(lang, info.description)}</p>}
                 </Card>
               );
             })}

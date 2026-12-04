@@ -1,6 +1,7 @@
 import { T } from "@/components/t";
 import Link from "next/link";
 import { BUILD_TOOLS_LIVE } from "@/lib/flags";
+import { tk } from "@/lib/ui-i18n";
 
 /**
  * A contextual "where to go next" strip.
@@ -22,47 +23,47 @@ type Step = { href: string; title: string; body: string; cta: string; tone?: "ac
 const STEPS: Record<string, Step> = {
   build: {
     href: "/build",
-    title: "Now build the champion",
-    body: "Generate a full item order, runes and summoners for your champion and playstyle, each choice explained.",
-    cta: "Open Build Studio",
+    title: tk("Now build the champion"),
+    body: tk("Generate a full item order, runes and summoners for your champion and playstyle, each choice explained."),
+    cta: tk("Open Build Studio"),
     tone: "accent",
   },
   counter: {
     href: "/build?tab=counter",
-    title: "Facing a hard matchup?",
-    body: "Enter the enemy team and get a build shaped to beat exactly who you are up against.",
-    cta: "Build vs enemy team",
+    title: tk("Facing a hard matchup?"),
+    body: tk("Enter the enemy team and get a build shaped to beat exactly who you are up against."),
+    cta: tk("Build vs enemy team"),
     tone: "gold",
   },
   meta: {
     href: "/meta",
-    title: "See the whole meta",
-    body: "Cross-server win rates, the China versus Europe gap, skill-bracket splits, and the runes and items high elo actually runs.",
-    cta: "Open the meta overview",
+    title: tk("See the whole meta"),
+    body: tk("Cross-server win rates, the China versus Europe gap, skill-bracket splits, and the runes and items high elo actually runs."),
+    cta: tk("Open the meta overview"),
   },
   tierList: {
     href: "/tier-list",
-    title: "Who is strong right now",
-    body: "Every champion ranked by the confidence-adjusted win rate of its best players.",
-    cta: "See the tier list",
+    title: tk("Who is strong right now"),
+    body: tk("Every champion ranked by the confidence-adjusted win rate of its best players."),
+    cta: tk("See the tier list"),
   },
   leaderboard: {
     href: "/leaderboard",
-    title: "Learn from the best players",
-    body: "The top players on every champion, with the builds, runes and per-queue stats they actually run.",
-    cta: "Browse leaderboards",
+    title: tk("Learn from the best players"),
+    body: tk("The top players on every champion, with the builds, runes and per-queue stats they actually run."),
+    cta: tk("Browse leaderboards"),
   },
   player: {
     href: "/player",
-    title: "Look up a player",
-    body: "Search anyone on a champion board and see every champion they rank on, with their win rate on each.",
-    cta: "Open player search",
+    title: tk("Look up a player"),
+    body: tk("Search anyone on a champion board and see every champion they rank on, with their win rate on each."),
+    cta: tk("Open player search"),
   },
   champions: {
     href: "/champions",
-    title: "Dig into one champion",
-    body: "Abilities, scaling, matchups and how the top players play it.",
-    cta: "Browse champions",
+    title: tk("Dig into one champion"),
+    body: tk("Abilities, scaling, matchups and how the top players play it."),
+    cta: tk("Browse champions"),
   },
 };
 
@@ -84,12 +85,12 @@ export function NextStep({ steps }: { steps: (keyof typeof STEPS)[] }) {
             href={s.href}
             className="glass group flex flex-col rounded-2xl p-5 transition hover:border-accent/40"
           >
-            <h3 className="font-semibold">{s.title}</h3>
-            <p className="mt-1 flex-1 text-sm text-muted">{s.body}</p>
+            <h3 className="font-semibold"><T>{s.title}</T></h3>
+            <p className="mt-1 flex-1 text-sm text-muted"><T>{s.body}</T></p>
             <span
               className={`mt-3 text-sm font-bold ${s.tone === "gold" ? "text-gold" : "text-accent"}`}
             >
-              {s.cta} <span aria-hidden className="inline-block transition group-hover:translate-x-0.5">→</span>
+              <T>{s.cta}</T> <span aria-hidden className="inline-block transition group-hover:translate-x-0.5">→</span>
             </span>
           </Link>
         ))}

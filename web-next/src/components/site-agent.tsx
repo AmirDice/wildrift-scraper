@@ -16,7 +16,8 @@ import { useAccount } from "@/components/account-provider";
 import type { AgentAction, AgentAnswer, AgentQuotaState } from "@/lib/agent-types";
 import { track } from "@/components/share-build";
 import { SIGNED_IN_DAILY_AGENT_QUESTIONS } from "@/lib/agent-quota-limits";
-import { agentSuggestions, championPrompts } from "@/lib/agent-suggestions";
+import { agentSuggestions, championPrompts, promptLabel } from "@/lib/agent-suggestions";
+import { useT } from "@/components/i18n-provider";
 
 type NavChampion = { name: string; slug: string; icon?: string };
 type Message = {
@@ -47,10 +48,10 @@ function freshId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function quotaLabel(quota: AgentQuotaState | null): string {
-  if (!quota) return "Site-data answers are unlimited";
-  if (quota.unlimited) return "Unlimited AI questions";
-  return `${quota.remaining ?? 0} of ${quota.limit ?? 0} AI questions left today`;
+function quotaLabel(quota: AgentQuotaState | null, t: (s: string, v?: Record<string, string | number>) => string): string {
+  if (!quota) return t("Site-data answers are unlimited");
+  if (quota.unlimited) return t("Unlimited AI questions");
+  return t("{left} of {limit} AI questions left today", { left: quota.remaining ?? 0, limit: quota.limit ?? 0 });
 }
 
 export function SiteAgentProvider({
@@ -71,7 +72,8 @@ export function SiteAgentProvider({
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const championSlug = pathname.match(/^\/champions\/([^/?#]+)/)?.[1] ?? "";
+  const t = useT();
+  const championSlug = pathname.match(/^(?:\/(?:zh|vi|tr|fr|pl|ko|es))?\/champions\/([^/?#]+)/)?.[1] ?? "";
   const champion = champions.find((entry) => entry.slug === championSlug);
   const contextualSuggestions = useMemo(
     () => agentSuggestions(pathname, champion?.name),
@@ -237,18 +239,18 @@ export function SiteAgentProvider({
                 <div>
                   <div className="rounded-[1.4rem] border border-white/10 bg-white/[0.035] p-5">
                     <p className="text-[0.64rem] font-bold uppercase tracking-[0.18em] text-accent"><T>{"Ask from this page"}</T></p>
-                    <h3 className="mt-2 text-xl font-semibold">{champion ? `Understand ${champion.name} faster` : <><T>{"Turn the data into an answer"}</T></>}</h3>
+                    <h3 className="mt-2 text-xl font-semibold">{champion ? t("Understand {name} faster", { name: champion.name }) : <><T>{"Turn the data into an answer"}</T></>}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted"><T>{"Current stats, builds, players, matchups and patch history answer instantly. Open-ended analysis uses your AI allowance."}</T></p>
                   </div>
                   <div className="mt-5 space-y-2">
                     {contextualSuggestions.map((prompt) => (
                       <button key={prompt} type="button" onClick={() => void sendQuestion(prompt)} className="group flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3 text-left text-sm transition hover:border-accent/35 hover:bg-accent/[0.055]">
-                        <span>{prompt}</span><span className="text-accent transition group-hover:translate-x-0.5">→</span>
+                        <span>{promptLabel(prompt, t)}</span><span className="text-accent transition group-hover:translate-x-0.5">→</span>
                       </button>
                     ))}
                   </div>
                 </div>
-                <p className="text-center text-xs text-faint">{quotaLabel(quota)}</p>
+                <p className="text-center text-xs text-faint">{quotaLabel(quota, t)}</p>
               </div>
             ) : (
               <div className="space-y-5">
@@ -261,14 +263,14 @@ export function SiteAgentProvider({
           </div>
 
           <footer className="border-t border-white/10 bg-[#08111f]/90 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-xl sm:p-5">
-            {messages.length > 0 && <p className="mb-2 text-right text-[0.68rem] text-faint">{quotaLabel(quota)}</p>}
+            {messages.length > 0 && <p className="mb-2 text-right text-[0.68rem] text-faint">{quotaLabel(quota, t)}</p>}
             <form onSubmit={(event) => { event.preventDefault(); void sendQuestion(input); }} className="flex items-end gap-2 rounded-2xl border border-white/12 bg-white/[0.045] p-2 shadow-inner focus-within:border-accent/45">
               <input
                 ref={inputRef}
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 maxLength={500}
-                placeholder={loading ? "Working through the site data…" : "Ask about this page…"}
+                placeholder={loading ? t("Working through the site data…") : t("Ask about this page…")}
                 disabled={loading}
                 className="min-h-10 flex-1 bg-transparent px-2 text-sm text-text outline-none placeholder:text-faint disabled:opacity-60"
               />
@@ -366,15 +368,18 @@ export function useSiteAgent(): AgentContextValue | null {
  */
 export function AskAgent({ question, label, className = "", compact = false }: { question: string; label?: string; className?: string; compact?: boolean }) {
   const agent = useContext(AgentContext);
+  const t = useT();
   if (!agent) return null;
+  // Shown in the page's language; the question sent stays English (see promptLabel).
+  const shown = promptLabel(label ?? question, t);
   // Icon-only, for cells too narrow for a sentence (the tier list's labels).
   if (compact) {
     return (
       <button
         type="button"
         onClick={() => agent.ask(question)}
-        aria-label={label ?? question}
-        title={label ?? question}
+        aria-label={shown}
+        title={shown}
         className={`grid h-6 w-6 place-items-center rounded-full bg-black/25 text-white/80 transition hover:bg-black/40 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${className}`}
       >
         <AgentSpark className="h-3.5 w-3.5" />
@@ -388,13 +393,14 @@ export function AskAgent({ question, label, className = "", compact = false }: {
       className={`inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/[0.06] px-3 py-1.5 text-left text-xs font-semibold text-accent transition hover:border-accent/45 hover:bg-accent/[0.12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${className}`}
     >
       <AgentSpark className="h-3.5 w-3.5 shrink-0" />
-      {label ?? question}
+      {shown}
     </button>
   );
 }
 
 export function AgentPromptChips({ champion }: { champion: string }) {
   const agent = useContext(AgentContext);
+  const t = useT();
   if (!agent) return null;
   const prompts = championPrompts(champion);
   return (
@@ -402,7 +408,7 @@ export function AgentPromptChips({ champion }: { champion: string }) {
       <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {prompts.map((prompt) => (
           <button key={prompt} type="button" onClick={() => agent.ask(prompt)} className="group flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-[#0d1a2a]/75 px-3.5 py-2 text-xs font-semibold text-muted shadow-lg backdrop-blur-xl transition hover:border-accent/35 hover:text-text">
-            <AgentSpark className="h-3.5 w-3.5 text-accent" />{prompt}
+            <AgentSpark className="h-3.5 w-3.5 text-accent" />{promptLabel(prompt, t)}
           </button>
         ))}
       </div>

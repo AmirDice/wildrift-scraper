@@ -2,9 +2,10 @@
 
     python scripts/translate_content.py [--langs zh,vi] [--workers 6]
 
-Sources: ability names and descriptions (web-next/src/data/champion_details.json)
-and patch-change history (champion_change_history.json: summaries, change
-lines and ability names). Output: web-next/src/i18n/content/<lang>.json,
+Sources: ability names and descriptions (web-next/src/data/champion_details.json),
+patch-change history (champion_change_history.json: summaries, change lines and
+ability names), kit synergy notes and combos, launch builds (builds.json entries
+with "launch": note, labels and reasons) and rune descriptions (engine.json). Output: web-next/src/i18n/content/<lang>.json,
 {sha1(text)[:12]: translation} -- the key lib/content-i18n.ts looks up.
 Only texts without a translation are sent, so a re-run after a patch costs
 only what changed.
@@ -65,6 +66,32 @@ def sources() -> list[str]:
             for x in o:
                 walk(x)
     walk(json.loads((DATA / "builds.json").read_text(encoding="utf-8")))
+    # Launch builds (a new champion with no ladder data yet): the note, each
+    # build's label and reasons, and the per-item and per-rune reasons.
+    builds = json.loads((DATA / "builds.json").read_text(encoding="utf-8"))
+    for entry in builds.values():
+        if not isinstance(entry, dict) or not entry.get("launch"):
+            continue
+        if entry["launch"].get("note"):
+            texts.add(entry["launch"]["note"])
+        def reasons(o):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    if k in ("why",) and isinstance(v, list):
+                        texts.update(x for x in v if isinstance(x, str) and x)
+                    elif k in ("reason", "label", "bootsReason") and isinstance(v, str) and v:
+                        texts.add(v)
+                    else:
+                        reasons(v)
+            elif isinstance(o, list):
+                for x in o:
+                    reasons(x)
+        reasons(entry.get("builds"))
+    # Rune descriptions, shown on the runes pages.
+    engine = json.loads((DATA / "engine.json").read_text(encoding="utf-8"))
+    for r in (engine.get("runes") or {}).values():
+        if isinstance(r, dict) and r.get("description"):
+            texts.add(r["description"])
     combos = json.loads((DATA / "champion_combos.json").read_text(encoding="utf-8")).get("champions", {})
     for v in combos.values():
         if v.get("why"):

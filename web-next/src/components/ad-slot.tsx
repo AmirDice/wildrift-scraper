@@ -1,6 +1,7 @@
 "use client";
 
 import { T } from "@/components/t";
+import { tk } from "@/lib/ui-i18n";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -31,25 +32,25 @@ import { ADSENSE_CLIENT, AD_UNITS, PLACEMENT_HEIGHT, adsAllowedOn, type Placemen
  *  a house ad is a signpost to the rest of the site, not a banner exchange. */
 const HOUSE = [
   {
-    eyebrow: "Draft overlay · alpha",
-    title: "Your draft, on top of the game",
-    body: "It reads champion select on your phone and builds against their five without leaving Wild Rift.",
+    eyebrow: tk("Draft overlay · alpha"),
+    title: tk("Your draft, on top of the game"),
+    body: tk("It reads champion select on your phone and builds against their five without leaving Wild Rift."),
     href: "/overlay",
-    cta: "See the overlay",
+    cta: tk("See the overlay"),
   },
   {
-    eyebrow: "Build Studio",
-    title: "Build for this game, not every game",
-    body: "A build reasoned for your champion, your role and the five you are up against.",
+    eyebrow: tk("Build Studio"),
+    title: tk("Build for this game, not every game"),
+    body: tk("A build reasoned for your champion, your role and the five you are up against."),
     href: "/build?tab=generate",
-    cta: "Generate a build",
+    cta: tk("Generate a build"),
   },
   {
-    eyebrow: "Every champion, ranked",
-    title: "What actually wins on your server",
-    body: "Real top-player win rates for EU and NA, confidence-adjusted every patch.",
+    eyebrow: tk("Every champion, ranked"),
+    title: tk("What actually wins on your server"),
+    body: tk("Real top-player win rates for EU and NA, confidence-adjusted every patch."),
     href: "/tier-list",
-    cta: "Open the tier list",
+    cta: tk("Open the tier list"),
   },
 ] as const;
 
@@ -67,12 +68,12 @@ function HouseAd({ placement }: { placement: Placement }) {
     >
       <span className="min-w-0">
         <span className="block text-[0.6rem] font-bold uppercase tracking-[0.18em] text-accent">
-          {promo.eyebrow}
+          <T>{promo.eyebrow}</T>
         </span>
-        <span className="mt-1 block text-sm font-bold text-text">{promo.title}</span>
-        <span className="mt-0.5 block text-xs text-muted">{promo.body}</span>
+        <span className="mt-1 block text-sm font-bold text-text"><T>{promo.title}</T></span>
+        <span className="mt-0.5 block text-xs text-muted"><T>{promo.body}</T></span>
       </span>
-      <span className="shrink-0 text-xs font-semibold text-accent">{promo.cta} →</span>
+      <span className="shrink-0 text-xs font-semibold text-accent"><T>{promo.cta}</T> →</span>
     </Link>
   );
 }

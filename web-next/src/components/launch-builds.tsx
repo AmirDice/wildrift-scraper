@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Card } from "@/components/ui";
 import { T } from "@/components/t";
 import type { Build, ChampionBuilds, Rune } from "@/lib/builds";
+import { tc } from "@/lib/content-i18n";
 
 /**
  * Launch builds: three builds from our own generator for a champion that is
@@ -16,15 +17,16 @@ import type { Build, ChampionBuilds, Rune } from "@/lib/builds";
 
 const ORDER = ["damage", "standard", "tanky"];
 
-export function LaunchBuilds({ name, builds, studioSlug }: {
+export function LaunchBuilds({ name, builds, studioSlug, lang = "en" }: {
   name: string;
+  lang?: string;
   builds: ChampionBuilds;
   /** Set only when Build Studio can open this champion (its kit simulates). */
   studioSlug?: string | null;
 }) {
   if (!builds.launch) return null;
   const keys = [...builds.variants].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
-  const date = new Date(`${builds.launch.generatedAt}T12:00:00Z`).toLocaleDateString("en-GB", {
+  const date = new Date(`${builds.launch.generatedAt}T12:00:00Z`).toLocaleDateString(lang === "en" ? "en-GB" : lang, {
     day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   });
   return (
@@ -39,13 +41,13 @@ export function LaunchBuilds({ name, builds, studioSlug }: {
         <T vars={{ name }}>
           {"{name} has no ladder data yet, so our build generator made three builds to try: one for the most damage, one balanced, one that leans defensive. They are replaced by ladder builds once ranked games come in."}
         </T>
-        {builds.launch.note ? <> {builds.launch.note}</> : null}
+        {builds.launch.note ? <> {tc(lang, builds.launch.note)}</> : null}
       </p>
       <div className="mt-5 grid gap-4 md:grid-cols-3">
         {keys.map((key) => {
           const build = builds.builds[key];
           return build ? (
-            <LaunchBuild key={key} build={build}
+            <LaunchBuild key={key} build={build} lang={lang}
               studioHref={studioSlug ? `/build?champion=${studioSlug}&variant=${key}` : null} />
           ) : null;
         })}
@@ -54,16 +56,16 @@ export function LaunchBuilds({ name, builds, studioSlug }: {
   );
 }
 
-function LaunchBuild({ build, studioHref }: { build: Build; studioHref: string | null }) {
+function LaunchBuild({ build, studioHref, lang }: { build: Build; studioHref: string | null; lang: string }) {
   const runes = [build.runes.keystone, ...build.runes.treeMinors, build.runes.flexMinor]
     .filter((rune): rune is Rune => Boolean(rune));
   return (
     <section className="flex flex-col rounded-xl border border-line/70 bg-white/[0.03] p-4">
-      <h3 className="text-sm font-semibold text-accent"><T>{build.label ?? "Build"}</T></h3>
+      <h3 className="text-sm font-semibold text-accent">{build.label ? tc(lang, build.label) : <T>{"Build"}</T>}</h3>
 
       <ol className="mt-3 flex flex-wrap gap-1.5" aria-label="Item order">
         {build.coreBuild.map((item, index) => (
-          <li key={item.slug} className="relative" title={item.reason ? `${item.name}: ${item.reason}` : item.name}>
+          <li key={item.slug} className="relative" title={item.reason ? `${item.name}: ${tc(lang, item.reason)}` : item.name}>
             <img src={item.icon} alt={item.name} width={40} height={40} className="rounded-lg ring-1 ring-white/10" />
             <span className="absolute -left-1.5 -top-1.5 grid h-[17px] w-[17px] place-items-center rounded-full bg-[#0e1322] text-[0.58rem] font-bold text-accent ring-1 ring-line">
               {index + 1}
@@ -92,7 +94,7 @@ function LaunchBuild({ build, studioHref }: { build: Build; studioHref: string |
             key={rune.slug}
             src={rune.icon}
             alt={rune.name}
-            title={rune.reason ? `${rune.name}: ${rune.reason}` : rune.name}
+            title={rune.reason ? `${rune.name}: ${tc(lang, rune.reason)}` : rune.name}
             width={index === 0 ? 32 : 24}
             height={index === 0 ? 32 : 24}
             className={index === 0 ? "rounded-full ring-1 ring-gold/50" : "rounded-full opacity-90"}
@@ -108,7 +110,7 @@ function LaunchBuild({ build, studioHref }: { build: Build; studioHref: string |
       {build.why?.length ? (
         <ul className="mt-3 space-y-1.5 border-t border-line/60 pt-3 text-xs leading-relaxed text-muted">
           {build.why.map((line) => (
-            <li key={line}>{line}</li>
+            <li key={line}>{tc(lang, line)}</li>
           ))}
         </ul>
       ) : null}

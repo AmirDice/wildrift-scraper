@@ -2,6 +2,7 @@
 
 import { T } from "@/components/t";
 import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useT } from "@/components/i18n-provider";
 
 export type AnalyticsPlayer = {
   r: number;
@@ -31,6 +32,7 @@ export function ChampionAnalytics({
   winRateDelta?: number | null;
   winrateStd?: number | null;
 }) {
+  const t = useT();
   const valid = useMemo(
     () => players.filter((player) => Number.isFinite(player.w) && Number.isFinite(player.g) && player.g > 0),
     [players],
@@ -82,22 +84,22 @@ export function ChampionAnalytics({
     .sort((a, b) => (b.value ?? 0) - (a.value ?? 0))[0];
 
   return (
-    <section aria-label={`${champion} player analytics`} className="grid gap-3 lg:grid-cols-12">
-      <GraphCard className="lg:col-span-7" title="Top-player WR spread" value={`Median ${stats.median.toFixed(1)}%`} tip={`${valid.length} ${champion} players, from ${stats.min.toFixed(1)}% to ${stats.max.toFixed(1)}%. Tap a dot to see one.`}>
+    <section aria-label={t("{name} player analytics", { name: champion })} className="grid gap-3 lg:grid-cols-12">
+      <GraphCard className="lg:col-span-7" title={t("Top-player WR spread")} value={t("Median {wr}%", { wr: stats.median.toFixed(1) })} tip={t("{n} {name} players, from {min}% to {max}%. Tap a dot to see one.", { n: valid.length, name: champion, min: stats.min.toFixed(1), max: stats.max.toFixed(1) })}>
         <Distribution players={valid} min={stats.min} max={stats.max} median={stats.median} average={stats.average} selected={selected} onSelect={setSelected} />
-        <PlayerReadout player={selected} fallback={`Median ${stats.median.toFixed(1)}% · average ${stats.average.toFixed(1)}%`} />
+        <PlayerReadout player={selected} fallback={t("Median {median}% · average {avg}%", { median: stats.median.toFixed(1), avg: stats.average.toFixed(1) })} />
       </GraphCard>
 
-      <GraphCard className="lg:col-span-5" title="Region pulse" value={`${regions.filter((region) => region.value != null).length} servers`} tip={regionRows.length > 1 ? `${champion} is strongest in ${regionRows[0].label} (${regionRows[0].value.toFixed(1)}%) and weakest in ${regionRows[regionRows.length - 1].label} (${regionRows[regionRows.length - 1].value.toFixed(1)}%).` : `${champion} has one region with a usable sample.`}>
+      <GraphCard className="lg:col-span-5" title={t("Region pulse")} value={t("{n} servers", { n: regions.filter((region) => region.value != null).length })} tip={regionRows.length > 1 ? t("{name} is strongest in {best} ({bestWr}%) and weakest in {worst} ({worstWr}%).", { name: champion, best: t(regionRows[0].label), bestWr: regionRows[0].value.toFixed(1), worst: t(regionRows[regionRows.length - 1].label), worstWr: regionRows[regionRows.length - 1].value.toFixed(1) }) : t("{name} has one region with a usable sample.", { name: champion })}>
         <RegionBars regions={regions} />
       </GraphCard>
 
-      <GraphCard className="lg:col-span-7" title="WR × games played" value={`${valid.length} players`} tip={`The most-played ${champion} here has ${mostPlayed.g.toLocaleString("en-US")} games at ${mostPlayed.w.toFixed(1)}%. A high win rate on few games is a hot streak, not a trend.`}>
+      <GraphCard className="lg:col-span-7" title={t("WR × games played")} value={t("{n} players", { n: valid.length })} tip={t("The most-played {name} here has {games} games at {wr}%. A high win rate on few games is a hot streak, not a trend.", { name: champion, games: mostPlayed.g.toLocaleString("en-US"), wr: mostPlayed.w.toFixed(1) })}>
         <Scatter players={valid} selected={selected} onSelect={setSelected} />
-        <PlayerReadout player={selected} fallback="Tap a player dot" />
+        <PlayerReadout player={selected} fallback={t("Tap a player dot")} />
       </GraphCard>
 
-      <GraphCard className="lg:col-span-5" title="Skill ceiling" value={stats.topFive == null ? "–" : `${(stats.topFive - winRate).toFixed(1)} pp`} tip={stats.topFive == null ? "Not enough top-five players to compare." : `The top five ${champion} players average ${stats.topFive.toFixed(1)}%, against ${winRate.toFixed(1)}% for the whole pool.`}>
+      <GraphCard className="lg:col-span-5" title={t("Skill ceiling")} value={stats.topFive == null ? "–" : `${(stats.topFive - winRate).toFixed(1)} pp`} tip={stats.topFive == null ? t("Not enough top-five players to compare.") : t("The top five {name} players average {top}%, against {all}% for the whole pool.", { name: champion, top: stats.topFive.toFixed(1), all: winRate.toFixed(1) })}>
         <div className="grid grid-cols-[auto_1fr] items-center gap-4 py-1">
           <div className="grid h-[4.5rem] w-[4.5rem] place-items-center rounded-full border border-accent/25 bg-[conic-gradient(#72a7ff_var(--score),#a88dff_var(--score),rgba(255,255,255,.06)_0)] p-1.5 shadow-[0_0_22px_rgba(114,167,255,.14)]" style={{ "--score": `${stats.consistency}%` } as CSSProperties}>
             <div className="grid h-full w-full place-items-center rounded-full bg-[#09111e] text-center">
@@ -105,18 +107,18 @@ export function ChampionAnalytics({
             </div>
           </div>
           <div className="space-y-3">
-            <MetricRow label="Elite 5" value={stats.topFive == null ? "–" : `${stats.topFive.toFixed(1)}%`} accent />
-            <MetricRow label="All tracked" value={`${stats.average.toFixed(1)}%`} />
-            <MetricRow label="Median" value={`${stats.median.toFixed(1)}%`} />
+            <MetricRow label={t("Elite 5")} value={stats.topFive == null ? "–" : `${stats.topFive.toFixed(1)}%`} accent />
+            <MetricRow label={t("All tracked")} value={`${stats.average.toFixed(1)}%`} />
+            <MetricRow label={t("Median")} value={`${stats.median.toFixed(1)}%`} />
           </div>
         </div>
       </GraphCard>
 
-      <GraphCard className="lg:col-span-7" title="Leaderboard bands" value={`${Math.max(...stats.bands.map((band) => band.value ?? 0)).toFixed(1)}% peak`} tip={`${peakBand ? `${champion}'s best band is positions ${peakBand.label}, at ${peakBand.value!.toFixed(1)}%. ` : ""}${combined ? `Global: the ${stats.depth} players of all three boards, ranked together by Champion Score.` : `Average win rate by position on the ${stats.depth}-player board.`}`}>
+      <GraphCard className="lg:col-span-7" title={t("Leaderboard bands")} value={t("{wr}% peak", { wr: Math.max(...stats.bands.map((band) => band.value ?? 0)).toFixed(1) })} tip={`${peakBand ? t("{name}'s best band is positions {band}, at {wr}%.", { name: champion, band: peakBand.label, wr: peakBand.value!.toFixed(1) }) + " " : ""}${combined ? t("Global: the {n} players of all three boards, ranked together by Champion Score.", { n: stats.depth }) : t("Average win rate by position on the {n}-player board.", { n: stats.depth })}`}>
         <BandBars bands={stats.bands} />
       </GraphCard>
 
-      <GraphCard className="lg:col-span-5" title="Collection momentum" value={winRateDelta == null ? "Fresh" : `${winRateDelta >= 0 ? "+" : ""}${winRateDelta.toFixed(1)} pp`} tip="Change since the previous collection, not a live estimate.">
+      <GraphCard className="lg:col-span-5" title={t("Collection momentum")} value={winRateDelta == null ? t("Fresh") : `${winRateDelta >= 0 ? "+" : ""}${winRateDelta.toFixed(1)} pp`} tip={t("Change since the previous collection, not a live estimate.")}>
         <Momentum current={winRate} delta={winRateDelta ?? 0} />
       </GraphCard>
     </section>
@@ -148,20 +150,21 @@ function InfoTip({ text }: { text: string }) {
 }
 
 function Distribution({ players, min, max, median, average, selected, onSelect }: { players: AnalyticsPlayer[]; min: number; max: number; median: number; average: number; selected: AnalyticsPlayer | null; onSelect: (player: AnalyticsPlayer) => void }) {
+  const t = useT();
   const low = Math.max(0, Math.floor(min - 3));
   const high = Math.min(100, Math.ceil(max + 3));
   const width = 640;
   const x = (value: number) => 20 + ((value - low) / Math.max(1, high - low)) * (width - 40);
   return (
     <div>
-      <svg viewBox={`0 0 ${width} 112`} className="h-auto w-full" role="img" aria-label="Win rate distribution">
+      <svg viewBox={`0 0 ${width} 112`} className="h-auto w-full" role="img" aria-label={t("Win rate distribution")}>
         <line x1="20" y1="82" x2={width - 20} y2="82" stroke="rgba(255,255,255,.12)" />
         {[low, Math.round((low + high) / 2), high].map((tick) => <g key={tick}><line x1={x(tick)} y1="78" x2={x(tick)} y2="88" stroke="rgba(255,255,255,.18)"/><text x={x(tick)} y="105" textAnchor="middle" fill="#7e8da6" fontSize="11">{tick}%</text></g>)}
         <line x1={x(median)} y1="15" x2={x(median)} y2="82" stroke="#76e3d1" strokeDasharray="4 4" />
         <line x1={x(average)} y1="15" x2={x(average)} y2="82" stroke="#9e87ff" strokeDasharray="4 4" />
         {players.map((player, index) => {
           const color = ["#72a7ff", "#78e3d4", "#a88dff", "#f2ca72"][Math.min(3, Math.floor(index / Math.max(1, Math.ceil(players.length / 4))))];
-          return <circle key={`${player.r}-${player.p}`} cx={x(player.w)} cy={65 - (index % 4) * 12} r={selected?.r === player.r ? 5.5 : 4} fill={selected?.r === player.r ? "#ffffff" : color} opacity={selected && selected.r !== player.r ? .38 : .9} style={{ filter: `drop-shadow(0 0 ${selected?.r === player.r ? 7 : 3}px ${color})` }} onClick={() => onSelect(player)} className="cursor-pointer outline-none" tabIndex={0} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") onSelect(player); }}><title>{`${player.p}: ${player.w.toFixed(1)}% over ${player.g} games`}</title></circle>;
+          return <circle key={`${player.r}-${player.p}`} cx={x(player.w)} cy={65 - (index % 4) * 12} r={selected?.r === player.r ? 5.5 : 4} fill={selected?.r === player.r ? "#ffffff" : color} opacity={selected && selected.r !== player.r ? .38 : .9} style={{ filter: `drop-shadow(0 0 ${selected?.r === player.r ? 7 : 3}px ${color})` }} onClick={() => onSelect(player)} className="cursor-pointer outline-none" tabIndex={0} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") onSelect(player); }}><title>{t("{player}: {wr}% over {games} games", { player: player.p, wr: player.w.toFixed(1), games: player.g })}</title></circle>;
         })}
       </svg>
       <div className="flex gap-4 text-[0.62rem] uppercase tracking-[0.12em] text-faint"><span className="text-emerald-300"><T>{"Median"}</T></span><span className="text-violet-300"><T>{"Average"}</T></span></div>
@@ -170,6 +173,7 @@ function Distribution({ players, min, max, median, average, selected, onSelect }
 }
 
 function Scatter({ players, selected, onSelect }: { players: AnalyticsPlayer[]; selected: AnalyticsPlayer | null; onSelect: (player: AnalyticsPlayer) => void }) {
+  const t = useT();
   const width = 640;
   const height = 190;
   const maxGames = Math.max(...players.map((player) => player.g));
@@ -181,10 +185,10 @@ function Scatter({ players, selected, onSelect }: { players: AnalyticsPlayer[]; 
   const x = (games: number) => Number((38 + (Math.log1p(games) / Math.log1p(maxGames)) * (width - 58)).toFixed(3));
   const y = (wr: number) => Number((12 + ((maxWr - wr) / Math.max(1, maxWr - minWr)) * (height - 42)).toFixed(3));
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="h-auto w-full" role="img" aria-label="Win rate versus games played">
+    <svg viewBox={`0 0 ${width} ${height}`} className="h-auto w-full" role="img" aria-label={t("Win rate versus games played")}>
       {[0, .25, .5, .75, 1].map((step) => <line key={step} x1="38" x2={width - 20} y1={12 + step * (height - 42)} y2={12 + step * (height - 42)} stroke="rgba(255,255,255,.055)" />)}
       <text x="38" y={height - 5} fill="#7e8da6" fontSize="10"><T>{"games →"}</T></text>
-      {players.map((player, index) => { const color = ["#72a7ff", "#78e3d4", "#a88dff", "#f2ca72"][index % 4]; return <circle key={`${player.r}-${player.p}`} cx={x(player.g)} cy={y(player.w)} r={selected?.r === player.r ? 6 : 4.2} fill={selected?.r === player.r ? "#ffffff" : color} opacity={selected && selected.r !== player.r ? .35 : .82} style={{ filter: `drop-shadow(0 0 ${selected?.r === player.r ? 7 : 3}px ${color})` }} onClick={() => onSelect(player)} className="cursor-pointer" tabIndex={0} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") onSelect(player); }}><title>{`${player.p}: ${player.w.toFixed(1)}% · ${player.g} games`}</title></circle>; })}
+      {players.map((player, index) => { const color = ["#72a7ff", "#78e3d4", "#a88dff", "#f2ca72"][index % 4]; return <circle key={`${player.r}-${player.p}`} cx={x(player.g)} cy={y(player.w)} r={selected?.r === player.r ? 6 : 4.2} fill={selected?.r === player.r ? "#ffffff" : color} opacity={selected && selected.r !== player.r ? .35 : .82} style={{ filter: `drop-shadow(0 0 ${selected?.r === player.r ? 7 : 3}px ${color})` }} onClick={() => onSelect(player)} className="cursor-pointer" tabIndex={0} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") onSelect(player); }}><title>{t("{player}: {wr}% · {games} games", { player: player.p, wr: player.w.toFixed(1), games: player.g })}</title></circle>; })}
     </svg>
   );
 }
@@ -216,7 +220,8 @@ function BandBars({ bands }: { bands: { label: string; value: number | null }[] 
 }
 
 function Momentum({ current, delta }: { current: number; delta: number }) {
+  const t = useT();
   const previous = current - delta;
   const up = delta >= 0;
-  return <div><svg viewBox="0 0 320 120" className="h-auto w-full" role="img" aria-label="Win rate change since the previous collection"><defs><linearGradient id="momentum" x1="0" x2="1"><stop stopColor="#657ce5"/><stop offset="1" stopColor={up ? "#73e3d1" : "#ff8293"}/></linearGradient></defs><line x1="18" x2="302" y1="94" y2="94" stroke="rgba(255,255,255,.08)"/><path d={`M24 ${up ? 76 : 38} C92 ${up ? 72 : 44} 130 ${up ? 60 : 58} 172 ${up ? 62 : 54} S250 ${up ? 32 : 74} 296 ${up ? 24 : 86}`} fill="none" stroke="url(#momentum)" strokeWidth="4" strokeLinecap="round"/><circle cx="24" cy={up ? 76 : 38} r="5" fill="#657ce5"/><circle cx="296" cy={up ? 24 : 86} r="6" fill={up ? "#73e3d1" : "#ff8293"}/></svg><div className="flex items-center justify-between text-xs"><span className="text-muted"><T>{"Previous"}</T> <b className="text-text">{previous.toFixed(1)}%</b></span><span className={up ? "text-emerald-300" : "text-bad"}><T>{"Current"}</T> <b>{current.toFixed(1)}%</b></span></div></div>;
+  return <div><svg viewBox="0 0 320 120" className="h-auto w-full" role="img" aria-label={t("Win rate change since the previous collection")}><defs><linearGradient id="momentum" x1="0" x2="1"><stop stopColor="#657ce5"/><stop offset="1" stopColor={up ? "#73e3d1" : "#ff8293"}/></linearGradient></defs><line x1="18" x2="302" y1="94" y2="94" stroke="rgba(255,255,255,.08)"/><path d={`M24 ${up ? 76 : 38} C92 ${up ? 72 : 44} 130 ${up ? 60 : 58} 172 ${up ? 62 : 54} S250 ${up ? 32 : 74} 296 ${up ? 24 : 86}`} fill="none" stroke="url(#momentum)" strokeWidth="4" strokeLinecap="round"/><circle cx="24" cy={up ? 76 : 38} r="5" fill="#657ce5"/><circle cx="296" cy={up ? 24 : 86} r="6" fill={up ? "#73e3d1" : "#ff8293"}/></svg><div className="flex items-center justify-between text-xs"><span className="text-muted"><T>{"Previous"}</T> <b className="text-text">{previous.toFixed(1)}%</b></span><span className={up ? "text-emerald-300" : "text-bad"}><T>{"Current"}</T> <b>{current.toFixed(1)}%</b></span></div></div>;
 }

@@ -9,6 +9,7 @@ import { TierChip, ChampionAvatar } from "@/components/ui";
 import { RegionToggle, RegionComingSoon, type Region } from "@/components/region-toggle";
 import { RegionUpdated } from "@/components/tierlist-updated";
 import { BOARD_DEPTH } from "@/lib/regions";
+import { useT } from "@/components/i18n-provider";
 
 type SortKey =
   | "name" | "wr" | "maxWr" | "difficulty" | "totalGames" | "maxScore"
@@ -54,6 +55,7 @@ export function ChampionsExplorer({
   absent?: { CN: string[]; EU: string[] };
   rosterSize?: number;
 }) {
+  const t = useT();
   const [query, setQuery] = useState("");
   const [role, setRole] = useState("All roles");
   const [cls, setCls] = useState("All classes");
@@ -138,18 +140,18 @@ export function ChampionsExplorer({
       </div>
 
       <div className="champion-snapshot mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <SnapshotCard label="Tracked" value={activeChampions.length.toLocaleString()} sub="champions with data" tone="cyan" />
-        <SnapshotCard label="Top win rate" value={snapshot.topWin ? `${snapshot.topWin.name} · ${snapshot.topWin.wr.toFixed(1)}%` : "–"} sub={isCN ? cnMeta.bracket : isGlobal ? `Top ${BOARD_DEPTH.EU} per server` : `Top ${region === "EU" ? BOARD_DEPTH.EU : isSEA ? BOARD_DEPTH.SEA : BOARD_DEPTH.NA} players`} tone="violet" />
+        <SnapshotCard label={t("Tracked")} value={activeChampions.length.toLocaleString()} sub={t("champions with data")} tone="cyan" />
+        <SnapshotCard label={t("Top win rate")} value={snapshot.topWin ? `${snapshot.topWin.name} · ${snapshot.topWin.wr.toFixed(1)}%` : "–"} sub={isCN ? t(cnMeta.bracket) : isGlobal ? t("Top {n} per server", { n: BOARD_DEPTH.EU ?? "" }) : t("Top {n} players", { n: (region === "EU" ? BOARD_DEPTH.EU : isSEA ? BOARD_DEPTH.SEA : BOARD_DEPTH.NA) ?? "" })} tone="violet" />
         <SnapshotCard
-          label={isCN ? "Most picked" : "Highest ceiling"}
+          label={isCN ? t("Most picked") : t("Highest ceiling")}
           value={snapshot.ceiling ? `${snapshot.ceiling.name} · ${isCN ? `${cnv(snapshot.ceiling, "pickRate").toFixed(1)}%` : `${snapshot.ceiling.maxWr?.toFixed(1)}%`}` : "–"}
-          sub={isCN ? "official pick rate" : "elite mastery signal"}
+          sub={isCN ? t("official pick rate") : t("elite mastery signal")}
           tone="blue"
         />
         <SnapshotCard
-          label={isCN ? "Most banned" : "Deepest sample"}
-          value={snapshot.depth ? `${snapshot.depth.name} · ${isCN ? `${cnv(snapshot.depth, "banRate").toFixed(1)}%` : `${snapshot.depth.totalGames?.toLocaleString()} games`}` : "–"}
-          sub={isCN ? "official ban rate" : "across top players"}
+          label={isCN ? t("Most banned") : t("Deepest sample")}
+          value={snapshot.depth ? `${snapshot.depth.name} · ${isCN ? `${cnv(snapshot.depth, "banRate").toFixed(1)}%` : t("{n} games", { n: snapshot.depth.totalGames?.toLocaleString() ?? "" })}` : "–"}
+          sub={isCN ? t("official ban rate") : t("across top players")}
           tone="gold"
         />
       </div>

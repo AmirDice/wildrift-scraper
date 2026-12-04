@@ -1,5 +1,5 @@
 import { T } from "@/components/t";
-import { getT } from "@/lib/ui-i18n";
+import { getT, type TFunction } from "@/lib/ui-i18n";
 import type { Metadata } from "next";
 import { isPageLang, lp } from "@/lib/i18n";
 import { notFound } from "next/navigation";
@@ -44,6 +44,7 @@ export async function generateMetadata(props: PageProps<"/[lang]">): Promise<Met
 
 export default async function HomePage(props: PageProps<"/[lang]">) {
   const { lang } = await props.params;
+  const t = getT(lang);
   if (!isPageLang(lang)) notFound();
   const champions = getChampions();
   const naBoard = regionBoard("NA");
@@ -169,7 +170,7 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
               page reads as if it ends here. Anchored to the section below so
               it works as a real control, not just decoration. */}
           <a href="#explore"
-            aria-label="Scroll to see more"
+            aria-label={t("Scroll to see more")}
             className="group mx-auto mt-7 flex w-fit flex-col items-center gap-1 text-faint transition hover:text-accent">
             <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em]"><T>{"More below"}</T></span>
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -194,9 +195,9 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
                 badgeClass="bg-gold/20 text-gold"
                 secondBadge="new"
                 secondBadgeClass="bg-emerald-400/20 text-emerald-300"
-                title="Build vs Enemy Team"
-                desc="Name your champion and the five you are up against, and get the items, runes and purchase order shaped to beat exactly those picks."
-                cta="Build against their team"
+                title={t("Build vs Enemy Team")}
+                desc={t("Name your champion and the five you are up against, and get the items, runes and purchase order shaped to beat exactly those picks.")}
+                cta={t("Build against their team")}
                 accent="text-emerald-300"
                 ring="hover:border-emerald-400/40"
               />
@@ -206,9 +207,9 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
                 badgeClass="bg-gold/20 text-gold"
                 secondBadge="new"
                 secondBadgeClass="bg-emerald-400/20 text-emerald-300"
-                title="Build Studio"
-                desc="Generate a build for your playstyle, or craft one in the Custom Build Lab with live item, rune and ability stats."
-                cta="Open Build Studio"
+                title={t("Build Studio")}
+                desc={t("Generate a build for your playstyle, or craft one in the Custom Build Lab with live item, rune and ability stats.")}
+                cta={t("Open Build Studio")}
                 accent="text-accent"
                 ring="hover:border-accent/40"
               />
@@ -217,11 +218,11 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
             <>
               <FlagshipTool
                 href="/meta"
-                badge="new"
+                badge={t("new")}
                 badgeClass="bg-emerald-400/20 text-emerald-300"
-                title="Meta Overview"
-                desc="The whole meta in one place: tier splits, win rate by class and role, and an interactive win-rate-vs-popularity map of every champion."
-                cta="Explore the charts"
+                title={t("Meta Overview")}
+                desc={t("The whole meta in one place: tier splits, win rate by class and role, and an interactive win-rate-vs-popularity map of every champion.")}
+                cta={t("Explore the charts")}
                 accent="text-emerald-300"
                 ring="hover:border-emerald-400/40"
               />
@@ -230,11 +231,11 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
                   batches, and there is a separate China one. */}
               <FlagshipTool
                 href={lp(lang, "/tier-list")}
-                badge="EU"
+                badge={t("EU")}
                 badgeClass="bg-accent/20 text-accent"
-                title="Tier List"
-                desc="Every champion ranked by the real win rates of its best players, confidence-adjusted so hype and lucky streaks never make the cut."
-                cta="View the tier list"
+                title={t("Tier List")}
+                desc={t("Every champion ranked by the real win rates of its best players, confidence-adjusted so hype and lucky streaks never make the cut.")}
+                cta={t("View the tier list")}
                 accent="text-accent"
                 ring="hover:border-accent/40"
               />
@@ -249,36 +250,36 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
         <div className="home-data-deck grid gap-4 lg:grid-cols-[.85fr_1.65fr]">
           <div className="min-w-0"><SeasonCard /></div>
           <div className="glass-card rounded-[1.6rem] p-5 sm:p-6">
-            <SectionHeading title="Inside WrTrueMeta" subtitle="Live coverage, at a glance" />
+            <SectionHeading title={t("Inside WrTrueMeta")} subtitle={t("Live coverage, at a glance")} />
             <div className={`grid grid-cols-2 gap-3 ${BUILD_TOOLS_LIVE ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
               {BUILD_TOOLS_LIVE && (
                 <StatCard
-                  label="Builds generated"
+                  label={t("Builds generated")}
                   value={<BuildsGeneratedCount />}
-                  sub="updated hourly"
+                  sub={t("updated hourly")}
                   href="/build"
                   valueClass="text-accent"
                   spark="blue"
                 />
               )}
-              <StatCard label="Champions tracked" value={champions.length.toLocaleString()} sub="EU, NA + SEA profiles" href={lp(lang, "/champions")} spark="cyan" />
+              <StatCard label={t("Champions tracked")} value={champions.length.toLocaleString()} sub={t("EU, NA + SEA profiles")} href={lp(lang, "/champions")} spark="cyan" />
               <StatCard
-                label="Players tracked"
+                label={t("Players tracked")}
                 value={totalTrackedPlayers.toLocaleString()}
                 sub={`${site.nPlayers.toLocaleString()} EU · ${naBoard.nPlayers.toLocaleString()} NA · ${seaBoard.nPlayers.toLocaleString()} SEA`}
                 href="/leaderboard"
                 valueClass="text-gold"
                 spark="gold"
               />
-              <StatCard label="Items catalogued" value={ITEM_CATALOG_COUNT.toLocaleString()} sub="stats + passives" href="/items" spark="violet" />
+              <StatCard label={t("Items catalogued")} value={ITEM_CATALOG_COUNT.toLocaleString()} sub={t("stats + passives")} href="/items" spark="violet" />
             </div>
           </div>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <StatCard label="Current meta" value={topMetaClass.class} sub={`${topMetaClass.wr.toFixed(1)}% avg win rate`} href="/meta#classes" spark="violet" />
-          <StatCard label="Top pick" value={topPick.name} sub={`${topPick.wr.toFixed(1)}% win rate`} avatarSrc={topPick.icon} valueClass="text-accent" href={lp(lang, `/champions/${topPick.slug}`)} spark="cyan" />
-          {strongestRole && <StatCard label="Strongest role" value={strongestRole.role} sub={`${strongestRole.wr.toFixed(1)}% top picks`} href="/meta#roles" spark="blue" />}
-          {lowest && <StatCard label="Lowest win rate" value={lowest.name} sub={`${lowest.wr.toFixed(1)}% win rate`} avatarSrc={lowest.icon} valueClass="text-bad" href={lp(lang, "/tier-list")} spark="red" />}
+          <StatCard label={t("Current meta")} value={topMetaClass.class} sub={t("{wr}% avg win rate", { wr: topMetaClass.wr.toFixed(1) })} href="/meta#classes" spark="violet" />
+          <StatCard label={t("Top pick")} value={topPick.name} sub={t("{wr}% win rate", { wr: topPick.wr.toFixed(1) })} avatarSrc={topPick.icon} valueClass="text-accent" href={lp(lang, `/champions/${topPick.slug}`)} spark="cyan" />
+          {strongestRole && <StatCard label={t("Strongest role")} value={strongestRole.role} sub={`${strongestRole.wr.toFixed(1)}% top picks`} href="/meta#roles" spark="blue" />}
+          {lowest && <StatCard label={t("Lowest win rate")} value={lowest.name} sub={t("{wr}% win rate", { wr: lowest.wr.toFixed(1) })} avatarSrc={lowest.icon} valueClass="text-bad" href={lp(lang, "/tier-list")} spark="red" />}
         </div>
       </Container>
 
@@ -298,9 +299,9 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
 
       {/* Featured champion */}
       <Container className="py-8">
-        <SectionHeading title="Meta spotlight" subtitle="The strongest pick, with the chasing pack beside it" href={lp(lang, "/tier-list")} linkLabel="Full tier list" />
+        <SectionHeading title={t("Meta spotlight")} subtitle={t("The strongest pick, with the chasing pack beside it")} href={lp(lang, "/tier-list")} linkLabel={t("Full tier list")} />
         <div className="grid items-stretch gap-4 lg:grid-cols-[1.45fr_.75fr]">
-          <FeaturedChampion c={featured} />
+          <FeaturedChampion c={featured} t={t} />
           <Card className="home-rank-card overflow-hidden p-3">
             <div className="px-2 pb-3 pt-1">
               <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-accent"><T>{"Top meta"}</T></p>
@@ -327,7 +328,7 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
       </Container>
 
       <Container className="py-8">
-        <SectionHeading title="Top of the leaderboard" subtitle="Highest champion mastery across every server we track" href="/leaderboard" linkLabel="All leaderboards" />
+        <SectionHeading title={t("Top of the leaderboard")} subtitle={t("Highest champion mastery across every server we track")} href="/leaderboard" linkLabel={t("All leaderboards")} />
         <Card className="home-leader-grid grid overflow-hidden sm:grid-cols-2 lg:grid-cols-3">
           {topMastery.map((m, i) => {
             // Present only on the cross-server rows; a regional fallback
@@ -356,12 +357,12 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
 
       {/* Meta charts */}
       <Container className="py-12">
-        <SectionHeading title="Meta at a glance" subtitle="Win rate by class and role" href="/meta" linkLabel="Full meta overview" />
+        <SectionHeading title={t("Meta at a glance")} subtitle={t("Win rate by class and role")} href="/meta" linkLabel={t("Full meta overview")} />
         <div className="grid gap-6 lg:grid-cols-2">
-          <BarCard title="Meta by class" subtitle="Avg win rate of each class's top 5 picks" rows={classBars.map((m) => ({ label: m.class, wr: m.wr }))} />
+          <BarCard title={t("Meta by class")} subtitle={t("Avg win rate of each class's top 5 picks")} rows={classBars.map((m) => ({ label: m.class, wr: m.wr }))} />
           <BarCard
-            title="Win rate by role"
-            subtitle="Strength of each role's top meta picks"
+            title={t("Win rate by role")}
+            subtitle={t("Strength of each role's top meta picks")}
             rows={roleBars.map((r) => ({ label: r.role, wr: r.wr }))}
           />
         </div>
@@ -369,11 +370,11 @@ export default async function HomePage(props: PageProps<"/[lang]">) {
 
       {/* Win-rate insights */}
       <Container className="py-6">
-        <SectionHeading title="Win rates" subtitle="Best, worst, and under-the-radar" />
+        <SectionHeading title={t("Win rates")} subtitle={t("Best, worst, and under-the-radar")} />
         <div className="grid gap-4 md:grid-cols-3">
-          <InsightCard href={lp(lang, "/tier-list")} title="Highest win rate" items={highestWr.map((c) => ({ icon: c.icon, name: c.name, href: `/champions/${c.slug}`, metric: `${c.wr.toFixed(1)}%`, metricClass: "text-accent" }))} />
-          <InsightCard href={lp(lang, "/tier-list")} title="Lowest win rate" items={lowestWr.map((c) => ({ icon: c.icon, name: c.name, href: `/champions/${c.slug}`, metric: `${c.wr.toFixed(1)}%`, metricClass: "text-bad" }))} />
-          <InsightCard href={lp(lang, "/tier-list")} title="Strong off-meta" subtitle="High WR, lower pick rate" items={offMeta.map((c) => ({ icon: c.icon, name: c.name, href: `/champions/${c.slug}`, metric: `${c.wr.toFixed(1)}%`, metricClass: "text-gold" }))} />
+          <InsightCard href={lp(lang, "/tier-list")} title={t("Highest win rate")} items={highestWr.map((c) => ({ icon: c.icon, name: c.name, href: `/champions/${c.slug}`, metric: `${c.wr.toFixed(1)}%`, metricClass: "text-accent" }))} />
+          <InsightCard href={lp(lang, "/tier-list")} title={t("Lowest win rate")} items={lowestWr.map((c) => ({ icon: c.icon, name: c.name, href: `/champions/${c.slug}`, metric: `${c.wr.toFixed(1)}%`, metricClass: "text-bad" }))} />
+          <InsightCard href={lp(lang, "/tier-list")} title={t("Strong off-meta")} subtitle={t("High WR, lower pick rate")} items={offMeta.map((c) => ({ icon: c.icon, name: c.name, href: `/champions/${c.slug}`, metric: `${c.wr.toFixed(1)}%`, metricClass: "text-gold" }))} />
         </div>
       </Container>
 
@@ -435,7 +436,7 @@ function FlagshipTool({
   );
 }
 
-function FeaturedChampion({ c }: { c: Champion }) {
+function FeaturedChampion({ c, t }: { c: Champion; t: TFunction }) {
   return (
     <Link href={`/champions/${c.slug}`} className="group relative block min-h-[390px] overflow-hidden rounded-[1.6rem] border border-line">
       <div className="absolute inset-0 bg-cover transition duration-500 group-hover:scale-[1.03]" style={{ backgroundImage: `url(${c.splash})`, backgroundPosition: "72% top" }} />
@@ -453,9 +454,9 @@ function FeaturedChampion({ c }: { c: Champion }) {
         </div>
         <div className="max-w-3xl rounded-2xl border border-white/10 bg-[#060c17]/68 p-3 backdrop-blur-xl">
           <div className="grid grid-cols-3 gap-2">
-            <div className="rounded-xl bg-white/[0.035] p-3"><Stat label="Win rate" value={`${c.wr.toFixed(1)}%`} className="text-accent" /></div>
-            <div className="rounded-xl bg-white/[0.035] p-3"><Stat label="Ceiling" value={c.maxWr != null ? `${c.maxWr.toFixed(1)}%` : "-"} className="text-emerald-300" /></div>
-            <div className="rounded-xl bg-white/[0.035] p-3"><Stat label="Median games" value={c.medianGames != null ? c.medianGames.toLocaleString() : "-"} /></div>
+            <div className="rounded-xl bg-white/[0.035] p-3"><Stat label={t("Win rate")} value={`${c.wr.toFixed(1)}%`} className="text-accent" /></div>
+            <div className="rounded-xl bg-white/[0.035] p-3"><Stat label={t("Ceiling")} value={c.maxWr != null ? `${c.maxWr.toFixed(1)}%` : "-"} className="text-emerald-300" /></div>
+            <div className="rounded-xl bg-white/[0.035] p-3"><Stat label={t("Median games")} value={c.medianGames != null ? c.medianGames.toLocaleString() : "-"} /></div>
           </div>
           {c.bestPlayer && (
             <div className="mt-3 flex items-center justify-between border-t border-white/[0.08] px-2 pt-3">

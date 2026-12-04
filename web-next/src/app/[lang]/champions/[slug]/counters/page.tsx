@@ -1,5 +1,5 @@
 import { T } from "@/components/t";
-import { getT } from "@/lib/ui-i18n";
+import { getT, type TFunction } from "@/lib/ui-i18n";
 import { displayName } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { isPageLang, lp } from "@/lib/i18n";
@@ -63,29 +63,29 @@ const ITEMS = new Map((itemsCatalogue as { slug: string; name: string; icon: str
 interface Tip { title: string; body: string; items: string[] }
 
 /** What to build and how to play against a kit, from its traits. */
-function tipsFor(name: string, kit: RosterChampion | undefined): Tip[] {
+function tipsFor(name: string, kit: RosterChampion | undefined, t: TFunction): Tip[] {
   if (!kit) return [];
   const tips: Tip[] = [];
   const mech = new Set(kit.mechanics ?? []);
   if (kit.primaryDamage === "physical") {
-    tips.push({ title: "Stack armor", body: `${name} deals mostly physical damage, so armor is the stat that blunts it. Plated Steelcaps are the boots for it.`, items: ["plated-steelcaps", "randuins-omen", "frozen-heart"] });
+    tips.push({ title: t("Stack armor"), body: t("{name} deals mostly physical damage, so armor is the stat that blunts it. Plated Steelcaps are the boots for it.", { name }), items: ["plated-steelcaps", "randuins-omen", "frozen-heart"] });
   } else if (kit.primaryDamage === "magic") {
-    tips.push({ title: "Stack magic resist", body: `${name} deals mostly magic damage, so magic resist is the stat that blunts it.`, items: ["mercurys-treads", "force-of-nature", "banshees-veil"] });
+    tips.push({ title: t("Stack magic resist"), body: t("{name} deals mostly magic damage, so magic resist is the stat that blunts it.", { name }), items: ["mercurys-treads", "force-of-nature", "banshees-veil"] });
   }
   if (mech.has("heal")) {
-    tips.push({ title: "Buy anti-heal early", body: `${name} heals in fights. Grievous Wounds cuts that healing, and it is worth buying as an early component rather than a last item.`, items: ["thornmail", "mortal-reminder", "morellonomicon", "chempunk-chainsword"] });
+    tips.push({ title: t("Buy anti-heal early"), body: t("{name} heals in fights. Grievous Wounds cuts that healing, and it is worth buying as an early component rather than a last item.", { name }), items: ["thornmail", "mortal-reminder", "morellonomicon", "chempunk-chainsword"] });
   }
   if (mech.has("shield")) {
-    tips.push({ title: "Cut through shields", body: `${name} relies on shields. Shield-reduction items take a bite out of every one of them.`, items: ["serpents-fang"] });
+    tips.push({ title: t("Cut through shields"), body: t("{name} relies on shields. Shield-reduction items take a bite out of every one of them.", { name }), items: ["serpents-fang"] });
   }
   if ((kit.ccDepth ?? 0) >= 2) {
-    tips.push({ title: "Prepare for crowd control", body: `${name} has ${kit.ccDepth} abilities with hard crowd control. Tenacity shortens it and a cleanse removes it, so a single stun stops deciding the fight.`, items: ["mercurys-treads", "quicksilver-sash", "mercurial-scimitar"] });
+    tips.push({ title: t("Prepare for crowd control"), body: t("{name} has {n} abilities with hard crowd control. Tenacity shortens it and a cleanse removes it, so a single stun stops deciding the fight.", { name, n: kit.ccDepth ?? 0 }), items: ["mercurys-treads", "quicksilver-sash", "mercurial-scimitar"] });
   }
   if (mech.has("dash")) {
-    tips.push({ title: "Hold your crowd control for after the dash", body: `${name} has a dash. Using a stun or root before it is spent lets ${name} walk straight out of it; wait for the dash, then lock them down.`, items: [] });
+    tips.push({ title: t("Hold your crowd control for after the dash"), body: t("{name} has a dash. Using a stun or root before it is spent lets {name} walk straight out of it; wait for the dash, then lock them down.", { name }), items: [] });
   }
   if (kit.trueDamage) {
-    tips.push({ title: "Mind the true damage", body: `Part of ${name}'s damage is true damage, which ignores armor and magic resist. Resistances still cut the rest; add some health, and avoid long extended trades where the true damage piles up.`, items: [] });
+    tips.push({ title: t("Mind the true damage"), body: t("Part of {name}'s damage is true damage, which ignores armor and magic resist. Resistances still cut the rest; add some health, and avoid long extended trades where the true damage piles up.", { name }), items: [] });
   }
   return tips;
 }
@@ -99,7 +99,7 @@ export default async function CountersPage(props: PageProps<"/[lang]/champions/[
   if (!champion || !hasCounterPage(slug)) notFound();
   const { strong, weak } = getMatchups(slug);
   const kit = roster()[champion.name] as RosterChampion | undefined;
-  const tips = tipsFor(champion.name, kit);
+  const tips = tipsFor(champion.name, kit, getT(lang));
   const captured = matchupsCapturedOn(slug);
   const capturedLabel = captured && /^\d{8}$/.test(captured) ? `${captured.slice(6)}.${captured.slice(4, 6)}.${captured.slice(0, 4)}` : captured;
   const best = weak[0];

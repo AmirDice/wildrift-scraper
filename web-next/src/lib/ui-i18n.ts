@@ -38,3 +38,8 @@ export function makeT(table: UiTable): TFunction {
 }
 
 export const getT = (lang: string): TFunction => makeT(uiTable(lang));
+
+/** Marks a string defined away from where it is shown (a label in a data
+ *  object) as a translation key, so scripts/extract-ui-strings.mjs finds it.
+ *  Returns the string unchanged; translate it where it renders with t(). */
+export const tk = (english: string): string => english;

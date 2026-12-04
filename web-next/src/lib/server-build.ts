@@ -1,3 +1,5 @@
+import { tk } from "@/lib/ui-i18n";
+
 /**
  * The per-server build vocabulary, with NO data behind it.
  *
@@ -35,10 +37,10 @@ export const SERVER_LABEL: Record<BuildServer, string> = { global: "Global", eu:
  * captured from the phone on 2026-10-11.
  */
 export const SERVER_GAP: Record<BuildServer, string> = {
-  global: "No ladder record for this champion on any server yet.",
-  eu: "No ladder record for this champion yet.",
-  na: "NA win rates are collected; NA builds are not, yet. They arrive with the next NA collection.",
-  sea: "No SEA ladder record for this champion yet.",
+  global: tk("No ladder record for this champion on any server yet."),
+  eu: tk("No ladder record for this champion yet."),
+  na: tk("NA win rates are collected; NA builds are not, yet. They arrive with the next NA collection."),
+  sea: tk("No SEA ladder record for this champion yet."),
 };
 
 /** Level-15 profile for a ladder build. These are deterministic engine

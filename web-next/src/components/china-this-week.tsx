@@ -4,6 +4,7 @@ import { T } from "@/components/t";
 import Link from "next/link";
 import { useState } from "react";
 import type { ChinaThisWeek as Data, Lane5, Ranked } from "@/lib/china-meta";
+import { useLang, useT } from "@/components/i18n-provider";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -25,8 +26,12 @@ const TABS = [
 ] as const;
 type TabKey = (typeof TABS)[number]["key"];
 
-const day = (mmdd: string) => {
+const day = (mmdd: string, lang = "en") => {
   const [m, d] = mmdd.split("-").map(Number);
+  if (lang !== "en") {
+    // The page's own language: "15 Oct" reads as English on a Chinese page.
+    return new Date(Date.UTC(2026, m - 1, d)).toLocaleDateString(lang, { day: "numeric", month: "short", timeZone: "UTC" });
+  }
   return `${d} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]}`;
 };
 
@@ -68,12 +73,14 @@ function RankedList({ rows, unit }: { rows: Ranked[]; unit: string }) {
 }
 
 export function ChinaThisWeek({ data }: { data: Data }) {
+  const t = useT();
+  const lang = useLang();
   const [tab, setTab] = useState<TabKey>("rising");
   const [lane, setLane] = useState<Lane5 | "all">("all");
   const [queueId, setQueueId] = useState(data.duos[0]?.id ?? "");
   const queue = data.duos.find((q) => q.id === queueId) ?? data.duos[0];
   const laneOptions: [Lane5 | "all", string][] = [["all", "All lanes"], ...LANES.map((l): [Lane5, string] => [l, LANE_NAME[l]])];
-  const span = data.window ? `${data.window.captures} captures, ${day(data.window.from.slice(5))} to ${day(data.window.to.slice(5))}` : "latest capture";
+  const span = data.window ? t("{n} captures, {from} to {to}", { n: data.window.captures, from: day(data.window.from.slice(5), lang), to: day(data.window.to.slice(5), lang) }) : t("latest capture");
 
   return (
     <section id="china-this-week" className="mt-10 scroll-mt-24">
@@ -82,7 +89,7 @@ export function ChinaThisWeek({ data }: { data: Data }) {
           <div>
             <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-sky-200"><T>{"China Legendary · this week"}</T></p>
             <h2 className="mt-1 text-xl font-semibold tracking-tight"><T>{"What China’s top players are building"}</T></h2>
-            <p className="mt-1 max-w-2xl text-sm text-muted">{`Every champion's loadouts in China's Legendary queue, pooled over the ${span}. Shares are of each lane's games; China gives no game counts, so every lane counts once.`}</p>
+            <p className="mt-1 max-w-2xl text-sm text-muted">{t("Every champion's loadouts in China's Legendary queue, pooled over the {span}. Shares are of each lane's games; China gives no game counts, so every lane counts once.", { span })}</p>
           </div>
           <Pills value={tab} options={TABS.filter((t) => t.key !== "duos" || data.duos.length).map((t): [TabKey, string] => [t.key, t.label])} onChange={setTab} label="China this week" />
         </div>
@@ -112,7 +119,7 @@ export function ChinaThisWeek({ data }: { data: Data }) {
                       </div>
                       <div className="shrink-0 text-right">
                         <p className="text-sm font-semibold tabular-nums text-emerald-300">{`${row.from.toFixed(1)}% → ${row.to.toFixed(1)}%`}</p>
-                        <p className="text-[0.62rem] text-faint">{`of games since ${day(row.since)} · ${row.winRate.toFixed(1)}% WR`}</p>
+                        <p className="text-[0.62rem] text-faint">{t("of games since {date} · {wr}% WR", { date: day(row.since, lang), wr: row.winRate.toFixed(1) })}</p>
                       </div>
                     </Link>
                   ))}
@@ -151,7 +158,7 @@ export function ChinaThisWeek({ data }: { data: Data }) {
                   <p className="text-xs font-semibold uppercase tracking-wide text-faint">{LANE_NAME[l]}</p>
                   <ul className="mt-2 space-y-2">
                     {data.spells[l].map((pair) => (
-                      <li key={pair.pair} className="flex items-center gap-2" title={`${pair.pair}: ${pair.share.toFixed(1)}% of games, ${pair.winRate.toFixed(1)}% WR`}>
+                      <li key={pair.pair} className="flex items-center gap-2" title={t("{pair}: {share}% of games, {wr}% WR", { pair: pair.pair, share: pair.share.toFixed(1), wr: pair.winRate.toFixed(1) })}>
                         <span className="flex -space-x-1">{pair.icons.map((icon, i) => <img key={i} src={icon} alt="" className="h-6 w-6 rounded-md border border-black/40" loading="lazy" />)}</span>
                         <span className="min-w-0 flex-1 truncate text-xs">{pair.pair}</span>
                         <span className="text-xs font-semibold tabular-nums">{pair.share.toFixed(0)}%</span>
@@ -170,7 +177,7 @@ export function ChinaThisWeek({ data }: { data: Data }) {
                   <span><span className="font-semibold text-sky-200">{`Patch ${data.patch.patch} impact:`}</span> <span className="text-muted"><T>{"every changed item and rune before and after, by role, and who moved most."}</T></span></span>
                   <span className="shrink-0 font-semibold text-sky-200"><T>{"Read it →"}</T></span>
                 </Link>
-                <p className="mb-3 text-xs text-faint">{`For the champions patch ${data.patch.patch} changed: the core that gained the most share of games since the ${day(data.patch.before)} capture, before the patch, and the one that lost the most. Moves under 2 points are left out.`}</p>
+                <p className="mb-3 text-xs text-faint">{t("For the champions patch {patch} changed: the core that gained the most share of games since the {date} capture, before the patch, and the one that lost the most. Moves under 2 points are left out.", { patch: data.patch.patch, date: day(data.patch.before, lang) })}</p>
                 <div className="grid gap-2 lg:grid-cols-2">
                   {data.patch.shifts.map((shift) => (
                     <div key={`${shift.slug}-${shift.lane}`} className="rounded-xl border border-white/[0.07] bg-black/15 p-3">

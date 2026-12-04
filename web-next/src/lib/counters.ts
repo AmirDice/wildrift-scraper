@@ -1,5 +1,6 @@
 import loadoutData from "@/data/cn_loadouts.json";
 import { getChampion, getChampions, type Champion } from "@/lib/data";
+import type { TFunction } from "@/lib/ui-i18n";
 
 /**
  * Matchups, measured in China.
@@ -30,6 +31,9 @@ export interface ResolvedMatchup extends MatchupReference {
   /** Share of this champion's games that are this matchup. */
   pickRate: number;
   lane: string;
+  /** "Legendary", "Dragon lane": the parts of the reason, for matchupReason(). */
+  bracketName?: string;
+  laneName?: string;
 }
 
 type Row = { winRate: number; pickRate: number; entities: string[] };
@@ -73,6 +77,8 @@ function measured(slug: string): ResolvedMatchup[] {
         confidence: Math.min(100, Math.round(Math.abs(row.winRate - 50) * 8)),
         reason: `${self.name} wins ${row.winRate.toFixed(1)}% of ${where} games against ${champion.name}, `
           + `a matchup in ${row.pickRate.toFixed(1)}% of ${self.name}'s games there.`,
+        bracketName: BRACKET_NAME[lane.bracket] ?? lane.bracket,
+        laneName: LANE_NAME[lane.lane] ?? lane.lane,
       });
     }
   }
@@ -84,6 +90,22 @@ function measured(slug: string): ResolvedMatchup[] {
 export function matchupFor(slug: string, vs: string): { winRate: number; pickRate: number; lane: string } | null {
   const row = measured(slug).find((m) => m.slug === vs);
   return row ? { winRate: row.winRate, pickRate: row.pickRate, lane: row.lane } : null;
+}
+
+/** The reason line in the page's language. The English `reason` stays for
+ *  the API and the agent, which quote it. */
+export function matchupReason(m: ResolvedMatchup, selfName: string, t: TFunction): string {
+  if (!m.bracketName || !m.laneName) return m.reason ?? "";
+  return t("{name} wins {wr}% of China {bracket} {lane} games against {foe}, a matchup in {pick}% of {name}'s games there.", {
+    name: selfName, wr: m.winRate.toFixed(1), bracket: t(m.bracketName), lane: t(m.laneName),
+    foe: m.champion.name, pick: m.pickRate.toFixed(1),
+  });
+}
+
+/** Both lists with their reasons in the page's language. */
+export function localizeMatchups<T extends { strong: ResolvedMatchup[]; weak: ResolvedMatchup[] }>(lists: T, selfName: string, t: TFunction): T {
+  const fix = (rows: ResolvedMatchup[]) => rows.map((m) => ({ ...m, reason: matchupReason(m, selfName, t) }));
+  return { ...lists, strong: fix(lists.strong), weak: fix(lists.weak) };
 }
 
 /** Champions this champion is strong / weak against, strongest edge first. */

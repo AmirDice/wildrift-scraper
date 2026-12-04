@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useBuildToolsVisible } from "@/lib/use-build-tools";
 import { BUILD_STUDIO_VERSION } from "@/lib/flags";
+import { tk } from "@/lib/ui-i18n";
 
 /**
  * Site-wide pointer to the two build tools, shown at the TOP of every page
@@ -36,31 +37,31 @@ type Cta = {
 
 const LIVE_TOOLS: Cta[] = [
   {
-    href: "/build", title: "Build Studio", short: "Build Studio",
-    badge: "new", badgeClass: "bg-emerald-400/20 text-emerald-300",
+    href: "/build", title: tk("Build Studio"), short: tk("Build Studio"),
+    badge: tk("new"), badgeClass: "bg-emerald-400/20 text-emerald-300",
     secondBadge: BUILD_STUDIO_VERSION, secondBadgeClass: "bg-gold/20 text-gold",
-    body: "Generate by playstyle or craft with live item, rune and ability stats.",
+    body: tk("Generate by playstyle or craft with live item, rune and ability stats."),
     accent: "text-accent", ring: "hover:border-accent/40",
   },
   {
-    href: "/build?tab=counter", title: "Build vs Enemy Team", short: "vs Enemy",
+    href: "/build?tab=counter", title: tk("Build vs Enemy Team"), short: tk("vs Enemy"),
     badge: BUILD_STUDIO_VERSION, badgeClass: "bg-gold/20 text-gold",
-    body: "A build tuned to beat the exact team you are facing.",
+    body: tk("A build tuned to beat the exact team you are facing."),
     accent: "text-emerald-300", ring: "hover:border-emerald-400/40",
   },
 ];
 
 const META_TOOLS: Cta[] = [
   {
-    href: "/meta", title: "Meta Report", short: "Meta",
-    badge: "live", badgeClass: "bg-accent/20 text-accent",
-    body: "The whole meta in charts: tiers, classes, roles.",
+    href: "/meta", title: tk("Meta Report"), short: tk("Meta"),
+    badge: tk("live"), badgeClass: "bg-accent/20 text-accent",
+    body: tk("The whole meta in charts: tiers, classes, roles."),
     accent: "text-emerald-300", ring: "hover:border-emerald-400/40",
   },
   {
-    href: "/tier-list", title: "Tier List", short: "Tier List",
-    badge: "live", badgeClass: "bg-accent/20 text-accent",
-    body: "Every champion ranked by its best players.",
+    href: "/tier-list", title: tk("Tier List"), short: tk("Tier List"),
+    badge: tk("live"), badgeClass: "bg-accent/20 text-accent",
+    body: tk("Every champion ranked by its best players."),
     accent: "text-accent", ring: "hover:border-accent/40",
   },
 ];
@@ -91,11 +92,11 @@ export function ToolsCta() {
           >
             <div className="flex flex-wrap items-center gap-1.5">
               <h3 className="text-sm font-semibold leading-tight sm:text-base">
-                <span className="sm:hidden">{t.short}</span>
-                <span className="hidden sm:inline">{t.title}</span>
+                <span className="sm:hidden"><T>{t.short}</T></span>
+                <span className="hidden sm:inline"><T>{t.title}</T></span>
               </h3>
               <span className={`rounded px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-wide ${t.badgeClass}`}>
-                {t.badge}
+                <T>{t.badge}</T>
               </span>
               {t.secondBadge && (
                 <span className={`rounded px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-wide ${t.secondBadgeClass}`}>
@@ -104,7 +105,7 @@ export function ToolsCta() {
               )}
             </div>
             {/* The description is the first thing to go on a narrow screen. */}
-            <p className="mt-1 hidden flex-1 text-xs text-muted sm:block">{t.body}</p>
+            <p className="mt-1 hidden flex-1 text-xs text-muted sm:block"><T>{t.body}</T></p>
             <span className={`mt-2 inline-flex items-center gap-1 text-xs font-semibold ${t.accent}`}>
               <T>{"Open"}</T> <span className="transition-transform group-hover:translate-x-0.5">→</span>
             </span>

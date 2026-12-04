@@ -355,8 +355,8 @@ export function ServerBuilds({
             : ""}>
           <p className={`${compact ? "sr-only" : "mt-2 text-[11px]"} text-faint`}>
             {build.sample
-              ? `${champion}'s most-built item on ${SERVER_LABEL[server]}: ${build.sample.count} of ${build.sample.of} top players`
-              : `From the ${SERVER_LABEL[server]} boards`}
+              ? <T vars={{ name: champion, server: SERVER_LABEL[server], n: build.sample.count, of: build.sample.of }}>{"{name}'s most-built item on {server}: {n} of {of} top players"}</T>
+              : <T vars={{ server: SERVER_LABEL[server] }}>{"From the {server} boards"}</T>}
             {collected?.[server] ? ` · collected ${collected[server]}` : ""}
           </p>
           {build.stats && (
@@ -381,7 +381,7 @@ export function ServerBuilds({
           )}
         </>
       ) : (
-        <p className="mt-4 text-sm text-muted">{gaps[server]}</p>
+        <p className="mt-4 text-sm text-muted"><T>{gaps[server]}</T></p>
       )}
     </div>
   );

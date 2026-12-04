@@ -5,7 +5,7 @@ import path from "node:path";
 
 const keys = new Set();
 const T_RE = /<T(?:\s+vars=\{\{[^}]*\}\})?>\{"((?:[^"\\]|\\.)*)"\}<\/T>/g;
-const CALL_RE = /\bt\("((?:[^"\\]|\\.)*)"/g;
+const CALL_RE = /\b(?:t|tk)\("((?:[^"\\]|\\.)*)"/g;
 
 const walk = (dir) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

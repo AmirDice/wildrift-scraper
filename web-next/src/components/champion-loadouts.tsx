@@ -9,6 +9,7 @@ import { Card } from "@/components/ui";
 import { Marquee } from "@/components/marquee";
 import { AskAgent } from "@/components/site-agent";
 import type { ChampionLoadoutLane, LoadoutEntity, LoadoutPatches, LoadoutPatchRow, LoadoutRow, LoadoutTab } from "@/lib/cn-loadouts";
+import { tk } from "@/lib/ui-i18n";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -40,10 +41,10 @@ const LANE_LABEL: Record<string, string> = {
 };
 
 const TAB_COPY: Record<Exclude<TabKey, "versus">, string> = {
-  items: "The most common three-item cores recorded in CN Legendary ranked.",
-  runes: "Complete five-rune pages, shown as players actually selected them.",
-  boots: "Tier 2 boot choices. This tab can refresh on a different date from item cores.",
-  spells: "Summoner-spell pairs used for this champion and lane.",
+  items: tk("The most common three-item cores recorded in CN Legendary ranked."),
+  runes: tk("Complete five-rune pages, shown as players actually selected them."),
+  boots: tk("Tier 2 boot choices. This tab can refresh on a different date from item cores."),
+  spells: tk("Summoner-spell pairs used for this champion and lane."),
 };
 
 function parseDataDate(value: string | null): Date | null {
@@ -341,6 +342,7 @@ type PartnerGroup = { lane: string; partners: { slug: string; name: string; icon
 type PartnerQueue = { id: string; label: string; capturedAt: string | null; byLane: Record<string, PartnerGroup[]> };
 
 function PartnersPanel({ champion, lane, queues }: { champion: string; lane: string; queues: PartnerQueue[] }) {
+  const t = useT();
   const [queueId, setQueueId] = useState(queues[0]?.id ?? "");
   const queue = queues.find((q) => q.id === queueId) ?? queues[0];
   const groups = queue?.byLane[lane] ?? [];
@@ -358,7 +360,7 @@ function PartnersPanel({ champion, lane, queues }: { champion: string; lane: str
         </div>
       )}
       <p className="max-w-3xl text-xs leading-relaxed text-muted">
-        {`The champions ${champion} wins most with from ${LANE_LABEL[lane] ?? lane}, by the partner's lane. Each pair's win rate is pulled toward its list's average by how rarely the pair is seen, so a duo played a handful of times cannot top the list.`}
+        {t("The champions {name} wins most with from {lane}, by the partner's lane. Each pair's win rate is pulled toward its list's average by how rarely the pair is seen, so a duo played a handful of times cannot top the list.", { name: champion, lane: t(LANE_LABEL[lane] ?? lane) })}
       </p>
       <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
         {groups.map((group) => (
@@ -449,8 +451,8 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
   const favorable = [...lane.tabs.versus.rows].sort((a, b) => b.winRate - a.winRate).slice(0, 5);
   const difficult = [...lane.tabs.versus.rows].sort((a, b) => a.winRate - b.winRate).slice(0, 5);
   const versusCopy = lane.versusKind === "partners"
-    ? "Lane partners with the strongest results alongside this champion."
-    : "Matchup win rates from the strongest to the most difficult opponents.";
+    ? t("Lane partners with the strongest results alongside this champion.")
+    : t("Matchup win rates from the strongest to the most difficult opponents.");
 
   return (
     <Card className="relative overflow-hidden border border-sky-300/[0.12] p-0">
@@ -514,7 +516,7 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
         <div className="mt-4 flex flex-col gap-3 border-b border-white/[0.07] pb-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h3 className="text-sm font-semibold text-text"><T>{tabs.find((item) => item.key === activeTab)?.label ?? ""}</T></h3>
-            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-muted">{activeTab === "versus" ? versusCopy : TAB_COPY[tabKey as Exclude<TabKey, "versus">]}</p>
+            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-muted">{activeTab === "versus" ? versusCopy : t(TAB_COPY[tabKey as Exclude<TabKey, "versus">])}</p>
             {deepLink && (
               <Link href={deepLink.href} className="mt-1.5 inline-block text-xs font-semibold text-accent hover:underline">
                 {deepLink.label}<span aria-hidden className="ml-1">&rarr;</span>
@@ -531,7 +533,7 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
         </div>
         {tab.stale && (
           <p className="mt-3 rounded-xl border border-amber-300/20 bg-amber-300/[0.06] px-3 py-2 text-xs leading-relaxed text-amber-100/90">
-            {`China's app has not refreshed this tab since ${formatDataDate(tab.date)}, while the rest of this lane is from ${formatCaptureDate(lane.capturedAt)}. These rows are older than everything else here, and Build Studio leaves them out when it starts from China's build.`}
+            {t("China's app has not refreshed this tab since {old}, while the rest of this lane is from {date}. These rows are older than everything else here, and Build Studio leaves them out when it starts from China's build.", { old: formatDataDate(tab.date), date: formatCaptureDate(lane.capturedAt) ?? "" })}
           </p>
         )}
 
@@ -542,8 +544,10 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
                 <span className="font-semibold text-gold">{usingWeek ? <><T>{"Recommended this week:"}</T></> : <><T>{"Recommended:"}</T></>}</span>{" "}
                 <span className="font-semibold text-text">{recommended.entities.map((entity) => entity.name).join(" · ")}</span>
                 {usingWeek
-                  ? `, the best balance of win rate and play rate across the ${week!.captures} captures from ${weekRange}: ${recommended.winRate.toFixed(1)}% over ${recommended.pickRate.toFixed(1)}% of games${recommended.bestIn ? `, and the day's pick in ${recommended.bestIn} of ${week!.captures}` : ""}.`
-                  : `, the best balance of win rate and how often it is played: ${recommended.winRate.toFixed(1)}% over ${recommended.pickRate.toFixed(1)}% of games.`}
+                  ? (recommended.bestIn
+                    ? t(", the best balance of win rate and play rate across the {n} captures from {range}: {wr}% over {pick}% of games, and the day's pick in {best} of {n}.", { n: week!.captures, range: weekRange, wr: recommended.winRate.toFixed(1), pick: recommended.pickRate.toFixed(1), best: recommended.bestIn })
+                    : t(", the best balance of win rate and play rate across the {n} captures from {range}: {wr}% over {pick}% of games.", { n: week!.captures, range: weekRange, wr: recommended.winRate.toFixed(1), pick: recommended.pickRate.toFixed(1) }))
+                  : t(", the best balance of win rate and how often it is played: {wr}% over {pick}% of games.", { wr: recommended.winRate.toFixed(1), pick: recommended.pickRate.toFixed(1) })}
               </p>
             ) : <span />}
             <div className="flex flex-wrap items-center gap-1.5">
@@ -555,7 +559,7 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
                   ...(patchView ? [["patches", "Across patches"] as const] : []),
                 ]).map(([key, label]) => (
                   <button key={key} type="button" role="tab" aria-selected={period === key} onClick={() => { setPeriod(key); setExpanded(false); }}
-                    title={key === "week" ? `Every capture from ${weekRange}, pooled` : key === "patches" ? `Scored against each patch's own average: ${patchView?.order.join(", ")}` : `The ${formatCaptureDate(lane.capturedAt)} capture alone`}
+                    title={key === "week" ? t("Every capture from {range}, pooled", { range: weekRange }) : key === "patches" ? t("Scored against each patch's own average: {patches}", { patches: patchView?.order.join(", ") ?? "" }) : t("The {date} capture alone", { date: formatCaptureDate(lane.capturedAt) ?? "" })}
                     className={`rounded-full px-3 py-1 transition ${period === key ? "bg-sky-300 text-black" : "text-muted hover:text-text"}`}>
                     {label}
                   </button>
@@ -565,7 +569,7 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
             {!usingPatches && <div role="tablist" aria-label="Sort rows" className="flex rounded-full border border-white/[0.09] bg-white/[0.035] p-0.5 text-[0.65rem] font-semibold">
               {([["best", "Best balance"], ["winRate", "Win rate"], ["popular", "Most played"]] as const).map(([key, label]) => (
                 <button key={key} type="button" role="tab" aria-selected={sortMode === key} onClick={() => setSortMode(key)}
-                  title={key === "best" ? `Win rate weighted by sample: each row is pulled toward the ${average?.toFixed(1)}% average, harder the less it is played` : undefined}
+                  title={key === "best" ? t("Win rate weighted by sample: each row is pulled toward the {avg}% average, harder the less it is played", { avg: average?.toFixed(1) ?? "" }) : undefined}
                   className={`rounded-full px-3 py-1 transition ${sortMode === key ? "bg-accent text-black" : "text-muted hover:text-text"}`}>
                   {label}
                 </button>
@@ -578,7 +582,7 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
         {usingPatches && patchView ? (
           <>
             <p className="mt-4 max-w-3xl text-xs leading-relaxed text-muted">
-              {`Each row's edge over its own patch's lane average (${patchView.order.map((patch) => `${patch}: ${patchView.captures[patch]} ${patchView.captures[patch] === 1 ? "capture" : "captures"}`).join(", ")}), with the older patch counting 0.7x. A patch lifts or sinks every build at once, so the edge is what carries over, and a build players moved away from can still rank first.`}
+              {t("Each row's edge over its own patch's lane average ({counts}), with the older patch counting 0.7x. A patch lifts or sinks every build at once, so the edge is what carries over, and a build players moved away from can still rank first.", { counts: patchView.order.map((patch) => `${patch}: ${t(patchView.captures[patch] === 1 ? "{n} capture" : "{n} captures", { n: patchView.captures[patch] })}`).join(", ") })}
             </p>
             {/* grid-cols-1, not the implicit auto track: an auto track grows to its
                 widest row, a scrolling Marquee is wider than the phone, and the
@@ -627,7 +631,10 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
               const last = patchView!.order.filter((patch) => row.byPatch[patch]).slice(-1)[0];
               const prev = patchView!.order[patchView!.order.length - 2];
               const cell = row.byPatch[prev];
-              return `${row.entities.map((entity) => entity.name).join(" · ")} beat ${prev}'s average (${cell?.wr.toFixed(1)}% over ${cell?.pick.toFixed(1)}% of games) and is ${last === prev ? "no longer listed" : "played far less"} now.`;
+              const vars = { build: row.entities.map((entity) => entity.name).join(" · "), patch: prev, wr: cell?.wr.toFixed(1) ?? "", pick: cell?.pick.toFixed(1) ?? "" };
+              return last === prev
+                ? t("{build} beat {patch}'s average ({wr}% over {pick}% of games) and is no longer listed now.", vars)
+                : t("{build} beat {patch}'s average ({wr}% over {pick}% of games) and is played far less now.", vars);
             }).join(" ")}
             <span className="ml-1 font-semibold text-gold"><T>{"See across patches →"}</T></span>
           </button>
@@ -641,7 +648,7 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
             : <><T>{"A higher row win rate does not prove the loadout caused the wins."}</T></>}</p>
           {since && !usingWeek && (
             <p className="shrink-0">
-              {`Arrows: change since the ${since} capture, shown only for clear moves. Hover one for the numbers.`}
+              {t("Arrows: change since the {date} capture, shown only for clear moves. Hover one for the numbers.", { date: since })}
             </p>
           )}
         </div>}

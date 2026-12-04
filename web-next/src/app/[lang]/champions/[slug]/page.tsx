@@ -11,7 +11,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site, getChampion, getChampions, pendingChampions, championsInRole, tierText, tierLabel, regionBoard, type Champion, type BestPlayerPodium } from "@/lib/data";
 import { getCnBySlug, getGlobalBySlug } from "@/lib/cn";
-import { getMatchups, hasCounterPage, matchupsCapturedOn, type ResolvedMatchup } from "@/lib/counters";
+import { getMatchups, hasCounterPage, localizeMatchups, matchupsCapturedOn, type ResolvedMatchup } from "@/lib/counters";
 import { getSkewBySlug } from "@/lib/skew";
 import { getBuild, getBuildsFor, type Build } from "@/lib/builds";
 import { LaunchBuilds } from "@/components/launch-builds";
@@ -132,6 +132,7 @@ function catalogueItem(slug: string) {
 
 export default async function ChampionPage(props: PageProps<"/[lang]/champions/[slug]">) {
   const { lang, slug } = await props.params;
+  const t = getT(lang);
   if (!isPageLang(lang)) notFound();
   const champion = getChampion(slug);
   if (!champion) notFound();
@@ -139,7 +140,7 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
 
   const cn = getCnBySlug(champion.slug);
   const skew = getSkewBySlug(champion.slug);
-  const matchups = getMatchups(champion.slug);
+  const matchups = localizeMatchups(getMatchups(champion.slug), champion.name, t);
   // Ability names and text in the page language (lib/content-i18n.ts).
   const localizeAbilities = <A extends { name: string; text: string }>(list: A[] | undefined) =>
     list?.map((a) => ({ ...a, name: tc(lang, a.name), text: tc(lang, a.text) }));
@@ -274,7 +275,7 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
   const launchBuilds = champion.statsPending ? getBuildsFor(champion.name) : null;
   const pendingOverview = (
     <div className="space-y-6">
-      {launchBuilds?.launch && <LaunchBuilds name={displayName(champion.name, lang)} builds={launchBuilds}
+      {launchBuilds?.launch && <LaunchBuilds name={displayName(champion.name, lang)} builds={launchBuilds} lang={lang}
         studioSlug={BUILD_TOOLS_LIVE && hasSimulatableKit(champion.name) ? champion.slug : null} />}
       {serverBuildCard}
       <ChampionLoadouts champion={champion.name} loadouts={cnLoadouts} partners={partners} pageLinks={pageLinks} displayName={displayName(champion.name, lang)} />
@@ -386,8 +387,8 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
           instead, which is what the gate exists to prevent. */}
       {BUILD_TOOLS_LIVE && recommendedBuildsLive(champion.name) && standardBuild && <Card className="p-5 sm:p-6"><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-semibold"><T>{"Recommended build"}</T></h2><Link href={`/build?champion=${champion.slug}`} className="rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold text-accent"><T>{"Open Build Studio →"}</T></Link></div><BuildOrder build={standardBuild}/><div className="mt-4 flex flex-wrap items-center gap-2"><BuildLikeButton buildId={`${champion.slug}:${standardKey}`}/><ShareBuildButton path={`/build?champion=${champion.slug}&variant=${standardKey}`} title={`${champion.name} recommended build`} text={`${champion.name} recommended build on WrTrueMeta: full item order, boots timing and runes.`}/></div></Card>}
       {BUILD_TOOLS_LIVE && champion.name === "Kayn" && <Card className="p-5 sm:p-6"><h2 className="text-lg font-semibold"><T>{"Form-specific build"}</T></h2><p className="mt-2 text-sm text-muted"><T>{"Kayn does not have one responsible standard build: Shadow Assassin and Rhaast value different fights, runes, and items."}</T></p><Link href="/build?champion=kayn&tab=generate" className="mt-4 inline-flex rounded-lg bg-accent px-4 py-2 text-sm font-bold text-black"><T>{"Choose a form and generate →"}</T></Link></Card>}
-      {(matchups.strong.length > 0 || matchups.weak.length > 0) && <div className="grid gap-4 sm:grid-cols-2"><Matchups title={`${champion.name} is strong against`} accent="text-accent" matchups={matchups.strong}/><Matchups title={`${champion.name} is weak against`} accent="text-bad" matchups={matchups.weak}/></div>}
-      {(matchups.strong.length > 0 || matchups.weak.length > 0) && <p className="-mt-1 text-xs leading-relaxed text-faint">{`${champion.name}'s win rate in each matchup in China Legendary ranked${matchupsCapturedOn(champion.slug) ? `, captured ${formatCaptured(matchupsCapturedOn(champion.slug)!)}` : ""}. Only matchups in at least 1% of ${champion.name}'s games are counted.`}{" "}{hasCounterPage(champion.slug) && <Link href={lp(lang, `/champions/${champion.slug}/counters`)} className="font-semibold text-accent hover:text-text">{`Every ${champion.name} counter`} <T>{"&rarr;"}</T></Link>}</p>}
+      {(matchups.strong.length > 0 || matchups.weak.length > 0) && <div className="grid gap-4 sm:grid-cols-2"><Matchups title={t("{name} is strong against", { name: champion.name })} accent="text-accent" matchups={matchups.strong}/><Matchups title={t("{name} is weak against", { name: champion.name })} accent="text-bad" matchups={matchups.weak}/></div>}
+      {(matchups.strong.length > 0 || matchups.weak.length > 0) && <p className="-mt-1 text-xs leading-relaxed text-faint">{matchupsCapturedOn(champion.slug) ? t("{name}'s win rate in each matchup in China Legendary ranked, captured {date}. Only matchups in at least 1% of {name}'s games are counted.", { name: champion.name, date: formatCaptured(matchupsCapturedOn(champion.slug)!) }) : t("{name}'s win rate in each matchup in China Legendary ranked. Only matchups in at least 1% of {name}'s games are counted.", { name: champion.name })}{" "}{hasCounterPage(champion.slug) && <Link href={lp(lang, `/champions/${champion.slug}/counters`)} className="font-semibold text-accent hover:text-text">{t("Every {name} counter", { name: champion.name })} &rarr;</Link>}</p>}
       {(matchups.strong.length > 0 || matchups.weak.length > 0) && cnLoadouts.length > 0 && <div className="-mt-1"><AskAgent question={`What are ${champion.name}'s matchups in China?`} label={`How ${champion.name}'s matchups go in China`} /></div>}
     </div>
   );

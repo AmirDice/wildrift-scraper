@@ -1,6 +1,8 @@
 "use client";
 
 import { T } from "@/components/t";
+import { tk } from "@/lib/ui-i18n";
+import { useT } from "@/components/i18n-provider";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { BUILD_TOOLS_LIVE, DRAFT_TOOL_LIVE } from "@/lib/flags";
@@ -71,66 +73,55 @@ function slides(): Slide[] {
   if (BUILD_TOOLS_LIVE) {
     out.push({
       id: "build",
-      eyebrow: "Builds reasoned, not repeated",
+      eyebrow: tk("Builds reasoned, not repeated"),
       title: <><T>{"Build for"}</T> <em className="not-italic text-accent"><T>{"this game"}</T></em> <T>{"- not every game."}</T></>,
-      body:
-        "Stop copying the same build every match. Generate a personalized Wild Rift build for your "
-        + "champion, role, playstyle, and enemy team backed by current patch data and real "
-        + "top-player win rates.",
-      claims: ["AI-powered reasoning", "Rule-checked", "Explained item by item"],
-      primary: { href: "/build?tab=generate", label: "Generate my build" },
-      secondary: { href: "/build", label: "Open Build Studio" },
-      shot: { src: "/shots/build.jpg", alt: "The Build Studio, with the personal build generator open on Hecarim" },
+      body: tk("Stop copying the same build every match. Generate a personalized Wild Rift build for your champion, role, playstyle, and enemy team backed by current patch data and real top-player win rates."),
+      claims: [tk("AI-powered reasoning"), tk("Rule-checked"), tk("Explained item by item")],
+      primary: { href: "/build?tab=generate", label: tk("Generate my build") },
+      secondary: { href: "/build", label: tk("Open Build Studio") },
+      shot: { src: "/shots/build.jpg", alt: tk("The Build Studio, with the personal build generator open on Hecarim") },
     });
     out.push({
       id: "counter",
-      eyebrow: "Counter builder",
+      eyebrow: tk("Counter builder"),
       title: <><T>{"Build against"}</T> <em className="not-italic text-emerald-300"><T>{"their five"}</T></em><T>{", item by item."}</T></>,
-      body:
-        "Name your champion and the five you are up against, and get the items, runes and purchase "
-        + "order shaped to beat exactly those picks, each with the reason it is there.",
-      claims: ["Reads their whole comp", "Measured in the fight engine", "Every swap explained"],
-      primary: { href: "/build?tab=counter", label: "Build vs enemy team" },
-      secondary: { href: "/counter", label: "See how it reads a comp" },
-      shot: { src: "/shots/counter.jpg", alt: "The Build vs Enemy Team tab, with five enemy slots to fill" },
+      body: tk("Name your champion and the five you are up against, and get the items, runes and purchase order shaped to beat exactly those picks, each with the reason it is there."),
+      claims: [tk("Reads their whole comp"), tk("Measured in the fight engine"), tk("Every swap explained")],
+      primary: { href: "/build?tab=counter", label: tk("Build vs enemy team") },
+      secondary: { href: "/counter", label: tk("See how it reads a comp") },
+      shot: { src: "/shots/counter.jpg", alt: tk("The Build vs Enemy Team tab, with five enemy slots to fill") },
     });
   } else {
     out.push({
       id: "tier",
-      eyebrow: "Real top-player win rates",
+      eyebrow: tk("Real top-player win rates"),
       title: <><T>{"What actually wins,"}</T> <em className="not-italic text-accent"><T>{"not what is loud"}</T></em>.</>,
-      body:
-        "Every champion ranked by the real win rates of its best players, confidence-adjusted so "
-        + "hype and lucky streaks never make the cut.",
-      claims: ["EU and NA", "Confidence-adjusted", "Updated every patch"],
-      primary: { href: "/tier-list", label: "See what actually wins" },
-      secondary: { href: "/meta", label: "Read the meta overview" },
-      shot: { src: "/shots/tier.jpg", alt: "The tier list, showing the GOD tier with each champion's win rate" },
+      body: tk("Every champion ranked by the real win rates of its best players, confidence-adjusted so hype and lucky streaks never make the cut."),
+      claims: [tk("EU and NA"), tk("Confidence-adjusted"), tk("Updated every patch")],
+      primary: { href: "/tier-list", label: tk("See what actually wins") },
+      secondary: { href: "/meta", label: tk("Read the meta overview") },
+      shot: { src: "/shots/tier.jpg", alt: tk("The tier list, showing the GOD tier with each champion's win rate") },
     });
   }
   if (DRAFT_TOOL_LIVE) {
     out.push({
       id: "draft",
-      eyebrow: "Draft assistant",
+      eyebrow: tk("Draft assistant"),
       title: <><T>{"Win the draft"}</T> <em className="not-italic text-gold"><T>{"before the game starts"}</T></em>.</>,
-      body:
-        "Tap the lobby as it happens: all ten bans, their picks, your team. It ranks what to pick "
-        + "from the champions you actually play, then turns their comp into a counter build.",
-      claims: ["Ban targets", "Picks from your own pool", "One-tap counter build"],
-      primary: { href: "/draft", label: "Open the draft assistant" },
-      shot: { src: "/shots/draft.jpg", alt: "The draft assistant, with bans, both teams and the read on the enemy comp" },
+      body: tk("Tap the lobby as it happens: all ten bans, their picks, your team. It ranks what to pick from the champions you actually play, then turns their comp into a counter build."),
+      claims: [tk("Ban targets"), tk("Picks from your own pool"), tk("One-tap counter build")],
+      primary: { href: "/draft", label: tk("Open the draft assistant") },
+      shot: { src: "/shots/draft.jpg", alt: tk("The draft assistant, with bans, both teams and the read on the enemy comp") },
     });
   }
   out.push({
     id: "overlay",
-    eyebrow: "Android overlay · alpha",
+    eyebrow: tk("Android overlay · alpha"),
     title: <><T>{"Your draft,"}</T> <em className="not-italic text-emerald-300"><T>{"on top of the game"}</T></em>.</>,
-    body:
-      "An overlay that reads champion select on your phone and shows the picks, the bans and the "
-      + "build you need, without ever leaving Wild Rift.",
-    claims: ["Reads champion select", "Builds against their five", "Never leaves the game"],
-    primary: { href: "/overlay", label: "See the overlay" },
-    shot: { src: "/shots/overlay.jpg", alt: "The Wild Rift draft overlay app on an Android phone", tall: true },
+    body: tk("An overlay that reads champion select on your phone and shows the picks, the bans and the build you need, without ever leaving Wild Rift."),
+    claims: [tk("Reads champion select"), tk("Builds against their five"), tk("Never leaves the game")],
+    primary: { href: "/overlay", label: tk("See the overlay") },
+    shot: { src: "/shots/overlay.jpg", alt: tk("The Wild Rift draft overlay app on an Android phone"), tall: true },
   });
   // The tier list is the fallback slide's picture when the build tools are
   // shut; with them open it is still the site's other half, so it closes the
@@ -138,25 +129,24 @@ function slides(): Slide[] {
   if (BUILD_TOOLS_LIVE) {
     out.push({
       id: "tier",
-      eyebrow: "Real top-player win rates",
+      eyebrow: tk("Real top-player win rates"),
       title: <><T>{"What actually wins,"}</T> <em className="not-italic text-accent"><T>{"not what is loud"}</T></em>.</>,
-      body:
-        "Every champion ranked by the real win rates of its best players, confidence-adjusted so "
-        + "hype and lucky streaks never make the cut. It is the evidence the builds are made from.",
-      claims: ["EU and NA", "Confidence-adjusted", "Updated every patch"],
-      primary: { href: "/tier-list", label: "See what actually wins" },
-      secondary: { href: "/meta", label: "Read the meta overview" },
-      shot: { src: "/shots/tier.jpg", alt: "The tier list, showing the GOD tier with each champion's win rate" },
+      body: tk("Every champion ranked by the real win rates of its best players, confidence-adjusted so hype and lucky streaks never make the cut. It is the evidence the builds are made from."),
+      claims: [tk("EU and NA"), tk("Confidence-adjusted"), tk("Updated every patch")],
+      primary: { href: "/tier-list", label: tk("See what actually wins") },
+      secondary: { href: "/meta", label: tk("Read the meta overview") },
+      shot: { src: "/shots/tier.jpg", alt: tk("The tier list, showing the GOD tier with each champion's win rate") },
     });
   }
   return out;
 }
 
 function Arrow({ dir, onClick }: { dir: "prev" | "next"; onClick: () => void }) {
+  const t = useT();
   return (
     <button
       onClick={onClick}
-      aria-label={dir === "prev" ? "Previous feature" : "Next feature"}
+      aria-label={dir === "prev" ? t("Previous feature") : t("Next feature")}
       className="glass glass-hover grid h-9 w-9 place-items-center rounded-full text-muted transition hover:text-text"
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"
@@ -168,6 +158,7 @@ function Arrow({ dir, onClick }: { dir: "prev" | "next"; onClick: () => void }) 
 }
 
 export function HeroCarousel() {
+  const t = useT();
   const deck = useRef(slides()).current;
   const [at, setAt] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -254,27 +245,27 @@ export function HeroCarousel() {
               <div className="grid min-h-[31rem] lg:grid-cols-[0.92fr_1.08fr]">
                 <div className="home-cinema-copy flex flex-col justify-center px-6 py-9 text-left sm:px-9 lg:px-12 lg:py-12">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-                    {s.eyebrow}
+                    <T>{s.eyebrow}</T>
                   </p>
                   <Heading className="display-title mt-4 max-w-[11ch] text-5xl leading-[0.94] sm:text-6xl lg:text-[4.5rem]">
                     {s.title}
                   </Heading>
                   <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                    {s.body}
+                    <T>{s.body}</T>
                   </p>
                   <div className="mt-7 flex flex-wrap items-center gap-3">
                     <Link
                       href={s.primary.href}
                       className="primary-action rounded-xl bg-accent px-6 py-3 font-semibold text-[#07121f] transition hover:brightness-110"
                     >
-                      {s.primary.label}
+                      <T>{s.primary.label}</T>
                     </Link>
                     {s.secondary && (
                       <Link
                         href={s.secondary.href}
                         className="glass glass-hover rounded-xl px-6 py-3 font-semibold text-text"
                       >
-                        {s.secondary.label}
+                        <T>{s.secondary.label}</T>
                       </Link>
                     )}
                   </div>
@@ -284,7 +275,7 @@ export function HeroCarousel() {
                         <span className="mb-1 block text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-faint">
                           0{claimIndex + 1}
                         </span>
-                        <span className="block text-xs font-semibold leading-snug text-text sm:text-sm">{c}</span>
+                        <span className="block text-xs font-semibold leading-snug text-text sm:text-sm"><T>{c}</T></span>
                       </div>
                     ))}
                   </div>
@@ -301,7 +292,7 @@ export function HeroCarousel() {
                 >
                   <img
                     src={s.shot.src}
-                    alt={s.shot.alt}
+                    alt={t(s.shot.alt)}
                     loading={i === 0 ? "eager" : "lazy"}
                     decoding="async"
                     // 16:9 is the shape the captures come in, so a page shot
@@ -349,7 +340,7 @@ export function HeroCarousel() {
               <button
                 key={s.id}
                 onClick={() => setAt(i)}
-                aria-label={`Show ${s.eyebrow}`}
+                aria-label={t("Show {name}", { name: t(s.eyebrow) })}
                 aria-current={i === at}
                 className={`h-2 rounded-full transition-all ${
                   i === at ? "w-7 bg-accent" : "w-4 bg-white/30 hover:bg-white/60"
