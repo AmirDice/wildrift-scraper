@@ -1176,6 +1176,19 @@
       "physical": 0.1,
       "globalPressure": 0.0
     },
+    "Rek'Sai": {
+      "frontline": 0.5,
+      "peel": 0.15,
+      "engage": 0.65,
+      "antiDive": 0.35,
+      "antiTank": 0.45,
+      "disruption": 0.35,
+      "disengage": 0.15,
+      "sustained": 0.45,
+      "magic": 0.0,
+      "physical": 0.9,
+      "globalPressure": 0.0
+    },
     "Rell": {
       "frontline": 0.9,
       "peel": 0.75,

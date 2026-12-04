@@ -1751,11 +1751,16 @@ _CN_NUMBER = re.compile(r"(\d+(?:[.,]\d+)?)")
 #:           carries him, but a checkout with older China data does not, and
 #:           the 2026-11-17 loadout walk skipped him and dropped him from 79
 #:           matchup rows that way. The app titles him 解脱者塞拉斯.
+#:   雷克塞   Rek'Sai (released 2026-12-04, hero 10145), for the same reason
+#:           as Sylas; the hero list titles her 虚空遁地兽 (the Void Burrower).
+#:           Taken from the official hero list, not yet seen on a strip.
 CN_NAME_OVERRIDES = {
     "慧": "Hwei",
     "塔莉娅": "Taliyah",
     "塞拉斯": "Sylas",
     "解脱者塞拉斯": "Sylas",
+    "雷克塞": "Rek'Sai",
+    "虚空遁地兽雷克塞": "Rek'Sai",
 }
 
 

@@ -32,6 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "web-next" / "src" / "data" / "site.json"
 OUT = ROOT / "web-next" / "src" / "data" / "wr_skins.json"
+NEW = ROOT / "web-next" / "src" / "data" / "new_champions.json"
 BASE = "https://wildrift.leagueoflegends.com/en-gb/champions/"
 UA = {"User-Agent": "Mozilla/5.0 (WrTrueMeta skin catalogue; +https://wrtruemeta.com/contact)"}
 
@@ -106,9 +107,15 @@ def skins_of(slug: str, champion: str = "") -> list[dict]:
 
 def main() -> int:
     site = json.loads(SITE.read_text(encoding="utf-8"))
-    ours = {norm(champion["slug"]): champion["slug"] for champion in site["champions"]}
-    ours.update({norm(champion["name"]): champion["slug"] for champion in site["champions"]})
-    names = {champion["slug"]: champion["name"] for champion in site["champions"]}
+    # Ranked champions plus the ones with no leaderboard yet: a new release
+    # (Sylas, Rek'Sai) has a champion page and a Skins tab from day one, and
+    # matching only site.json left their skins out until the first collection.
+    known = list(site["champions"])
+    if NEW.exists():
+        known += json.loads(NEW.read_text(encoding="utf-8")).get("champions", [])
+    ours = {norm(champion["slug"]): champion["slug"] for champion in known}
+    ours.update({norm(champion["name"]): champion["slug"] for champion in known})
+    names = {champion["slug"]: champion["name"] for champion in known}
 
     champions: dict[str, list[dict]] = {}
     unmatched, empty, failed = [], [], []

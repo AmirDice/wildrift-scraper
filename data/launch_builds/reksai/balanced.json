@@ -1,0 +1,594 @@
+{
+  "candidateItemScores": [
+    {
+      "item": "eclipse",
+      "score": 95.0,
+      "reason": "Cheap 2900g spike; AD, haste, %HP burst, and shield win early skirmishes.",
+      "synergyWith": [
+        "black-cleaver",
+        "sundered-sky"
+      ]
+    },
+    {
+      "item": "black-cleaver",
+      "score": 93.0,
+      "reason": "Core bruiser HP, haste, AD, and fast armor shred via Q.",
+      "synergyWith": [
+        "eclipse",
+        "sundered-sky",
+        "steraks-gage"
+      ]
+    },
+    {
+      "item": "sundered-sky",
+      "score": 90.0,
+      "reason": "Guaranteed crit and heal on Unburrow auto-attack boosts dive sustain.",
+      "synergyWith": [
+        "eclipse",
+        "black-cleaver",
+        "steraks-gage"
+      ]
+    },
+    {
+      "item": "steraks-gage",
+      "score": 88.0,
+      "reason": "Lifeline shield, tenacity, and base AD keep Rek'Sai alive in dives.",
+      "synergyWith": [
+        "black-cleaver",
+        "sundered-sky",
+        "deaths-dance"
+      ]
+    },
+    {
+      "item": "deaths-dance",
+      "score": 87.0,
+      "reason": "Armor, haste, and Defy reset healing enable multi-kill teamfight dives.",
+      "synergyWith": [
+        "steraks-gage"
+      ]
+    },
+    {
+      "item": "guardian-angel",
+      "score": 82.0,
+      "reason": "Strong late-game dive insurance to protect shutdowns and re-engage.",
+      "synergyWith": []
+    },
+    {
+      "item": "spear-of-shojin",
+      "score": 80.0,
+      "reason": "High HP and basic haste, though lacks Eclipse's early burst.",
+      "synergyWith": [
+        "black-cleaver"
+      ]
+    },
+    {
+      "item": "maw-of-malmortius",
+      "score": 79.0,
+      "reason": "Strong anti-magic Lifeline alternative when facing heavy AP burst.",
+      "synergyWith": []
+    },
+    {
+      "item": "chempunk-chainsword",
+      "score": 78.0,
+      "reason": "Cheap bruiser stats with Grievous Wounds when enemy healing is high.",
+      "synergyWith": []
+    },
+    {
+      "item": "youmuus-ghostblade",
+      "score": 76.0,
+      "reason": "Great early roam tempo and burst, but too squishy for teamfights.",
+      "synergyWith": [
+        "eclipse"
+      ]
+    },
+    {
+      "item": "edge-of-night",
+      "score": 75.0,
+      "reason": "Spell shield protects Unburrow engage against single-target peel.",
+      "synergyWith": []
+    },
+    {
+      "item": "trinity-force",
+      "score": 74.0,
+      "reason": "Good all-around stats, but 3333g delays early jungle spike.",
+      "synergyWith": []
+    },
+    {
+      "item": "stridebreaker",
+      "score": 73.0,
+      "reason": "Active slow helps stick, but Rek'Sai already has Tunnel and Unburrow.",
+      "synergyWith": []
+    },
+    {
+      "item": "goredrinker",
+      "score": 72.0,
+      "reason": "Decent AoE heal active, but outperformed by Sundered Sky and Eclipse.",
+      "synergyWith": []
+    },
+    {
+      "item": "seryldas-grudge",
+      "score": 70.0,
+      "reason": "High armor pen, but Black Cleaver's HP and team shred fit better.",
+      "synergyWith": []
+    },
+    {
+      "item": "titanic-hydra",
+      "score": 68.0,
+      "reason": "Good HP-to-AD conversion, but lacks ability haste for Tunnel uptime.",
+      "synergyWith": []
+    }
+  ],
+  "mandatoryAuditScores": [
+    {
+      "item": "galeforce",
+      "score": 20.0,
+      "reason": "Crit stat is wasted; Rek'Sai's damage comes from abilities and bruiser autos.",
+      "synergyWith": []
+    },
+    {
+      "item": "gargoyle-stoneplate",
+      "score": 55.0,
+      "reason": "Decent defensive active, but Rek'Sai needs AD bruiser items first.",
+      "synergyWith": []
+    },
+    {
+      "item": "goredrinker",
+      "score": 72.0,
+      "reason": "Usable omnivamp and heal active, but Sundered Sky offers better burst sustain.",
+      "synergyWith": []
+    },
+    {
+      "item": "locket-of-the-iron-solari",
+      "score": 25.0,
+      "reason": "Support active wastes jungle carry gold on low-impact team shielding.",
+      "synergyWith": []
+    },
+    {
+      "item": "mercurial-scimitar",
+      "score": 40.0,
+      "reason": "Lifesteal and QSS are niche; Sterak's Gage provides better tenacity and HP.",
+      "synergyWith": []
+    },
+    {
+      "item": "mikaels-blessing",
+      "score": 10.0,
+      "reason": "Support stats and heal/shield power are useless on Rek'Sai.",
+      "synergyWith": []
+    },
+    {
+      "item": "stridebreaker",
+      "score": 73.0,
+      "reason": "Active slow is nice, but Tunnel and Unburrow already provide engage.",
+      "synergyWith": []
+    }
+  ],
+  "items": [
+    "eclipse",
+    "black-cleaver",
+    "sundered-sky",
+    "steraks-gage",
+    "deaths-dance"
+  ],
+  "boots": "boots-of-dynamism",
+  "bootsPurchaseAfter": 1,
+  "bootsUpgrade": "armorcrusher-boots",
+  "bootsUpgradeAfter": 3,
+  "bootsUpgradeReason": "Finish after 3 core items for 6% armor pen and map speed without delaying spikes.",
+  "situationalBoots": [
+    {
+      "boots": "plated-steelcaps",
+      "bootsUpgrade": "armored-advance",
+      "when": "Enemy team has heavy physical auto-attackers or multiple marksmen."
+    },
+    {
+      "boots": "mercurys-treads",
+      "bootsUpgrade": "chainlaced-crushers",
+      "when": "Enemy team has heavy magic damage or chaining crowd control."
+    }
+  ],
+  "buildScore": {
+    "overall": 86.0,
+    "burst": 84.0,
+    "sustainedDamage": 80.0,
+    "survivability": 82.0,
+    "mobility": 80.0,
+    "utility": 70.0,
+    "earlyPower": 90.0,
+    "confidence": 75.0,
+    "reason": "Strong early Eclipse spike into durable bruiser scaling; confidence moderated by unknown enemy comp."
+  },
+  "runes": {
+    "keystone": "Conqueror",
+    "primaryTree": "Precision",
+    "minors": [
+      "Triumph",
+      "Coup de Grace",
+      "Legend: Alacrity"
+    ],
+    "flex": "Sudden Impact"
+  },
+  "summoners": [
+    {
+      "name": "Flash",
+      "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/spell/SummonerFlash.png"
+    },
+    {
+      "name": "Smite",
+      "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/spell/SummonerSmite.png"
+    }
+  ],
+  "summonerReason": "Smite is mandatory for jungle; Flash enables instant Flash-Unburrow engages on priority targets.",
+  "bootsReason": "Flat armor pen and AD amplify early gank burst and Void Rush execute.",
+  "runeReasons": {
+    "keystone": "Conqueror stacks rapidly via Unburrow, Q autos, and E for sustained skirmish healing.",
+    "minors": [
+      "Triumph restores lost health on takedowns to survive deep tower or backline dives.",
+      "Coup de Grace amplifies damage below 40% HP, pairing with Void Rush execute.",
+      "Legend: Alacrity speeds up Q empowered attacks and Fury generation."
+    ],
+    "flex": "Sudden Impact triggers on Tunnel and Void Rush for bonus true damage."
+  },
+  "situational": [
+    {
+      "item": "maw-of-malmortius",
+      "insertAtPosition": 4,
+      "removedItem": "steraks-gage",
+      "resultingOrder": [
+        "eclipse",
+        "black-cleaver",
+        "sundered-sky",
+        "maw-of-malmortius",
+        "deaths-dance"
+      ],
+      "when": "Enemy team has heavy magic burst threats.",
+      "replaces": "steraks-gage",
+      "atPosition": 4
+    },
+    {
+      "item": "chempunk-chainsword",
+      "insertAtPosition": 3,
+      "removedItem": "sundered-sky",
+      "resultingOrder": [
+        "eclipse",
+        "black-cleaver",
+        "chempunk-chainsword",
+        "steraks-gage",
+        "deaths-dance"
+      ],
+      "when": "Enemy team has high healing from enchanters or sustain fighters.",
+      "replaces": "sundered-sky",
+      "atPosition": 3
+    },
+    {
+      "item": "guardian-angel",
+      "insertAtPosition": 5,
+      "removedItem": "deaths-dance",
+      "resultingOrder": [
+        "eclipse",
+        "black-cleaver",
+        "sundered-sky",
+        "steraks-gage",
+        "guardian-angel"
+      ],
+      "when": "You hold a large shutdown and need a revive for final fights.",
+      "replaces": "deaths-dance",
+      "atPosition": 5
+    }
+  ],
+  "situationalRunes": [],
+  "snowballSwap": null,
+  "playGuide": {
+    "earlyGame": "Full clear or level 3 gank using Tunnel and Flash-Unburrow to proc Sudden Impact. Rush Eclipse for an immediate 2900g skirmish spike at first scuttle and Dragon.",
+    "powerSpike": "Completing Eclipse and Boots of Dynamism turns on your one-shot combo. Look for aggressive invades and ganks whenever Void Rush is available.",
+    "midGame": "With Black Cleaver and Sundered Sky, group for Rift Herald and Dragon fights. Use Burrow tremor sense to spot flanks and shred frontline armor for your team.",
+    "lateGame": "Sterak's Gage and Death's Dance let you survive initial focus around Baron and Elder. Look for flank Tunnels onto the enemy backline rather than front-to-back.",
+    "teamfight": "Tunnel into range, Flash-Unburrow the carry to proc Sudden Impact and Sundered Sky, weave Q autos for Conqueror and Eclipse, then finish with Furious Bite and Void Rush.",
+    "pitfall": "Do not engage without Tunnel or Flash ready; getting kited above ground with Burrow on cooldown wastes Eclipse and Sundered Sky."
+  },
+  "why": [
+    "Eclipse into Black Cleaver delivers the fastest early-game jungle spike with AD, haste, and shred.",
+    "Sundered Sky, Sterak's Gage, and Death's Dance provide dive survivability without sacrificing physical damage.",
+    "Skipped active items because Tunnel, Unburrow, and Void Rush already cover engage and sticking."
+  ],
+  "itemScores": [
+    {
+      "item": "eclipse",
+      "score": 95.0,
+      "reason": "Cheap 2900g spike; AD, haste, %HP burst, and shield win early skirmishes.",
+      "synergyWith": [
+        "black-cleaver",
+        "sundered-sky"
+      ]
+    },
+    {
+      "item": "black-cleaver",
+      "score": 93.0,
+      "reason": "Core bruiser HP, haste, AD, and fast armor shred via Q.",
+      "synergyWith": [
+        "eclipse",
+        "sundered-sky",
+        "steraks-gage"
+      ]
+    },
+    {
+      "item": "sundered-sky",
+      "score": 90.0,
+      "reason": "Guaranteed crit and heal on Unburrow auto-attack boosts dive sustain.",
+      "synergyWith": [
+        "eclipse",
+        "black-cleaver",
+        "steraks-gage"
+      ]
+    },
+    {
+      "item": "steraks-gage",
+      "score": 88.0,
+      "reason": "Lifeline shield, tenacity, and base AD keep Rek'Sai alive in dives.",
+      "synergyWith": [
+        "black-cleaver",
+        "sundered-sky",
+        "deaths-dance"
+      ]
+    },
+    {
+      "item": "deaths-dance",
+      "score": 87.0,
+      "reason": "Armor, haste, and Defy reset healing enable multi-kill teamfight dives.",
+      "synergyWith": [
+        "steraks-gage"
+      ]
+    },
+    {
+      "item": "guardian-angel",
+      "score": 82.0,
+      "reason": "Strong late-game dive insurance to protect shutdowns and re-engage.",
+      "synergyWith": []
+    },
+    {
+      "item": "spear-of-shojin",
+      "score": 80.0,
+      "reason": "High HP and basic haste, though lacks Eclipse's early burst.",
+      "synergyWith": [
+        "black-cleaver"
+      ]
+    },
+    {
+      "item": "maw-of-malmortius",
+      "score": 79.0,
+      "reason": "Strong anti-magic Lifeline alternative when facing heavy AP burst.",
+      "synergyWith": []
+    },
+    {
+      "item": "chempunk-chainsword",
+      "score": 78.0,
+      "reason": "Cheap bruiser stats with Grievous Wounds when enemy healing is high.",
+      "synergyWith": []
+    },
+    {
+      "item": "youmuus-ghostblade",
+      "score": 76.0,
+      "reason": "Great early roam tempo and burst, but too squishy for teamfights.",
+      "synergyWith": [
+        "eclipse"
+      ]
+    },
+    {
+      "item": "edge-of-night",
+      "score": 75.0,
+      "reason": "Spell shield protects Unburrow engage against single-target peel.",
+      "synergyWith": []
+    },
+    {
+      "item": "trinity-force",
+      "score": 74.0,
+      "reason": "Good all-around stats, but 3333g delays early jungle spike.",
+      "synergyWith": []
+    },
+    {
+      "item": "stridebreaker",
+      "score": 73.0,
+      "reason": "Active slow helps stick, but Rek'Sai already has Tunnel and Unburrow.",
+      "synergyWith": []
+    },
+    {
+      "item": "goredrinker",
+      "score": 72.0,
+      "reason": "Decent AoE heal active, but outperformed by Sundered Sky and Eclipse.",
+      "synergyWith": []
+    },
+    {
+      "item": "seryldas-grudge",
+      "score": 70.0,
+      "reason": "High armor pen, but Black Cleaver's HP and team shred fit better.",
+      "synergyWith": []
+    },
+    {
+      "item": "titanic-hydra",
+      "score": 68.0,
+      "reason": "Good HP-to-AD conversion, but lacks ability haste for Tunnel uptime.",
+      "synergyWith": []
+    },
+    {
+      "item": "galeforce",
+      "score": 20.0,
+      "reason": "Crit stat is wasted; Rek'Sai's damage comes from abilities and bruiser autos.",
+      "synergyWith": []
+    },
+    {
+      "item": "gargoyle-stoneplate",
+      "score": 55.0,
+      "reason": "Decent defensive active, but Rek'Sai needs AD bruiser items first.",
+      "synergyWith": []
+    },
+    {
+      "item": "locket-of-the-iron-solari",
+      "score": 25.0,
+      "reason": "Support active wastes jungle carry gold on low-impact team shielding.",
+      "synergyWith": []
+    },
+    {
+      "item": "mercurial-scimitar",
+      "score": 40.0,
+      "reason": "Lifesteal and QSS are niche; Sterak's Gage provides better tenacity and HP.",
+      "synergyWith": []
+    },
+    {
+      "item": "mikaels-blessing",
+      "score": 10.0,
+      "reason": "Support stats and heal/shield power are useless on Rek'Sai.",
+      "synergyWith": []
+    }
+  ],
+  "engineEvidence": {
+    "available": true,
+    "engineRole": "measurement",
+    "orderSource": "model",
+    "playstyleValidation": "Gemini authors the order; the engine measures its power curve",
+    "powerCurve": "early",
+    "measuredLevels": [
+      7
+    ],
+    "buildOrder": [
+      "eclipse",
+      "boots-of-dynamism",
+      "black-cleaver",
+      "sundered-sky",
+      "steraks-gage",
+      "deaths-dance"
+    ],
+    "componentPlan": [
+      {
+        "item": "eclipse",
+        "components": [],
+        "known": false
+      },
+      {
+        "item": "black-cleaver",
+        "components": [],
+        "known": false
+      },
+      {
+        "item": "sundered-sky",
+        "components": [],
+        "known": false
+      },
+      {
+        "item": "steraks-gage",
+        "components": [],
+        "known": false
+      },
+      {
+        "item": "deaths-dance",
+        "components": [
+          "Caulfield's Warhammer",
+          "Chain Vest",
+          "Pickaxe"
+        ],
+        "known": true
+      }
+    ],
+    "recipeCoverage": 0.2,
+    "recipeSource": "data/item_recipes.json (official patch 7.3 paths; missing entries are unknown)",
+    "bootsPurchaseAfter": 1,
+    "bootsTiming": {
+      "tier2": "after 1 completed core items",
+      "tier3": 3
+    },
+    "spikes": [
+      {
+        "itemsCompleted": 1,
+        "level": 7,
+        "items": [
+          "eclipse"
+        ],
+        "bootsOwned": true,
+        "dps": 88,
+        "burst": 326,
+        "damageBeforeDeath": 88,
+        "timeToDie": 1.0,
+        "ehp": 2079
+      },
+      {
+        "itemsCompleted": 2,
+        "level": 11,
+        "items": [
+          "eclipse",
+          "black-cleaver"
+        ],
+        "bootsOwned": true,
+        "dps": 121,
+        "burst": 430,
+        "damageBeforeDeath": 205,
+        "timeToDie": 1.69,
+        "ehp": 3491
+      },
+      {
+        "itemsCompleted": 3,
+        "level": 11,
+        "items": [
+          "eclipse",
+          "black-cleaver",
+          "sundered-sky"
+        ],
+        "bootsOwned": true,
+        "dps": 156,
+        "burst": 586,
+        "damageBeforeDeath": 321,
+        "timeToDie": 2.06,
+        "ehp": 4078
+      },
+      {
+        "itemsCompleted": 5,
+        "level": 15,
+        "items": [
+          "eclipse",
+          "black-cleaver",
+          "sundered-sky",
+          "steraks-gage",
+          "deaths-dance"
+        ],
+        "bootsOwned": true,
+        "dps": 211,
+        "burst": 763,
+        "damageBeforeDeath": 873,
+        "timeToDie": 4.14,
+        "ehp": 8265
+      }
+    ],
+    "objective": "balanced",
+    "objectiveEvidence": {
+      "dps": {
+        "5": 214,
+        "10": 214,
+        "20": 216
+      },
+      "survivalTime": {
+        "adc": 9.84,
+        "bruiser": 13.62,
+        "tank": 22.13
+      },
+      "damageBeforeDeath": 873
+    }
+  },
+  "ladderAgreement": null,
+  "schemaVersion": 2,
+  "unrestrictedMode": false,
+  "requestMeta": {
+    "mode": "studio",
+    "requestedPlaystyle": "standard",
+    "resolvedPlaystyle": "standard",
+    "playstyleAdjustment": null,
+    "powerCurve": "early",
+    "optimizationGoal": "balanced",
+    "riskTolerance": "medium",
+    "skillLevel": "average",
+    "buildBias": "balanced",
+    "damagePath": "standard",
+    "damageStyle": "auto",
+    "enemyContext": "unknown",
+    "unrestrictedMode": false,
+    "restrictionMode": "curated",
+    "championForm": ""
+  },
+  "provenance": "M"
+}

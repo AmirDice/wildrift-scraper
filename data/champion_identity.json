@@ -13818,6 +13818,78 @@
     "hp"
    ],
    "_source": "hand-written 2026-11-17 from the wildriftfire kit and guide"
+  },
+  "Rek'Sai": {
+   "roles": [
+    "Jungle"
+   ],
+   "classes": [
+    "Fighter"
+   ],
+   "identitySummary": "Jungle diver who travels under the map through Burrow and Tunnel, knocks enemies up with Unburrow and finishes low targets with Void Rush. Physical damage; Fury heals her while burrowed. Weak when caught above ground with Burrow down.",
+   "combat": {
+    "range": "short_ranged",
+    "engagement": "high",
+    "playstyle": [
+     "dive",
+     "skirmishing",
+     "burst"
+    ],
+    "power_pattern": "early_game",
+    "primary_win_condition": "pick_and_burst"
+   },
+   "teamComp": {
+    "needs_frontline": false,
+    "needs_peel": false,
+    "benefits_from_engage": true,
+    "benefits_from_cc": true,
+    "primary_team_role": "playmaker"
+   },
+   "itemizationNeeds": {
+    "primary_damage": "physical",
+    "scaling_priority": [
+     "damage",
+     "penetration",
+     "defense"
+    ],
+    "defensive_priority": [
+     "armor",
+     "magic_resistance",
+     "tenacity"
+    ],
+    "situational_needs": [
+     "anti_heal_vs_healing",
+     "penetration_vs_resists",
+     "defensive_item_vs_burst",
+     "tenacity_vs_cc"
+    ]
+   },
+   "hardLimits": {
+    "neverArchetypes": [
+     {
+      "path": "Ability Power",
+      "why": "Every damaging ability in her kit is physical or true damage."
+     },
+     {
+      "path": "Crit Damage",
+      "why": "Her damage comes from abilities and empowered attacks, not crit-scaled autos."
+     }
+    ],
+    "avoidStats": [
+     "ap",
+     "magic_pen",
+     "crit",
+     "healing_power",
+     "shield_power"
+    ]
+   },
+   "statPriorities": [
+    "ad",
+    "ability_haste",
+    "hp",
+    "armor_pen"
+   ],
+   "_source": "hand-written 2026-12-04 from the wildriftfire kit text and guide tags (Bruiser, Dive, Mobility); no ability numbers were published yet"
   }
  }
 }

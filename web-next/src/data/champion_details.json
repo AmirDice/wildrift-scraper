@@ -18279,6 +18279,114 @@
       "W"
     ]
   },
+  "reksai": {
+    "name": "Rek'Sai",
+    "baseStats": {
+      "hp": {
+        "base": 630.0,
+        "perLevel": 95.0,
+        "lvl15": 1960.0
+      },
+      "hpRegen": {
+        "base": 7.0,
+        "perLevel": 1.0,
+        "lvl15": 21.0
+      },
+      "armor": {
+        "base": 46.0,
+        "perLevel": 4.0,
+        "lvl15": 102.0
+      },
+      "mr": {
+        "base": 38.0,
+        "perLevel": 2.0,
+        "lvl15": 66.0
+      },
+      "moveSpeed": {
+        "base": 345.0,
+        "perLevel": 0.0,
+        "lvl15": 345.0
+      },
+      "ad": {
+        "base": 62.0,
+        "perLevel": 3.0,
+        "lvl15": 104.0
+      },
+      "attackSpeed": {
+        "base": 0.8,
+        "perLevel": 0.0114,
+        "lvl15": 1.0
+      }
+    },
+    "abilities": [
+      {
+        "slot": "P",
+        "key": "Passive",
+        "name": "Fury of the Xer'Sai",
+        "text": "Rek'sai generates Fury by attack and hitting with basic abilities. She consumes this Fury while Burrowed to restore health.",
+        "cooldowns": [],
+        "damageTypes": [],
+        "icon": "/abilities/reksai-fury-of-the-xersai.png"
+      },
+      {
+        "slot": "1",
+        "key": "Q",
+        "name": "Queen's Wrath / Prey Seeker",
+        "text": "Rek'Sai's next 3 basic attacks deal bonus physical damage to nearby enemies. While Burrowed, Rek'Sai launches a burst of void-charged earth that deals physical damage and reveals enemies hit.",
+        "cooldowns": [
+          "0",
+          "0",
+          "0"
+        ],
+        "damageTypes": [
+          "physical"
+        ],
+        "icon": "/abilities/reksai-queens-wrath-prey-seeker.png"
+      },
+      {
+        "slot": "2",
+        "key": "W",
+        "name": "Burrow / Unburrow",
+        "text": "Rek'Sai burrows into the ground, gaining new abilities and increased movement speed. Her vision range is reduced and she cannot use basic attacks. While Burrowed, Rek'Sai may cast Un-burrow to knock up and damage nearby enemies.",
+        "cooldowns": [
+          "0",
+          "0",
+          "0"
+        ],
+        "damageTypes": [],
+        "icon": "/abilities/reksai-burrow-unburrow.png"
+      },
+      {
+        "slot": "3",
+        "key": "E",
+        "name": "Furious Bite / Tunnel",
+        "text": "Rek'Sai bites her target, dealing double and True Damage if she has max Fury. While Burrowed, Rek'Sai creates a re-usable, long lasting tunnel. Enemies can destroy it by standing on top of either entrance.",
+        "cooldowns": [
+          "0",
+          "0",
+          "0"
+        ],
+        "damageTypes": [
+          "true"
+        ],
+        "icon": "/abilities/reksai-furious-bite-tunnel.png"
+      },
+      {
+        "slot": "4",
+        "key": "R",
+        "name": "Void Rush",
+        "text": "Rek'Sai marks champions she damages and can dash to a marked target, dealing damage based off their missing health.",
+        "cooldowns": [
+          "0",
+          "0",
+          "0"
+        ],
+        "damageTypes": [],
+        "icon": "/abilities/reksai-void-rush.png"
+      }
+    ],
+    "skillPriority": []
+  },
   "kayn-rhaast": {
     "name": "Kayn (Rhaast)",
     "baseStats": {

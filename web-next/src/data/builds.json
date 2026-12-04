@@ -91806,5 +91806,523 @@
       "Petricite Burst rewards weaving an attack after every ability, which is why the guide opens Lich Bane.",
       "Hijack copies the enemy's ultimate; its value depends on the enemy team and is not part of any number here."
     ]
+  },
+  "Rek'Sai": {
+    "name": "Rek'Sai",
+    "class": "Bruiser",
+    "role": "Jungle",
+    "damageProfile": "ad-bruiser",
+    "canOneshot": false,
+    "variants": [
+      "standard",
+      "damage",
+      "tanky"
+    ],
+    "builds": {
+      "standard": {
+        "summary": "Eclipse into Black Cleaver delivers the fastest early-game jungle spike with AD, haste, and shred. Sundered Sky, Sterak's Gage, and Death's Dance provide dive survivability without sacrificing physical damage. Skipped active items because Tunnel, Unburrow, and Void Rush already cover engage and sticking.",
+        "label": "Balanced",
+        "why": [
+          "Eclipse into Black Cleaver delivers the fastest early-game jungle spike with AD, haste, and shred.",
+          "Sundered Sky, Sterak's Gage, and Death's Dance provide dive survivability without sacrificing physical damage.",
+          "Skipped active items because Tunnel, Unburrow, and Void Rush already cover engage and sticking."
+        ],
+        "trustTier": "experimental",
+        "buildScore": {
+          "overall": 86.0,
+          "burst": 84.0,
+          "sustainedDamage": 80.0,
+          "survivability": 82.0,
+          "mobility": 80.0,
+          "utility": 70.0,
+          "earlyPower": 90.0,
+          "confidence": 75.0,
+          "reason": "Strong early Eclipse spike into durable bruiser scaling; confidence moderated by unknown enemy comp."
+        },
+        "coreBuild": [
+          {
+            "slug": "eclipse",
+            "name": "Eclipse",
+            "cost": 2900,
+            "icon": "/items/eclipse.webp",
+            "reason": "Cheap 2900g spike; AD, haste, %HP burst, and shield win early skirmishes."
+          },
+          {
+            "slug": "black-cleaver",
+            "name": "Black Cleaver",
+            "cost": 3000,
+            "icon": "/items/black-cleaver.webp",
+            "reason": "Core bruiser HP, haste, AD, and fast armor shred via Q."
+          },
+          {
+            "slug": "sundered-sky",
+            "name": "Sundered Sky",
+            "cost": 3000,
+            "icon": "/items/sundered-sky.webp",
+            "reason": "Guaranteed crit and heal on Unburrow auto-attack boosts dive sustain."
+          },
+          {
+            "slug": "steraks-gage",
+            "name": "Sterak's Gage",
+            "cost": 3200,
+            "icon": "/items/steraks-gage.webp",
+            "reason": "Lifeline shield, tenacity, and base AD keep Rek'Sai alive in dives."
+          },
+          {
+            "slug": "deaths-dance",
+            "name": "Death's Dance",
+            "cost": 3300,
+            "icon": "/items/deaths-dance.webp",
+            "reason": "Armor, haste, and Defy reset healing enable multi-kill teamfight dives."
+          }
+        ],
+        "boots": {
+          "slug": "armorcrusher-boots",
+          "name": "Armorcrusher Boots",
+          "cost": 2200,
+          "icon": "/items/armorcrusher-boots.webp",
+          "reason": "Flat armor pen and AD amplify early gank burst and Void Rush execute."
+        },
+        "bootsEarly": {
+          "slug": "boots-of-dynamism",
+          "name": "Boots of Dynamism",
+          "cost": 1200,
+          "icon": "/items/boots-of-dynamism.webp"
+        },
+        "bootsPurchaseAfter": 1,
+        "bootsUpgradeAfter": 3,
+        "enchantment": null,
+        "situational": [
+          {
+            "slug": "maw-of-malmortius",
+            "name": "Maw of Malmortius",
+            "cost": 3000,
+            "icon": "/items/maw-of-malmortius.webp",
+            "when": "Enemy team has heavy magic burst threats.",
+            "replaces": "steraks-gage",
+            "atPosition": 4
+          },
+          {
+            "slug": "chempunk-chainsword",
+            "name": "Chempunk Chainsword",
+            "cost": 2800,
+            "icon": "/items/chempunk-chainsword.webp",
+            "when": "Enemy team has high healing from enchanters or sustain fighters.",
+            "replaces": "sundered-sky",
+            "atPosition": 3
+          },
+          {
+            "slug": "guardian-angel",
+            "name": "Guardian Angel",
+            "cost": 3200,
+            "icon": "/items/guardian-angel.webp",
+            "when": "You hold a large shutdown and need a revive for final fights.",
+            "replaces": "deaths-dance",
+            "atPosition": 5
+          }
+        ],
+        "situationalRunes": [],
+        "summoners": [
+          {
+            "name": "Flash",
+            "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/spell/SummonerFlash.png",
+            "reason": "Smite is mandatory for jungle; Flash enables instant Flash-Unburrow engages on priority targets."
+          },
+          {
+            "name": "Smite",
+            "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/spell/SummonerSmite.png"
+          }
+        ],
+        "runes": {
+          "keystone": {
+            "name": "Conqueror",
+            "slug": "conqueror",
+            "icon": "https://www.wildriftfire.com/images/runes/conqueror.png",
+            "reason": "Conqueror stacks rapidly via Unburrow, Q autos, and E for sustained skirmish healing."
+          },
+          "primaryTree": "Precision",
+          "treeMinors": [
+            {
+              "name": "Triumph",
+              "slug": "triumph",
+              "tree": "Precision",
+              "icon": "https://www.wildriftfire.com/images/runes/triumph.png",
+              "reason": "Triumph restores lost health on takedowns to survive deep tower or backline dives."
+            },
+            {
+              "name": "Coup de Grace",
+              "slug": "coup-de-grace",
+              "tree": "Precision",
+              "icon": "https://www.wildriftfire.com/images/runes/coup-de-grace.png",
+              "reason": "Coup de Grace amplifies damage below 40% HP, pairing with Void Rush execute."
+            },
+            {
+              "name": "Legend: Alacrity",
+              "slug": "legend-alacrity",
+              "tree": "Precision",
+              "icon": "https://www.wildriftfire.com/images/runes/legend-alacrity.png",
+              "reason": "Legend: Alacrity speeds up Q empowered attacks and Fury generation."
+            }
+          ],
+          "flexMinor": {
+            "name": "Sudden Impact",
+            "slug": "sudden-impact",
+            "tree": "Domination",
+            "icon": "https://www.wildriftfire.com/images/runes/sudden-impact.png",
+            "reason": "Sudden Impact triggers on Tunnel and Void Rush for bonus true damage."
+          }
+        },
+        "playGuide": {
+          "earlyGame": "Full clear or level 3 gank using Tunnel and Flash-Unburrow to proc Sudden Impact. Rush Eclipse for an immediate 2900g skirmish spike at first scuttle and Dragon.",
+          "powerSpike": "Completing Eclipse and Boots of Dynamism turns on your one-shot combo. Look for aggressive invades and ganks whenever Void Rush is available.",
+          "midGame": "With Black Cleaver and Sundered Sky, group for Rift Herald and Dragon fights. Use Burrow tremor sense to spot flanks and shred frontline armor for your team.",
+          "lateGame": "Sterak's Gage and Death's Dance let you survive initial focus around Baron and Elder. Look for flank Tunnels onto the enemy backline rather than front-to-back.",
+          "teamfight": "Tunnel into range, Flash-Unburrow the carry to proc Sudden Impact and Sundered Sky, weave Q autos for Conqueror and Eclipse, then finish with Furious Bite and Void Rush.",
+          "pitfall": "Do not engage without Tunnel or Flash ready; getting kited above ground with Burrow on cooldown wastes Eclipse and Sundered Sky."
+        }
+      },
+      "damage": {
+        "summary": "Eclipse and Youmuu's Ghostblade deliver a cheap, high-tempo early-game burst spike. Serylda's Grudge and Boots of Dynamism maximize armor penetration for ability and E/R damage. No active item is taken because Eclipse/Ghostblade/Serylda's out-damage Goredrinker for single-target picks.",
+        "label": "Max damage",
+        "why": [
+          "Eclipse and Youmuu's Ghostblade deliver a cheap, high-tempo early-game burst spike.",
+          "Serylda's Grudge and Boots of Dynamism maximize armor penetration for ability and E/R damage.",
+          "No active item is taken because Eclipse/Ghostblade/Serylda's out-damage Goredrinker for single-target picks."
+        ],
+        "trustTier": "experimental",
+        "buildScore": {
+          "overall": 86.0,
+          "burst": 92.0,
+          "sustainedDamage": 74.0,
+          "survivability": 72.0,
+          "mobility": 85.0,
+          "utility": 65.0,
+          "earlyPower": 93.0,
+          "confidence": 75.0,
+          "reason": "Aggressive early-game burst and penetration core with load-bearing dive survivability; confidence moderated by unknown enemy comp."
+        },
+        "coreBuild": [
+          {
+            "slug": "eclipse",
+            "name": "Eclipse",
+            "cost": 2900,
+            "icon": "/items/eclipse.webp",
+            "reason": "2900g early spike; Unburrow-Q-auto procs 7% max HP burst and shield."
+          },
+          {
+            "slug": "youmuus-ghostblade",
+            "name": "Youmuu's Ghostblade",
+            "cost": 2900,
+            "icon": "/items/youmuus-ghostblade.webp",
+            "reason": "2900g flat pen, haste, and map speed for early jungle snowball."
+          },
+          {
+            "slug": "seryldas-grudge",
+            "name": "Serylda's Grudge",
+            "cost": 3100,
+            "icon": "/items/seryldas-grudge.webp",
+            "reason": "35% armor pen and slow maximize mid-game ability and E/R burst."
+          },
+          {
+            "slug": "deaths-dance",
+            "name": "Death's Dance",
+            "cost": 3300,
+            "icon": "/items/deaths-dance.webp",
+            "reason": "50 AD, haste, and Defy reset let Rek'Sai dive and survive."
+          },
+          {
+            "slug": "steraks-gage",
+            "name": "Sterak's Gage",
+            "cost": 3200,
+            "icon": "/items/steraks-gage.webp",
+            "reason": "50% base AD, tenacity, and Lifeline shield prevent burst during dives."
+          }
+        ],
+        "boots": {
+          "slug": "armorcrusher-boots",
+          "name": "Armorcrusher Boots",
+          "cost": 2200,
+          "icon": "/items/armorcrusher-boots.webp",
+          "reason": "Flat armor penetration and AD maximize early-game ability and Furious Bite burst."
+        },
+        "bootsEarly": {
+          "slug": "boots-of-dynamism",
+          "name": "Boots of Dynamism",
+          "cost": 1200,
+          "icon": "/items/boots-of-dynamism.webp"
+        },
+        "bootsPurchaseAfter": 1,
+        "bootsUpgradeAfter": 3,
+        "enchantment": null,
+        "situational": [
+          {
+            "slug": "serpents-fang",
+            "name": "Serpent's Fang",
+            "cost": 2800,
+            "icon": "/items/serpents-fang.webp",
+            "when": "Against heavy shielding enchanters or barrier carries.",
+            "replaces": "youmuus-ghostblade",
+            "atPosition": 2
+          },
+          {
+            "slug": "edge-of-night",
+            "name": "Edge of Night",
+            "cost": 3000,
+            "icon": "/items/edge-of-night.webp",
+            "when": "Against single-spell peel that interrupts Unburrow.",
+            "replaces": "youmuus-ghostblade",
+            "atPosition": 2
+          },
+          {
+            "slug": "chempunk-chainsword",
+            "name": "Chempunk Chainsword",
+            "cost": 2800,
+            "icon": "/items/chempunk-chainsword.webp",
+            "when": "Against heavy healing compositions requiring Grievous Wounds.",
+            "replaces": "steraks-gage",
+            "atPosition": 5
+          },
+          {
+            "slug": "maw-of-malmortius",
+            "name": "Maw of Malmortius",
+            "cost": 3000,
+            "icon": "/items/maw-of-malmortius.webp",
+            "when": "Against double AP or fed burst mages.",
+            "replaces": "steraks-gage",
+            "atPosition": 5
+          }
+        ],
+        "situationalRunes": [],
+        "summoners": [
+          {
+            "name": "Flash",
+            "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/spell/SummonerFlash.png",
+            "reason": "Smite is mandatory for jungle; Flash enables instant Flash-Unburrow engages on priority targets."
+          },
+          {
+            "name": "Smite",
+            "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/spell/SummonerSmite.png"
+          }
+        ],
+        "runes": {
+          "keystone": {
+            "name": "Electrocute",
+            "slug": "electrocute",
+            "icon": "https://www.wildriftfire.com/images/runes/electrocute.png",
+            "reason": "Electrocute procs off Unburrow-Q-E in 1.5s, maximizing early-game gank burst."
+          },
+          "primaryTree": "Domination",
+          "treeMinors": [
+            {
+              "name": "Sudden Impact",
+              "slug": "sudden-impact",
+              "tree": "Domination",
+              "icon": "https://www.wildriftfire.com/images/runes/sudden-impact.png",
+              "reason": "Sudden Impact triggers on Tunnel and Void Rush for true damage and level 9 speed."
+            },
+            {
+              "name": "Chain Assault",
+              "slug": "chain-assault",
+              "tree": "Domination",
+              "icon": "https://www.wildriftfire.com/images/runes/chain-assault.png",
+              "reason": "Chain Assault adds adaptive damage to the two hits following Unburrow."
+            },
+            {
+              "name": "Eyeball Collector",
+              "slug": "eyeball-collector",
+              "tree": "Domination",
+              "icon": "https://www.wildriftfire.com/images/runes/eyeball-collector.png",
+              "reason": "Eyeball Collector rewards early jungle takedowns with permanent AD."
+            }
+          ],
+          "flexMinor": {
+            "name": "Triumph",
+            "slug": "triumph",
+            "tree": "Precision",
+            "icon": "https://www.wildriftfire.com/images/runes/triumph.png",
+            "reason": "Triumph restores lost health on takedowns to survive dives and chain kills."
+          }
+        },
+        "playGuide": {
+          "earlyGame": "Full-clear or three-camp into an early gank using Tunnel, Sudden Impact, and Flash-Unburrow. Electrocute and Chain Assault give you lethal burst at level 3 before enemies respect your range.",
+          "powerSpike": "Completing Eclipse and Boots of Dynamism turns you into a lethal early skirmisher. Look to invade, contest first Scuttle, and force early dragon or herald fights.",
+          "midGame": "With Youmuu's Ghostblade and Serylda's Grudge, sweep vision and use Burrow movement speed to ambush rotating carries. Focus on picks before objectives rather than front-to-back tanking.",
+          "lateGame": "With Death's Dance and Sterak's Gage, you can survive initial focus when diving the backline around Baron or Elder. Swap Sterak's for Maw if magic burst threatens you.",
+          "teamfight": "Flank from fog of war using Tunnel, Flash-Unburrow onto the carry, Q-E with max Fury to proc Electrocute and Eclipse, then Void Rush to dodge retaliation and finish.",
+          "pitfall": "Engaging head-on without Tunnel or Flash wastes your burst window; getting kited above ground with Burrow on cooldown leaves this low-HP build vulnerable."
+        }
+      },
+      "tanky": {
+        "summary": "Sundered Sky and Black Cleaver deliver early HP, AD, and haste for skirmishes. Goredrinker, Sterak's Gage, and Death's Dance maximize melee durability and burst survival. Conqueror, Triumph, Bloodline, and Bone Plating sustain extended dives.",
+        "label": "Defensive",
+        "why": [
+          "Sundered Sky and Black Cleaver deliver early HP, AD, and haste for skirmishes.",
+          "Goredrinker, Sterak's Gage, and Death's Dance maximize melee durability and burst survival.",
+          "Conqueror, Triumph, Bloodline, and Bone Plating sustain extended dives."
+        ],
+        "trustTier": "experimental",
+        "buildScore": {
+          "overall": 88.0,
+          "burst": 74.0,
+          "sustainedDamage": 82.0,
+          "survivability": 92.0,
+          "mobility": 76.0,
+          "utility": 70.0,
+          "earlyPower": 86.0,
+          "confidence": 75.0,
+          "reason": "Stacking HP, haste, healing, and damage deferral maximizes Rek'Sai's frontline uptime while keeping early skirmish threat."
+        },
+        "coreBuild": [
+          {
+            "slug": "sundered-sky",
+            "name": "Sundered Sky",
+            "cost": 3000,
+            "icon": "/items/sundered-sky.webp",
+            "reason": "Early HP, AD, haste, and crit-heal sustain win first-item skirmishes."
+          },
+          {
+            "slug": "black-cleaver",
+            "name": "Black Cleaver",
+            "cost": 3000,
+            "icon": "/items/black-cleaver.webp",
+            "reason": "400 HP, haste, and fast armor shred from Q-autos."
+          },
+          {
+            "slug": "goredrinker",
+            "name": "Goredrinker",
+            "cost": 3100,
+            "icon": "/items/goredrinker.webp",
+            "reason": "Best durability active; omnivamp and AoE missing-HP heal sustain dives."
+          },
+          {
+            "slug": "steraks-gage",
+            "name": "Sterak's Gage",
+            "cost": 3200,
+            "icon": "/items/steraks-gage.webp",
+            "reason": "Massive Lifeline shield, tenacity, and bonus AD scale with HP."
+          },
+          {
+            "slug": "deaths-dance",
+            "name": "Death's Dance",
+            "cost": 3300,
+            "icon": "/items/deaths-dance.webp",
+            "reason": "Armor and damage deferral prevent burst; Defy heals on takedowns."
+          }
+        ],
+        "boots": {
+          "slug": "crimson-lucidity",
+          "name": "Crimson Lucidity",
+          "cost": 2000,
+          "icon": "/items/crimson-lucidity.webp",
+          "reason": "Ability haste and Summoner Spell haste give faster Tunnel rotations and more Flash engages."
+        },
+        "bootsEarly": {
+          "slug": "ionian-boots-of-lucidity",
+          "name": "Ionian Boots of Lucidity",
+          "cost": 1000,
+          "icon": "/items/ionian-boots-of-lucidity.webp"
+        },
+        "bootsPurchaseAfter": 1,
+        "bootsUpgradeAfter": 3,
+        "enchantment": null,
+        "situational": [
+          {
+            "slug": "chempunk-chainsword",
+            "name": "Chempunk Chainsword",
+            "cost": 2800,
+            "icon": "/items/chempunk-chainsword.webp",
+            "when": "Enemy team has strong healing or enchanter sustain.",
+            "replaces": "deaths-dance",
+            "atPosition": 5
+          },
+          {
+            "slug": "maw-of-malmortius",
+            "name": "Maw of Malmortius",
+            "cost": 3000,
+            "icon": "/items/maw-of-malmortius.webp",
+            "when": "Enemy team has double AP threats or fed burst mages.",
+            "replaces": "steraks-gage",
+            "atPosition": 4
+          },
+          {
+            "slug": "amaranths-twinguard",
+            "name": "Amaranth's Twinguard",
+            "cost": 3200,
+            "icon": "/items/amaranths-twinguard.webp",
+            "when": "Facing heavy mixed damage where flat armor is insufficient.",
+            "replaces": "deaths-dance",
+            "atPosition": 5
+          }
+        ],
+        "situationalRunes": [],
+        "summoners": [
+          {
+            "name": "Flash",
+            "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/spell/SummonerFlash.png",
+            "reason": "Smite is mandatory for jungle; Flash enables instant Unburrow knockups on priority targets."
+          },
+          {
+            "name": "Smite",
+            "icon": "https://ddragon.leagueoflegends.com/cdn/16.11.1/img/spell/SummonerSmite.png"
+          }
+        ],
+        "runes": {
+          "keystone": {
+            "name": "Conqueror",
+            "slug": "conqueror",
+            "icon": "https://www.wildriftfire.com/images/runes/conqueror.png",
+            "reason": "Stacks fast on Unburrow-Q-E combos, adding AD and 9% healing for sustained durability."
+          },
+          "primaryTree": "Precision",
+          "treeMinors": [
+            {
+              "name": "Triumph",
+              "slug": "triumph",
+              "tree": "Precision",
+              "icon": "https://www.wildriftfire.com/images/runes/triumph.png",
+              "reason": "Restores 10% lost health on takedowns to survive deep dives."
+            },
+            {
+              "name": "Last Stand",
+              "slug": "last-stand",
+              "tree": "Precision",
+              "icon": "https://www.wildriftfire.com/images/runes/last-stand.png",
+              "reason": "Boosts damage at low HP alongside Sterak's Gage and Goredrinker."
+            },
+            {
+              "name": "Legend: Bloodline",
+              "slug": "legend-bloodline",
+              "tree": "Precision",
+              "icon": "https://www.wildriftfire.com/images/runes/legend-bloodline.png",
+              "reason": "Grants up to 8% omnivamp for sustained jungle and fight healing."
+            }
+          ],
+          "flexMinor": {
+            "name": "Bone Plating",
+            "slug": "bone-plating",
+            "tree": "Resolve",
+            "icon": "https://www.wildriftfire.com/images/runes/bone-plating.png",
+            "reason": "Reduces initial enemy burst when diving into melee range."
+          }
+        },
+        "playGuide": {
+          "earlyGame": "Clear camps fast using Burrow regen and look for early scuttle skirmishes. With Conqueror and Flash, force ganks with Tunnel into Unburrow.",
+          "powerSpike": "Completing Sundered Sky turns on your first-item spike for Rift Herald and dragon fights. Its guaranteed crit-heal lets you win extended melee trades.",
+          "midGame": "With Black Cleaver and Ionian Boots, shadow side lanes and contest objectives. Shred frontline armor with Queen's Wrath while saving Void Rush to finish targets.",
+          "lateGame": "With Goredrinker, Sterak's Gage, and Death's Dance, act as a durable playmaker around Baron and Elder. Absorb burst with Lifeline and heal back with Thirsting Slash.",
+          "teamfight": "Flank from fog with Tunnel, Flash-Unburrow a carry, trigger Sundered Sky and Queen's Wrath, then use Goredrinker at low HP and Void Rush to dodge burst.",
+          "pitfall": "Diving without Fury or Tunnel escape wastes your sustain. Never burn Goredrinker at full health or engage before Bone Plating is ready."
+        }
+      }
+    },
+    "launch": {
+      "generatedAt": "2026-12-04",
+      "model": "gemini-4-hydrogen",
+      "note": "Three builds from our build generator for release day, before any ladder data exists. Her ability numbers were not published yet, so the engine scored items and basic attacks only."
+    },
+    "synergyNotes": [
+      "Burrow and Tunnel move her under the map; Unburrow is her engage and her knock-up.",
+      "Void Rush finishes targets she has already damaged, so early damage items pay off twice."
+    ]
   }
 }

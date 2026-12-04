@@ -31486,5 +31486,66 @@
       "abilitiesCanCrit": false,
       "confidence": "high"
     }
+  },
+  "Rek'Sai": {
+    "abilities": {
+      "P": {
+        "name": "Fury of the Xer'Sai",
+        "cooldowns": [],
+        "damage": [],
+        "steroids": [],
+        "defensive": [],
+        "unmodeled": [
+          "Rek'sai generates Fury by attack and hitting with basic abilities. She consumes this Fury while Burrowed to restore health. (no numbers published yet: wildriftfire lists the kit without values, 2026-12-04)"
+        ]
+      },
+      "1": {
+        "name": "Queen's Wrath / Prey Seeker",
+        "cooldowns": [],
+        "damage": [],
+        "steroids": [],
+        "defensive": [],
+        "unmodeled": [
+          "Rek'Sai's next 3 basic attacks deal bonus physical damage to nearby enemies. While Burrowed, Rek'Sai launches a burst of void-charged earth that deals physical damage and reveals enemies hit. (no numbers published yet: wildriftfire lists the kit without values, 2026-12-04)"
+        ]
+      },
+      "2": {
+        "name": "Burrow / Unburrow",
+        "cooldowns": [],
+        "damage": [],
+        "steroids": [],
+        "defensive": [],
+        "unmodeled": [
+          "Rek'Sai burrows into the ground, gaining new abilities and increased movement speed. Her vision range is reduced and she cannot use basic attacks. While Burrowed, Rek'Sai may cast Un-burrow to knock up and damage nearby enemies. (no numbers published yet: wildriftfire lists the kit without values, 2026-12-04)"
+        ]
+      },
+      "3": {
+        "name": "Furious Bite / Tunnel",
+        "cooldowns": [],
+        "damage": [],
+        "steroids": [],
+        "defensive": [],
+        "unmodeled": [
+          "Rek'Sai bites her target, dealing double and True Damage if she has max Fury. While Burrowed, Rek'Sai creates a re-usable, long lasting tunnel. Enemies can destroy it by standing on top of either entrance. (no numbers published yet: wildriftfire lists the kit without values, 2026-12-04)"
+        ]
+      },
+      "4": {
+        "name": "Void Rush",
+        "cooldowns": [],
+        "damage": [],
+        "steroids": [],
+        "defensive": [],
+        "unmodeled": [
+          "Rek'Sai marks champions she damages and can dash to a marked target, dealing damage based off their missing health. (no numbers published yet: wildriftfire lists the kit without values, 2026-12-04)"
+        ]
+      }
+    },
+    "combo": [],
+    "knowledge": {
+      "source": "pending",
+      "resource": "none",
+      "confidence": "low",
+      "note": "Kit added on release day (2026-12-04) from wildriftfire, which has no ability numbers yet. Only basic attacks and base stats are simulated; re-run scrape_champions --only reksai --refresh and extract_formulas --only \"Rek'Sai\" once the values are published."
+    }
   }
 }

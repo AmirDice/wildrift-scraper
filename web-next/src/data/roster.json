@@ -9471,5 +9471,67 @@
         "lvl15": 103
       }
     }
+  },
+  "Rek'Sai": {
+    "slug": "reksai",
+    "name": "Rek'Sai",
+    "class": "Bruiser",
+    "classes": [
+      "Bruiser"
+    ],
+    "role": "Jungle",
+    "roles": [
+      "Jungle"
+    ],
+    "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10145.png",
+    "primaryDamage": "physical",
+    "scalesWith": [],
+    "mechanics": [
+      "onHit",
+      "dash",
+      "cc"
+    ],
+    "ccDepth": 1,
+    "protectsAllies": false,
+    "archetypes": [],
+    "draftKit": {
+      "frontline": 0.5,
+      "peel": 0.15,
+      "engage": 0.65,
+      "antiDive": 0.35,
+      "antiTank": 0.45,
+      "disruption": 0.35,
+      "disengage": 0.15,
+      "sustained": 0.45,
+      "magic": 0.0,
+      "physical": 0.9,
+      "globalPressure": 0.0
+    },
+    "iconLocal": "/champions/reksai.png",
+    "pctHpDamage": false,
+    "trueDamage": false,
+    "ccImmune": false,
+    "baseStats": {
+      "hp": {
+        "base": 630.0,
+        "perLevel": 95.0,
+        "lvl15": 1960.0
+      },
+      "armor": {
+        "base": 46.0,
+        "perLevel": 4.0,
+        "lvl15": 102.0
+      },
+      "mr": {
+        "base": 38.0,
+        "perLevel": 2.0,
+        "lvl15": 66.0
+      },
+      "ad": {
+        "base": 62.0,
+        "perLevel": 3.0,
+        "lvl15": 104.0
+      }
+    }
   }
 }

@@ -97,9 +97,15 @@ export default function RootLayout({
                bg-cover intends. */}
         <div
           aria-hidden
-          className="fixed inset-0 -z-30 bg-cover bg-center"
+          className="fixed inset-0 -z-30 bg-cover"
           style={{
-            backgroundImage: "url(/sylas2.jpg)",
+            // Rek'Sai, for her release (4 December 2026): Riot's official
+            // splash from the Tencent hero list (Posters/Reksai_0.jpg). Her
+            // face sits a little right of centre, so the crop leans that way
+            // on narrow screens. Mean luminance 54, the same as hwei2, which
+            // the filter below was tuned for.
+            backgroundImage: "url(/reksai-splash.jpg)",
+            backgroundPosition: "56% center",
             // Calmed, not dimmed. Taking the saturation and brightness down a
             // little settles the art behind the content instead of competing
             // with it, without reaching for a heavy scrim, and it costs nothing

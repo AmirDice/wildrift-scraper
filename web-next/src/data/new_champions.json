@@ -1,23 +1,19 @@
 {
   "source": "wildriftfire.com",
-  "generatedAt": "2026-11-17T07:48:13+00:00",
+  "generatedAt": "2026-12-04T01:30:44+00:00",
   "note": "Champions live in Wild Rift but not yet present in our ranked-player dataset.",
   "champions": [
     {
-      "name": "Sylas",
-      "slug": "sylas",
-      "role": "Mid",
-      "class": "Mage",
-      "difficulty": 8,
-      "difficultyLabel": "Hard",
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10120.png",
-      "splash": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Sylas_0.jpg",
-      "primaryDamage": "magic",
-      "scalesWith": [
-        "ad",
-        "ap",
-        "attackSpeed"
-      ],
+      "name": "Rek'Sai",
+      "slug": "reksai",
+      "role": "Jungle",
+      "class": "Bruiser",
+      "difficulty": 6,
+      "difficultyLabel": "Moderate",
+      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10145.png",
+      "splash": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/RekSai_0.jpg",
+      "primaryDamage": "physical",
+      "scalesWith": [],
       "mechanics": [
         "cc",
         "dash",
@@ -27,28 +23,18 @@
       "baseStats": {
         "hp": {
           "base": 630.0,
-          "perLevel": 106.0,
-          "lvl15": 2114.0
+          "perLevel": 95.0,
+          "lvl15": 1960.0
         },
         "hpRegen": {
-          "base": 9.0,
+          "base": 7.0,
           "perLevel": 1.0,
-          "lvl15": 23.0
-        },
-        "mana": {
-          "base": 480.0,
-          "perLevel": 37.0,
-          "lvl15": 998.0
-        },
-        "manaRegen": {
-          "base": 15.0,
-          "perLevel": 1.0,
-          "lvl15": 29.0
+          "lvl15": 21.0
         },
         "armor": {
-          "base": 40.0,
-          "perLevel": 5.0,
-          "lvl15": 110.0
+          "base": 46.0,
+          "perLevel": 4.0,
+          "lvl15": 102.0
         },
         "mr": {
           "base": 38.0,
@@ -56,9 +42,9 @@
           "lvl15": 66.0
         },
         "moveSpeed": {
-          "base": 355.0,
+          "base": 345.0,
           "perLevel": 0.0,
-          "lvl15": 355.0
+          "lvl15": 345.0
         },
         "ad": {
           "base": 62.0,
@@ -67,64 +53,61 @@
         },
         "attackSpeed": {
           "base": 0.8,
-          "perLevel": 0.0107,
-          "lvl15": 0.9
+          "perLevel": 0.0114,
+          "lvl15": 1.0
         }
       },
       "abilities": [
         {
           "slot": "P",
-          "name": "Petricite Burst",
-          "text": "After using an ability, gains a charge (max 3 charges). His next attack expands a charge to whirl his chains, causing the effects: Deals 81 ( 130% AD + 30% AP ) magic damage to the primary target; Deals 25 ( 40% AD + 20% AP ) magic damage to other nearby enemies; Gains 125% Attack Speed while he has at least 1 charge. Deals 100% damage to monsters. Executes minions below 25 Health when they are secondary targets. Only damage against the primary target can Critically Strike.",
+          "name": "Fury of the Xer'Sai",
+          "text": "Rek'sai generates Fury by attack and hitting with basic abilities. She consumes this Fury while Burrowed to restore health.",
           "cooldowns": []
         },
         {
           "slot": "1",
-          "name": "Chain Lash",
-          "text": "Lashes his chains out, intersecting at the target location and casing the effects below: Deals 40 / 70 / 100 / 130 ( +40% AP ) magic damage ; Slows by 15% / 20% / 25% / 30% for 1.5 seconds; After 0.6 seconds, the place where the chains intersect explode with magical energy, dealing a further 80 / 140 / 200 / 260 ( +80% AP ) magic damage . The explosion deals 30% damage to minions.",
+          "name": "Queen's Wrath / Prey Seeker",
+          "text": "Rek'Sai's next 3 basic attacks deal bonus physical damage to nearby enemies. While Burrowed, Rek'Sai launches a burst of void-charged earth that deals physical damage and reveals enemies hit.",
           "cooldowns": [
-            "9",
-            "8",
-            "7",
-            "6"
+            "0",
+            "0",
+            "0"
           ]
         },
         {
           "slot": "2",
-          "name": "Kingslayer",
-          "text": "Lunges at an enemy with magical force, dealing 75 / 125 / 175 / 225 ( +60% AP ) magic damage . If the target is a champion, Sylas restores 30 / 60 / 90 / 120 ( +30% AP +5% bonus HP ) Health . For every 1% of own max HP missing, the healing is increased by 1.67% , up to 60 / 120 / 180 / 240 ( +60% AP +10% bonus HP ) Health .",
+          "name": "Burrow / Unburrow",
+          "text": "Rek'Sai burrows into the ground, gaining new abilities and increased movement speed. Her vision range is reduced and she cannot use basic attacks. While Burrowed, Rek'Sai may cast Un-burrow to knock up and damage nearby enemies.",
           "cooldowns": [
-            "12",
-            "10",
-            "8",
-            "6"
+            "0",
+            "0",
+            "0"
           ]
         },
         {
           "slot": "3",
-          "name": "Abscond / Abduct",
-          "text": "First Cast : Dashes a short distance. Recast : Throws his chains, pulling himself to the first enemy hit, dealing 80 / 150 / 220 / 290 ( +80% AP ) magic damage and stunning them for 0.5 seconds. On arrival, he knocks up the target for 0.5 seconds.",
+          "name": "Furious Bite / Tunnel",
+          "text": "Rek'Sai bites her target, dealing double and True Damage if she has max Fury. While Burrowed, Rek'Sai creates a re-usable, long lasting tunnel. Enemies can destroy it by standing on top of either entrance.",
           "cooldowns": [
-            "12",
-            "11",
-            "10",
-            "9"
+            "0",
+            "0",
+            "0"
           ]
         },
         {
           "slot": "4",
-          "name": "Hijack",
-          "text": "Throws his chains at the target. If they hit a champion, he hijacks them, allowing him to cast a copy of their ultimate ability. The stolen ability retains its original effects and matches Sylas' ultimate ability level. Hijacking an enemy places a cooldown o them for 200% (modified by Sylas' ability cooldown) of the enemy's ultimate ability's cooldown, with a minimum of 40 seconds, during which Sylas cannot hijack them again. Sylas converts Attack Damage bonuses from the stolen ultimate into Ability Power: Every 1% bonus Attack Damage is converted into 0.4% bonus Ability Power ; Every 1% total Attack Damage is converted into 0.6% bonus Ability Power .",
+          "name": "Void Rush",
+          "text": "Rek'Sai marks champions she damages and can dash to a marked target, dealing damage based off their missing health.",
           "cooldowns": [
-            "80",
-            "55",
-            "30"
+            "0",
+            "0",
+            "0"
           ]
         }
       ],
       "guideTier": null,
-      "guideLane": "Mid Lane",
-      "guideUrl": "https://www.wildriftfire.com/guide/sylas"
+      "guideLane": "Jungle",
+      "guideUrl": "https://www.wildriftfire.com/guide/reksai"
     }
   ]
 }

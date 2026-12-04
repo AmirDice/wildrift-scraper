@@ -106,14 +106,16 @@ export const ANNOUNCEMENT = {
   // Points at /build.
   // -v15: SEA's first board is live. Points at the tier list's SEA tab.
   // -v16: EU re-collected on 7.3g. Points at the tier list's EU tab.
-  key: "wtm-announce-eu-73g-2026-12-v16",
-  href: "/tier-list?region=eu",
-  lead: "EU is on patch 7.3g",
-  short: "All 143 EU champions were re-collected on 7.3g, so EU win rates, tiers, leaderboards and most-built items now show the patch, and Global moves with them.",
-  cta: "See the EU tier list",
+  // -v17: Rek'Sai released (4 December), with three launch builds from our
+  // build generator. Points at her champion page.
+  key: "wtm-announce-reksai-2026-12-v17",
+  href: "/champions/reksai",
+  lead: "Rek'Sai is here",
+  short: "Rek'Sai is out today. Her page has her kit, base stats and three launch builds from our build generator to try: max damage, balanced and defensive.",
+  cta: "See Rek'Sai's builds",
   badges: ["New"],
   /** Pages the banner points at, so it does not appear on top of itself. */
-  hideOn: ["/tier-list"],
+  hideOn: ["/champions/reksai"],
 } as const;
 
 /**
@@ -126,6 +128,18 @@ export const ANNOUNCEMENT = {
  * trustworthy, "improvements to our algorithm" does not.
  */
 export const CHANGELOG: { date: string; title: string; body: string }[] = [
+  {
+    date: "4 December 2026",
+    title: "Rek'Sai added, with launch builds",
+    body:
+      "Rek'Sai is on the site on her release day, with her abilities and base "
+      + "stats from wildriftfire. She has no ladder data yet, so instead of a "
+      + "copied guide build her page shows three launch builds from our build "
+      + "generator: max damage, balanced and defensive. Her ability numbers were "
+      + "not published yet, so damage estimates count items and basic attacks "
+      + "only, and the builds are replaced by ladder data once ranked games are "
+      + "collected.",
+  },
   {
     date: "2 December 2026",
     title: "EU win rates are on patch 7.3g",

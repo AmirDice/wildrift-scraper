@@ -704,6 +704,12 @@
       "releasedAt": "2026-11-12T00:00:00.000Z",
       "url": "https://wildrift.leagueoflegends.com/en-gb/news/game-updates/wild-rift-patch-notes-7-3f/",
       "evidence": "Patch 7.3f notes (11 November 2026): \"Sylas, the Unshackled, is making his way to the Rift\". Riot's Sylas Champion Overview: \"The great mage rebellion starts on November 12th UTC.\""
+    },
+    "Rek'Sai": {
+      "patch": "7.3g",
+      "releasedAt": "2026-12-04T00:00:00.000Z",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/reksai-champion-overview/",
+      "evidence": "Riot's Rek'Sai Champion Overview (28 November 2026): \"Rek'Sai starts her hunt on December 4th UTC.\" Released mid-patch during 7.3g; the 7.3g notes (25 November) predate her."
     }
   }
 }

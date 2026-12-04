@@ -32,7 +32,7 @@ _JUNGLE: frozenset[str] = frozenset({
     "Amumu", "Diana", "Ekko", "Evelynn", "Fiddlesticks", "Fizz", "Gragas",
     "Graves", "Hecarim", "Jarvan IV", "Kayn", "Kha'Zix", "Kindred", "Lee Sin",
     "Lillia", "Master Yi", "Nidalee", "Nilah", "Nocturne", "Nunu & Willump",
-    "Pantheon", "Rammus", "Rengar", "Shyvana", "Talon",
+    "Pantheon", "Rammus", "Rek'Sai", "Rengar", "Shyvana", "Talon",
     "Vi", "Viego", "Warwick", "Xin Zhao",
     # Moved from Baron on capture evidence (scripts/role_from_captures.py,
     # 2026-08-19). Equipment is the tell: a player who took Smite was in the

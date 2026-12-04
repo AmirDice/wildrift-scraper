@@ -13,7 +13,8 @@ import { site, getChampion, getChampions, pendingChampions, championsInRole, tie
 import { getCnBySlug, getGlobalBySlug } from "@/lib/cn";
 import { getMatchups, hasCounterPage, matchupsCapturedOn, type ResolvedMatchup } from "@/lib/counters";
 import { getSkewBySlug } from "@/lib/skew";
-import { getBuild, type Build } from "@/lib/builds";
+import { getBuild, getBuildsFor, type Build } from "@/lib/builds";
+import { LaunchBuilds } from "@/components/launch-builds";
 import { BUILD_TOOLS_LIVE, recommendedBuildsLive } from "@/lib/flags";
 import { roster, type RosterChampion } from "@/lib/threat";
 import { ChampionCombo } from "@/components/champion-combo";
@@ -269,8 +270,10 @@ export default async function ChampionPage(props: PageProps<"/[lang]/champions/[
   // Everything in the overview is leaderboard-derived, so a champion without
   // one gets an honest placeholder instead: the kit, base stats and build tabs
   // still carry real data and stay exactly as they are.
+  const launchBuilds = champion.statsPending ? getBuildsFor(champion.name) : null;
   const pendingOverview = (
     <div className="space-y-6">
+      {launchBuilds?.launch && <LaunchBuilds name={displayName(champion.name, lang)} builds={launchBuilds} />}
       {serverBuildCard}
       <ChampionLoadouts champion={champion.name} loadouts={cnLoadouts} partners={partners} pageLinks={pageLinks} displayName={displayName(champion.name, lang)} />
       <Card className="p-5 sm:p-6">
