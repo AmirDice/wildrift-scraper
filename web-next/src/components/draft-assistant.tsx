@@ -11,6 +11,7 @@ import { DraftOutlookCard } from "@/components/draft-outlook-card";
 import { MatchReader, type SituationRead } from "@/lib/match-read";
 import { contentRect } from "@/lib/screen-read";
 import { TimerReader } from "@/lib/timer-read";
+import { HudReader, type HudRead } from "@/lib/hud-read";
 
 /** How far the match clock on screen lags the real one when read. */
 const CLOCK_LAG_MS = 1000;
@@ -323,9 +324,38 @@ export function DraftAssistant({ reader }: {
   const matchReaderRef = useRef(new MatchReader());
   const lastFrameReadRef = useRef(0);
   const [situation, setSituation] = useState<SituationRead | null>(null);
+  // Score, K/D/A and gold, read off the same frames.
+  const hudReaderRef = useRef(new HudReader());
+  const [hud, setHud] = useState<HudRead | null>(null);
+  // A match the draft reader never saw (a custom game without a draft, the
+  // page opened mid-game): found by its clock, every two seconds while no
+  // match is running. The clock has to advance with the wall clock across two
+  // reads, which nothing in champion select does.
+  const probeTimerRef = useRef(new TimerReader());
+  const lastProbeRef = useRef(0);
+  /** The match was found by its clock and the board holds no draft from it. */
+  const [noDraftMatch, setNoDraftMatch] = useState(false);
   const onMatchFrame = useCallback((ctx: CanvasRenderingContext2D) => {
-    if (matchZeroRef.current === null) return false;
     const now = Date.now();
+    if (matchZeroRef.current === null) {
+      if (now - lastProbeRef.current >= 2000) {
+        lastProbeRef.current = now;
+        try {
+          const secs = probeTimerRef.current.read(ctx, contentRect(ctx), now);
+          if (secs >= 3) {
+            const zero = now - secs * 1000 - CLOCK_LAG_MS;
+            // Champion select seen within this match's clock plus a few
+            // minutes of loading: the board is this game's draft.
+            setNoDraftMatch(now - lastSelectRef.current > secs * 1000 + 180_000);
+            probeTimerRef.current.reset();
+            clockReadRef.current = true;
+            matchZeroRef.current = zero;
+            setMatchZero(zero);
+          }
+        } catch { /* a bad frame is skipped */ }
+      }
+      return false;
+    }
     if (now - lastFrameReadRef.current < 1000) return true;
     lastFrameReadRef.current = now;
     try {
@@ -343,6 +373,7 @@ export function DraftAssistant({ reader }: {
           setMatchZero(zero);
         }
       }
+      setHud(hudReaderRef.current.read(ctx, rect, timerReaderRef.current.lock));
     } catch { /* a bad frame is skipped */ }
     return true;
   }, []);
@@ -1088,9 +1119,12 @@ export function DraftAssistant({ reader }: {
     <div className="space-y-4">
       {reader?.(applyScan, setPreview, onMatchFrame)}
 
-      {reader && me && matchZero !== null && (
+      {reader && matchZero !== null && (
         <MatchCompanion
-          me={me}
+          me={noDraftMatch ? null : me ?? null}
+          hud={hud}
+          buildItems={noDraftMatch ? [] : (advice?.items ?? []).map((i) => i.slug)}
+          boots={noDraftMatch ? null : advice?.boots ?? null}
           myRole={state.myRole}
           enemies={enemies.map((s) => bySlug.get(s)).filter((c): c is NonNullable<typeof c> => Boolean(c))}
           guide={advice?.playGuide ?? null}
@@ -1098,7 +1132,7 @@ export function DraftAssistant({ reader }: {
           zeroAt={matchZero}
           situation={situation}
           onNudge={(d) => setMatchZero((z) => (z === null ? z : z + d))}
-          onEnd={() => { setMatchZero(null); setSituation(null); matchReaderRef.current.reset(); timerReaderRef.current.reset(); clockReadRef.current = false; lastSelectRef.current = 0; notSelectSinceRef.current = 0; reset(); }}
+          onEnd={() => { setMatchZero(null); setSituation(null); setHud(null); setNoDraftMatch(false); matchReaderRef.current.reset(); timerReaderRef.current.reset(); hudReaderRef.current.reset(); probeTimerRef.current.reset(); clockReadRef.current = false; lastSelectRef.current = 0; notSelectSinceRef.current = 0; reset(); }}
         />
       )}
       {matchZero === null && (
@@ -1112,7 +1146,7 @@ export function DraftAssistant({ reader }: {
       )}
       {reader && me && matchZero === null && (
         <div className="flex flex-wrap items-center gap-2 text-xs text-faint">
-          <span>The in-match view starts by itself when champion select ends.</span>
+          <span>The in-match view starts by itself when champion select ends, or when the mirror shows a match clock.</span>
           <button type="button" onClick={() => setMatchZero(Date.now())}
             className="rounded-lg border border-white/10 bg-white/[0.05] px-3 py-1.5 font-semibold text-text hover:bg-white/10">
             Start match now

@@ -5,6 +5,8 @@ import type { Champion } from "@/lib/data";
 import { playsRole } from "@/lib/draft";
 import spellsData from "@/data/spells.json";
 import type { SituationRead } from "@/lib/match-read";
+import { deathWarning, standing, type HudRead } from "@/lib/hud-read";
+import { BuyPlan, buySteps } from "@/lib/buy-plan";
 
 /**
  * The second screen after the draft: what the phone overlay's game card does,
@@ -19,8 +21,13 @@ import type { SituationRead } from "@/lib/match-read";
  *  - map and ward reminders, on the second screen so nothing ever covers
  *    the game.
  *
- * Nothing here reads the match itself yet: the score, timer, KDA and gold come
- * with the match-state reader.
+ * Read off the mirror once a second: the match clock, your own position and
+ * Flash, the kill score, your K/D/A and your gold. From those: the No-Flash
+ * warning, "ahead/behind" on team kills, a death warning, and the recall
+ * prompt (what your gold buys next in the counter build).
+ *
+ * A match found by its clock with no draft on the board still gets the clock,
+ * reminders, score and ahead/behind; the build-based parts need a draft.
  */
 
 export interface PlayGuide {
@@ -74,10 +81,16 @@ function beep() {
   } catch { /* no audio: the visual reminder still shows */ }
 }
 
-export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situation, onNudge, onEnd }: {
+export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situation, hud, buildItems, boots, onNudge, onEnd }: {
   /** Your own position and Flash, read off the mirror (null until a frame). */
   situation?: SituationRead | null;
-  me: Champion;
+  /** Score, K/D/A and gold, read off the mirror (null until a frame). */
+  hud?: HudRead | null;
+  /** The counter build in order, for the recall prompt. */
+  buildItems?: string[];
+  boots?: string | null;
+  /** Null when the match was found by its clock without a draft. */
+  me: Champion | null;
   myRole: string | null;
   enemies: Champion[];
   guide: PlayGuide | null;
@@ -89,7 +102,7 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situ
 }) {
   const [now, setNow] = useState(() => Date.now());
   const [look, setLook] = useState<LookKey>("glass");
-  const [remind, setRemind] = useState({ map: false, mapEvery: 25, ward: false, sound: false, noFlash: true });
+  const [remind, setRemind] = useState({ map: false, mapEvery: 25, ward: false, sound: false, noFlash: true, recall: true, standing: true });
   const pushStreak = useRef(0);
   const lastPushWarn = useRef(0);
   const [toast, setToast] = useState<{ text: string; until: number } | null>(null);
@@ -126,14 +139,14 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situ
   }, [enemies, myRole]);
 
   useEffect(() => {
-    if (!foe) return;
+    if (!foe || !me) return;
     let live = true;
     fetch(`/api/v1/matchup?champion=${me.slug}&vs=${foe.slug}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => { if (live) setMatchup(d); })
       .catch(() => {});
     return () => { live = false; };
-  }, [me.slug, foe]);
+  }, [me, foe]);
 
   // Reminders, on whole seconds of the match clock.
   const last = useRef(-1);
@@ -162,6 +175,47 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situ
     }
   }, [situation, pushed, flashDown, remind.noFlash, show]);
 
+  // The build as a shopping list; a new list only when the build changes.
+  const planKey = `${(buildItems ?? []).join(",")}|${boots ?? ""}`;
+  const plan = useMemo(() => new BuyPlan(buySteps(buildItems ?? [], boots ?? null)), [planKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const lastRecall = useRef({ key: "", at: 0 });
+  const standingSeen = useRef({ state: "", n: 0, last: "even", at: 0 });
+  const lastDeath = useRef({ deaths: -1, at: 0 });
+  // One prompt per read at most: recall first (it has a deadline), then
+  // ahead/behind, then your own deaths. Same rules as the phone overlay.
+  useEffect(() => {
+    if (!hud) return;
+    const t = Date.now(), s = Math.floor((t - zeroAt) / 1000);
+    let shown = false;
+    if (remind.recall && hud.gold >= 0 && plan.steps.length) {
+      plan.onGold(hud.gold, s);
+      const a = s >= 120 ? plan.advice(hud.gold) : null;
+      if (a && a.key !== lastRecall.current.key && t - lastRecall.current.at > 75_000) {
+        lastRecall.current = { key: a.key, at: t };
+        show(a.text);
+        shown = true;
+      }
+    }
+    if (remind.standing) {
+      const st = standing(hud.ally, hud.enemy, s);
+      const seen = standingSeen.current;
+      if (st) {
+        if (st.state === seen.state) seen.n++; else { seen.state = st.state; seen.n = 1; }
+        if (seen.n >= 3 && st.state !== seen.last) {
+          seen.last = st.state;
+          if (!shown && st.state !== "even" && t - seen.at > 90_000) { seen.at = t; show(st.line); shown = true; }
+        }
+      }
+      const dw = deathWarning(hud.kills, hud.deaths);
+      if (!shown && dw && hud.deaths >= lastDeath.current.deaths + 2 && t - lastDeath.current.at > 120_000) {
+        lastDeath.current = { deaths: hud.deaths, at: t };
+        show(dw);
+      }
+    }
+  }, [hud]); // eslint-disable-line react-hooks/exhaustive-deps
+  const st = hud ? standing(hud.ally, hud.enemy, secs) : null;
+  const next = plan.nextStep;
+
   function stageText(st: Stage): string {
     if (!guide) return "";
     if (st === "mid") return guide.midGame || guide.powerSpike || "";
@@ -181,7 +235,7 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situ
   return (
     <section className={`rounded-3xl p-3 sm:p-4 ${page}`} style={look === "broadcast" ? { fontFamily: "'Barlow Condensed','Arial Narrow',sans-serif" } : undefined}>
       <div className="flex flex-wrap items-center gap-2 pb-3">
-        <h2 className="mr-auto text-lg font-bold">In match · {me.name}</h2>
+        <h2 className="mr-auto text-lg font-bold">In match{me ? ` · ${me.name}` : ""}</h2>
         {LOOKS.map((l) => (
           <button key={l.key} type="button" onClick={() => saveLook(l.key)}
             className={`${btn} ${look === l.key ? "ring-2 ring-accent/60" : "opacity-70"}`}>{l.name}</button>
@@ -191,6 +245,32 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situ
 
       {toast && toast.until > now && (
         <div role="status" className={`${card} mb-3 border-accent/50 text-base font-bold`}>{toast.text}</div>
+      )}
+
+      {!me && (
+        <div className={`${card} mb-3`}>
+          <p className="text-sm">Started from the match clock: no draft was read for this game, so there is no build or game plan. The clock, reminders, score and ahead/behind still work.</p>
+        </div>
+      )}
+
+      {hud && (hud.ally >= 0 || hud.gold >= 0 || hud.kills >= 0) && (
+        <div className={`${card} mb-3 flex-row flex-wrap items-center gap-x-6`}>
+          <span className={`text-xs font-bold uppercase tracking-wider ${muted}`}>Scoreboard</span>
+          {hud.ally >= 0 && hud.enemy >= 0 && (
+            <span className="text-sm font-semibold">
+              Kills <span className="text-sky-400">{hud.ally}</span> v <span className="text-rose-400">{hud.enemy}</span>
+              {st && st.state !== "even" && (
+                <span className={`ml-2 ${st.state === "ahead" ? "text-emerald-400" : "text-orange-400"}`}>{st.state}</span>
+              )}
+            </span>
+          )}
+          {hud.kills >= 0 && <span className="text-sm font-semibold">You {hud.kills}/{hud.deaths}/{hud.assists}</span>}
+          {hud.gold >= 0 && <span className="text-sm font-semibold text-gold">{hud.gold.toLocaleString("en-US")}g</span>}
+          {next && hud.gold >= 0 && (
+            <span className="text-sm">Next buy: <span className="font-semibold">{next.name}</span> {next.price}g</span>
+          )}
+          <span className={`text-xs ${muted}`}>Read from your mirror: the kill score, your K/D/A and gold.</span>
+        </div>
       )}
 
       {situation && (
@@ -239,7 +319,7 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situ
           {foe && matchup?.winRate != null && (
             <p className="text-2xl font-bold">
               <span className={matchup.winRate >= 50 ? "text-emerald-400" : "text-orange-400"}>{matchup.winRate.toFixed(1)}%</span>
-              <span className={`ml-2 text-xs font-normal ${muted}`}>{me.name}&apos;s win rate, {matchup.source}</span>
+              <span className={`ml-2 text-xs font-normal ${muted}`}>{me?.name}&apos;s win rate, {matchup.source}</span>
             </p>
           )}
           <p className="text-sm leading-relaxed">
@@ -284,9 +364,11 @@ export function MatchCompanion({ me, myRole, enemies, guide, items, zeroAt, situ
           <button type="button" onClick={() => saveRemind({ ...remind, mapEvery: remind.mapEvery >= 40 ? 15 : remind.mapEvery + 5 })} className={btn}>Every {remind.mapEvery}s</button>
           <button type="button" onClick={() => saveRemind({ ...remind, ward: !remind.ward })} className={`${btn} ${remind.ward ? "ring-2 ring-accent/60" : ""}`}>Ward up: {remind.ward ? "on" : "off"}</button>
           <button type="button" onClick={() => saveRemind({ ...remind, noFlash: !remind.noFlash })} className={`${btn} ${remind.noFlash ? "ring-2 ring-accent/60" : ""}`}>No-Flash warning: {remind.noFlash ? "on" : "off"}</button>
+          <button type="button" onClick={() => saveRemind({ ...remind, recall: !remind.recall })} className={`${btn} ${remind.recall ? "ring-2 ring-accent/60" : ""}`}>Recall prompt: {remind.recall ? "on" : "off"}</button>
+          <button type="button" onClick={() => saveRemind({ ...remind, standing: !remind.standing })} className={`${btn} ${remind.standing ? "ring-2 ring-accent/60" : ""}`}>Ahead/behind: {remind.standing ? "on" : "off"}</button>
           <button type="button" onClick={() => saveRemind({ ...remind, sound: !remind.sound })} className={`${btn} ${remind.sound ? "ring-2 ring-accent/60" : ""}`}>Sound: {remind.sound ? "on" : "off"}</button>
         </div>
-        <p className={`text-xs ${muted}`}>Reminders show here, never on your game. Ward up comes every 2.5 minutes from 2:30 and cannot see whether you warded. The clock is estimated from when champion select ended.</p>
+        <p className={`text-xs ${muted}`}>Reminders show here, never on your game. Ward up comes every 2.5 minutes from 2:30 and cannot see whether you warded. The recall prompt follows your gold through the counter build: it cannot see your items, so buying off the build makes it drift. The clock is read off the mirror once it is visible.</p>
       </div>
     </section>
   );

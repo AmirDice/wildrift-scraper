@@ -521,11 +521,18 @@ export function readPhase(
   const bar = Math.max(6, 0.4 * Math.max(...tr));
   const ys = tr.flatMap((v, y) => (v >= bar ? [y] : []));
   if (!ys.length) return unknown;
-  const start = ys[0];
-  let end = start;
-  for (const y of ys.slice(1)) { if (y - end > 2) break; end = y; }
+  // The FIRST band at least 3 rows tall. A single noisy row above the title
+  // (a champion model's edge behind it, on the skin view after a lock) used
+  // to be taken as the band, found too thin, and lose the whole frame.
+  let start = -1, end = -1;
+  for (let i = 0; i < ys.length;) {
+    let j = i;
+    while (j + 1 < ys.length && ys[j + 1] - ys[j] <= 2) j++;
+    if (ys[j] - ys[i] + 1 >= 3) { start = ys[i]; end = ys[j]; break; }
+    i = j + 1;
+  }
+  if (start < 0) return unknown;
   const bh = end - start + 1;
-  if (bh < 3) return unknown;
 
   // Sideways from the centre across word gaps.
   const has = new Uint8Array(cw);

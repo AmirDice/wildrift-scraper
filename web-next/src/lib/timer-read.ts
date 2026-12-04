@@ -44,11 +44,45 @@ function templates(): Float32Array[] {
   return out;
 }
 
-export interface ClockCandidate { x: number; y: number; secs: number }
+/** Best digit for one blob [x, y, w, h] of a greyscale strip, with its
+ *  score (-2 when the blob runs off the strip). Shared with hud-read.ts. */
+export function readDigit(g: Float32Array, bw: number, bh: number, rc: number[]): [number, number] {
+  const t = templates();
+  const px = (c: Float32Array, w: number, h: number, x: number, y: number) => c[Math.max(0, Math.min(h - 1, y)) * w + Math.max(0, Math.min(w - 1, x))];
+  const x0 = rc[0] - 1, y0 = rc[1] - 1, w = rc[2] + 2, h = rc[3] + 2;
+  if (x0 < 0 || y0 < 0 || x0 + w > bw || y0 + h > bh) return [-1, -2];
+  const c = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) c[y * w + x] = g[(y0 + y) * bw + x0 + x];
+  const border: number[] = [];
+  for (let x = 0; x < w; x++) border.push(c[x], c[(h - 1) * w + x]);
+  for (let y = 0; y < h; y++) border.push(c[y * w], c[y * w + w - 1]);
+  border.sort((a, b) => a - b);
+  const bg = border[border.length >> 1];
+  let mx = 0;
+  for (let i = 0; i < c.length; i++) { c[i] = Math.max(0, c[i] - bg); mx = Math.max(mx, c[i]); }
+  if (mx <= 0) return [-1, -2];
+  const v = new Float32Array(TW * TH);
+  for (let y = 0; y < TH; y++) for (let x = 0; x < TW; x++) {
+    const sx = ((x + 0.5) * w) / TW - 0.5, sy = ((y + 0.5) * h) / TH - 0.5;
+    const ix = Math.floor(sx), iy = Math.floor(sy), fx = sx - ix, fy = sy - iy;
+    const a = px(c, w, h, ix, iy), b = px(c, w, h, ix + 1, iy), cc = px(c, w, h, ix, iy + 1), dd = px(c, w, h, ix + 1, iy + 1);
+    v[y * TW + x] = (((a * (1 - fx) + b * fx) * (1 - fy) + (cc * (1 - fx) + dd * fx) * fy) / mx) * 255;
+  }
+  const sv = standardise(v);
+  let best = -1, bestS = -2;
+  for (let d = 0; d < 10; d++) {
+    let sc = 0;
+    for (let i = 0; i < sv.length; i++) sc += sv[i] * t[d][i];
+    sc /= sv.length;
+    if (sc > bestS) { bestS = sc; best = d; }
+  }
+  return [best, bestS];
+}
+
+export interface ClockCandidate { x: number; y: number; h: number; secs: number }
 
 /** Every clock-shaped reading in a greyscale strip. Exported for tests. */
 export function clockCandidates(g: Float32Array, bw: number, bh: number, H: number): ClockCandidate[] {
-  const t = templates();
   // Local contrast: brighter than the mean of the box around it (integral image).
   const box = Math.max(5, Math.round(H * 0.03)), r = Math.floor(box / 2);
   const ii = new Float64Array((bw + 1) * (bh + 1));
@@ -90,37 +124,7 @@ export function clockCandidates(g: Float32Array, bw: number, bh: number, H: numb
   blobs.sort((a, b) => a[0] - b[0]);
   const same = (a: number[], b: number[]) => Math.abs(a[3] - b[3]) <= 2 && Math.abs(a[1] - b[1]) <= 2;
   const pairs = (a: number[], b: number[]) => { if (!same(a, b)) return false; const gap = b[0] - (a[0] + a[2]); return gap >= -1 && gap <= 0.45 * a[3]; };
-  const px = (c: Float32Array, w: number, h: number, x: number, y: number) => c[Math.max(0, Math.min(h - 1, y)) * w + Math.max(0, Math.min(w - 1, x))];
-  const digit = (rc: number[]): number => {
-    const x0 = rc[0] - 1, y0 = rc[1] - 1, w = rc[2] + 2, h = rc[3] + 2;
-    if (x0 < 0 || y0 < 0 || x0 + w > bw || y0 + h > bh) return -1;
-    const c = new Float32Array(w * h);
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) c[y * w + x] = g[(y0 + y) * bw + x0 + x];
-    const border: number[] = [];
-    for (let x = 0; x < w; x++) border.push(c[x], c[(h - 1) * w + x]);
-    for (let y = 0; y < h; y++) border.push(c[y * w], c[y * w + w - 1]);
-    border.sort((a, b) => a - b);
-    const bg = border[border.length >> 1];
-    let mx = 0;
-    for (let i = 0; i < c.length; i++) { c[i] = Math.max(0, c[i] - bg); mx = Math.max(mx, c[i]); }
-    if (mx <= 0) return -1;
-    const v = new Float32Array(TW * TH);
-    for (let y = 0; y < TH; y++) for (let x = 0; x < TW; x++) {
-      const sx = ((x + 0.5) * w) / TW - 0.5, sy = ((y + 0.5) * h) / TH - 0.5;
-      const ix = Math.floor(sx), iy = Math.floor(sy), fx = sx - ix, fy = sy - iy;
-      const a = px(c, w, h, ix, iy), b = px(c, w, h, ix + 1, iy), cc = px(c, w, h, ix, iy + 1), dd = px(c, w, h, ix + 1, iy + 1);
-      v[y * TW + x] = (((a * (1 - fx) + b * fx) * (1 - fy) + (cc * (1 - fx) + dd * fx) * fy) / mx) * 255;
-    }
-    const sv = standardise(v);
-    let best = -1, bestS = -2;
-    for (let d = 0; d < 10; d++) {
-      let s = 0;
-      for (let i = 0; i < sv.length; i++) s += sv[i] * t[d][i];
-      s /= sv.length;
-      if (s > bestS) { bestS = s; best = d; }
-    }
-    return bestS < MIN_DIGIT ? -1 : best;
-  };
+  const digit = (rc: number[]): number => { const [d, sc] = readDigit(g, bw, bh, rc); return sc < MIN_DIGIT ? -1 : d; };
   const out: ClockCandidate[] = [];
   const n = blobs.length;
   for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) {
@@ -136,7 +140,7 @@ export function clockCandidates(g: Float32Array, bw: number, bh: number, H: numb
         if (!pairs(C, D) || !same(A, D) || D[0] + D[2] - A[0] > 4.5 * A[3]) continue;
         const ds = [A, B, C, D].map(digit);
         if (ds.some((x) => x < 0) || ds[2] > 5 || ds[0] > 5) continue;   // mm:ss, under an hour
-        out.push({ x: A[0], y: A[1], secs: (ds[0] * 10 + ds[1]) * 60 + ds[2] * 10 + ds[3] });
+        out.push({ x: A[0], y: A[1], h: A[3], secs: (ds[0] * 10 + ds[1]) * 60 + ds[2] * 10 + ds[3] });
       }
     }
   }
@@ -144,13 +148,19 @@ export function clockCandidates(g: Float32Array, bw: number, bh: number, H: numb
 }
 
 export class TimerReader {
-  private lockX = -1; private lockY = -1; private lockMisses = 0;
+  private lockX = -1; private lockY = -1; private lockH = 0; private lockMisses = 0;
   private lastSecs = -1; private lastWall = 0;
   private prev: ClockCandidate[] = []; private prevWall = 0;
 
   reset() { this.lockX = this.lockY = -1; this.lockMisses = 0; this.lastSecs = -1; this.prev = []; }
 
   get locked() { return this.lockX >= 0; }
+
+  /** Where the confirmed clock sits (first digit's left/top, digit height),
+   *  in frame pixels. hud-read.ts finds the score and KDA from here. */
+  get lock(): { x: number; y: number; h: number } | null {
+    return this.lockX >= 0 ? { x: this.lockX, y: this.lockY, h: this.lockH } : null;
+  }
 
   /** Seconds on the match clock, or -1. */
   read(ctx: CanvasRenderingContext2D, rect: { x: number; y: number; w: number; h: number }, wallMs: number): number {
@@ -165,7 +175,7 @@ export class TimerReader {
         if (Math.abs(c.x - this.lockX) > tol || Math.abs(c.y - this.lockY) > tol) continue;
         const expect = this.lastSecs + Math.round((wallMs - this.lastWall) / 1000);
         if (this.lastSecs < 0 || Math.abs(c.secs - expect) <= 3) {
-          this.lockMisses = 0; this.lastSecs = c.secs; this.lastWall = wallMs;
+          this.lockMisses = 0; this.lastSecs = c.secs; this.lastWall = wallMs; this.lockH = c.h;
           return c.secs;
         }
       }
@@ -177,7 +187,7 @@ export class TimerReader {
       const dWall = (wallMs - this.prevWall) / 1000;
       if (dWall < 1.5 || dWall > 120) continue;
       if (Math.abs(c.secs - p.secs - dWall) <= 1.5) {
-        this.lockX = c.x; this.lockY = c.y; this.lockMisses = 0; this.lastSecs = c.secs; this.lastWall = wallMs;
+        this.lockX = c.x; this.lockY = c.y; this.lockH = c.h; this.lockMisses = 0; this.lastSecs = c.secs; this.lastWall = wallMs;
         this.prev = [];
         return c.secs;
       }
