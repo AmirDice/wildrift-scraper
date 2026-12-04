@@ -21,7 +21,12 @@
   },
   "maw-of-malmortius": {
     "shieldFlat": 0,
-    "shieldMagicFlat": {"lvlRange": [220, 530]},
+    "shieldMagicFlat": {
+      "lvlRange": [
+        220,
+        530
+      ]
+    },
     "omnivampPct": 0,
     "conditionalOmnivampPct": 10,
     "conditionalOmnivampBelowHpPct": 35,
@@ -77,8 +82,18 @@
     "pctPen": 30,
     "mrShredPct": 30,
     "rampDefenseAttacks": 6,
-    "rampArmorFlat": {"lvlRange": [15, 24]},
-    "rampMrFlat": {"lvlRange": [15, 24]},
+    "rampArmorFlat": {
+      "lvlRange": [
+        15,
+        24
+      ]
+    },
+    "rampMrFlat": {
+      "lvlRange": [
+        15,
+        24
+      ]
+    },
     "_why": "Shadow 35 -> 30 magic on hit. Juxtaposition's dark side is 10% of each penetration per stack, three stacks, and the old 40% cap is gone from the text."
   },
   "guinsoos-rageblade": {
@@ -428,14 +443,24 @@
   "chainlaced-crushers": {
     "shieldFlat": 0,
     "shieldPctMaxHp": 0,
-    "shieldMagicFlat": {"lvlRange": [20, 140]},
+    "shieldMagicFlat": {
+      "lvlRange": [
+        20,
+        140
+      ]
+    },
     "shieldMagicPctMaxHp": 5,
     "_why_typed": "Noxian Persistence is a magic-only shield."
   },
   "armored-advance": {
     "shieldFlat": 0,
     "shieldPctMaxHp": 0,
-    "shieldPhysicalFlat": {"lvlRange": [20, 140]},
+    "shieldPhysicalFlat": {
+      "lvlRange": [
+        20,
+        140
+      ]
+    },
     "shieldPhysicalPctMaxHp": 5,
     "_why_typed": "Noxian Endurance is a physical-only shield."
   },
@@ -716,5 +741,8 @@
     },
     "allyHealFromDamagePct": 30,
     "_why": "Soul Siphon stores 30% of damage dealt, capped at 80-250, then spends fragments on a real ally heal/shield event. Healing is bounded by both generated damage and eligible events."
+  },
+  "mejais-soulstealer": {
+    "_why": "Glory stacks (up to 30, 5 Ability Power each, from takedowns across the game) are snowball value outside a single fight; only the base stats (70 Health, 25 AP) are simulated."
   }
 }
