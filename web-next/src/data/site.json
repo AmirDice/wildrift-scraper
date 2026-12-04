@@ -7410,6 +7410,216 @@
       "tierRoleMoved": null
     },
     {
+      "name": "Nami",
+      "slug": "nami",
+      "role": "Support",
+      "class": "Enchanter",
+      "difficulty": 5,
+      "difficultyLabel": "Moderate",
+      "isHard": false,
+      "wr": 51.7,
+      "meanWr": 52.1,
+      "maxWr": 73.7,
+      "winrateStd": 3.02,
+      "medianGames": 180,
+      "totalGames": 5392,
+      "nPlayers": 30,
+      "medianMastery": 18960,
+      "maxScore": 22790,
+      "otpScore": 25.5,
+      "otpScoreSkew": 2.5,
+      "specialisationShare": 25.5,
+      "heavyOtpShare": 2.0,
+      "contestedGap": 48,
+      "playerTags": [],
+      "isOtp": false,
+      "topPlayer": "绯雾",
+      "tier": "A",
+      "tierCss": "tier-a",
+      "tierRole": "S",
+      "tierRoleCss": "tier-s",
+      "skillSpread": 5.9,
+      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10091.png",
+      "splash": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Nami_0.jpg",
+      "bestPlayer": {
+        "player": "azraicardi",
+        "rank": 2,
+        "confidence_wr": 56.1,
+        "server": "EU",
+        "best_score": 92.7,
+        "scoring_version": "best-player-v1"
+      },
+      "bestPlayerPodium": {
+        "scoringVersion": "best-player-v1",
+        "scope": "regional",
+        "server": "EU",
+        "capturedAt": "December 2, 2026",
+        "players": [
+          {
+            "player": "azraicardi",
+            "server": "EU",
+            "championRank": 2,
+            "tier": "Sovereign",
+            "championScore": 22790,
+            "games": 200,
+            "winRate": 63.0,
+            "confidenceWr": 56.1,
+            "score": 92.7,
+            "scoreCoverage": 1.0,
+            "components": {
+              "performance": 86.2,
+              "ladder": 100.0,
+              "board": 96.6,
+              "mastery": 100.0,
+              "games": 92.7
+            }
+          },
+          {
+            "player": "青涩小妈",
+            "server": "EU",
+            "championRank": 8,
+            "tier": "Sovereign",
+            "championScore": 20142,
+            "games": 141,
+            "winRate": 63.8,
+            "confidenceWr": 55.6,
+            "score": 83.5,
+            "scoreCoverage": 1.0,
+            "components": {
+              "performance": 82.8,
+              "ladder": 100.0,
+              "board": 75.9,
+              "mastery": 67.2,
+              "games": 86.6
+            }
+          },
+          {
+            "player": "Pandaz",
+            "server": "EU",
+            "championRank": 18,
+            "tier": "Sovereign",
+            "championScore": 18794,
+            "games": 116,
+            "winRate": 69.8,
+            "confidenceWr": 60.9,
+            "score": 80.0,
+            "scoreCoverage": 1.0,
+            "components": {
+              "performance": 96.6,
+              "ladder": 100.0,
+              "board": 41.4,
+              "mastery": 41.4,
+              "games": 83.2
+            }
+          }
+        ]
+      },
+      "globalBestPlayerPodium": {
+        "scoringVersion": "best-player-v1",
+        "scope": "global",
+        "server": null,
+        "servers": [
+          "EU",
+          "NA",
+          "SEA"
+        ],
+        "capturedAt": "December 2, 2026",
+        "players": [
+          {
+            "player": "卜可梨鱼",
+            "server": "NA",
+            "championRank": 3,
+            "tier": "Sovereign",
+            "championScore": 20124,
+            "games": 136,
+            "winRate": 67.6,
+            "confidenceWr": 59.4,
+            "score": 95.5,
+            "scoreCoverage": 1.0,
+            "components": {
+              "performance": 96.6,
+              "ladder": 100.0,
+              "board": 93.1,
+              "mastery": 93.1,
+              "games": 81.9
+            }
+          },
+          {
+            "player": "azraicardi",
+            "server": "EU",
+            "championRank": 2,
+            "tier": "Sovereign",
+            "championScore": 22790,
+            "games": 200,
+            "winRate": 63.0,
+            "confidenceWr": 56.1,
+            "score": 92.6,
+            "scoreCoverage": 1.0,
+            "components": {
+              "performance": 86.4,
+              "ladder": 100.0,
+              "board": 96.6,
+              "mastery": 100.0,
+              "games": 88.2
+            }
+          },
+          {
+            "player": "Xuan",
+            "server": "NA",
+            "championRank": 7,
+            "tier": "Sovereign",
+            "championScore": 18460,
+            "games": 104,
+            "winRate": 68.3,
+            "confidenceWr": 58.8,
+            "score": 90.6,
+            "scoreCoverage": 1.0,
+            "components": {
+              "performance": 95.5,
+              "ladder": 100.0,
+              "board": 79.3,
+              "mastery": 79.3,
+              "games": 77.4
+            }
+          }
+        ]
+      },
+      "pools": {
+        "25": {
+          "wr": 51.3,
+          "wrOffset": -7.7,
+          "nPlayers": 25,
+          "tier": "B",
+          "tierCss": "tier-b",
+          "tierRole": "S",
+          "tierRoleCss": "tier-s"
+        },
+        "10": {
+          "wr": 49.3,
+          "wrOffset": -8.7,
+          "nPlayers": 10,
+          "tier": "B",
+          "tierCss": "tier-b",
+          "tierRole": "A",
+          "tierRoleCss": "tier-a"
+        },
+        "5": {
+          "wr": 46.9,
+          "wrOffset": -9.5,
+          "nPlayers": 5,
+          "tier": "C",
+          "tierCss": "tier-c",
+          "tierRole": "B",
+          "tierRoleCss": "tier-b"
+        }
+      },
+      "wrDelta": 1.5,
+      "prevTier": "B",
+      "tierMoved": "up",
+      "prevTierRole": "A",
+      "tierRoleMoved": "up"
+    },
+    {
       "name": "Fiora",
       "slug": "fiora",
       "role": "Baron",
@@ -11002,216 +11212,6 @@
       "tierRoleMoved": null
     },
     {
-      "name": "Nami",
-      "slug": "nami",
-      "role": "Support",
-      "class": "Enchanter",
-      "difficulty": 5,
-      "difficultyLabel": "Moderate",
-      "isHard": false,
-      "wr": 50.9,
-      "meanWr": 52.1,
-      "maxWr": 73.7,
-      "winrateStd": 3.18,
-      "medianGames": 182,
-      "totalGames": 21868,
-      "nPlayers": 30,
-      "medianMastery": 18960,
-      "maxScore": 22790,
-      "otpScore": 25.5,
-      "otpScoreSkew": 100.0,
-      "specialisationShare": 25.5,
-      "heavyOtpShare": 2.0,
-      "contestedGap": 48,
-      "playerTags": [],
-      "isOtp": false,
-      "topPlayer": "绯雾",
-      "tier": "B",
-      "tierCss": "tier-b",
-      "tierRole": "S",
-      "tierRoleCss": "tier-s",
-      "skillSpread": 6.6,
-      "icon": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/HeadIcon/H_S_10091.png",
-      "splash": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Nami_0.jpg",
-      "bestPlayer": {
-        "player": "azraicardi",
-        "rank": 2,
-        "confidence_wr": 56.1,
-        "server": "EU",
-        "best_score": 92.9,
-        "scoring_version": "best-player-v1"
-      },
-      "bestPlayerPodium": {
-        "scoringVersion": "best-player-v1",
-        "scope": "regional",
-        "server": "EU",
-        "capturedAt": "December 2, 2026",
-        "players": [
-          {
-            "player": "azraicardi",
-            "server": "EU",
-            "championRank": 2,
-            "tier": "Sovereign",
-            "championScore": 22790,
-            "games": 200,
-            "winRate": 63.0,
-            "confidenceWr": 56.1,
-            "score": 92.9,
-            "scoreCoverage": 1.0,
-            "components": {
-              "performance": 86.7,
-              "ladder": 100.0,
-              "board": 96.6,
-              "mastery": 100.0,
-              "games": 92.5
-            }
-          },
-          {
-            "player": "青涩小妈",
-            "server": "EU",
-            "championRank": 8,
-            "tier": "Sovereign",
-            "championScore": 20142,
-            "games": 141,
-            "winRate": 63.8,
-            "confidenceWr": 55.6,
-            "score": 83.8,
-            "scoreCoverage": 1.0,
-            "components": {
-              "performance": 83.3,
-              "ladder": 100.0,
-              "board": 75.9,
-              "mastery": 68.3,
-              "games": 86.5
-            }
-          },
-          {
-            "player": "Pandaz",
-            "server": "EU",
-            "championRank": 18,
-            "tier": "Sovereign",
-            "championScore": 18794,
-            "games": 116,
-            "winRate": 69.8,
-            "confidenceWr": 60.9,
-            "score": 80.3,
-            "scoreCoverage": 1.0,
-            "components": {
-              "performance": 96.7,
-              "ladder": 100.0,
-              "board": 41.4,
-              "mastery": 43.3,
-              "games": 83.1
-            }
-          }
-        ]
-      },
-      "globalBestPlayerPodium": {
-        "scoringVersion": "best-player-v1",
-        "scope": "global",
-        "server": null,
-        "servers": [
-          "EU",
-          "NA",
-          "SEA"
-        ],
-        "capturedAt": "December 2, 2026",
-        "players": [
-          {
-            "player": "卜可梨鱼",
-            "server": "NA",
-            "championRank": 3,
-            "tier": "Sovereign",
-            "championScore": 20124,
-            "games": 136,
-            "winRate": 67.6,
-            "confidenceWr": 59.4,
-            "score": 95.5,
-            "scoreCoverage": 1.0,
-            "components": {
-              "performance": 96.6,
-              "ladder": 100.0,
-              "board": 93.1,
-              "mastery": 93.1,
-              "games": 81.5
-            }
-          },
-          {
-            "player": "azraicardi",
-            "server": "EU",
-            "championRank": 2,
-            "tier": "Sovereign",
-            "championScore": 22790,
-            "games": 200,
-            "winRate": 63.0,
-            "confidenceWr": 56.1,
-            "score": 92.6,
-            "scoreCoverage": 1.0,
-            "components": {
-              "performance": 86.5,
-              "ladder": 100.0,
-              "board": 96.6,
-              "mastery": 100.0,
-              "games": 87.9
-            }
-          },
-          {
-            "player": "Xuan",
-            "server": "NA",
-            "championRank": 7,
-            "tier": "Sovereign",
-            "championScore": 18460,
-            "games": 104,
-            "winRate": 68.3,
-            "confidenceWr": 58.8,
-            "score": 90.6,
-            "scoreCoverage": 1.0,
-            "components": {
-              "performance": 95.5,
-              "ladder": 100.0,
-              "board": 79.3,
-              "mastery": 79.3,
-              "games": 77.1
-            }
-          }
-        ]
-      },
-      "pools": {
-        "25": {
-          "wr": 50.4,
-          "wrOffset": -7.7,
-          "nPlayers": 25,
-          "tier": "B",
-          "tierCss": "tier-b",
-          "tierRole": "A",
-          "tierRoleCss": "tier-a"
-        },
-        "10": {
-          "wr": 49.3,
-          "wrOffset": -8.7,
-          "nPlayers": 10,
-          "tier": "B",
-          "tierCss": "tier-b",
-          "tierRole": "A",
-          "tierRoleCss": "tier-a"
-        },
-        "5": {
-          "wr": 46.9,
-          "wrOffset": -9.5,
-          "nPlayers": 5,
-          "tier": "C",
-          "tierCss": "tier-c",
-          "tierRole": "B",
-          "tierRoleCss": "tier-b"
-        }
-      },
-      "wrDelta": 0.7,
-      "prevTier": null,
-      "tierMoved": null,
-      "prevTierRole": "A",
-      "tierRoleMoved": "up"
-    },
-    {
       "name": "Draven",
       "slug": "draven",
       "role": "Dragon",
@@ -11817,8 +11817,8 @@
           "nPlayers": 25,
           "tier": "B",
           "tierCss": "tier-b",
-          "tierRole": "S",
-          "tierRoleCss": "tier-s"
+          "tierRole": "A",
+          "tierRoleCss": "tier-a"
         },
         "10": {
           "wr": 48.0,
@@ -30285,9 +30285,9 @@
     },
     {
       "class": "Enchanter",
-      "wr": 51.0,
+      "wr": 51.3,
       "nChampions": 5,
-      "totalGames": 40901
+      "totalGames": 24425
     }
   ],
   "winrateByDifficulty": [
@@ -30330,7 +30330,7 @@
       "lowConfidence": false
     },
     "Support": {
-      "wr": 51.0,
+      "wr": 51.1,
       "lowConfidence": false
     }
   },

@@ -282,6 +282,35 @@ def _drop_snapback_duplicates(rows: list[dict]) -> tuple[list[dict], list[int]]:
     return keep, dropped
 
 
+#: A games count no one plays on a single champion; and how far above the
+#: board's median a count may sit before it is a misread rather than a main.
+GAMES_IMPOSSIBLE = 10000
+GAMES_OUTLIER_X, GAMES_OUTLIER_MIN = 30, 3000
+
+
+def _blank_impossible_games(rows: list[dict]) -> list[int]:
+    """Blank games counts the OCR cannot have read right, keeping the row.
+
+    Tap-verification proves WHO a row is (it taps the row and checks the
+    popup), not whether its numbers are plausible, so a misread games count
+    passed straight through: ikigaiw on EU Nami (2026-12-02) was exported with
+    16476 games on a board whose median is ~180 (176 on their Yuumi), and the
+    frame was already deleted. The true number is unrecoverable, so it is
+    blanked rather than guessed; the win rate, read separately, stands.
+    Returns the ranks blanked."""
+    games = sorted(g for g in (_int(r.get("games")) for r in rows) if g)
+    if not games:
+        return []
+    median = games[len(games) // 2]
+    blanked = []
+    for r in rows:
+        g = _int(r.get("games"))
+        if g and (g > GAMES_IMPOSSIBLE or (g > GAMES_OUTLIER_MIN and g > GAMES_OUTLIER_X * median)):
+            r["games"] = ""
+            blanked.append(_int(r.get("rank")) or 0)
+    return blanked
+
+
 def export_champion(champ: str, session: Path) -> tuple[list[dict], dict]:
     """(winrates.csv rows, enriched players/<slug>.json payload)."""
     rows = _read_csv(session / "extracted.csv")
@@ -289,6 +318,10 @@ def export_champion(champ: str, session: Path) -> tuple[list[dict], dict]:
     if dropped:
         print(f"    dropped {len(dropped)} snap-back duplicate(s) at rank(s) "
               + ", ".join(str(d) for d in dropped))
+    blanked = _blank_impossible_games(rows)
+    if blanked:
+        print(f"    blanked an impossible games count at rank(s) "
+              + ", ".join(str(b) for b in blanked) + " (OCR misread; win rate kept)")
     ids = _players_by_rank(session)
     builds = _builds_by_rank(session)
     stats = _stats_by_rank(session)
