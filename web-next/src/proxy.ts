@@ -19,6 +19,11 @@ const BOT = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quor
 
 /** English paths served from app/[lang] (the shared tree). */
 function isTreePath(path: string): boolean {
+  // A file under /champions/ (public/champions/<slug>.png, the local icon
+  // copies the second screen matches against) is not a page. Without this,
+  // /champions/vi.png matched /champions/:slug and was rewritten to a champion
+  // page called "vi.png": every local champion icon 404'd in production.
+  if (/\.[a-z0-9]{2,5}$/i.test(path)) return false;
   return path === "/" || path === "/tier-list" || path === "/champions" || /^\/champions\/[^/]+(\/[^/]+)?$/.test(path);
 }
 
