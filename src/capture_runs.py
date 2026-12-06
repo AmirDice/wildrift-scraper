@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CAPTURES = DATA / "captures"
 ARCHIVE = DATA / "archive"
-KINDS = ("eu", "na", "sea", "cn", "loadouts", "partners")
+KINDS = ("eu", "na", "sea", "cn", "loadouts", "partners", "profiles", "summaries")
 RUN_FILE = "_run.json"
 #: A loadout run this old is treated as finished even with failures left.
 STALE_DAYS = 4
@@ -227,6 +227,30 @@ def run_for_partners() -> Path:
     if run is not None:
         archive_run(run)
     return _new_run("partners")
+
+
+# ----------------------------------------------------- profiles, summaries
+
+def run_resumable(kind: str, new_run: bool = False, join: bool = False) -> Path:
+    """A run that resumes until marked complete (or STALE_DAYS old), then a
+    new dated one. For walks long enough to cross midnight, where partners'
+    one-run-per-day rule would split a single sitting in two.
+
+    `join`: a targeted recapture (a few named champions) goes INTO the
+    current run even when it is complete, rather than archiving it for a
+    two-file run (2026-12-06, twice in an hour)."""
+    run = current_run(kind)
+    if run is None:
+        return _new_run(kind)
+    state = read_run(run)
+    if join and not new_run and _age_days(run) <= STALE_DAYS:
+        print(f"[runs] joining {kind} run {run.name} (targeted recapture)")
+        return run
+    if not new_run and not state.get("complete") and _age_days(run) <= STALE_DAYS:
+        print(f"[runs] resuming {kind} run {run.name} (unfinished; --new-run starts a fresh one)")
+        return run
+    archive_run(run)
+    return _new_run(kind)
 
 
 def status() -> str:

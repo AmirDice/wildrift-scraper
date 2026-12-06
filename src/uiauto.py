@@ -46,10 +46,18 @@ class Node:
         return self.text or self.desc
 
 
-def _adb(client, args: list[str]) -> tuple[int, bytes, bytes]:
-    """Run adb for this device and return raw bytes, never decoded text."""
+def _adb(client, args: list[str], timeout: float = 30.0) -> tuple[int, bytes, bytes]:
+    """Run adb for this device and return raw bytes, never decoded text.
+
+    Bounded: with no timeout, one `uiautomator dump` that never returned held
+    the ability walk for 90 minutes (2026-12-06, between Jax and Gwen). A
+    timeout reads as a failed attempt, which dump() already retries.
+    """
     cmd = ["adb", "-s", client.device] + args
-    proc = subprocess.run(cmd, capture_output=True, check=False)
+    try:
+        proc = subprocess.run(cmd, capture_output=True, check=False, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return -1, b"", b"ERROR: adb timed out"
     return proc.returncode, proc.stdout or b"", proc.stderr or b""
 
 
