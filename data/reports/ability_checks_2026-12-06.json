@@ -1,0 +1,1282 @@
+[
+ {
+  "champ": "Aatrox",
+  "slot": "Q",
+  "ability": "The Darkin Blade",
+  "what": "base damage",
+  "comp": "The Darkin Blade (First Cast)",
+  "app": "15 / 45 / 75 / 105",
+  "ours": "10 / 40 / 70 / 100",
+  "n": 1
+ },
+ {
+  "champ": "Aatrox",
+  "slot": "Q",
+  "ability": "The Darkin Blade",
+  "what": "AD ratio %",
+  "comp": "The Darkin Blade (First Cast)",
+  "app": "70 / 75 / 80 / 85",
+  "ours": "75 / 80 / 85 / 90",
+  "n": 2
+ },
+ {
+  "champ": "Akali",
+  "slot": "E",
+  "ability": "Shuriken Flip",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "15 / 13 / 11 / 9",
+  "ours": "15 / 15 / 15 / 15",
+  "n": 3
+ },
+ {
+  "champ": "Akali",
+  "slot": "R",
+  "ability": "Perfect Execution",
+  "what": "second-cast base damage",
+  "comp": "Perfect Execution - Dash",
+  "app": "70 / 140 / 210",
+  "ours": "80 / 200 / 320",
+  "n": 4
+ },
+ {
+  "champ": "Akshan",
+  "slot": "R",
+  "ability": "Comeuppance",
+  "what": "minimum damage",
+  "comp": "Comeuppance",
+  "app": "20 / 30 / 40",
+  "ours": "25 / 35 / 45",
+  "n": 5
+ },
+ {
+  "champ": "Ambessa",
+  "slot": "E",
+  "ability": "Lacerate",
+  "what": "AD ratio %",
+  "comp": "Lacerate",
+  "app": "50 / 55 / 60 / 65",
+  "ours": "50 / 60 / 70 / 80",
+  "n": 6
+ },
+ {
+  "champ": "Amumu",
+  "slot": "W",
+  "ability": "Despair",
+  "what": "base damage",
+  "comp": "Despair Flat",
+  "app": "20 / 25 / 30 / 35",
+  "ours": "25 / 30 / 35 / 40",
+  "n": 7
+ },
+ {
+  "champ": "Amumu",
+  "slot": "E",
+  "ability": "Tantrum",
+  "what": "base damage",
+  "comp": "Tantrum",
+  "app": "110 / 140 / 170 / 200",
+  "ours": "90 / 120 / 150 / 180",
+  "n": 8
+ },
+ {
+  "champ": "Ashe",
+  "slot": "W",
+  "ability": "Volley",
+  "what": "base damage",
+  "comp": "Volley Arrow (Rank1)",
+  "app": "20 / 40 / 60 / 80",
+  "ours": "70",
+  "n": 9
+ },
+ {
+  "champ": "Aurelion Sol",
+  "slot": "R",
+  "ability": "Falling Star/ The Skies Descend",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "85 / 80 / 75",
+  "ours": "80 / 75 / 70",
+  "n": 10
+ },
+ {
+  "champ": "Aurora",
+  "slot": "Q",
+  "ability": "Twofold Hex",
+  "what": "base damage",
+  "comp": "Twofold Hex First",
+  "app": "35 / 65 / 95 / 125",
+  "ours": "40 / 70 / 100 / 130",
+  "n": 11
+ },
+ {
+  "champ": "Blitzcrank",
+  "slot": "Q",
+  "ability": "Rocket Grab",
+  "what": "base damage",
+  "comp": "Rocket Grab",
+  "app": "110 / 180 / 250 / 320",
+  "ours": "110 / 175 / 240 / 305",
+  "n": 12
+ },
+ {
+  "champ": "Caitlyn",
+  "slot": "Q",
+  "ability": "Piltover Peacemaker",
+  "what": "base damage",
+  "comp": "Piltover Peacemaker",
+  "app": "60 / 110 / 160 / 210",
+  "ours": "50 / 100 / 150 / 200",
+  "n": 13
+ },
+ {
+  "champ": "Caitlyn",
+  "slot": "Q",
+  "ability": "Piltover Peacemaker",
+  "what": "AD ratio %",
+  "comp": "Piltover Peacemaker",
+  "app": "125 / 140 / 155 / 170",
+  "ours": "125 / 145 / 165 / 185",
+  "n": 14
+ },
+ {
+  "champ": "Caitlyn",
+  "slot": "R",
+  "ability": "Ace in the Hole",
+  "what": "base damage",
+  "comp": "Ace in the Hole",
+  "app": "200 / 375 / 550",
+  "ours": "250 / 450 / 650",
+  "n": 15
+ },
+ {
+  "champ": "Cho'Gath",
+  "slot": "R",
+  "ability": "Feast",
+  "what": "base damage",
+  "comp": "Feast",
+  "app": "300 / 475 / 650",
+  "ours": "300",
+  "n": 16
+ },
+ {
+  "champ": "Corki",
+  "slot": "Q",
+  "ability": "Phosphorus Bomb",
+  "what": "base damage",
+  "comp": "Phosphorus Bomb",
+  "app": "70 / 115 / 160 / 205",
+  "ours": "60 / 120 / 185 / 240",
+  "n": 17
+ },
+ {
+  "champ": "Corki",
+  "slot": "E",
+  "ability": "Gatling Gun",
+  "what": "base damage",
+  "comp": "Gatling Gun",
+  "app": "80 / 140 / 200 / 260",
+  "ours": "100 / 160 / 220 / 280",
+  "n": 18
+ },
+ {
+  "champ": "Darius",
+  "slot": "W",
+  "ability": "Crippling Strike",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "5",
+  "ours": "6 / 6 / 6 / 6",
+  "n": 19
+ },
+ {
+  "champ": "Diana",
+  "slot": "W",
+  "ability": "Pale Cascade",
+  "what": "base damage",
+  "comp": "Pale Cascade",
+  "app": "25 / 40 / 55 / 70",
+  "ours": "20 / 35 / 50 / 65",
+  "n": 20
+ },
+ {
+  "champ": "Diana",
+  "slot": "E",
+  "ability": "Lunar Rush",
+  "what": "base damage",
+  "comp": "Lunar Rush",
+  "app": "40 / 75 / 110 / 145",
+  "ours": "40 / 80 / 120 / 160",
+  "n": 21
+ },
+ {
+  "champ": "Diana",
+  "slot": "R",
+  "ability": "Moonfall",
+  "what": "base damage",
+  "comp": "Moonfall Glow (Full Charge)",
+  "app": "300 / 400 / 500",
+  "ours": "200 / 320 / 440",
+  "n": 22
+ },
+ {
+  "champ": "Dr. Mundo",
+  "slot": "W",
+  "ability": "Heart Zapper",
+  "what": "heal (% health)",
+  "comp": "",
+  "app": "0.05 / 0.05 / 0.05 / 0.05",
+  "ours": "0",
+  "n": 23
+ },
+ {
+  "champ": "Dr. Mundo",
+  "slot": "E",
+  "ability": "Blunt Force Trauma",
+  "what": "bonus AD",
+  "comp": "",
+  "app": "30 / 40 / 50 / 60",
+  "ours": "15 / 20 / 25 / 30",
+  "n": 24
+ },
+ {
+  "champ": "Ezreal",
+  "slot": "Q",
+  "ability": "Mystic Shot",
+  "what": "base damage",
+  "comp": "Mystic Shot",
+  "app": "50 / 85 / 120 / 155",
+  "ours": "25 / 55 / 85 / 115",
+  "n": 25
+ },
+ {
+  "champ": "Ezreal",
+  "slot": "R",
+  "ability": "Trueshot Barrage",
+  "what": "base damage",
+  "comp": "Trueshot Barrage",
+  "app": "350 / 500 / 650",
+  "ours": "300 / 500 / 700",
+  "n": 26
+ },
+ {
+  "champ": "Fiora",
+  "slot": "Q",
+  "ability": "Lunge",
+  "what": "base damage",
+  "comp": "Lunge",
+  "app": "85 / 95 / 105 / 115",
+  "ours": "75 / 85 / 95 / 105",
+  "n": 27
+ },
+ {
+  "champ": "Garen",
+  "slot": "E",
+  "ability": "Judgment",
+  "what": "base damage",
+  "comp": "Judgment Spin",
+  "app": "12",
+  "ours": "10 / 13 / 16 / 19",
+  "n": 28
+ },
+ {
+  "champ": "Garen",
+  "slot": "E",
+  "ability": "Judgment",
+  "what": "AD ratio %",
+  "comp": "Judgment Spin",
+  "app": "35",
+  "ours": "30 / 36 / 42 / 48",
+  "n": 29
+ },
+ {
+  "champ": "Gnar",
+  "slot": "Q",
+  "ability": "Boomerang Throw / Boulder Toss",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "16 / 16 / 16 / 16",
+  "ours": "16 / 14 / 12 / 10",
+  "n": 30
+ },
+ {
+  "champ": "Gwen",
+  "slot": "R",
+  "ability": "Needlework",
+  "what": "base damage",
+  "comp": "Needlework first cast",
+  "app": "30 / 45 / 60",
+  "ours": "35 / 50 / 65",
+  "n": 31
+ },
+ {
+  "champ": "Heimerdinger",
+  "slot": "E",
+  "ability": "CH-2 Electron Storm Grenade",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "11",
+  "ours": "10 / 10 / 10 / 10",
+  "n": 32
+ },
+ {
+  "champ": "Heimerdinger",
+  "slot": "R",
+  "ability": "UPGRADE!!!",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "80 / 70 / 60",
+  "ours": "75 / 66 / 56",
+  "n": 33
+ },
+ {
+  "champ": "Hwei",
+  "slot": "W",
+  "ability": "Subject: Serenity",
+  "what": "base shield",
+  "comp": "",
+  "app": "50 / 70 / 90 / 110",
+  "ours": "98 / 118 / 138 / 158",
+  "n": 34
+ },
+ {
+  "champ": "Janna",
+  "slot": "E",
+  "ability": "Eye Of The Storm",
+  "what": "shield",
+  "comp": "",
+  "app": "65 / 90 / 115 / 140",
+  "ours": "80 / 120 / 160 / 200",
+  "n": 35
+ },
+ {
+  "champ": "Kai'Sa",
+  "slot": "R",
+  "ability": "Killer Instinct",
+  "what": "shield",
+  "comp": "",
+  "app": "75 / 100 / 125",
+  "ours": "100 / 125 / 150",
+  "n": 36
+ },
+ {
+  "champ": "Kalista",
+  "slot": "Q",
+  "ability": "Pierce",
+  "what": "base damage",
+  "comp": "Pierce",
+  "app": "60 / 125 / 190 / 255",
+  "ours": "30 / 110 / 190 / 270",
+  "n": 37
+ },
+ {
+  "champ": "Kalista",
+  "slot": "E",
+  "ability": "Rend",
+  "what": "second-cast base damage",
+  "comp": "Rend Per Additional Spear",
+  "app": "8 / 12 / 16 / 20",
+  "ours": "12 / 22 / 32 / 42",
+  "n": 38
+ },
+ {
+  "champ": "Kalista",
+  "slot": "E",
+  "ability": "Rend",
+  "what": "AD ratio %",
+  "comp": "Rend Per Additional Spear",
+  "app": "35 / 39 / 43 / 47",
+  "ours": "36 / 43 / 50 / 57",
+  "n": 39
+ },
+ {
+  "champ": "Kayle",
+  "slot": "Q",
+  "ability": "Radiant Blast",
+  "what": "base damage",
+  "comp": "Radiant Blast",
+  "app": "60 / 110 / 160 / 210",
+  "ours": "60 / 100 / 140 / 180",
+  "n": 40
+ },
+ {
+  "champ": "Kayle",
+  "slot": "W",
+  "ability": "Celestial Blessing",
+  "what": "heal",
+  "comp": "",
+  "app": "70 / 110 / 150 / 190",
+  "ours": "60 / 95 / 130 / 165",
+  "n": 41
+ },
+ {
+  "champ": "Kayle",
+  "slot": "E",
+  "ability": "Starfire Spellblade",
+  "what": "base damage",
+  "comp": "Starfire Spellblade Passive",
+  "app": "9 / 10 / 11 / 12",
+  "ours": "8 / 11 / 14 / 17",
+  "n": 42
+ },
+ {
+  "champ": "Kayle",
+  "slot": "R",
+  "ability": "Divine Judgment",
+  "what": "base damage",
+  "comp": "Divine Judgment",
+  "app": "150 / 275 / 400",
+  "ours": "150 / 225 / 300",
+  "n": 43
+ },
+ {
+  "champ": "Kayn",
+  "slot": "Q",
+  "ability": "Reaping Slash: Shadow Assassin",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "6 / 6 / 5 / 5",
+  "ours": "5 / 4 / 4 / 3",
+  "n": 44
+ },
+ {
+  "champ": "Kayn",
+  "slot": "W",
+  "ability": "Blade's Reach: Shadow Assassin",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "12 / 11 / 10 / 9",
+  "ours": "9 / 8 / 7 / 6",
+  "n": 45
+ },
+ {
+  "champ": "Kayn",
+  "slot": "W",
+  "ability": "Blade's Reach: Shadow Assassin",
+  "what": "base damage",
+  "comp": "Blade",
+  "app": "90 / 150 / 210 / 270",
+  "ours": "105 / 165 / 225 / 285",
+  "n": 46
+ },
+ {
+  "champ": "Kayn",
+  "slot": "R",
+  "ability": "Umbral Trespass: Shadow Assassin",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "80 / 70 / 60",
+  "ours": "59 / 52 / 44",
+  "n": 47
+ },
+ {
+  "champ": "Kindred",
+  "slot": "E",
+  "ability": "Mounting Dread",
+  "what": "base damage",
+  "comp": "Mounting Dread (normal pounce)",
+  "app": "80 / 105 / 130 / 155",
+  "ours": "90 / 115 / 140 / 165",
+  "n": 48
+ },
+ {
+  "champ": "Lee Sin",
+  "slot": "E",
+  "ability": "Tempest / Cripple",
+  "what": "base damage",
+  "comp": "Tempest",
+  "app": "90",
+  "ours": "35 / 70 / 105 / 140",
+  "n": 49
+ },
+ {
+  "champ": "Lee Sin",
+  "slot": "R",
+  "ability": "Dragon's Rage",
+  "what": "base damage",
+  "comp": "Dragon",
+  "app": "100 / 250 / 400",
+  "ours": "100 / 300 / 500",
+  "n": 50
+ },
+ {
+  "champ": "Leona",
+  "slot": "W",
+  "ability": "Eclipse",
+  "what": "armor and MR",
+  "comp": "",
+  "app": "35 / 50 / 65 / 80",
+  "ours": "30 / 50 / 70 / 90",
+  "n": 51
+ },
+ {
+  "champ": "Leona",
+  "slot": "W",
+  "ability": "Eclipse",
+  "what": "base damage",
+  "comp": "Eclipse",
+  "app": "60 / 95 / 130 / 165",
+  "ours": "80 / 115 / 150 / 185",
+  "n": 52
+ },
+ {
+  "champ": "Lissandra",
+  "slot": "R",
+  "ability": "Frozen Tomb",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "80 / 70 / 60",
+  "ours": "75 / 66 / 57",
+  "n": 53
+ },
+ {
+  "champ": "Lucian",
+  "slot": "Q",
+  "ability": "Piercing Light",
+  "what": "AD ratio %",
+  "comp": "Piercing Light",
+  "app": "65 / 85 / 105 / 125",
+  "ours": "120",
+  "n": 54
+ },
+ {
+  "champ": "Lucian",
+  "slot": "R",
+  "ability": "The Culling",
+  "what": "base damage",
+  "comp": "The Culling",
+  "app": "20 / 40 / 60",
+  "ours": "20 / 25 / 30",
+  "n": 55
+ },
+ {
+  "champ": "Lux",
+  "slot": "W",
+  "ability": "Prismatic Barrier",
+  "what": "shield",
+  "comp": "",
+  "app": "30 / 55 / 80 / 105",
+  "ours": "25 / 50 / 75 / 100",
+  "n": 56
+ },
+ {
+  "champ": "Lux",
+  "slot": "W",
+  "ability": "Prismatic Barrier",
+  "what": "second shield",
+  "comp": "",
+  "app": "48 / 88 / 128 / 168",
+  "ours": "40 / 70 / 100 / 130",
+  "n": 57
+ },
+ {
+  "champ": "Master Yi",
+  "slot": "E",
+  "ability": "Wuju Style",
+  "what": "true damage",
+  "comp": "Wuju Style Active",
+  "app": "40 / 45 / 50 / 55",
+  "ours": "30 / 35 / 40 / 45",
+  "n": 58
+ },
+ {
+  "champ": "Mel",
+  "slot": "R",
+  "ability": "Golden Eclipse",
+  "what": "damage per stack",
+  "comp": "Golden Eclipse per stack",
+  "app": "3 / 4 / 5",
+  "ours": "4 / 7 / 10",
+  "n": 59
+ },
+ {
+  "champ": "Milio",
+  "slot": "W",
+  "ability": "Cozy Campfire",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "24 / 22 / 20 / 18",
+  "ours": "22 / 20 / 19 / 17",
+  "n": 60
+ },
+ {
+  "champ": "Miss Fortune",
+  "slot": "Q",
+  "ability": "Double Up",
+  "what": "base damage",
+  "comp": "Double Up - Primary",
+  "app": "60 / 95 / 130 / 165",
+  "ours": "60 / 90 / 120 / 150",
+  "n": 61
+ },
+ {
+  "champ": "Miss Fortune",
+  "slot": "Q",
+  "ability": "Double Up",
+  "what": "AD ratio %",
+  "comp": "Double Up - Primary",
+  "app": "120 / 125 / 130 / 135",
+  "ours": "110",
+  "n": 62
+ },
+ {
+  "champ": "Miss Fortune",
+  "slot": "E",
+  "ability": "Make it Rain",
+  "what": "AP ratio %",
+  "comp": "Make it Rain",
+  "app": "10 / 11 / 12 / 13",
+  "ours": "10",
+  "n": 63
+ },
+ {
+  "champ": "Nautilus",
+  "slot": "W",
+  "ability": "Titan's Wrath",
+  "what": "shield",
+  "comp": "",
+  "app": "65",
+  "ours": "70 / 80 / 90 / 100",
+  "n": 64
+ },
+ {
+  "champ": "Nautilus",
+  "slot": "W",
+  "ability": "Titan's Wrath",
+  "what": "max health ratio %",
+  "comp": "",
+  "app": "13",
+  "ours": "11",
+  "n": 65
+ },
+ {
+  "champ": "Nunu & Willump",
+  "slot": "Q",
+  "ability": "Consume",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "10 / 10 / 10 / 10",
+  "ours": "10 / 9 / 8 / 7",
+  "n": 66
+ },
+ {
+  "champ": "Nunu & Willump",
+  "slot": "R",
+  "ability": "Absolute Zero",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "70 / 70 / 70",
+  "ours": "70 / 65 / 60",
+  "n": 67
+ },
+ {
+  "champ": "Nunu & Willump",
+  "slot": "R",
+  "ability": "Absolute Zero",
+  "what": "minimum damage",
+  "comp": "Absolute Zero (instant)",
+  "app": "180 / 240 / 300",
+  "ours": "180",
+  "n": 68
+ },
+ {
+  "champ": "Nunu & Willump",
+  "slot": "R",
+  "ability": "Absolute Zero",
+  "what": "max base damage",
+  "comp": "Absolute Zero (full channel)",
+  "app": "915 / 1245 / 1575",
+  "ours": "915",
+  "n": 69
+ },
+ {
+  "champ": "Olaf",
+  "slot": "E",
+  "ability": "Reckless Swing",
+  "what": "base damage",
+  "comp": "Reckless Swing",
+  "app": "55 / 115 / 175 / 235",
+  "ours": "45 / 95 / 145 / 195",
+  "n": 70
+ },
+ {
+  "champ": "Renekton",
+  "slot": "W",
+  "ability": "Ruthless Predator",
+  "what": "base damage",
+  "comp": "Ruthless Predator",
+  "app": "20 / 50 / 80 / 110",
+  "ours": "20 / 60 / 100 / 140",
+  "n": 71
+ },
+ {
+  "champ": "Renekton",
+  "slot": "W",
+  "ability": "Ruthless Predator",
+  "what": "empowered damage",
+  "comp": "Ruthless Predator (Fury)",
+  "app": "30 / 75 / 120 / 165",
+  "ours": "30 / 90 / 150 / 210",
+  "n": 72
+ },
+ {
+  "champ": "Renekton",
+  "slot": "R",
+  "ability": "Dominus",
+  "what": "bonus health",
+  "comp": "",
+  "app": "300 / 575 / 850",
+  "ours": "300 / 575 / 750",
+  "n": 73
+ },
+ {
+  "champ": "Riven",
+  "slot": "E",
+  "ability": "Valor",
+  "what": "shield",
+  "comp": "",
+  "app": "60 / 100 / 140 / 180",
+  "ours": "85 / 120 / 155 / 190",
+  "n": 74
+ },
+ {
+  "champ": "Rumble",
+  "slot": "W",
+  "ability": "Scrap Shield",
+  "what": "shield",
+  "comp": "",
+  "app": "40 / 70 / 100 / 130",
+  "ours": "40 / 80 / 120 / 160",
+  "n": 75
+ },
+ {
+  "champ": "Rumble",
+  "slot": "W",
+  "ability": "Scrap Shield",
+  "what": "empowered shield",
+  "comp": "",
+  "app": "60 / 105 / 150 / 195",
+  "ours": "60 / 120 / 180 / 240",
+  "n": 76
+ },
+ {
+  "champ": "Rumble",
+  "slot": "W",
+  "ability": "Scrap Shield",
+  "what": "move speed %",
+  "comp": "",
+  "app": "30 / 37.5 / 45 / 52.5",
+  "ours": "30 / 35 / 40 / 45",
+  "n": 77
+ },
+ {
+  "champ": "Rumble",
+  "slot": "R",
+  "ability": "The Equalizer",
+  "what": "base damage",
+  "comp": "The Equalizer",
+  "app": "700 / 1050 / 1400",
+  "ours": "800 / 1200 / 1600",
+  "n": 78
+ },
+ {
+  "champ": "Ryze",
+  "slot": "W",
+  "ability": "Rune Prison",
+  "what": "base damage",
+  "comp": "Rune Prison",
+  "app": "70 / 110 / 150 / 190",
+  "ours": "50 / 90 / 130 / 170",
+  "n": 79
+ },
+ {
+  "champ": "Senna",
+  "slot": "R",
+  "ability": "Dawning Shadow",
+  "what": "base damage",
+  "comp": "Dawning Shadow",
+  "app": "250 / 375 / 500",
+  "ours": "250 / 400 / 550",
+  "n": 80
+ },
+ {
+  "champ": "Soraka",
+  "slot": "W",
+  "ability": "Astral Infusion",
+  "what": "heal",
+  "comp": "",
+  "app": "50 / 80 / 110 / 140",
+  "ours": "50 / 85 / 120 / 155",
+  "n": 81
+ },
+ {
+  "champ": "Soraka",
+  "slot": "R",
+  "ability": "Wish",
+  "what": "heal",
+  "comp": "",
+  "app": "130 / 200 / 270",
+  "ours": "150 / 225 / 300",
+  "n": 82
+ },
+ {
+  "champ": "Sylas",
+  "slot": "W",
+  "ability": "Kingslayer",
+  "what": "base damage",
+  "comp": "Kingslayer",
+  "app": "75 / 120 / 165 / 210",
+  "ours": "75 / 125 / 175 / 225",
+  "n": 83
+ },
+ {
+  "champ": "Sylas",
+  "slot": "E",
+  "ability": "Abscond / Abduct",
+  "what": "base damage",
+  "comp": "Abduct",
+  "app": "80 / 140 / 200 / 260",
+  "ours": "80 / 150 / 220 / 290",
+  "n": 84
+ },
+ {
+  "champ": "Taliyah",
+  "slot": "R",
+  "ability": "Weaver's Wall",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "100 / 90 / 80",
+  "ours": "94 / 85 / 75",
+  "n": 85
+ },
+ {
+  "champ": "Talon",
+  "slot": "Q",
+  "ability": "Noxian Diplomacy",
+  "what": "base damage",
+  "comp": "Noxian Diplomacy (close)",
+  "app": "113 / 150 / 188 / 225",
+  "ours": "98 / 135 / 173 / 210",
+  "n": 86
+ },
+ {
+  "champ": "Talon",
+  "slot": "R",
+  "ability": "Shadow Assault",
+  "what": "base damage",
+  "comp": "Shadow Assault (recast)",
+  "app": "80 / 120 / 160",
+  "ours": "90 / 130 / 170",
+  "n": 87
+ },
+ {
+  "champ": "Teemo",
+  "slot": "Q",
+  "ability": "Blinding Dart",
+  "what": "base damage",
+  "comp": "Blinding Dart",
+  "app": "70 / 120 / 170 / 220",
+  "ours": "50 / 95 / 140 / 185",
+  "n": 88
+ },
+ {
+  "champ": "Thresh",
+  "slot": "Q",
+  "ability": "Death Sentence",
+  "what": "base damage",
+  "comp": "Death Sentence",
+  "app": "80 / 130 / 180 / 230",
+  "ours": "100 / 160 / 220 / 280",
+  "n": 89
+ },
+ {
+  "champ": "Thresh",
+  "slot": "E",
+  "ability": "Flay",
+  "what": "AD ratio %",
+  "comp": "Flay Passive",
+  "app": "80 / 100 / 120 / 140",
+  "ours": "80 / 120 / 160 / 200",
+  "n": 90
+ },
+ {
+  "champ": "Thresh",
+  "slot": "E",
+  "ability": "Flay",
+  "what": "base damage",
+  "comp": "Flay Active",
+  "app": "65 / 105 / 145 / 185",
+  "ours": "75 / 115 / 155 / 195",
+  "n": 91
+ },
+ {
+  "champ": "Thresh",
+  "slot": "R",
+  "ability": "The Box",
+  "what": "base damage",
+  "comp": "The Box",
+  "app": "250 / 400 / 550",
+  "ours": "250 / 400 / 500",
+  "n": 92
+ },
+ {
+  "champ": "Tristana",
+  "slot": "W",
+  "ability": "Rocket Jump",
+  "what": "base damage",
+  "comp": "Rocket Jump",
+  "app": "85 / 155 / 225 / 295",
+  "ours": "80 / 120 / 160 / 200",
+  "n": 93
+ },
+ {
+  "champ": "Tristana",
+  "slot": "E",
+  "ability": "Explosive Charge",
+  "what": "bonus AD ratio %",
+  "comp": "Explosive Charge (Active)",
+  "app": "65 / 100 / 135 / 170",
+  "ours": "100",
+  "n": 94
+ },
+ {
+  "champ": "Tristana",
+  "slot": "R",
+  "ability": "Buster Shot",
+  "what": "base damage",
+  "comp": "Buster Shot",
+  "app": "350 / 450 / 550",
+  "ours": "300 / 350 / 400",
+  "n": 95
+ },
+ {
+  "champ": "Tryndamere",
+  "slot": "E",
+  "ability": "Spinning Slash",
+  "what": "base damage",
+  "comp": "Spinning Slash",
+  "app": "80 / 120 / 160 / 200",
+  "ours": "80 / 130 / 180 / 230",
+  "n": 96
+ },
+ {
+  "champ": "Varus",
+  "slot": "Q",
+  "ability": "Piercing Arrow",
+  "what": "base damage",
+  "comp": "Piercing Arrow (min)",
+  "app": "20 / 70 / 120 / 170",
+  "ours": "80 / 140 / 200 / 260",
+  "n": 97
+ },
+ {
+  "champ": "Varus",
+  "slot": "Q",
+  "ability": "Piercing Arrow",
+  "what": "max base damage",
+  "comp": "Piercing Arrow (min)",
+  "app": "30 / 105 / 180 / 255",
+  "ours": "80 / 140 / 200 / 260",
+  "n": 98
+ },
+ {
+  "champ": "Vayne",
+  "slot": "Q",
+  "ability": "Tumble",
+  "what": "AD ratio %",
+  "comp": "Tumble",
+  "app": "40 / 50 / 60 / 70",
+  "ours": "50 / 60 / 70 / 80",
+  "n": 99
+ },
+ {
+  "champ": "Vel'Koz",
+  "slot": "Q",
+  "ability": "Plasma Fission",
+  "what": "base damage",
+  "comp": "Plasma Fission",
+  "app": "80 / 130 / 180 / 230",
+  "ours": "80 / 135 / 190 / 245",
+  "n": 100
+ },
+ {
+  "champ": "Vex",
+  "slot": "R",
+  "ability": "Shadow Surge",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "80 / 80 / 80",
+  "ours": "80 / 70 / 60",
+  "n": 101
+ },
+ {
+  "champ": "Vi",
+  "slot": "Q",
+  "ability": "Vault Breaker",
+  "what": "base damage",
+  "comp": "Vault Breaker",
+  "app": "55 / 90 / 125 / 160",
+  "ours": "60 / 95 / 130 / 165",
+  "n": 102
+ },
+ {
+  "champ": "Viktor",
+  "slot": "Q",
+  "ability": "Siphon Power",
+  "what": "first-cast base damage",
+  "comp": "Siphon Power Blast",
+  "app": "45 / 60 / 75 / 90",
+  "ours": "50 / 70 / 90 / 110",
+  "n": 103
+ },
+ {
+  "champ": "Viktor",
+  "slot": "Q",
+  "ability": "Siphon Power",
+  "what": "second-cast base damage",
+  "comp": "Siphon Power Empowered Auto",
+  "app": "20 / 50 / 80 / 110",
+  "ours": "20 / 40 / 60 / 80",
+  "n": 104
+ },
+ {
+  "champ": "Viktor",
+  "slot": "E",
+  "ability": "Death Ray",
+  "what": "first-cast base damage",
+  "comp": "Death Ray Beam",
+  "app": "90 / 130 / 170 / 210",
+  "ours": "70 / 115 / 160 / 205",
+  "n": 105
+ },
+ {
+  "champ": "Viktor",
+  "slot": "E",
+  "ability": "Death Ray",
+  "what": "second-cast base damage",
+  "comp": "Death Ray Explosion",
+  "app": "30 / 70 / 110 / 150",
+  "ours": "20 / 60 / 100 / 140",
+  "n": 106
+ },
+ {
+  "champ": "Viktor",
+  "slot": "R",
+  "ability": "Chaos Storm",
+  "what": "base damage",
+  "comp": "Chaos Storm Initial",
+  "app": "100 / 175 / 250",
+  "ours": "150 / 225 / 330",
+  "n": 107
+ },
+ {
+  "champ": "Viktor",
+  "slot": "R",
+  "ability": "Chaos Storm",
+  "what": "damage per second",
+  "comp": "Chaos Storm DoT",
+  "app": "50 / 80 / 110",
+  "ours": "50 / 90 / 130",
+  "n": 108
+ },
+ {
+  "champ": "Vladimir",
+  "slot": "W",
+  "ability": "Sanguine Pool",
+  "what": "heal (% health)",
+  "comp": "",
+  "app": "0.2 / 0.2 / 0.2 / 0.2",
+  "ours": "0",
+  "n": 109
+ },
+ {
+  "champ": "Vladimir",
+  "slot": "E",
+  "ability": "Tides of Blood",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "12 / 10 / 7 / 5",
+  "ours": "13 / 10 / 8 / 7",
+  "n": 110
+ },
+ {
+  "champ": "Vladimir",
+  "slot": "E",
+  "ability": "Tides of Blood",
+  "what": "base damage",
+  "comp": "Tides of Blood (no charge)",
+  "app": "20 / 40 / 60 / 80",
+  "ours": "30 / 50 / 70 / 90",
+  "n": 111
+ },
+ {
+  "champ": "Wukong",
+  "slot": "Q",
+  "ability": "Golden Staff",
+  "what": "cooldown (s)",
+  "comp": "",
+  "app": "8 / 7 / 7 / 6",
+  "ours": "11 / 9 / 8 / 6",
+  "n": 112
+ },
+ {
+  "champ": "Wukong",
+  "slot": "E",
+  "ability": "Nimbus Strike",
+  "what": "base damage",
+  "comp": "Nimbus Strike",
+  "app": "80 / 120 / 160 / 200",
+  "ours": "70 / 110 / 150 / 190",
+  "n": 113
+ },
+ {
+  "champ": "Xayah",
+  "slot": "E",
+  "ability": "Bladecaller",
+  "what": "base damage",
+  "comp": "Bladecaller",
+  "app": "60 / 70 / 80 / 90",
+  "ours": "70 / 80 / 90 / 100",
+  "n": 114
+ },
+ {
+  "champ": "Xayah",
+  "slot": "R",
+  "ability": "Featherstorm",
+  "what": "base damage",
+  "comp": "Featherstorm",
+  "app": "125 / 250 / 375",
+  "ours": "150 / 250 / 350",
+  "n": 115
+ },
+ {
+  "champ": "Yone",
+  "slot": "W",
+  "ability": "Spirit Cleave",
+  "what": "base damage",
+  "comp": "Spirit Cleave",
+  "app": "25",
+  "ours": "20 / 35 / 50 / 65",
+  "n": 116
+ },
+ {
+  "champ": "Yone",
+  "slot": "W",
+  "ability": "Spirit Cleave",
+  "what": "max health ratio %",
+  "comp": "Spirit Cleave",
+  "app": "12",
+  "ours": "9 / 10 / 11 / 12",
+  "n": 117
+ },
+ {
+  "champ": "Yone",
+  "slot": "W",
+  "ability": "Spirit Cleave",
+  "what": "shield",
+  "comp": "",
+  "app": "50",
+  "ours": "40 / 55 / 70 / 85",
+  "n": 118
+ },
+ {
+  "champ": "Yone",
+  "slot": "R",
+  "ability": "Fate Sealed",
+  "what": "base damage",
+  "comp": "Fate Sealed",
+  "app": "200 / 350 / 500",
+  "ours": "200 / 375 / 550",
+  "n": 119
+ },
+ {
+  "champ": "Yuumi",
+  "slot": "E",
+  "ability": "Zoomies",
+  "what": "shield",
+  "comp": "",
+  "app": "85 / 110 / 135 / 160",
+  "ours": "80 / 110 / 140 / 170",
+  "n": 120
+ },
+ {
+  "champ": "Yuumi",
+  "slot": "E",
+  "ability": "Zoomies",
+  "what": "attack speed %",
+  "comp": "",
+  "app": "20 / 25 / 30 / 35",
+  "ours": "24 / 28 / 32 / 36",
+  "n": 121
+ },
+ {
+  "champ": "Zed",
+  "slot": "E",
+  "ability": "Shadow Slash",
+  "what": "base damage",
+  "comp": "Shadow Slash",
+  "app": "70 / 100 / 130 / 160",
+  "ours": "65 / 95 / 125 / 155",
+  "n": 122
+ },
+ {
+  "champ": "Zeri",
+  "slot": "Q",
+  "ability": "Electrocute!",
+  "what": "base damage",
+  "comp": "Electrocute!",
+  "app": "35 / 60 / 85 / 110",
+  "ours": "70 / 100 / 130 / 160",
+  "n": 123
+ },
+ {
+  "champ": "Zeri",
+  "slot": "W",
+  "ability": "Ultrashock Laser",
+  "what": "base damage",
+  "comp": "Ultrashock Laser",
+  "app": "30 / 70 / 110 / 150",
+  "ours": "60 / 100 / 140 / 180",
+  "n": 124
+ },
+ {
+  "champ": "Zeri",
+  "slot": "R",
+  "ability": "Lightning Crash",
+  "what": "base damage",
+  "comp": "Lightning Crash Nova",
+  "app": "150 / 200 / 250",
+  "ours": "150 / 225 / 300",
+  "n": 125
+ },
+ {
+  "champ": "Zilean",
+  "slot": "R",
+  "ability": "Chronoshift",
+  "what": "heal",
+  "comp": "",
+  "app": "600 / 850 / 1100",
+  "ours": "600 / 850 / 1000",
+  "n": 126
+ },
+ {
+  "champ": "Zyra",
+  "slot": "Q",
+  "ability": "Deadly Spines",
+  "what": "base damage",
+  "comp": "Deadly Spines",
+  "app": "70 / 125 / 180 / 235",
+  "ours": "60 / 115 / 170 / 225",
+  "n": 127
+ },
+ {
+  "champ": "Zyra",
+  "slot": "R",
+  "ability": "Stranglethorns",
+  "what": "base damage",
+  "comp": "Stranglethorns",
+  "app": "170 / 250 / 330",
+  "ours": "150 / 225 / 300",
+  "n": 128
+ }
+]
