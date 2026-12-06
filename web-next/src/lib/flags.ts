@@ -83,8 +83,13 @@ export const OVERLAY_VERSION = "3.2-alpha";
  * v5  2026-11-28  Gemini 4 Hydrogen (about twice as fast), official high-elo
  *                 builds as evidence, tank and bruiser boots fixed, shorter
  *                 explanations. (Owner chose v5.)
+ * v6  2026-12-06  numbers checked in the game: base stats from the CN app's
+ *                 level tables on the 7.3 growth curve, items and runes
+ *                 corrected from in-game tooltips and hit tests, ability ranks
+ *                 follow champion level, the duel shows the kill time without
+ *                 the target's crowd control, and every tab has its own link.
  */
-export const BUILD_STUDIO_VERSION = "v5";
+export const BUILD_STUDIO_VERSION = "v6";
 
 /**
  * Champions whose Recommended Builds tab is open.

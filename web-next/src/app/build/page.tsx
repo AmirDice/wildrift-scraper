@@ -1,5 +1,6 @@
 import { HotTag } from "@/components/hot-tag";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { BuildStudio } from "@/components/build-studio";
 import { BuildsGeneratedPill } from "@/components/builds-counter";
@@ -67,11 +68,14 @@ export default async function BuildPage(props: PageProps<"/build">) {
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">One champion. Three ways to solve the build, and what the ladder actually builds.</p>
             </div>
             <div className="grid grid-cols-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-black/15">
-              {[["01", "Personal"], ["02", "Counter"], ["03", "Ranked"], ["04", "Lab"]].map(([number, label], index) => (
-                <div key={label} className={`min-w-0 px-3 py-3 sm:min-w-[6.5rem] sm:px-4 ${index ? "border-l border-white/[0.07]" : ""}`}>
+              {/* Each tile is the tab's own link, the same URL the studio keeps in
+                  the address bar. */}
+              {[["01", "Personal", "generate"], ["02", "Counter", "counter"], ["03", "Ranked", "ranked"], ["04", "Lab", "lab"]].map(([number, label, tab], index) => (
+                <Link key={label} href={`/build?tab=${tab}${initialChampion ? `&champion=${encodeURIComponent(initialChampion)}` : ""}`}
+                  className={`min-w-0 px-3 py-3 transition hover:bg-white/[0.04] sm:min-w-[6.5rem] sm:px-4 ${index ? "border-l border-white/[0.07]" : ""}`}>
                   <p className="text-[0.58rem] font-bold tracking-[0.16em] text-accent">{number}</p>
                   <p className="mt-1 text-xs font-semibold text-text">{label}</p>
-                </div>
+                </Link>
               ))}
             </div>
           </div>

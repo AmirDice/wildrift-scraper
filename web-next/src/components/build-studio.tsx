@@ -65,6 +65,10 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
+/** Each tab's value in the address bar: /build?tab=lab&champion=Vayne opens the
+ *  Lab on Vayne. The page reads the same names (app/build/page.tsx). */
+const TAB_PARAM: Record<Tab, string> = { generate: "generate", counter: "counter", ranked: "ranked", customize: "lab" };
+
 const VARIANT_LABEL: Record<string, string> = {
   // Labels mirror the generator (scripts/build_champions_llm.py VARIANT_LABEL).
   // The stored ids never change; only the display name does.
@@ -177,6 +181,31 @@ export function BuildStudio({ initialChampion, initialTab, initialLab, initialCo
       track("custom_opened");
     }
   }, [effectiveTab]);
+
+  // Keep the address bar on the open tab and champion, so the URL is always a
+  // link to exactly this view. replaceState, not the router: a router
+  // navigation re-renders the page, which keys the studio by its URL seeds and
+  // would remount it, losing a generated build. No history entry per click
+  // either; back still leaves the studio.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("tab", TAB_PARAM[effectiveTab]);
+    url.searchParams.set("champion", name);
+    // An album build's items only belong to the Lab it was opened in.
+    if (effectiveTab !== "customize") { url.searchParams.delete("items"); url.searchParams.delete("runes"); }
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
+  }, [effectiveTab, name]);
+  const [copied, setCopied] = useState(false);
+  const copyLink = async () => {
+    const url = new URL(window.location.href);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.prompt("Copy this link", url.href);
+    }
+  };
 
   const switchChamp = (s: string) => {
     setSlug(s);
@@ -307,16 +336,29 @@ export function BuildStudio({ initialChampion, initialTab, initialLab, initialCo
         className={`glass mt-4 grid gap-1.5 rounded-[1.4rem] border border-white/[0.1] p-1.5 ${availableTabs.length === 4 ? "grid-cols-2 sm:grid-cols-4" : availableTabs.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}
       >
         {availableTabs.map((entry) => (
-          <button
+          <a
             key={entry.id}
-            onClick={() => setTab(entry.id)}
+            href={`/build?tab=${TAB_PARAM[entry.id]}&champion=${encodeURIComponent(name)}`}
+            onClick={(event) => {
+              // A plain click switches in place; ctrl/cmd/middle click opens the
+              // tab's link in a new browser tab, which is what a link should do.
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+              event.preventDefault();
+              setTab(entry.id);
+            }}
             title={entry.help}
-            className={`min-w-0 rounded-2xl px-1.5 py-3 text-xs font-semibold transition sm:px-3 sm:text-sm ${effectiveTab === entry.id ? "bg-gradient-to-b from-accent/25 to-accent/10 text-[#a9caff] shadow-[inset_0_1px_rgba(255,255,255,.12),0_0_20px_rgba(81,137,226,.12)] ring-1 ring-accent/25" : "text-muted hover:bg-white/[0.04] hover:text-text"}`}
+            className={`block min-w-0 rounded-2xl px-1.5 py-3 text-center text-xs font-semibold transition sm:px-3 sm:text-sm ${effectiveTab === entry.id ? "bg-gradient-to-b from-accent/25 to-accent/10 text-[#a9caff] shadow-[inset_0_1px_rgba(255,255,255,.12),0_0_20px_rgba(81,137,226,.12)] ring-1 ring-accent/25" : "text-muted hover:bg-white/[0.04] hover:text-text"}`}
           >
             <span className="sm:hidden">{entry.shortLabel}</span>
             <span className="hidden sm:inline">{entry.label}</span>
-          </button>
+          </a>
         ))}
+      </div>
+      <div className="mt-2 flex justify-end">
+        <button onClick={copyLink} title="Copy a link that opens this tab on this champion"
+          className="rounded-lg px-2.5 py-1 text-xs font-semibold text-muted transition hover:bg-white/[0.05] hover:text-text">
+          {copied ? "Link copied" : "Copy link to this tab"}
+        </button>
       </div>
 
       <div className="mt-4">

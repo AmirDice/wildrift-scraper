@@ -110,14 +110,16 @@ export const ANNOUNCEMENT = {
   // -v16: EU re-collected on 7.3g. Points at the tier list's EU tab.
   // -v17: Rek'Sai released (4 December), with three launch builds from our
   // build generator. Points at her champion page.
-  key: "wtm-announce-reksai-2026-12-v17",
-  href: "/champions/reksai",
-  lead: "Rek'Sai is here",
-  short: "Rek'Sai is out today. Her page has her kit, base stats and three launch builds from our build generator to try: max damage, balanced and defensive.",
-  cta: "See Rek'Sai's builds",
+  // -v18: Build Studio v6 (numbers checked in the game, linkable tabs) and
+  // browser alerts. Points at /build.
+  key: "wtm-announce-studio-v6-2026-12-v18",
+  href: "/build",
+  lead: "Build Studio v6",
+  short: "The numbers behind every build are now checked in the game: base stats, items and runes match what Wild Rift shows. Every tab has its own link, and you can turn on alerts for the updates you care about.",
+  cta: "Open Build Studio",
   badges: ["New"],
   /** Pages the banner points at, so it does not appear on top of itself. */
-  hideOn: ["/champions/reksai"],
+  hideOn: ["/build"],
 } as const;
 
 /**
@@ -130,6 +132,35 @@ export const ANNOUNCEMENT = {
  * trustworthy, "improvements to our algorithm" does not.
  */
 export const CHANGELOG: { date: string; title: string; body: string }[] = [
+  {
+    date: "6 December 2026",
+    title: "Alerts: browser notifications for what you choose",
+    body:
+      "You can now get a notification when something you care about changes, "
+      + "even with the site closed: a fresh EU, NA or SEA win-rate board, tier "
+      + "changes, new pro loadouts, the champions you follow, new patch notes, "
+      + "new champions and skins, and site updates. Seventeen topics, each one "
+      + "optional, on the new Alerts page (the bell in the menu links to it). "
+      + "No account or email: your browser holds the subscription, and turning "
+      + "alerts off deletes it. The daily China refresh is not an alert, so "
+      + "nothing arrives every morning.",
+  },
+  {
+    date: "6 December 2026",
+    title: "Build Studio v6: numbers checked in the game",
+    body:
+      "Every number the Build Studio's damage estimates use has been compared "
+      + "with the game. Base stats now come from the level 1 to 15 tables in "
+      + "Tencent's official app and grow on the 7.3 curve. Items and runes were "
+      + "checked against the in-game tooltips and hit tests, and several "
+      + "differed from the published patch notes: Blade of the Ruined King is 8% "
+      + "(6% ranged) of current health, Lethal Tempo gives 6% attack speed per "
+      + "stack (4.8% ranged), Lord Dominik's peaks at 12% against 1200 bonus "
+      + "health, and Eclipse, Zhonya's, Sterak's, Muramana and others are "
+      + "corrected. Abilities are no longer cast at ranks the champion's level "
+      + "does not allow yet, the duel also shows the kill time if the enemy's "
+      + "crowd control never lands, and each tab has its own link to share.",
+  },
   {
     date: "4 December 2026",
     title: "NA win rates are on patch 7.3g",
