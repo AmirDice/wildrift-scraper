@@ -591,38 +591,6 @@
     ]
   },
   {
-    "slug": "heartsteel",
-    "name": "Heartsteel",
-    "cost": 3000,
-    "icon": "/items/heartsteel.webp",
-    "category": "Defense",
-    "categories": [
-      "Defense"
-    ],
-    "tags": [
-      "sustain"
-    ],
-    "stats": {
-      "hp": {
-        "value": 700,
-        "percent": false
-      },
-      "hpRegen": {
-        "value": 150,
-        "percent": true
-      },
-      "abilityHaste": {
-        "value": 20,
-        "percent": false
-      }
-    },
-    "scopedStats": {},
-    "statRules": {},
-    "passives": [
-      "Colossal Consumption: While within 700 units of an enemy champion, charges for 2.5 seconds before dealing a huge strike against the enemy champion. This charged attack deals bonus physical damage equal to 140 + 3.5% of maximum Health, and grants maximum Health equal to 15% of the damage dealt. The charge for each target has a 20 second cooldown."
-    ]
-  },
-  {
     "slug": "iceborn-gauntlet",
     "name": "Iceborn Gauntlet",
     "cost": 3000,
@@ -882,7 +850,7 @@
         "percent": false
       },
       "moveSpeed": {
-        "value": 5,
+        "value": 4,
         "percent": true
       }
     },
@@ -890,6 +858,38 @@
     "statRules": {},
     "passives": [
       "Absorb: Taking magic damage from enemy champions grants 1 Steadfast stack for 7 seconds, up to 4; dealing damage to enemy champions refreshes it. At max stacks, gain 6% Movement Speed and 70 bonus Magic Resist."
+    ]
+  },
+  {
+    "slug": "heartsteel",
+    "name": "Heartsteel",
+    "cost": 2800,
+    "icon": "/items/heartsteel.webp",
+    "category": "Defense",
+    "categories": [
+      "Defense"
+    ],
+    "tags": [
+      "sustain"
+    ],
+    "stats": {
+      "hp": {
+        "value": 700,
+        "percent": false
+      },
+      "hpRegen": {
+        "value": 150,
+        "percent": true
+      },
+      "abilityHaste": {
+        "value": 20,
+        "percent": false
+      }
+    },
+    "scopedStats": {},
+    "statRules": {},
+    "passives": [
+      "Colossal Consumption: While within 700 units of an enemy champion, charges for 2.5 seconds before dealing a huge strike against the enemy champion. This charged attack deals bonus physical damage equal to 140 + 3.5% of maximum Health, and grants maximum Health equal to 15% of the damage dealt. The charge for each target has a 20 second cooldown."
     ]
   },
   {
@@ -1411,7 +1411,7 @@
     "scopedStats": {},
     "statRules": {},
     "passives": [
-      "Stasis (Active): Become invulnerable and untargetable for 2.5 seconds, but unable to move, attack, cast abilities or use items. (120s Cooldown)"
+      "Stasis (Active): Become invulnerable and untargetable for 2.5 seconds, but unable to move, attack, cast abilities or use items. (90s Cooldown)"
     ]
   },
   {
@@ -1667,33 +1667,9 @@
     ]
   },
   {
-    "slug": "void-staff",
-    "name": "Void Staff",
-    "cost": 3000,
-    "icon": "/items/void-staff.webp",
-    "category": "Magic",
-    "categories": [
-      "Magic"
-    ],
-    "tags": [],
-    "stats": {
-      "ap": {
-        "value": 95,
-        "percent": false
-      },
-      "magicPen": {
-        "value": 40,
-        "percent": true
-      }
-    },
-    "scopedStats": {},
-    "statRules": {},
-    "passives": []
-  },
-  {
     "slug": "seraphs-embrace",
     "name": "Seraph's Embrace",
-    "cost": 2950,
+    "cost": 3000,
     "icon": "/items/seraphs-embrace.webp",
     "category": "Magic",
     "categories": [
@@ -1718,8 +1694,32 @@
     "statRules": {},
     "passives": [
       "Awe: Grants Ability Power equal to 2% Mana max Mana and refunds 25% Mana of all Mana spent.",
-      "Lifeline: Damage that puts you under 35% Health consumes 16% of your current Mana to grant a shield, equal to that amount +100 for 2 seconds. (70s cooldown)."
+      "Lifeline: Damage that puts you under 35% Health grants a shield equal to 16% of your max Mana for 2 seconds. (70s cooldown)."
     ]
+  },
+  {
+    "slug": "void-staff",
+    "name": "Void Staff",
+    "cost": 3000,
+    "icon": "/items/void-staff.webp",
+    "category": "Magic",
+    "categories": [
+      "Magic"
+    ],
+    "tags": [],
+    "stats": {
+      "ap": {
+        "value": 95,
+        "percent": false
+      },
+      "magicPen": {
+        "value": 40,
+        "percent": true
+      }
+    },
+    "scopedStats": {},
+    "statRules": {},
+    "passives": []
   },
   {
     "slug": "bloodletters-curse",
@@ -1843,7 +1843,7 @@
     "scopedStats": {},
     "statRules": {},
     "passives": [
-      "Echo: Your next damaging ability or empowered attack deals 80 + 9% Ability Power magic damage to the target and up to 5 nearby enemies. For each target fewer than that, the primary target takes an additional 22.5 + 1.4% Ability Power magic damage. (9s Cooldown)"
+      "Echo: Your next damaging ability or empowered attack deals 80 + 9% Ability Power magic damage to the target and up to 4 nearby enemies. For each target fewer than that, the primary target takes an additional 22.5 + 1.4% Ability Power magic damage. (9s Cooldown)"
     ]
   },
   {
@@ -2348,7 +2348,7 @@
     "scopedStats": {},
     "statRules": {},
     "passives": [
-      "Giant Slayer: Deal bonus damage based on the target’s bonus Health. At 1500 bonus Health, the bonus damage is increased up to 15%."
+      "Giant Slayer: Deal bonus damage based on the target’s bonus Health. At 1200 bonus Health, the bonus damage is increased up to 12%."
     ]
   },
   {
@@ -2499,8 +2499,8 @@
     "statRules": {},
     "passives": [
       "Heavy Handed: +50% base Attack Damage as bonus Attack Damage.",
-      "Lifeline: Damage that puts you under 35% Health grants a shield equal to 75% of your bonus Health that decays over 3 seconds. (75s Cooldown)",
-      "Sterak's Fury: Triggering Lifeline increases size, empowers you and removes all crowd control effects on you (except Airborne) for 4 seconds."
+      "Lifeline: Damage that puts you under 35% Health grants a shield equal to 75% of your bonus Health that decays over 5 seconds. (70s Cooldown)",
+      "Sterak's Fury: Triggering Lifeline increases size, empowers you and removes all crowd control effects on you (except Airborne) for 8 seconds."
     ]
   },
   {
@@ -2953,7 +2953,7 @@
     "statRules": {},
     "passives": [
       "Hexcharged: Ability Haste Gain +20 Ability Haste for your ultimate ability.",
-      "Overdrive: After using your ultimate ability, gain 40% Attack Speed (20% for ranged champions) and 20% Movement Speed (10% for ranged champions) for 8s. (30s Cooldown)"
+      "Overdrive: After using your ultimate ability, gain 40% Attack Speed and 20% Movement Speed for 8s. (30s Cooldown)"
     ]
   },
   {
@@ -3170,39 +3170,6 @@
       "Bolt: Your Energized attack deals 100 bonus magic damage and grants 35% Movement Speed for 1.5 seconds."
     ],
     "addedIn": "7.3"
-  },
-  {
-    "slug": "sundered-sky",
-    "name": "Sundered Sky",
-    "cost": 3000,
-    "icon": "/items/sundered-sky.webp",
-    "category": "Physical",
-    "categories": [
-      "Physical"
-    ],
-    "tags": [
-      "shield",
-      "sustain"
-    ],
-    "stats": {
-      "hp": {
-        "value": 350,
-        "percent": false
-      },
-      "ad": {
-        "value": 40,
-        "percent": false
-      },
-      "abilityHaste": {
-        "value": 15,
-        "percent": false
-      }
-    },
-    "scopedStats": {},
-    "statRules": {},
-    "passives": [
-      "Lightshield Strike: The first attack against an enemy champion deals Critically Strikes (6s cooldown per target), dealing 160% damage and restores Health (equal to 125% base Attack Damage + 6% of missing Health to you."
-    ]
   },
   {
     "slug": "terminus",
@@ -3484,7 +3451,7 @@
         "percent": false
       },
       "mana": {
-        "value": 1000,
+        "value": 1200,
         "percent": false
       },
       "abilityHaste": {
@@ -3572,10 +3539,43 @@
     },
     "passives": [
       "Energized: Moving and attacking generate an Energized attack.",
-      "Electrospark: Your Energized attack fires chain lightning that bounces to 3/4/5/6 targets (at levels 1/5/9/13), dealing 60 magic damage, or 90 against minions and monsters. On-hit effects apply to the bounce targets.",
+      "Electrospark: Your Energized attack fires chain lightning that bounces to 4 - 7 targets (based on level), dealing 60 magic damage, or 90 against minions and monsters. On-hit effects apply to the bounce targets.",
       "ElectroShock: Attacks grant 7 bonus Energized stacks."
     ],
     "addedIn": "7.3"
+  },
+  {
+    "slug": "sundered-sky",
+    "name": "Sundered Sky",
+    "cost": 2900,
+    "icon": "/items/sundered-sky.webp",
+    "category": "Physical",
+    "categories": [
+      "Physical"
+    ],
+    "tags": [
+      "shield",
+      "sustain"
+    ],
+    "stats": {
+      "hp": {
+        "value": 350,
+        "percent": false
+      },
+      "ad": {
+        "value": 40,
+        "percent": false
+      },
+      "abilityHaste": {
+        "value": 15,
+        "percent": false
+      }
+    },
+    "scopedStats": {},
+    "statRules": {},
+    "passives": [
+      "Lightshield Strike: The first attack against an enemy champion deals Critically Strikes (6s cooldown per target), dealing 160% damage and restores Health (equal to 125% base Attack Damage + 6% of missing Health to you."
+    ]
   },
   {
     "slug": "youmuus-ghostblade",
@@ -3924,41 +3924,6 @@
     ]
   },
   {
-    "slug": "shurelyas-battlesong",
-    "name": "Shurelya's Battlesong",
-    "cost": 2600,
-    "icon": "/items/shurelyas-battlesong.webp",
-    "category": "Support",
-    "categories": [
-      "Support",
-      "Active"
-    ],
-    "tags": [],
-    "stats": {
-      "ap": {
-        "value": 35,
-        "percent": false
-      },
-      "manaRegen": {
-        "value": 50,
-        "percent": true
-      },
-      "abilityHaste": {
-        "value": 20,
-        "percent": false
-      },
-      "moveSpeed": {
-        "value": 4,
-        "percent": true
-      }
-    },
-    "scopedStats": {},
-    "statRules": {},
-    "passives": [
-      "Inspiring Speech (Active): Grant nearby allies champions 30% Move Speed for 4 seconds. (60s Cooldown)"
-    ]
-  },
-  {
     "slug": "harmonic-echo",
     "name": "Harmonic Echo",
     "cost": 2500,
@@ -4064,6 +4029,41 @@
     "statRules": {},
     "passives": [
       "Purify (Active): Remove all crowd control debuffs (excluding knock up and suppression) from an allied champion, grant them crowd control immunity for 0.2s, and heal them for 150–250 Health. (75s Cooldown)"
+    ]
+  },
+  {
+    "slug": "shurelyas-battlesong",
+    "name": "Shurelya's Battlesong",
+    "cost": 2500,
+    "icon": "/items/shurelyas-battlesong.webp",
+    "category": "Support",
+    "categories": [
+      "Support",
+      "Active"
+    ],
+    "tags": [],
+    "stats": {
+      "ap": {
+        "value": 55,
+        "percent": false
+      },
+      "manaRegen": {
+        "value": 50,
+        "percent": true
+      },
+      "abilityHaste": {
+        "value": 20,
+        "percent": false
+      },
+      "moveSpeed": {
+        "value": 4,
+        "percent": true
+      }
+    },
+    "scopedStats": {},
+    "statRules": {},
+    "passives": [
+      "Inspiring Speech (Active): Grant nearby allies champions 30% Move Speed for 4 seconds. (60s Cooldown)"
     ]
   },
   {
@@ -4253,7 +4253,7 @@
     "statRules": {},
     "passives": [
       "Harmony: Gain bonus Heal and Shield Power equal to 0.25% of max Mana and refund 25% of Mana spent.",
-      "Mana Charge: Mana expenditure grants 14 max Mana, up to 700, at which point Whispering Circlet transforms into Diadem of Songs. Triggers up to 2 times every 10 seconds."
+      "Mana Charge: Mana expenditure grants 14 max Mana, up to 700, at which point Whispering Circlet transforms into Diadem of Songs. Triggers up to 3 times every 10 seconds."
     ],
     "addedIn": "7.3",
     "upgradesTo": "diadem-of-songs"

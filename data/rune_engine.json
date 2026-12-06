@@ -37,8 +37,8 @@
     "burstProcType": "adaptive"
   },
   "Lethal Tempo": {
-    "asPctPassive": 48,
-    "_why": "8% per stack, six stacks, melee. Ranged is 6.4% (38.4%), and the engine carries one figure. The bullet at max stacks is adaptive damage that scales with your own bonus attack speed, which has no key here."
+    "asPctPassive": 36,
+    "_why": "6% per stack, six stacks, melee (owner in game 2026-12-06; the 7.3 notes said 8%). Ranged is 4.8% (28.8%); the curated record in rune_effects.json carries both."
   },
   "Fleet Footwork": {
     "healFlat": {

@@ -3216,7 +3216,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         f = {slot: {"name": FORMULAS[name]["abilities"][slot]["name"],
                     "damage": [{"type": "magic", "base": base, "when": "per cast"}]}
              for slot, base in hwei["damage"].items()}
-    giant = 1 + st["giant"] * min(1.0, target["bonusHp"] / 1700)
+    giant = 1 + st["giant"] * min(1.0, target["bonusHp"] / 1200)   # Giant Slayer peaks at 1200 bonus HP (owner, in game, 2026-12-06)
     crit_ev = 1 + st["crit"] * (st["critMult"] - 1)
     haste_m = 100 / (100 + st["haste"])
     ramp_damage_amp = 0.0

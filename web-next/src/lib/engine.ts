@@ -1798,7 +1798,7 @@ export function rotation(name: string, st: any, target: any, window: number,
   const f: any = hwei ? Object.fromEntries(Object.entries(hwei.damage).map(([slot, base]) =>
     [slot, { name: DATA.formulas[name].abilities[slot].name,
       damage: [{ type: "magic", base, when: "per cast" }] }])) : DATA.formulas[name]?.abilities ?? {};
-  const giant = 1 + st.giant * Math.min(1, target.bonusHp / 1700);
+  const giant = 1 + st.giant * Math.min(1, target.bonusHp / 1200);   // Giant Slayer peaks at 1200 bonus HP (owner, in game, 2026-12-06)
   const critEv = 1 + st.crit * (st.critMult - 1);
   const hasteM = 100 / (100 + st.haste);
   let rampDamageAmp = 0, rampAbilityAmp = 0;

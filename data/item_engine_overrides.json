@@ -273,10 +273,11 @@
     "burstProcApPct": 9,
     "burstAoeFlat": 80,
     "burstAoeApPct": 9,
-    "burstAoeTargets": 5,
+    "burstAoeTargets": 4,
     "burstPrimaryMissingFlat": 22.5,
     "burstPrimaryMissingApPct": 1.4,
-    "_why": "Echo is 80 + 9% AP to the primary and up to five nearby targets, with 22.5 + 1.4% AP added to the primary for each nearby target slot that is empty. The single-target, 1v2, and 1v3 values are now separated."
+    "_why": "Echo is 80 + 9% AP to the primary and up to five nearby targets, with 22.5 + 1.4% AP added to the primary for each nearby target slot that is empty. The single-target, 1v2, and 1v3 values are now separated.",
+    "_why_burstAoeTargets": "Echo reaches up to 4 nearby enemies in game, not 5. (owner, in game, 2026-12-06 (CN app library check))"
   },
   "unending-despair": {
     "procMaxHpCdSec": 4,
@@ -721,12 +722,13 @@
     "burstProcCdSec": 6,
     "aoeProcFlat": 60,
     "aoeProcCdSec": 6,
-    "aoeProcTargets": 5,
+    "aoeProcTargets": 6,
     "aoeProcAppliesOnHit": 1,
     "_why": "Electrospark's first 60-damage hit is single-target; its five additional level-15 bounces are reported on the AoE axis. Each bounce now carries the build's on-hit bundle, matching the tooltip's explicit on-hit clause.",
     "_patch": [
       "7.3b raised ElectroShock from 5 to 7 bonus Energized stacks per attack, which makes Electrospark fire more often. The 6s cadence here was chosen rather than derived from the stack count, so it has NOT been rescaled: Statikk's 7.3b buff is in the text and the price, not yet in the simulation."
-    ]
+    ],
+    "_why_aoeProcTargets": "Chain lightning hits 4 - 7 targets in game (was 3 - 6): six bounces beyond the first at level 15. (owner, in game, 2026-12-06 (CN app library check))"
   },
   "whispering-circlet": {
     "_why": "Harmony is Heal and Shield Power from max Mana, which the stat rules carry; there is no separate combat effect."
@@ -749,5 +751,9 @@
   },
   "mejais-soulstealer": {
     "_why": "Glory stacks (up to 30, 5 Ability Power each, from takedowns across the game) are snowball value outside a single fight; only the base stats (70 Health, 25 AP) are simulated."
+  },
+  "lord-dominiks-regard": {
+    "giantSlayerPct": 12,
+    "_why_giantSlayerPct": "Giant Slayer is 12% at 1200 bonus Health in game, not 15% at 1500. (owner, in game, 2026-12-06 (CN app library check))"
   }
 }

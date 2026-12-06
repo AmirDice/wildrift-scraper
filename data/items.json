@@ -360,7 +360,7 @@
         "percent": false
       },
       "mana": {
-        "value": 1000,
+        "value": 1200,
         "percent": false
       },
       "abilityHaste": {
@@ -847,8 +847,8 @@
     },
     "passives": [
       "Heavy Handed: +50% base Attack Damage as bonus Attack Damage [ad].",
-      "Lifeline: Damage that puts you under 35% [hp] Health grants a shield equal to 75% of your bonus Health [hp] that decays over 3 seconds. (75s Cooldown)",
-      "Sterak's Fury: Triggering Lifeline increases size, empowers you and removes all crowd control effects on you (except Airborne) for 4 seconds."
+      "Lifeline: Damage that puts you under 35% [hp] Health grants a shield equal to 75% of your bonus Health [hp] that decays over 5 seconds. (70s Cooldown)",
+      "Sterak's Fury: Triggering Lifeline increases size, empowers you and removes all crowd control effects on you (except Airborne) for 8 seconds."
     ],
     "tags": [
       "shield",
@@ -955,7 +955,7 @@
     "categories": [
       "Physical"
     ],
-    "cost": 3000,
+    "cost": 2900,
     "stats": {
       "hp": {
         "value": 350,
@@ -1191,7 +1191,7 @@
     },
     "passives": [
       "Hexcharged: [abilityHaste] Gain +20 Ability Haste for your ultimate ability.",
-      "Overdrive: After using your ultimate ability, gain 40% Attack Speed (20% for ranged champions) and 20% Movement Speed (10% for ranged champions) for 8s. (30s Cooldown)"
+      "Overdrive: After using your ultimate ability, gain 40% Attack Speed and 20% Movement Speed for 8s. (30s Cooldown)"
     ],
     "tags": [
       "mobility"
@@ -1222,7 +1222,7 @@
       }
     },
     "passives": [
-      "Giant Slayer: Deal bonus damage based on the target’s bonus Health. At 1500 bonus Health, the bonus damage is increased up to 15%."
+      "Giant Slayer: Deal bonus damage based on the target’s bonus Health. At 1200 bonus Health, the bonus damage is increased up to 12%."
     ],
     "tags": [
       "sustain"
@@ -1388,7 +1388,7 @@
       }
     },
     "passives": [
-      "Echo: Your next damaging ability or empowered attack deals 80 + 9% [ap] magic damage to the target and up to 5 nearby enemies. For each target fewer than that, the primary target takes an additional 22.5 + 1.4% [ap] magic damage. (9s Cooldown)"
+      "Echo: Your next damaging ability or empowered attack deals 80 + 9% [ap] magic damage to the target and up to 4 nearby enemies. For each target fewer than that, the primary target takes an additional 22.5 + 1.4% [ap] magic damage. (9s Cooldown)"
     ],
     "tags": [],
     "icon": "/items/ludens-echo.webp"
@@ -1608,7 +1608,7 @@
     "categories": [
       "Magic"
     ],
-    "cost": 2950,
+    "cost": 3000,
     "stats": {
       "ap": {
         "value": 60,
@@ -1625,7 +1625,7 @@
     },
     "passives": [
       "Awe: Grants Ability Power equal to 2% [mana] max Mana and refunds 25% [mana] of all Mana spent.",
-      "Lifeline: Damage that puts you under 35% [hp] Health consumes 16% of your current Mana to grant a shield, equal to that amount +100 for 2 seconds. (70s cooldown)."
+      "Lifeline: Damage that puts you under 35% [hp] Health grants a shield equal to 16% of your max Mana [mana] for 2 seconds. (70s cooldown)."
     ],
     "tags": [],
     "icon": "/items/seraphs-embrace.webp"
@@ -2075,7 +2075,7 @@
       }
     },
     "passives": [
-      "Stasis (Active): Become invulnerable and untargetable for 2.5 seconds, but unable to move, attack, cast abilities or use items. (120s Cooldown)"
+      "Stasis (Active): Become invulnerable and untargetable for 2.5 seconds, but unable to move, attack, cast abilities or use items. (90s Cooldown)"
     ],
     "tags": [],
     "icon": "/items/zhonyas-hourglass.webp"
@@ -2435,7 +2435,7 @@
         "percent": false
       },
       "moveSpeed": {
-        "value": 5,
+        "value": 4,
         "percent": true
       }
     },
@@ -2606,7 +2606,7 @@
     "categories": [
       "Defense"
     ],
-    "cost": 3000,
+    "cost": 2800,
     "stats": {
       "hp": {
         "value": 700,
@@ -3169,10 +3169,10 @@
       "Support",
       "Active"
     ],
-    "cost": 2600,
+    "cost": 2500,
     "stats": {
       "ap": {
-        "value": 35,
+        "value": 55,
         "percent": false
       },
       "manaRegen": {
@@ -3933,7 +3933,7 @@
     },
     "passives": [
       "Energized: Moving and attacking generate an Energized attack.",
-      "Electrospark: Your Energized attack fires chain lightning that bounces to 3/4/5/6 targets (at levels 1/5/9/13), dealing 60 magic damage, or 90 against minions and monsters. On-hit effects apply to the bounce targets.",
+      "Electrospark: Your Energized attack fires chain lightning that bounces to 4 - 7 targets (based on level), dealing 60 magic damage, or 90 against minions and monsters. On-hit effects apply to the bounce targets.",
       "ElectroShock: Attacks grant 7 bonus Energized stacks."
     ],
     "tags": [
@@ -3971,7 +3971,7 @@
     },
     "passives": [
       "Harmony: Gain bonus Heal and Shield Power [healShieldPower] equal to 0.25% of max Mana [mana] and refund 25% of Mana spent.",
-      "Mana Charge: Mana expenditure grants 14 max Mana [mana], up to 700, at which point Whispering Circlet transforms into Diadem of Songs. Triggers up to 2 times every 10 seconds."
+      "Mana Charge: Mana expenditure grants 14 max Mana [mana], up to 700, at which point Whispering Circlet transforms into Diadem of Songs. Triggers up to 3 times every 10 seconds."
     ],
     "tags": [
       "mana"

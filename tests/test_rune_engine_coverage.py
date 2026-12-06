@@ -23,8 +23,9 @@ def test_patch_73_catalogue_values() -> None:
     curated = json.loads((ROOT / "data" / "rune_effects.json").read_text(encoding="utf-8"))
     engine = json.loads((ROOT / "data" / "rune_engine.json").read_text(encoding="utf-8"))
     lethal = curated["keystones"]["Lethal Tempo"]
-    assert lethal["asPctPerStackMelee"] == 8
-    assert lethal["asPctPerStackRanged"] == 6.4
+    # The 7.3 notes said 8% / 6.4%; the game reads 6% / 4.8% (owner, 2026-12-06).
+    assert lethal["asPctPerStackMelee"] == 6
+    assert lethal["asPctPerStackRanged"] == 4.8
     assert curated["minors"]["Legend: Alacrity"]["asPctAvg"] == 18
     assert engine["Legend: Haste"]["hasteFlat"] == 15
     assert engine["Ingenious Hunter"]["itemHasteFlat"] == 0
