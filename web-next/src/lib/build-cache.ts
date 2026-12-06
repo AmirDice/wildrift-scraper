@@ -455,7 +455,10 @@ export function buildCacheKey(request: BuildRequestKey): string {
   // plus Draven Q's 7.3a ratio and Kai'Sa R's shield AD ratio.
   // v93: base stats for 138 champions from the CN app's level 1-15 tables
   // (owner-checked in game); AD, mana and armor at 15 mostly went up.
-  return `build:v93:${crypto.createHash("sha256").update(shape).digest("hex").slice(0, 32)}`;
+  // v94: items and runes as the game shows them (owner tooltip checks):
+  // Lethal Tempo 6%/4.8%, Lord Dominik's 12% at 1200, BotRK 8%/6%, Eclipse
+  // 7.2e shield, Muramana 1200 mana, Statikk/Luden's target counts.
+  return `build:v94:${crypto.createHash("sha256").update(shape).digest("hex").slice(0, 32)}`;
 }
 
 export async function readCachedBuild(key: string): Promise<Record<string, unknown> | null> {
