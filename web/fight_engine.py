@@ -691,6 +691,24 @@ def secondary_reach_total(targets: float) -> float:
 SQUISHY_REF = "Ashe"
 
 
+#: Levels at which the ultimate gains a rank in Wild Rift.
+ULT_LEVELS = (5, 9, 13)
+
+
+def allocate_ability_points(priority: list[str], points: int) -> dict[str, int]:
+    """Basic-ability points at a level when no guide skill order is known.
+
+    One point in each ability first (what players take at levels 1-3), then
+    the rest into the priority order, four ranks each. At level 13 (10 basic
+    points) this is 4/4/2, the split the old heuristic used for every level.
+    Mirrored by allocateAbilityPoints in web-next/src/lib/engine.ts."""
+    pts = {s: 0 for s in priority}
+    order = list(priority) + [s for s in priority for _ in range(3)]
+    for s in order[:max(0, points)]:
+        pts[s] = min(4, pts[s] + 1)
+    return pts
+
+
 def level_steps(level: float) -> float:
     """Levels of growth a champion has at `level`, on the game's curve.
 
@@ -3508,18 +3526,24 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     # priority heuristic (two maxed + one rank 2 at level 13).
     basic_slots = [s for s in ("1", "2", "3") if s in f]
     so = (GUIDE_META.get(name) or {}).get("skillOrder") or {}
+    # Rank INDEX per slot (0 = rank 1), or None for an ability with no points
+    # yet at this level. Until 2026-12-06 the ultimate was rank 2 at every
+    # level below 13 -- so a level-4 fight cast an ultimate the champion does
+    # not have yet -- an unlearned basic ability counted as rank 1, and the
+    # opening combo below always used max ranks. Level 15 was right, which is
+    # why nothing noticed; every earlier level was overstated. Found while
+    # setting up an in-game time-to-kill check (Annie level 4 opened with R).
+    r_points = sum(1 for lv in ULT_LEVELS if level >= lv)
     if so:
-        rank_of = {s: max(0, sum(1 for lv in so.get(s, []) if lv <= level) - 1)
-                   for s in basic_slots}
-    elif level >= 14:
-        rank_of = {s: 3 for s in basic_slots}
+        points = {s: sum(1 for lv in so.get(s, []) if lv <= level) for s in basic_slots}
     else:
         def _max_rank_dmg(slot):
             comps = [c for c in f[slot].get("damage") or [] if not c.get("alt")]
             return sum(comp_dmg(c, 3, slot) for c in comps)
         prio = sorted(basic_slots, key=_max_rank_dmg, reverse=True)
-        rank_of = {s: (3 if i < 2 else 1) for i, s in enumerate(prio)}
-    rank_of["4"] = 2 if level >= 13 else 1  # ult ranks at 5/9/13
+        points = allocate_ability_points(prio, level - r_points)
+    rank_of = {s: (min(4, p) - 1 if p > 0 else None) for s, p in points.items()}
+    rank_of["4"] = r_points - 1 if r_points else None
 
     def reactive_reflection_damage() -> float:
         """Return contact damage Rammus deals back to attackers.
@@ -3544,7 +3568,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         w_rank = rank_of.get("2", 2)
         shell = next((row for row in per_auto_comps
                       if row[1] == "2"), None)
-        if shell:
+        if shell and w_rank is not None:
             shell_base = comp_dmg(shell[0], w_rank, "2")
             # comp_dmg already applies target magic mitigation and includes the
             # armor ratio.  Add the W reflect amp only over its uptime.
@@ -3571,6 +3595,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         for action_index, slot in enumerate(seq):
             if slot == "auto" or slot not in f:
                 continue
+            if slot in rank_of and rank_of[slot] is None:
+                continue          # not learned yet at this level
             # `dropped` HAS to be filtered here too. It was not, and this is
             # the one path where that was invisible: the parity harness only
             # ever ran an 8s window, and this branch is window <= 4. Ashe's
@@ -3630,7 +3656,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             per_auto_comps += [(c, slot) for c in raw_damage
                                if not c.get("alt") and c.get("when") == "per auto" and not c.get("dropped")
                                and (c, slot) not in per_auto_comps]
-            rank = 2 if slot == "4" else 3
+            rank = rank_of.get(slot, 3)
             amp_a = 1 + st["abilityAmp"] + ramp_ability_amp
             d = 0.0
             cast_multiplier = 1.0
@@ -3823,6 +3849,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     # "3s burst" is a real combo, not an infinite instantaneous rotation.
     cast_budget = max(1, int(window / 0.45))
     for slot, ab in sorted(f.items(), key=lambda kv: kv[0] != "4"):  # ult first
+        if slot in rank_of and rank_of[slot] is None:
+            continue              # not learned yet at this level
         comps = [c for c in ab.get("damage") or []
                  if not c.get("alt") and not c.get("dropped")]
         dmg_comps = [c for c in comps if c.get("when") != "per auto"]

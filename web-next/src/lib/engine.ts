@@ -45,6 +45,22 @@ function secondaryReachTotal(targets: number): number {
 const CLEAVE_EVERY = 1.75;
 const MELEE_AUTO_UPTIME = 0.75;
 
+/** Levels at which the ultimate gains a rank in Wild Rift. */
+const ULT_LEVELS = [5, 9, 13];
+
+/**
+ * Basic-ability points at a level when no guide skill order is known: one point
+ * in each ability first, then the rest into the priority order, four ranks each.
+ * Mirrors fight_engine.allocate_ability_points.
+ */
+export function allocateAbilityPoints(priority: string[], points: number): Record<string, number> {
+  const pts: Record<string, number> = {};
+  for (const s of priority) pts[s] = 0;
+  const order = [...priority, ...priority.flatMap((s) => [s, s, s])];
+  for (const s of order.slice(0, Math.max(0, points))) pts[s] = Math.min(4, pts[s] + 1);
+  return pts;
+}
+
 /**
  * A champion's OWN bonus attack speed at a level, as a fraction of its ratio.
  *
@@ -1939,19 +1955,28 @@ export function rotation(name: string, st: any, target: any, window: number,
   // skill ranks
   const basicSlots = ["1", "2", "3"].filter((s) => s in f);
   const so = DATA.champions[name]?.skillOrder ?? {};
-  const rankOf: Record<string, number> = {};
+  // Rank INDEX per slot (0 = rank 1), or null for an ability with no points
+  // yet at this level. Mirrors fight_engine.rotation: until 2026-12-06 the
+  // ultimate was rank 2 at every level below 13 (cast at level 4, before it
+  // exists), an unlearned ability counted as rank 1, and the opening combo
+  // always used max ranks.
+  const rPoints = ULT_LEVELS.filter((lv) => level >= lv).length;
+  let points: Record<string, number> = {};
   if (Object.keys(so).length) {
     for (const s of basicSlots)
-      rankOf[s] = Math.max(0, (so[s] ?? []).filter((lv: number) => lv <= level).length - 1);
+      points[s] = (so[s] ?? []).filter((lv: number) => lv <= level).length;
   } else {
     const prio = [...basicSlots].sort((a, b) => {
       const d = (slot: string) => (f[slot].damage ?? []).filter((c: any) => !c.alt && !c.dropped)
         .reduce((acc: number, c: any) => acc + compDmg(c, 3), 0);
       return d(b) - d(a);
     });
-    prio.forEach((s, i) => { rankOf[s] = level >= 14 ? 3 : i < 2 ? 3 : 1; });
+    points = allocateAbilityPoints(prio, level - rPoints);
   }
-  rankOf["4"] = level >= 13 ? 2 : 1;
+  const rankOf: Record<string, number | null> = {};
+  for (const s of basicSlots) rankOf[s] = points[s] > 0 ? Math.min(4, points[s]) - 1 : null;
+  rankOf["4"] = rPoints ? rPoints - 1 : null;
+  const unlearned = (slot: string) => slot in rankOf && rankOf[slot] === null;
 
   const perAuto: any[] = [];
   const perAutoSlot = new Map<any, string>();
@@ -2235,9 +2260,9 @@ export function rotation(name: string, st: any, target: any, window: number,
     const wCd = Math.max(0.5, 7 * hasteM);
     const wCasts = 1 + Math.floor(window / wCd);
     const wUptime = Math.min(1, 6 * wCasts / window);
-    const wRank = rankOf["2"] ?? 2;
+    const wRank = rankOf["2"] === undefined ? 2 : rankOf["2"];
     const shell = perAuto.find((row) => perAutoSlot.get(row) === "2");
-    const shellReturn = shell
+    const shellReturn = shell && wRank !== null
       ? compDmg(shell, wRank, "2") * (1 + 0.4 * wUptime) : 0;
     let thornReturn = 0;
     if (st.thornmailReflect) {
@@ -2366,6 +2391,7 @@ export function rotation(name: string, st: any, target: any, window: number,
       const slot = seq[actionIndex];
       if (slot === "auto") { nAutosSeq++; continue; }
       if (!(slot in f)) continue;
+      if (unlearned(slot)) continue;   // not learned yet at this level
       const ab: any = f[slot];
       const castIndex = comboCasts.get(slot) ?? 0;
       comboCasts.set(slot, castIndex + 1);
@@ -2390,7 +2416,7 @@ export function rotation(name: string, st: any, target: any, window: number,
         comps = [];
       for (const c of raw)
         if (!c.alt && c.when === "per auto" && !c.dropped) addPerAuto(c, slot);
-      const rank = slot === "4" ? 2 : 3;
+      const rank = rankOf[slot] ?? 3;
       const ampA = 1 + st.abilityAmp + rampAbilityAmp;
       const recastMultipliers = ab.recastMultiplier as number[] | undefined;
       const castMultiplier = recastMultipliers?.length
@@ -2524,6 +2550,7 @@ export function rotation(name: string, st: any, target: any, window: number,
   let castBudget = Math.max(1, Math.floor(window / 0.45));
   const slots = Object.keys(f).sort((a, b) => (a === "4" ? -1 : 0) - (b === "4" ? -1 : 0));
   for (const slot of slots) {
+    if (unlearned(slot)) continue;   // not learned yet at this level
     const ab = f[slot];
     const comps = (ab.damage ?? []).filter((c: any) => !c.alt && !c.dropped);
     const dmgComps = comps.filter((c: any) => c.when !== "per auto");

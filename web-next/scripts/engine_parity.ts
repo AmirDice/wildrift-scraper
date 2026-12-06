@@ -40,6 +40,7 @@ const FIELDS = ["ap", "bonusAd", "hp", "bonusHp", "mana", "haste", "crit", "crit
   "tgtCcDepth", "tgtCcSeconds",
   "duelTtk", "duelDamage", "duelDps", "duelLockdown", "duelOverkill",
   "duelAutos", "duelPhys", "duelMagic",
+  "duelTtk4", "duelDamage4", "duelTtk8", "duelDamage8",
   "compTtk", "compEhp", "compScore"];
 
 /** Must match PARITY_TARGET in scripts/engine_parity.py. */
@@ -96,6 +97,10 @@ for (const [champ, items, runes] of battery) {
     st.duelLockdown = d.lockdown ?? 0; st.duelOverkill = d.overkill ?? 0;
     st.duelAutos = d.autos ?? 0;
     st.duelPhys = d.byType?.physical ?? 0; st.duelMagic = d.byType?.magic ?? 0;
+    const d4: any = duel(champ, items, runes, { ...DUEL_FOE }, 4) ?? {};
+    const d8: any = duel(champ, items, runes, { ...DUEL_FOE }, 8) ?? {};
+    st.duelTtk4 = d4.ttk == null ? NO_KILL : d4.ttk; st.duelDamage4 = d4.damage ?? 0;
+    st.duelTtk8 = d8.ttk == null ? NO_KILL : d8.ttk; st.duelDamage8 = d8.damage ?? 0;
     st.compTtk = comp.ttkCarry == null ? NO_KILL : comp.ttkCarry;
     st.compEhp = comp.ehpVsComp ?? 0; st.compScore = comp.score ?? 0;
   }

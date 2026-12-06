@@ -61,6 +61,10 @@ FIELDS = ["ap", "bonusAd", "hp", "bonusHp", "mana", "haste", "crit", "critMult",
           "tgtCcDepth", "tgtCcSeconds",
           "duelTtk", "duelDamage", "duelDps", "duelLockdown", "duelOverkill",
           "duelAutos", "duelPhys", "duelMagic",
+          # Low-level duels (2026-12-06): ability ranks now follow the level,
+          # and everything above ran at 15, where the old fixed ranks happened
+          # to be right. Level 4 has no ultimate; level 8 has rank 1.
+          "duelTtk4", "duelDamage4", "duelTtk8", "duelDamage8",
           "compTtk", "compEhp", "compScore"]
 
 # A plain stat block, so the two engines are compared on their own maths
@@ -188,6 +192,8 @@ def main() -> int:
         tgt = fe.champion_target(champ, 15, items, runes) or {}
         d = fe.duel(champ, items, runes, dict(DUEL_FOE), 15) or {}
         comp = fe.score_vs_comp(champ, items, runes, dict(COMP_CARRY), 0.6, 0.4, 15)
+        d4 = fe.duel(champ, items, runes, dict(DUEL_FOE), 4) or {}
+        d8 = fe.duel(champ, items, runes, dict(DUEL_FOE), 8) or {}
         st = dict(
             st,
             tgtHp=tgt.get("hp", 0), tgtArmor=tgt.get("armor", 0),
@@ -201,6 +207,10 @@ def main() -> int:
             duelAutos=d.get("autos", 0),
             duelPhys=(d.get("byType") or {}).get("physical", 0),
             duelMagic=(d.get("byType") or {}).get("magic", 0),
+            duelTtk4=NO_KILL if d4.get("ttk") is None else d4["ttk"],
+            duelDamage4=d4.get("damage", 0),
+            duelTtk8=NO_KILL if d8.get("ttk") is None else d8["ttk"],
+            duelDamage8=d8.get("damage", 0),
             compTtk=NO_KILL if comp.get("ttkCarry") is None else comp["ttkCarry"],
             compEhp=comp.get("ehpVsComp", 0), compScore=comp.get("score", 0),
         )
@@ -221,7 +231,7 @@ def main() -> int:
     ts = json.loads(ts_out.read_text("utf-8"))
 
     #: fields both engines round to whole numbers (duel(): Math.round / _js_round)
-    WHOLE_NUMBER_FIELDS = {"duelDamage", "duelDps", "duelOverkill"}
+    WHOLE_NUMBER_FIELDS = {"duelDamage", "duelDps", "duelOverkill", "duelDamage4", "duelDamage8"}
     mismatches = 0
     for key, a in py.items():
         b = ts.get(key, {})
