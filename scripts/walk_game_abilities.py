@@ -95,6 +95,7 @@ def main() -> int:
     ap.add_argument("--device", default="RFCX20KTG7K")
     ap.add_argument("--count", type=int, default=144)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--forms", action="store_true", help="detect and walk form switchers (off by default)")
     ap.add_argument("--start", type=int, default=0, help="index of the champion currently open")
     a = ap.parse_args()
     phone = Phone(a.device)
@@ -108,7 +109,10 @@ def main() -> int:
         d.mkdir(exist_ok=True)
         page.save(d / "page.png")
         # Five rail buttons means a form switcher sits in slot 4 (Kayn).
-        has_forms = rail_icon_present(page, phone, RAIL_SLOTS[4])
+        # Off for the main pass (owner, 2026-12-07): bright backgrounds read as a
+        # fifth rail button, and the tap landed on the controller (Practice mode
+        # prompt). Form champions are captured separately afterwards.
+        has_forms = a.forms and rail_icon_present(page, phone, RAIL_SLOTS[4])
         if has_forms:
             for f, y in enumerate(FORM_MENU_Y):
                 phone.tap((RIGHT_RAIL_X, RAIL_SLOTS[3]), 1.0)
