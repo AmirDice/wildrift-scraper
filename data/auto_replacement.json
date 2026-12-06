@@ -155,13 +155,13 @@
           "components": {
             "Volley Arrow (Rank1)": {
               "baseOverride": [
-                20,
-                35,
-                50,
-                65
+                70,
+                110,
+                150,
+                190
               ],
               "hitsOverride": 1,
-              "reason": "The mirror image of the all-alt bug. Volley's four rank variants are all flagged live, so the engine summed ALL FOUR at once, and then multiplied each by its own arrow count. 'Ashe fires 5/7/9/11 arrows IN A CONE' -- a single target is hit by one arrow, not all of them, so the count belongs to an area-damage model the engine does not have. Collapsed to one rank-scaled component at one hit. Volley was reading 6,470 damage over two casts against a 2,600 HP target, which is 86% of her simulated output and why the optimiser wanted ability haste on a crit marksman."
+              "reason": "Base updated to patch 7.3 on 2026-12-06: 'Damage: 20/35/50/65 + 115% Attack Damage -> 70/110/150/190 + 100% bonus Attack Damage'. The ratio had moved with 7.3 but this pin kept the pre-7.3 base, so Volley dealt about a third of its real damage; found while checking engine numbers against the game. The mirror image of the all-alt bug. Volley's four rank variants are all flagged live, so the engine summed ALL FOUR at once, and then multiplied each by its own arrow count. 'Ashe fires 5/7/9/11 arrows IN A CONE' -- a single target is hit by one arrow, not all of them, so the count belongs to an area-damage model the engine does not have. Collapsed to one rank-scaled component at one hit. Volley was reading 6,470 damage over two casts against a 2,600 HP target, which is 86% of her simulated output and why the optimiser wanted ability haste on a crit marksman."
             },
             "Volley Arrow (Rank2)": {
               "dropComponent": true,
