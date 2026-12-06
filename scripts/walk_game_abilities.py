@@ -1,0 +1,122 @@
+"""Capture every champion's ability pages from the Wild Rift client itself.
+
+Owner, 2026-12-06: the CN app and our data are each partly wrong, so the
+game's own Collection > Champions page is the source. Capture only: this
+saves screenshots; scripts/extract_game_abilities.py reads them offline, so a
+parsing fix never needs a recapture.
+
+Start on a champion page (Collection > Champions > first champion). Per
+champion: for each of the 5 ability icons, tap it, tap the text toggle (T)
+and screenshot, tap the table toggle and screenshot. Champions with a form
+button (Kayn: Default Form / Darkin / Shadow Assassin) repeat that per form.
+Then the right arrow moves to the next champion.
+
+Coordinates were measured on owner screenshots at 2000x923 and are scaled to
+the device's real size. Never run during a match: check the phone first.
+
+    python -m scripts.walk_game_abilities --device RFCX20KTG7K --limit 2   # smoke test
+    python -m scripts.walk_game_abilities --device RFCX20KTG7K --count 144
+
+Writes data/captures/game_abilities/<date>/<nnn>/{page,form*/ability*_text,_table}.png
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import subprocess
+import time
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+import io
+
+ROOT = Path(__file__).resolve().parents[1]
+REF_W, REF_H = 2000, 923            # owner screenshot frame
+
+ICONS = [(192, 517), (283, 517), (374, 517), (465, 517), (556, 517)]
+TEXT_TOGGLE = (1755, 100)
+TABLE_TOGGLE = (1825, 100)
+NEXT = (1875, 690)
+RIGHT_RAIL_X = 1882
+RAIL_SLOTS = [120, 206, 292, 378, 465]   # 3D/2D, fullscreen, pose, (swap), controller
+FORM_MENU_X = 1665
+FORM_MENU_Y = [279, 380, 481]
+
+
+class Phone:
+    def __init__(self, device: str):
+        self.device = device
+        out = subprocess.run(["adb", "-s", device, "shell", "wm", "size"], capture_output=True, text=True).stdout
+        w, h = map(int, out.strip().split()[-1].split("x"))
+        self.w, self.h = max(w, h), min(w, h)          # landscape
+
+    def xy(self, p):
+        return int(p[0] * self.w / REF_W), int(p[1] * self.h / REF_H)
+
+    def tap(self, p, wait=0.8):
+        x, y = self.xy(p)
+        subprocess.run(["adb", "-s", self.device, "shell", "input", "tap", str(x), str(y)], timeout=20)
+        time.sleep(wait)
+
+    def shot(self) -> Image.Image:
+        raw = subprocess.run(["adb", "-s", self.device, "exec-out", "screencap", "-p"], capture_output=True, timeout=30).stdout
+        return Image.open(io.BytesIO(raw)).convert("RGB")
+
+
+def rail_icon_present(img: Image.Image, phone: Phone, y_ref: int) -> bool:
+    """A round button on the right rail: a bright ring on the dark backdrop."""
+    x, y = phone.xy((RIGHT_RAIL_X, y_ref))
+    r = int(30 * phone.w / REF_W)
+    crop = np.asarray(img.crop((x - r, y - r, x + r, y + r)).convert("L"), dtype=float)
+    return crop.std() > 28 and crop.max() > 170
+
+
+def capture_abilities(phone: Phone, out: Path) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    for i, icon in enumerate(ICONS):
+        phone.tap(icon, 1.0)
+        phone.tap(TEXT_TOGGLE, 0.7)
+        phone.shot().save(out / f"ability{i}_text.png")
+        phone.tap(TABLE_TOGGLE, 0.7)
+        phone.shot().save(out / f"ability{i}_table.png")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--device", default="RFCX20KTG7K")
+    ap.add_argument("--count", type=int, default=144)
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--start", type=int, default=0, help="index of the champion currently open")
+    a = ap.parse_args()
+    phone = Phone(a.device)
+    run = ROOT / "data" / "captures" / "game_abilities" / dt.date.today().isoformat()
+    run.mkdir(parents=True, exist_ok=True)
+    n = min(a.count, a.limit or a.count)
+    log = []
+    for k in range(a.start, a.start + n):
+        d = run / f"{k:03d}"
+        page = phone.shot()
+        d.mkdir(exist_ok=True)
+        page.save(d / "page.png")
+        # Five rail buttons means a form switcher sits in slot 4 (Kayn).
+        has_forms = rail_icon_present(page, phone, RAIL_SLOTS[4])
+        if has_forms:
+            for f, y in enumerate(FORM_MENU_Y):
+                phone.tap((RIGHT_RAIL_X, RAIL_SLOTS[3]), 1.0)
+                phone.tap((FORM_MENU_X, y), 1.5)
+                capture_abilities(phone, d / f"form{f}")
+            phone.tap((RIGHT_RAIL_X, RAIL_SLOTS[3]), 1.0)
+            phone.tap((FORM_MENU_X, FORM_MENU_Y[0]), 1.0)     # back to the default form
+        else:
+            capture_abilities(phone, d / "form0")
+        log.append({"index": k, "forms": 3 if has_forms else 1})
+        print(f"{k:03d} captured, forms={'3' if has_forms else '1'}", flush=True)
+        (run / "_log.json").write_text(json.dumps(log, indent=1), encoding="utf-8")
+        phone.tap(NEXT, 2.0)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
