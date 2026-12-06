@@ -151,6 +151,12 @@ def _apply_formula_corrections(formulas: dict) -> int:
             if ability is not None and "steroids" in patch:
                 ability["steroids"] = patch["steroids"]
                 applied += 1
+            if ability is not None and "defensive" in patch:
+                # Heals and shields, replaced wholesale like steroids. Added
+                # for Kai'Sa R, whose extraction kept the 7.3 shield's AD
+                # ratio only as a note (2026-12-06).
+                ability["defensive"] = patch["defensive"]
+                applied += 1
             if ability is not None:
                 for component in ability.get("damage") or []:
                     fix = (patch.get("components") or {}).get(component.get("name"))

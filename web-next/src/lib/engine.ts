@@ -7,6 +7,7 @@ import engineData from "@/data/engine.json";
 import { scaledBuildStats } from "@/lib/build-scaling";
 import type { BuildAnalysis } from "@/lib/builds";
 import { hweiTimeline } from "@/lib/hwei";
+import { levelSteps } from "./stat-growth";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const DATA = engineData as any;
@@ -316,7 +317,7 @@ function targetSquishy(level: number) {
   const c = DATA.champions["Ashe"];
   const v = (k: string, d: number) => {
     const s = c?.baseStats?.[k];
-    return s ? s.base + s.perLevel * (level - 1) : d;
+    return s ? s.base + s.perLevel * levelSteps(level) : d;
   };
   return c
     ? { hp: v("hp", 2200), armor: v("armor", 85), mr: v("mr", 45), bonusHp: 0 }
@@ -336,7 +337,7 @@ export function resolveStats(name: string, level: number, itemSlugs: string[],
   const c = DATA.champions[name];
   if (!c) return null;
   const bs = c.baseStats ?? {};
-  const base = (k: string, d = 0) => (bs[k] ? bs[k].base + bs[k].perLevel * (level - 1) : d);
+  const base = (k: string, d = 0) => (bs[k] ? bs[k].base + bs[k].perLevel * levelSteps(level) : d);
 
   const st: any = {
     baseAd: base("ad", 60), bonusAd: 0, ap: 0,

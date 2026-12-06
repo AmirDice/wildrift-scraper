@@ -2,6 +2,7 @@ import engineData from "@/data/engine.json";
 import itemData from "@/data/items.json";
 import championDetailsData from "@/data/champion_details.json";
 import statRulesData from "@/data/stat_rules.json";
+import { levelSteps } from "./stat-growth";
 
 type StatValue = { value?: number; percent?: boolean } | number;
 
@@ -441,7 +442,7 @@ export function listedBuildStats(
 
   const atLevel = (key: string, fallback = 0) => {
     const stat = verifiedChampion?.baseStats?.[key] ?? champion.baseStats?.[key];
-    return (stat?.base ?? fallback) + (stat?.perLevel ?? 0) * Math.max(0, level - 1);
+    return (stat?.base ?? fallback) + (stat?.perLevel ?? 0) * levelSteps(level);
   };
 
   const generalHaste = atLevel("abilityHaste");

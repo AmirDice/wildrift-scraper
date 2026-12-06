@@ -28887,10 +28887,10 @@
       "2": {
         "name": "You and Me!",
         "cooldowns": [
-          10,
-          10,
-          10,
-          10
+          8,
+          8,
+          8,
+          8
         ],
         "damage": [],
         "steroids": [],

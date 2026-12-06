@@ -305,6 +305,12 @@ def _apply_formula_corrections(formulas: dict) -> int:
             if ability is not None and "steroids" in patch:
                 ability["steroids"] = patch["steroids"]
                 applied += 1
+            if ability is not None and "defensive" in patch:
+                # Heals and shields, replaced wholesale like steroids. Added
+                # for Kai'Sa R, whose extraction kept the 7.3 shield's AD
+                # ratio only as a note (2026-12-06).
+                ability["defensive"] = patch["defensive"]
+                applied += 1
             if ability is not None:
                 for component in ability.get("damage") or []:
                     fix = (patch.get("components") or {}).get(component.get("name"))
@@ -685,6 +691,24 @@ def secondary_reach_total(targets: float) -> float:
 SQUISHY_REF = "Ashe"
 
 
+def level_steps(level: float) -> float:
+    """Levels of growth a champion has at `level`, on the game's curve.
+
+    Wild Rift grows every base stat by perLevel x (0.7 + 0.04 x l) per level l
+    gained -- the curve patch 7.3 published for attack speed, and the one the
+    CN app's level 1-15 stat tables follow for health, mana, AD, armor and MR
+    on all 138 champions measured (2026-12-06, scripts/compare_profiles.py).
+    It totals exactly 14 at level 15, so level-15 stats are unchanged from the
+    old straight line (perLevel x (level - 1)); levels between are lower, by
+    up to 7% of the champion's total growth at level 8.
+
+    Closed form of sum(0.7 + 0.04 * l for l in 1..level-1). Mirrored by
+    levelSteps in web-next/src/lib/stat-growth.ts.
+    """
+    n = max(0.0, float(level) - 1.0)
+    return 0.7 * n + 0.02 * n * (n + 1.0)
+
+
 def target_squishy(level: int) -> dict:
     c = CHAMPS.get(SQUISHY_REF)
     if not c:
@@ -693,7 +717,7 @@ def target_squishy(level: int) -> dict:
 
     def v(k, d=0.0):
         s = bs.get(k)
-        return (s["base"] + s["perLevel"] * (level - 1)) if s else d
+        return (s["base"] + s["perLevel"] * level_steps(level)) if s else d
 
     return {"hp": v("hp", 2200), "armor": v("armor", 85), "mr": v("mr", 45), "bonusHp": 0}
 
@@ -930,7 +954,7 @@ def resolve_stats(name: str, level: int, item_slugs: list[str],
 
     def base(k, default=0.0):
         s = bs.get(k)
-        return (s["base"] + s["perLevel"] * (level - 1)) if s else default
+        return (s["base"] + s["perLevel"] * level_steps(level)) if s else default
 
     st = {
         "baseAd": base("ad", 60), "bonusAd": 0.0, "ap": 0.0,
@@ -4716,7 +4740,7 @@ def mana_pressure(name: str, level: int = 15, window: float = 8.0) -> float:
     m = bs.get("mana")
     if not m:
         return 0.0
-    pool = m["base"] + m["perLevel"] * (level - 1)
+    pool = m["base"] + m["perLevel"] * level_steps(level)
     if pool <= 0:
         return 0.0
     drain = 0.0

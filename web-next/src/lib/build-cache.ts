@@ -450,7 +450,10 @@ export function buildCacheKey(request: BuildRequestKey): string {
   // builds still carried Ionian Boots of Lucidity).
   // v91: the official evidence went unranked (no rates, no complete pages)
   // and default-requests-only; v90 max-damage builds could copy the #1 core.
-  return `build:v91:${crypto.createHash("sha256").update(shape).digest("hex").slice(0, 32)}`;
+  // v92: base stats grow on the game's curve (perLevel x (0.7 + 0.04 x l)),
+  // not a straight line, so every mid-level stat the engine computes moved;
+  // plus Draven Q's 7.3a ratio and Kai'Sa R's shield AD ratio.
+  return `build:v92:${crypto.createHash("sha256").update(shape).digest("hex").slice(0, 32)}`;
 }
 
 export async function readCachedBuild(key: string): Promise<Record<string, unknown> | null> {

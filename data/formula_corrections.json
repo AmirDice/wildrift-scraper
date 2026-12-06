@@ -436,9 +436,34 @@
        ]
       }
      }
+    },
+    "4": {
+     "defensive": [
+      {
+       "kind": "shield",
+       "base": [100, 125, 150],
+       "ratios": [
+        {"stat": "ad", "pct": [80, 120, 160]},
+        {"stat": "ap", "pct": 100}
+       ],
+       "note": "Patch 7.3: 100/125/150 + 80/120/160% AD + 100% AP."
+      }
+     ]
     }
    },
-   "reason": "Patch 7.3 Plasma Detonation deals (15 + 5% AP)% of missing health. The AP term multiplies missing health; it is not a flat AP ratio."
+   "reason": "Patch 7.3 Plasma Detonation deals (15 + 5% AP)% of missing health. The AP term multiplies missing health; it is not a flat AP ratio. Killer Instinct (R): patch 7.3 made the shield 100/125/150 + 80/120/160% Attack Damage + 100% Ability Power, and champions_wr.json says the same; the extraction kept the AD part only as a note (with the pre-7.3 100/150/200%), so the engine valued the shield on AP alone. Found by scripts/compare_profiles.py, confirmed against the 7.3 notes, 2026-12-06."
+  },
+  "Draven": {
+   "abilities": {
+    "1": {
+     "components": {
+      "Spinning Axe": {
+       "ratios": [{"stat": "bonusAd", "pct": [90, 100, 110, 120]}]
+      }
+     }
+    }
+   },
+   "reason": "Patch 7.3a: 'Bonus Attack Damage ratio: 80/90/100/110% -> 90/100/110/120%'. The 7.3a apply never reached Draven: champions_wr.json still read 80/90/100/110% (fixed in the same change). Pinned here so a re-extraction cannot reintroduce it. Found by scripts/compare_profiles.py, 2026-12-06."
   },
   "Kayle": {
    "abilities": {

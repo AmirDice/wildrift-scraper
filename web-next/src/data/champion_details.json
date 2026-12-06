@@ -2873,7 +2873,7 @@
         "slot": "1",
         "key": "Q",
         "name": "Spinning Axe",
-        "text": "Gains a Spinning Axe , causing his next attack within 6 seconds to deal an additional 45 / 50 / 55 / 60 ( +80% / 90% / 100% / 110% bonus AD ) physical damage . The Spinning Axe bounces off the target, allowing Draven to catch and regain it. Draven can hold two Spinning Axes at once.",
+        "text": "Gains a Spinning Axe , causing his next attack within 6 seconds to deal an additional 45 / 50 / 55 / 60 ( +90% / 100% / 110% / 120% bonus AD ) physical damage . The Spinning Axe bounces off the target, allowing Draven to catch and regain it. Draven can hold two Spinning Axes at once.",
         "cooldowns": [
           "10",
           "9",
@@ -17344,12 +17344,12 @@
         "slot": "2",
         "key": "W",
         "name": "You and Me!",
-        "text": "Best Friend Bonus (Passive) : While on her Best Friend , Yuumi gains an additional 8% / 9% / 10% / 11% ( +0.02% AP ) Heal and Shield Power . Attach (Active) : Dashes to an allied champion and Attaches to them. While Attached , she follows her partner's movement and is untargetable except by turrets. Immobilizing effects on Yuumi place this ability on a 5 seconds cooldown.",
+        "text": "Best Friend Bonus (Passive) : While on her Best Friend , Yuumi gains an additional 6% / 7% / 8% / 9% ( +0.01% AP ) Heal and Shield Power . Attach (Active) : Dashes to an allied champion and Attaches to them. While Attached , she follows her partner's movement and is untargetable except by turrets. Immobilizing effects on Yuumi place this ability on a 5 seconds cooldown.",
         "cooldowns": [
-          "10",
-          "10",
-          "10",
-          "10"
+          "8",
+          "8",
+          "8",
+          "8"
         ],
         "damageTypes": [],
         "icon": "/abilities/yuumi-you-and-me.png"

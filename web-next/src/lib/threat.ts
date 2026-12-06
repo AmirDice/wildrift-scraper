@@ -13,6 +13,7 @@
 import rosterData from "@/data/roster.json";
 import { bestCounterSwap, championCcSeconds, kitSustain, resolveStats,
   type CounterSwap } from "@/lib/engine";
+import { levelSteps } from "./stat-growth";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const ROSTER = rosterData as Record<string, RosterChampion>;
@@ -96,7 +97,7 @@ export function rosterList(): RosterChampion[] {
 
 function stat(c: RosterChampion, k: string, level: number): number {
   const s = c.baseStats[k];
-  return s ? (s.base ?? 0) + (s.perLevel ?? 0) * (level - 1) : 0;
+  return s ? (s.base ?? 0) + (s.perLevel ?? 0) * levelSteps(level) : 0;
 }
 function ehp(c: RosterChampion, level: number): number {
   return stat(c, "hp", level) * (1 + (stat(c, "armor", level) + stat(c, "mr", level)) / 150);
