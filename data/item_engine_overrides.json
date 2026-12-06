@@ -220,7 +220,9 @@
     "targetSlowPct": 30,
     "targetSlowDurationSec": 1.5,
     "targetSlowCdSec": 30,
-    "targetSlowArmHits": 3
+    "targetSlowArmHits": 3,
+    "onHitPctCurrentHp": 8,
+    "_why_ruined_strike": "Measured in game 2026-12-06: Garen 9 vs Fizz bot 9, 12 consecutive autos (165 157 150 143 136 129 123 117 112 107 102 97) fit auto + 7.8% of current health within 0.6; 8% fits within 2, the notes' 8.5% overshoots by up to 5. Melee value set to 8; ranged 7 untested."
   },
   "goredrinker": {
     "omnivampPct": 0,
