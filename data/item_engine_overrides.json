@@ -338,9 +338,11 @@
     "procMaxHpCdSec": 6,
     "procMaxHpPctRanged": 3.5,
     "shieldFlatRanged": 70,
-    "shieldPctBonusAd": 35,
+    "shieldPctBonusAd": 40,
     "shieldPctBonusAdRanged": 18,
-    "_why": "Ever Rising Moon is a 7% melee / 3.5% ranged max-health proc after two separate attacks or abilities within 1.8s, on a 6s cooldown. The shield is 140 + 35% bonus AD melee or 70 + 18% bonus AD ranged for 2s."
+    "_why": "Ever Rising Moon is a 7% melee / 3.5% ranged max-health proc after two separate attacks or abilities within 1.8s, on a 6s cooldown. The shield is 140 + 35% bonus AD melee or 70 + 18% bonus AD ranged for 2s.",
+    "shieldFlat": 150,
+    "_why_shield_7_2e": "7.2e: melee shield 140 + 35% bonus AD -> 150 + 40% bonus AD. The engine still had the pre-7.2e values; found 2026-12-06 by the CN app item library (scripts/compare_items.py). Ranged 70 + 18% unchanged."
   },
   "sundered-sky": {
     "critMult": 0,

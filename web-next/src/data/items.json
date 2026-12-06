@@ -3362,7 +3362,7 @@
     "scopedStats": {},
     "statRules": {},
     "passives": [
-      "Ever Rising Moon: Hitting an enemy champion with 2 separate attacks or abilities within 1.8s deals bonus physical damage equal to 7% of the target's max Health (3.5% for ranged champions), and grants you a shield that absorbs damage equal to 150 + 35% bonus Attack Damage (70 + 18% bonus Attack Damage for ranged champions) for 2s. (6s Cooldawn)"
+      "Ever Rising Moon: Hitting an enemy champion with 2 separate attacks or abilities within 1.8s deals bonus physical damage equal to 7% of the target's max Health (3.5% for ranged champions), and grants you a shield that absorbs damage equal to 150 + 40% bonus Attack Damage (70 + 18% bonus Attack Damage for ranged champions) for 2s. (6s Cooldawn)"
     ]
   },
   {
