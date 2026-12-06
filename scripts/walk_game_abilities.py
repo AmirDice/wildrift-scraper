@@ -39,6 +39,9 @@ ICONS = [(192, 517), (283, 517), (374, 517), (465, 517), (556, 517)]
 TEXT_TOGGLE = (1755, 100)
 TABLE_TOGGLE = (1825, 100)
 NEXT = (1875, 690)
+# The ability panel dims the next arrow and swallows its tap; a tap on the
+# empty middle of the scene closes the panel first (measured 2026-12-06).
+CLOSE_PANEL = (700, 700)
 RIGHT_RAIL_X = 1882
 RAIL_SLOTS = [120, 206, 292, 378, 465]   # 3D/2D, fullscreen, pose, (swap), controller
 FORM_MENU_X = 1665
@@ -114,7 +117,8 @@ def main() -> int:
         log.append({"index": k, "forms": 3 if has_forms else 1})
         print(f"{k:03d} captured, forms={'3' if has_forms else '1'}", flush=True)
         (run / "_log.json").write_text(json.dumps(log, indent=1), encoding="utf-8")
-        phone.tap(NEXT, 2.0)
+        phone.tap(CLOSE_PANEL, 1.0)
+        phone.tap(NEXT, 2.5)
     return 0
 
 
