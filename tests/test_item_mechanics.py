@@ -79,8 +79,8 @@ def test_eclipse_uses_melee_ranged_proc_and_shield_scaling():
     assert ranged_proc["pctMaxHp"] == 0.035
     assert melee_proc["cd"] == 6
     assert melee_proc["arm"] == 1.8
-    assert melee["shield"] == 140
-    assert melee["shieldPctBonusAd"] == 0.35
+    assert melee["shield"] == 150             # 7.2e: 140 + 35% -> 150 + 40% (melee)
+    assert melee["shieldPctBonusAd"] == 0.40
     assert ranged["shield"] == 70
     assert ranged["shieldPctBonusAd"] == 0.18
 
