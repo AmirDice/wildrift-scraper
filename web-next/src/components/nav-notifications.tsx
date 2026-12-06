@@ -116,9 +116,14 @@ export function NavNotifications({ lang }: { lang: SiteLanguage }) {
       {open && (
         <div role="dialog" aria-label={label}
              className="fixed left-4 right-4 top-[4.5rem] z-[70] overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-2xl md:absolute md:left-auto md:right-0 md:top-full md:mt-2 md:w-96">
-          <p className="border-b border-line px-4 py-2.5 text-[0.65rem] font-bold uppercase tracking-wide text-faint">
-            {label}
-          </p>
+          <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
+            <p className="text-[0.65rem] font-bold uppercase tracking-wide text-faint">{label}</p>
+            {/* Browser alerts: the same news, pushed even when the site is closed. */}
+            <Link href="/alerts" onClick={() => setOpen(false)}
+                  className="rounded-md px-2 py-0.5 text-[0.7rem] font-semibold text-accent transition hover:bg-white/[0.06] hover:text-text">
+              {navT(lang, "Turn on alerts")}
+            </Link>
+          </div>
           <ul className="max-h-[60vh] divide-y divide-line overflow-y-auto">
             {CHANGELOG.slice(0, SHOWN).map((entry) => (
               <li key={keyOf(entry)}>

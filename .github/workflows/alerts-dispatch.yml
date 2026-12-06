@@ -1,0 +1,31 @@
+name: Send browser alerts
+
+# Asks the live site to send whatever browser alerts its current data calls for
+# (web-next/src/app/api/alerts/dispatch). The site keeps track of what it has
+# already alerted on, so an hourly call only ever sends something once: the
+# hour after a deploy that brought new win rates, loadouts, patch notes or a
+# site update. No secret is needed for the same reason.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: alerts-dispatch
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch
+        run: |
+          code=$(curl -sS -o body.json -w "%{http_code}" -X POST https://wrtruemeta.com/api/alerts/dispatch)
+          cat body.json; echo
+          # 409 = another run holds the lock; it will send instead.
+          if [ "$code" != "200" ] && [ "$code" != "409" ]; then
+            echo "dispatch answered $code"; exit 1
+          fi

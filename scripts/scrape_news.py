@@ -22,6 +22,9 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "news.json"
+# The site copy feeds the patch-notes and Riot-news browser alerts
+# (web-next/src/lib/alerts-server.ts). Run daily by .github/workflows/scrape-cn.yml.
+WEB_OUT = ROOT / "web-next" / "src" / "data" / "news.json"
 OFFICIAL_BASE = "https://wildrift.leagueoflegends.com"
 NEWS_URL = f"{OFFICIAL_BASE}/en-gb/news/"
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
@@ -89,12 +92,16 @@ def main() -> None:
     articles.sort(key=lambda x: x["date"] or "", reverse=True)
     articles = articles[:24]
 
-    OUT.write_text(json.dumps({
+    if not articles:
+        raise SystemExit("no articles parsed; keeping the previous feed")
+    body = json.dumps({
         "source": NEWS_URL,
         "count": len(articles),
         "articles": articles,
-    }, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)} ({len(articles)} articles)")
+    }, ensure_ascii=False, indent=2)
+    for out in (OUT, WEB_OUT):
+        out.write_text(body, encoding="utf-8")
+        print(f"wrote {out.relative_to(ROOT)} ({len(articles)} articles)")
     for a in articles[:5]:
         print(f"  {a['date'][:10] if a['date'] else '????'} [{a['category']}] {a['title'][:56]}")
 

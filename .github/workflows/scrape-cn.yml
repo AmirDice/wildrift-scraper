@@ -56,12 +56,21 @@ jobs:
         continue-on-error: true
         run: python3 scripts/export_wr_history.py
 
+      # Riot's Wild Rift news feed. New patch notes or news here are what fire
+      # the "Patch notes" and "Other Wild Rift news" browser alerts. The script
+      # refuses to overwrite the feed with an empty one.
+      - name: Fetch Wild Rift news
+        continue-on-error: true
+        run: |
+          pip install -q requests beautifulsoup4
+          python3 -m scripts.scrape_news
+
       - name: Commit updated data
         id: commit
         run: |
           git config user.name "wrtruemeta-bot"
           git config user.email "actions@github.com"
-          git add data/cn_winrates.json data/history/cn web-next/src/data/cn.json web-next/src/data/cn_movers.json web-next/src/data/wr_skins.json web-next/src/data/wr_history.json
+          git add data/cn_winrates.json data/history/cn web-next/src/data/cn.json web-next/src/data/cn_movers.json web-next/src/data/wr_skins.json web-next/src/data/wr_history.json data/news.json web-next/src/data/news.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No CN win-rate changes."
