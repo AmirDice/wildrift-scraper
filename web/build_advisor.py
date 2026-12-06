@@ -74,15 +74,37 @@ DEEPSEEK_URL = "https://api.deepseek.com/chat/completions"
 # 2026-11-01: the owner moved studio builds to gemini-3.5-flash-lite in code,
 # but production kept ADVISOR_MODEL=gemini-3.8-flash in the advisor project.
 # 2026-11-28: Gemini 4 Hydrogen, in code and in ADVISOR_MODEL: 2x faster than
-# 3.8 Flash, no repair rounds in a 6+6 comparison, and cheaper once 3.8 Flash
-# doubles on 1 Jan 2027.
-DEFAULT_MODEL = "gemini-4-hydrogen"
+# 3.8 Flash, no repair rounds in a 6+6 comparison.
+# 2026-12-06: back to 3.5 Flash Lite, on the FREE key (GEMINI_FREE_API_KEY):
+# the paid credit ran out on 12-05 and nobody pays yet; Flash Lite's free tier
+# is 500 requests a day. Known cost: it ignores playstyle requests that
+# contradict its prior (see PREMIUM_MODEL below). Hydrogen comes back for
+# paying users with the plan. ADVISOR_MODEL must say the same, or it wins.
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 MODEL = os.environ.get("ADVISOR_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
 IS_GEMINI = MODEL.lower().startswith("gemini")
 # The key the ACTIVE model needs. Checking DEEPSEEK_API_KEY on a Gemini run
 # refuses a request the model could have served, and the reverse hands the
 # DeepSeek endpoint an empty Authorization header.
 KEY_NAME = "GEMINI_API_KEY" if IS_GEMINI else "DEEPSEEK_API_KEY"
+
+
+def _gemini_key() -> str:
+    """The Gemini key to call with: the free-tier key first, the paid one second.
+
+    GEMINI_FREE_API_KEY is a key on a project with no billing, so Google serves
+    it under the free-tier limits (Flash Lite: 500 requests a day) and it cannot
+    run up a bill. The paid GEMINI_API_KEY stays as the fallback for a machine
+    that only has that one."""
+    return (_api_key("GEMINI_FREE_API_KEY") or _api_key("GEMINI_API_KEY")
+            or _api_key("GOOGLE_API_KEY"))
+
+
+def _active_key() -> str:
+    """The key the active model needs, for the presence checks before a call."""
+    return _gemini_key() if IS_GEMINI else _api_key(KEY_NAME)
+
+
 # Escalation model for requests the cheap model measurably cannot serve.
 # gemini-3.5-flash-lite matches flash on standard builds at a fraction of the
 # price, but it IGNORES explicit playstyle requests when they contradict its
@@ -654,7 +676,7 @@ def _gemini_call(prompt: str, model: str = "", system: str = "",
     # the web-next/.env.local fallback, so a script that worked on DeepSeek
     # failed on Gemini with the key sitting in the repo -- and every measurement
     # script grew its own bootstrap to paper over it.
-    api_key = _api_key("GEMINI_API_KEY") or _api_key("GOOGLE_API_KEY")
+    api_key = _gemini_key()
     if not api_key:
         raise SystemExit(advisor_env.missing_key_message("GEMINI_API_KEY")
                          + f" (the build model is {MODEL!r})")
@@ -3722,7 +3744,7 @@ def advise(champion: str, role: str, enemies: list[str],
     #
     # It checks the key the ACTIVE model needs, not DeepSeek's. Those were the
     # same thing while DeepSeek was the default and are not now.
-    key = _api_key(KEY_NAME)
+    key = _active_key()
     if not key:
         raise SystemExit(advisor_env.missing_key_message(KEY_NAME)
                          + f" (ADVISOR_MODEL is {MODEL!r})")
@@ -4918,7 +4940,7 @@ def why_not(champion: str, items: list[str], boots: str,
         return {"error": f"unknown item {candidate!r}"}
     if candidate in (items or []) or candidate == boots:
         return {"error": f"{cand.get('name', candidate)} is already in this build"}
-    key = _api_key(KEY_NAME)
+    key = _active_key()
     if not key:
         raise SystemExit(advisor_env.missing_key_message(KEY_NAME))
 
