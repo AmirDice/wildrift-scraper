@@ -86,7 +86,13 @@ def main() -> int:
             newest[bracket] = (path, data)
         else:
             print(f"skipped {path.parent.name}: bracket {bracket!r} is not a known queue")
-    slugs = {c["name"]: c["slug"] for c in json.loads(SITE.read_text(encoding="utf-8"))["champions"]}
+    # roster.json first, site.json over it: site.json is built from leaderboard
+    # data, so a champion with no board games yet (Rek'Sai, released
+    # 2026-12-04) is missing from it and its pairs were dropped.
+    roster = json.loads((ROOT / "web-next" / "src" / "data" / "roster.json").read_text(encoding="utf-8"))
+    slugs = {c["name"]: c["slug"] for c in (roster.values() if isinstance(roster, dict) else roster)
+             if c.get("name") and c.get("slug")}
+    slugs.update({c["name"]: c["slug"] for c in json.loads(SITE.read_text(encoding="utf-8"))["champions"]})
 
     queues = []
     for bracket, (qid, label) in QUEUES.items():
