@@ -9,7 +9,8 @@ import { DISCORD_URL, DiscordIcon } from "@/components/discord";
 import { LANGUAGE_LABEL, SUPPORTED, clientLanguage, isSiteLanguage, saveLanguage, type SiteLanguage } from "@/lib/preferred-language";
 import { localizedNavHref, navT } from "@/lib/nav-i18n";
 import { TIKTOK_URL, YOUTUBE_URL, TikTokIcon, YouTubeIcon } from "@/components/socials";
-import { SupportNavLink, BUYMEACOFFEE_URL, CoffeeIcon } from "@/components/support";
+import { BUYMEACOFFEE_URL, CoffeeIcon } from "@/components/support";
+import { NavNotifications } from "@/components/nav-notifications";
 import { AccountMenu } from "@/components/account-menu";
 import { ChampionCombobox, type ComboItem } from "@/components/champion-combobox";
 import { CompactCollectionStatus } from "@/components/compact-collection-status";
@@ -464,7 +465,9 @@ export function SiteNav({ champions }: { champions: ComboItem[] }) {
           <NavSearch champions={champions} lang={lang} />
           <span className="mx-1 h-5 w-px bg-line" />
           <LanguagePicker lang={lang} pathname={pathname} />
-          <SupportNavLink />
+          {/* Notifications took the coffee link's slot (owner, 2026-12-06);
+              Buy Me a Coffee stays in the footer and the mobile drawer. */}
+          <NavNotifications lang={lang} />
           <AccountMenu />
         </div>
 
@@ -474,6 +477,7 @@ export function SiteNav({ champions }: { champions: ComboItem[] }) {
             for it and keeps its full entry in the drawer below. */}
         <div className="flex items-center gap-0.5 md:hidden">
           <NavSearch champions={champions} lang={lang} />
+          <NavNotifications lang={lang} />
           <AccountMenu />
           <button
             onClick={() => setOpen((v) => !v)}

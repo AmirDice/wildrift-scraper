@@ -26,6 +26,7 @@ const zh: Table = {
   "Best picks per role, climbing & meta reads": "各位置最佳选择、上分与版本解读", "Balance Report": "平衡报告",
   "Most changed & never changed": "改动最多与从未改动", "Join our Discord": "加入我们的 Discord",
   "Buy me a coffee": "请我喝杯咖啡", "Language": "语言", "Search champions": "搜索英雄", "Toggle menu": "菜单",
+  "Notifications": "通知", "See all updates": "查看全部更新",
 };
 
 const vi: Table = {
@@ -47,6 +48,7 @@ const vi: Table = {
   "Best picks per role, climbing & meta reads": "Tướng tốt nhất theo vị trí, leo rank và phân tích meta", "Balance Report": "Báo cáo cân bằng",
   "Most changed & never changed": "Thay đổi nhiều nhất và chưa từng thay đổi", "Join our Discord": "Tham gia Discord của chúng tôi",
   "Buy me a coffee": "Mời tôi một ly cà phê", "Language": "Ngôn ngữ", "Search champions": "Tìm tướng", "Toggle menu": "Menu",
+  "Notifications": "Thông báo", "See all updates": "Xem tất cả cập nhật",
 };
 
 const tr: Table = {
@@ -68,6 +70,7 @@ const tr: Table = {
   "Best picks per role, climbing & meta reads": "Role göre en iyi seçimler, lig atlama ve meta yorumları", "Balance Report": "Denge Raporu",
   "Most changed & never changed": "En çok değişenler ve hiç değişmeyenler", "Join our Discord": "Discord'umuza katıl",
   "Buy me a coffee": "Bana bir kahve ısmarla", "Language": "Dil", "Search champions": "Şampiyon ara", "Toggle menu": "Menü",
+  "Notifications": "Bildirimler", "See all updates": "Tüm güncellemeleri gör",
 };
 
 const fr: Table = {
@@ -89,6 +92,7 @@ const fr: Table = {
   "Best picks per role, climbing & meta reads": "Meilleurs choix par rôle, montée en rang et analyses de méta", "Balance Report": "Rapport d'équilibrage",
   "Most changed & never changed": "Les plus modifiés et jamais modifiés", "Join our Discord": "Rejoindre notre Discord",
   "Buy me a coffee": "Offrez-moi un café", "Language": "Langue", "Search champions": "Rechercher un champion", "Toggle menu": "Menu",
+  "Notifications": "Notifications", "See all updates": "Voir toutes les mises à jour",
 };
 
 const pl: Table = {
@@ -110,6 +114,7 @@ const pl: Table = {
   "Best picks per role, climbing & meta reads": "Najlepsze wybory na rolę, wspinaczka i analizy mety", "Balance Report": "Raport balansu",
   "Most changed & never changed": "Najczęściej i nigdy nie zmieniani", "Join our Discord": "Dołącz do naszego Discorda",
   "Buy me a coffee": "Postaw mi kawę", "Language": "Język", "Search champions": "Szukaj bohatera", "Toggle menu": "Menu",
+  "Notifications": "Powiadomienia", "See all updates": "Zobacz wszystkie aktualizacje",
 };
 
 const ko: Table = {
@@ -131,6 +136,7 @@ const ko: Table = {
   "Best picks per role, climbing & meta reads": "포지션별 추천 픽, 랭크 올리기, 메타 분석", "Balance Report": "밸런스 리포트",
   "Most changed & never changed": "가장 많이 바뀐 챔피언과 한 번도 안 바뀐 챔피언", "Join our Discord": "디스코드 참여하기",
   "Buy me a coffee": "커피 한 잔 사주기", "Language": "언어", "Search champions": "챔피언 검색", "Toggle menu": "메뉴",
+  "Notifications": "알림", "See all updates": "모든 업데이트 보기",
 };
 
 const es: Table = {
@@ -152,6 +158,7 @@ const es: Table = {
   "Best picks per role, climbing & meta reads": "Mejores elecciones por rol, subir de rango y análisis del meta", "Balance Report": "Informe de balance",
   "Most changed & never changed": "Los más cambiados y los nunca cambiados", "Join our Discord": "Únete a nuestro Discord",
   "Buy me a coffee": "Invítame a un café", "Language": "Idioma", "Search champions": "Buscar campeón", "Toggle menu": "Menú",
+  "Notifications": "Notificaciones", "See all updates": "Ver todas las novedades",
 };
 
 const TABLES: Partial<Record<SiteLanguage, Table>> = { zh, vi, tr, fr, pl, ko, es };
