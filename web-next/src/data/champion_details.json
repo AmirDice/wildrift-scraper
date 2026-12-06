@@ -29,8 +29,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 5,
-        "lvl15": 132
+        "perLevel": 5.5,
+        "lvl15": 139
       },
       "attackSpeed": {
         "base": 0.7356,
@@ -125,29 +125,29 @@
         "lvl15": 2310
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.6429,
+        "lvl15": 16
       },
       "mana": {
         "base": 435,
-        "perLevel": 37,
-        "lvl15": 953
+        "perLevel": 49,
+        "lvl15": 1121
       },
       "manaRegen": {
         "base": 18,
-        "perLevel": 1,
-        "lvl15": 32
+        "perLevel": 1.0714,
+        "lvl15": 33
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 355,
@@ -156,8 +156,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       },
       "attackSpeed": {
         "base": 0.75,
@@ -256,8 +256,8 @@
       },
       "hpRegen": {
         "base": 10,
-        "perLevel": 1,
-        "lvl15": 24
+        "perLevel": 0.7857,
+        "lvl15": 21
       },
       "mana": {
         "base": 200,
@@ -271,8 +271,8 @@
       },
       "armor": {
         "base": 37,
-        "perLevel": 6,
-        "lvl15": 121
+        "perLevel": 5.5,
+        "lvl15": 114
       },
       "mr": {
         "base": 38,
@@ -286,8 +286,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 4,
-        "lvl15": 120
+        "perLevel": 4.5,
+        "lvl15": 127
       },
       "attackSpeed": {
         "base": 0.8,
@@ -385,18 +385,18 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.6429,
+        "lvl15": 18
       },
       "mana": {
         "base": 390,
-        "perLevel": 37,
-        "lvl15": 908
+        "perLevel": 49,
+        "lvl15": 1076
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.8571,
+        "lvl15": 27
       },
       "armor": {
         "base": 35,
@@ -405,13 +405,13 @@
       },
       "mr": {
         "base": 34,
-        "perLevel": 1,
-        "lvl15": 48
+        "perLevel": 1.3571,
+        "lvl15": 53
       },
       "moveSpeed": {
-        "base": 340,
+        "base": 350,
         "perLevel": 0,
-        "lvl15": 340
+        "lvl15": 350
       },
       "ad": {
         "base": 52,
@@ -515,23 +515,23 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "mana": {
         "base": 345,
-        "perLevel": 31,
-        "lvl15": 779
+        "perLevel": 41,
+        "lvl15": 919
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.6429,
+        "lvl15": 21
       },
       "armor": {
         "base": 52,
-        "perLevel": 4,
-        "lvl15": 108
+        "perLevel": 4.6429,
+        "lvl15": 117
       },
       "mr": {
         "base": 38,
@@ -545,8 +545,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       },
       "attackSpeed": {
         "base": 0.75,
@@ -642,8 +642,8 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.7857,
+        "lvl15": 19
       },
       "mana": {
         "base": 200,
@@ -657,8 +657,8 @@
       },
       "armor": {
         "base": 43,
-        "perLevel": 4,
-        "lvl15": 99
+        "perLevel": 4.5,
+        "lvl15": 106
       },
       "mr": {
         "base": 36,
@@ -672,8 +672,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       },
       "attackSpeed": {
         "base": 0.8,
@@ -773,24 +773,24 @@
         "lvl15": 2286
       },
       "hpRegen": {
-        "base": 99,
-        "perLevel": 1,
-        "lvl15": 113
+        "base": 9,
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "mana": {
         "base": 390,
-        "perLevel": 49,
-        "lvl15": 1076
+        "perLevel": 65,
+        "lvl15": 1300
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.6429,
+        "lvl15": 24
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.6429,
+        "lvl15": 105
       },
       "mr": {
         "base": 38,
@@ -804,8 +804,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       },
       "attackSpeed": {
         "base": 0.7975,
@@ -906,29 +906,29 @@
         "lvl15": 2280
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 0,
-        "lvl15": 8
+        "base": 7,
+        "perLevel": 0.5,
+        "lvl15": 14
       },
       "mana": {
         "base": 435,
-        "perLevel": 43,
-        "lvl15": 1037
+        "perLevel": 57,
+        "lvl15": 1233
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 1.0714,
+        "lvl15": 27
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 355,
@@ -937,8 +937,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 2,
-        "lvl15": 80
+        "perLevel": 2.6429,
+        "lvl15": 89
       },
       "attackSpeed": {
         "base": 0.75,
@@ -1034,28 +1034,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5,
+        "lvl15": 13
       },
       "mana": {
         "base": 345,
-        "perLevel": 30,
-        "lvl15": 765
+        "perLevel": 33,
+        "lvl15": 807
       },
       "manaRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.6429,
+        "lvl15": 18
       },
       "armor": {
         "base": 35,
-        "perLevel": 4,
-        "lvl15": 91
+        "perLevel": 4.5,
+        "lvl15": 98
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 335,
@@ -1159,29 +1159,29 @@
         "lvl15": 2422
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.6429,
+        "lvl15": 16
       },
       "mana": {
         "base": 435,
-        "perLevel": 43,
-        "lvl15": 1037
+        "perLevel": 57,
+        "lvl15": 1233
       },
       "manaRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 1.0714,
+        "lvl15": 24
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 345,
@@ -1190,8 +1190,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 2,
-        "lvl15": 80
+        "perLevel": 2.6429,
+        "lvl15": 89
       },
       "attackSpeed": {
         "base": 0.75,
@@ -1289,23 +1289,23 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.7857,
+        "lvl15": 19
       },
       "mana": {
         "base": 420,
-        "perLevel": 37,
-        "lvl15": 938
+        "perLevel": 50,
+        "lvl15": 1120
       },
       "manaRegen": {
         "base": 14,
-        "perLevel": 1,
-        "lvl15": 28
+        "perLevel": 0.7857,
+        "lvl15": 25
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
@@ -1319,8 +1319,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       },
       "attackSpeed": {
         "base": 0.7482,
@@ -1543,23 +1543,23 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "mana": {
         "base": 300,
-        "perLevel": 31,
-        "lvl15": 734
+        "perLevel": 41,
+        "lvl15": 874
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 1.0714,
+        "lvl15": 27
       },
       "armor": {
         "base": 45,
-        "perLevel": 4,
-        "lvl15": 101
+        "perLevel": 5.0714,
+        "lvl15": 116
       },
       "mr": {
         "base": 38,
@@ -1669,29 +1669,29 @@
         "lvl15": 2310
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 0,
-        "lvl15": 8
+        "base": 7,
+        "perLevel": 0.5,
+        "lvl15": 14
       },
       "mana": {
         "base": 435,
-        "perLevel": 37,
-        "lvl15": 953
+        "perLevel": 49,
+        "lvl15": 1121
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.8571,
+        "lvl15": 24
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 360,
@@ -1700,8 +1700,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       },
       "attackSpeed": {
         "base": 0.75,
@@ -1806,18 +1806,18 @@
       },
       "mana": {
         "base": 380,
-        "perLevel": 37,
-        "lvl15": 898
+        "perLevel": 49,
+        "lvl15": 1066
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 1.0714,
+        "lvl15": 27
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 5.0714,
+        "lvl15": 117
       },
       "mr": {
         "base": 38,
@@ -1831,8 +1831,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       },
       "attackSpeed": {
         "base": 0.747,
@@ -1928,28 +1928,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5,
+        "lvl15": 13
       },
       "mana": {
         "base": 345,
-        "perLevel": 31,
-        "lvl15": 779
+        "perLevel": 41,
+        "lvl15": 919
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.6429,
+        "lvl15": 21
       },
       "armor": {
         "base": 35,
-        "perLevel": 4,
-        "lvl15": 91
+        "perLevel": 4.5,
+        "lvl15": 98
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 335,
@@ -1958,8 +1958,8 @@
       },
       "ad": {
         "base": 60,
-        "perLevel": 4.2,
-        "lvl15": 118.8
+        "perLevel": 4.1429,
+        "lvl15": 118
       },
       "attackSpeed": {
         "base": 0.8,
@@ -2056,24 +2056,24 @@
         "lvl15": 2508
       },
       "hpRegen": {
-        "base": 11,
-        "perLevel": 1,
-        "lvl15": 25
+        "base": 10,
+        "perLevel": 0.6429,
+        "lvl15": 19
       },
       "mana": {
         "base": 390,
-        "perLevel": 25,
-        "lvl15": 740
+        "perLevel": 33,
+        "lvl15": 852
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.8571,
+        "lvl15": 27
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.6429,
+        "lvl15": 111
       },
       "mr": {
         "base": 38,
@@ -2087,8 +2087,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 4,
-        "lvl15": 118
+        "perLevel": 4.5,
+        "lvl15": 125
       },
       "attackSpeed": {
         "base": 0.7986,
@@ -2188,8 +2188,8 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 0.857,
-        "lvl15": 20
+        "perLevel": 0.7857,
+        "lvl15": 19
       },
       "mana": {
         "base": 380,
@@ -2198,8 +2198,8 @@
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 0.857,
-        "lvl15": 24
+        "perLevel": 0.7857,
+        "lvl15": 23
       },
       "armor": {
         "base": 46,
@@ -2313,8 +2313,8 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5,
+        "lvl15": 13
       },
       "mana": {
         "base": 435,
@@ -2323,8 +2323,8 @@
       },
       "manaRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.6429,
+        "lvl15": 18
       },
       "armor": {
         "base": 35,
@@ -2333,8 +2333,8 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 335,
@@ -2444,24 +2444,24 @@
         "lvl15": 2732
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.7857,
+        "lvl15": 18
       },
       "mana": {
         "base": 345,
-        "perLevel": 31,
-        "lvl15": 779
+        "perLevel": 41,
+        "lvl15": 919
       },
       "manaRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.5,
+        "lvl15": 16
       },
       "armor": {
         "base": 45,
-        "perLevel": 4,
-        "lvl15": 101
+        "perLevel": 5.0714,
+        "lvl15": 116
       },
       "mr": {
         "base": 38,
@@ -2475,8 +2475,8 @@
       },
       "ad": {
         "base": 70,
-        "perLevel": 5,
-        "lvl15": 140
+        "perLevel": 5.5,
+        "lvl15": 147
       },
       "attackSpeed": {
         "base": 0.7312,
@@ -2572,18 +2572,18 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "mana": {
         "base": 435,
-        "perLevel": 31,
-        "lvl15": 869
+        "perLevel": 41,
+        "lvl15": 1009
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 1.0714,
+        "lvl15": 27
       },
       "armor": {
         "base": 40,
@@ -2602,8 +2602,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       },
       "attackSpeed": {
         "base": 0.7981,
@@ -2703,13 +2703,13 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.6429,
+        "lvl15": 18
       },
       "armor": {
         "base": 40,
-        "perLevel": 3,
-        "lvl15": 82
+        "perLevel": 3.8571,
+        "lvl15": 94
       },
       "mr": {
         "base": 38,
@@ -2723,8 +2723,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       },
       "attackSpeed": {
         "base": 0.8,
@@ -2819,19 +2819,19 @@
         "lvl15": 2498
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 9,
-        "lvl15": 134
+        "base": 7,
+        "perLevel": 0.6429,
+        "lvl15": 16
       },
       "mana": {
         "base": 480,
-        "perLevel": 49,
-        "lvl15": 1166
+        "perLevel": 65,
+        "lvl15": 1390
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 1.0714,
+        "lvl15": 30
       },
       "armor": {
         "base": 35,
@@ -2840,8 +2840,8 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 340,
@@ -2850,8 +2850,8 @@
       },
       "ad": {
         "base": 66,
-        "perLevel": 3.8,
-        "lvl15": 119.2
+        "perLevel": 3.7857,
+        "lvl15": 119
       },
       "attackSpeed": {
         "base": 0.7537,
@@ -2947,18 +2947,18 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "mana": {
         "base": 390,
-        "perLevel": 43,
-        "lvl15": 992
+        "perLevel": 57,
+        "lvl15": 1188
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 1.0714,
+        "lvl15": 27
       },
       "armor": {
         "base": 40,
@@ -2977,8 +2977,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       },
       "attackSpeed": {
         "base": 0.8,
@@ -3072,24 +3072,24 @@
     "name": "Evelynn",
     "baseStats": {
       "hp": {
-        "base": 630,
+        "base": 629,
         "perLevel": 128,
-        "lvl15": 2422
+        "lvl15": 2421
       },
       "hpRegen": {
-        "base": 11,
-        "perLevel": 1,
-        "lvl15": 25
+        "base": 10,
+        "perLevel": 0.6429,
+        "lvl15": 19
       },
       "mana": {
         "base": 345,
-        "perLevel": 37,
-        "lvl15": 863
+        "perLevel": 49,
+        "lvl15": 1031
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.6429,
+        "lvl15": 24
       },
       "armor": {
         "base": 45,
@@ -3108,8 +3108,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 3,
-        "lvl15": 106
+        "perLevel": 3.5714,
+        "lvl15": 114
       },
       "attackSpeed": {
         "base": 0.8004,
@@ -3205,18 +3205,18 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.6429,
+        "lvl15": 15
       },
       "mana": {
         "base": 390,
-        "perLevel": 37,
-        "lvl15": 908
+        "perLevel": 49,
+        "lvl15": 1076
       },
       "manaRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.8571,
+        "lvl15": 21
       },
       "armor": {
         "base": 34,
@@ -3225,8 +3225,8 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 340,
@@ -3235,8 +3235,8 @@
       },
       "ad": {
         "base": 60,
-        "perLevel": 4,
-        "lvl15": 116
+        "perLevel": 4.5,
+        "lvl15": 123
       },
       "attackSpeed": {
         "base": 0.8,
@@ -3334,13 +3334,13 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.5714,
+        "lvl15": 16
       },
       "mana": {
         "base": 420,
-        "perLevel": 37,
-        "lvl15": 938
+        "perLevel": 50,
+        "lvl15": 1120
       },
       "manaRegen": {
         "base": 14,
@@ -3349,13 +3349,13 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 345,
@@ -3364,8 +3364,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 2,
-        "lvl15": 86
+        "perLevel": 2.5,
+        "lvl15": 93
       },
       "attackSpeed": {
         "base": 0.75,
@@ -3463,23 +3463,23 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.6429,
+        "lvl15": 18
       },
       "mana": {
         "base": 300,
-        "perLevel": 37,
-        "lvl15": 818
+        "perLevel": 49,
+        "lvl15": 986
       },
       "manaRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.8571,
+        "lvl15": 21
       },
       "armor": {
         "base": 42,
-        "perLevel": 4.8,
-        "lvl15": 109.2
+        "perLevel": 4.7857,
+        "lvl15": 109
       },
       "mr": {
         "base": 38,
@@ -3493,8 +3493,8 @@
       },
       "ad": {
         "base": 70,
-        "perLevel": 4,
-        "lvl15": 126
+        "perLevel": 4.5,
+        "lvl15": 133
       },
       "attackSpeed": {
         "base": 0.8004,
@@ -3593,19 +3593,19 @@
         "lvl15": 2590
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.6429,
+        "lvl15": 16
       },
       "mana": {
         "base": 345,
-        "perLevel": 37,
-        "lvl15": 863
+        "perLevel": 49,
+        "lvl15": 1031
       },
       "manaRegen": {
         "base": 18,
-        "perLevel": 1,
-        "lvl15": 32
+        "perLevel": 0.8571,
+        "lvl15": 30
       },
       "armor": {
         "base": 30,
@@ -3624,8 +3624,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       },
       "attackSpeed": {
         "base": 0.8028,
@@ -3725,24 +3725,24 @@
         "lvl15": 2702
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.7857,
+        "lvl15": 18
       },
       "mana": {
         "base": 435,
-        "perLevel": 25,
-        "lvl15": 785
+        "perLevel": 33,
+        "lvl15": 897
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.6429,
+        "lvl15": 21
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.5,
+        "lvl15": 103
       },
       "mr": {
         "base": 44,
@@ -3756,8 +3756,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       },
       "attackSpeed": {
         "base": 0.8,
@@ -3857,9 +3857,9 @@
         "lvl15": 2482
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 0,
-        "lvl15": 8
+        "base": 7,
+        "perLevel": 0.5,
+        "lvl15": 14
       },
       "armor": {
         "base": 44,
@@ -3868,8 +3868,8 @@
       },
       "mr": {
         "base": 38,
-        "perLevel": 2,
-        "lvl15": 66
+        "perLevel": 2.5714,
+        "lvl15": 74
       },
       "moveSpeed": {
         "base": 350,
@@ -3878,8 +3878,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 5,
-        "lvl15": 134
+        "perLevel": 5.5,
+        "lvl15": 141
       },
       "attackSpeed": {
         "base": 0.8,
@@ -3970,23 +3970,23 @@
     "baseStats": {
       "hp": {
         "base": 600,
-        "perLevel": 66,
-        "lvl15": 1524
+        "perLevel": 88,
+        "lvl15": 1832
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 7,
-        "lvl15": 104
+        "perLevel": 1,
+        "lvl15": 20
       },
       "armor": {
         "base": 43,
-        "perLevel": 3,
-        "lvl15": 85
+        "perLevel": 3.5,
+        "lvl15": 92
       },
       "mr": {
         "base": 32,
-        "perLevel": 3,
-        "lvl15": 74
+        "perLevel": 2,
+        "lvl15": 60
       },
       "moveSpeed": {
         "base": 335,
@@ -3995,8 +3995,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 3.5,
+        "lvl15": 111
       },
       "attackSpeed": {
         "base": 0.75,
@@ -4235,19 +4235,19 @@
         "lvl15": 2534
       },
       "hpRegen": {
-        "base": 11,
-        "perLevel": 1,
-        "lvl15": 25
+        "base": 10,
+        "perLevel": 0.9286,
+        "lvl15": 23
       },
       "mana": {
         "base": 390,
-        "perLevel": 37,
-        "lvl15": 908
+        "perLevel": 49,
+        "lvl15": 1076
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.8571,
+        "lvl15": 24
       },
       "armor": {
         "base": 40,
@@ -4266,8 +4266,8 @@
       },
       "ad": {
         "base": 66,
-        "perLevel": 3,
-        "lvl15": 108
+        "perLevel": 3.5714,
+        "lvl15": 116
       },
       "attackSpeed": {
         "base": 0.7,
@@ -4364,24 +4364,24 @@
         "lvl15": 2544
       },
       "hpRegen": {
-        "base": 11,
-        "perLevel": 1,
-        "lvl15": 25
+        "base": 10,
+        "perLevel": 0.6429,
+        "lvl15": 19
       },
       "mana": {
         "base": 345,
-        "perLevel": 31,
-        "lvl15": 779
+        "perLevel": 41,
+        "lvl15": 919
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.8571,
+        "lvl15": 24
       },
       "armor": {
         "base": 48,
-        "perLevel": 4,
-        "lvl15": 104
+        "perLevel": 4.6429,
+        "lvl15": 113
       },
       "mr": {
         "base": 38,
@@ -4389,14 +4389,14 @@
         "lvl15": 66
       },
       "moveSpeed": {
-        "base": 340,
+        "base": 350,
         "perLevel": 0,
-        "lvl15": 340
+        "lvl15": 350
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       },
       "attackSpeed": {
         "base": 0.8004,
@@ -4495,23 +4495,23 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.7857,
+        "lvl15": 19
       },
       "mana": {
         "base": 380,
-        "perLevel": 43,
-        "lvl15": 982
+        "perLevel": 57,
+        "lvl15": 1178
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 1.0714,
+        "lvl15": 27
       },
       "armor": {
         "base": 42,
-        "perLevel": 5.4,
-        "lvl15": 117.6
+        "perLevel": 5.3571,
+        "lvl15": 117
       },
       "mr": {
         "base": 36,
@@ -4624,18 +4624,18 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.5714,
+        "lvl15": 16
       },
       "mana": {
         "base": 420,
-        "perLevel": 45,
-        "lvl15": 1050
+        "perLevel": 60,
+        "lvl15": 1260
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 1.1429,
+        "lvl15": 28
       },
       "armor": {
         "base": 34,
@@ -4644,8 +4644,8 @@
       },
       "mr": {
         "base": 40,
-        "perLevel": 1,
-        "lvl15": 54
+        "perLevel": 1.1429,
+        "lvl15": 56
       },
       "moveSpeed": {
         "base": 355,
@@ -4654,8 +4654,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       },
       "attackSpeed": {
         "base": 0.75,
@@ -4753,18 +4753,18 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.9286,
+        "lvl15": 22
       },
       "mana": {
         "base": 345,
-        "perLevel": 25,
-        "lvl15": 695
+        "perLevel": 33,
+        "lvl15": 807
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.6429,
+        "lvl15": 24
       },
       "armor": {
         "base": 46,
@@ -4782,9 +4782,9 @@
         "lvl15": 350
       },
       "ad": {
-        "base": 62,
-        "perLevel": 4,
-        "lvl15": 118
+        "base": 58,
+        "perLevel": 4.5,
+        "lvl15": 121
       },
       "attackSpeed": {
         "base": 0.8003,
@@ -4885,28 +4885,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5,
+        "lvl15": 13
       },
       "mana": {
         "base": 435,
-        "perLevel": 43,
-        "lvl15": 1037
+        "perLevel": 57,
+        "lvl15": 1233
       },
       "manaRegen": {
         "base": 21,
-        "perLevel": 1,
-        "lvl15": 35
+        "perLevel": 0.6429,
+        "lvl15": 30
       },
       "armor": {
         "base": 45,
-        "perLevel": 4,
-        "lvl15": 101
+        "perLevel": 4.2857,
+        "lvl15": 105
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.1429,
+        "lvl15": 46
       },
       "moveSpeed": {
         "base": 340,
@@ -4915,8 +4915,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 2,
-        "lvl15": 80
+        "perLevel": 2.6429,
+        "lvl15": 89
       },
       "attackSpeed": {
         "base": 0.75,
@@ -5010,23 +5010,23 @@
       },
       "hpRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.6429,
+        "lvl15": 21
       },
       "mana": {
         "base": 390,
-        "perLevel": 31,
-        "lvl15": 824
+        "perLevel": 41,
+        "lvl15": 964
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.6429,
+        "lvl15": 21
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.2857,
+        "lvl15": 106
       },
       "mr": {
         "base": 38,
@@ -5139,23 +5139,23 @@
       },
       "hpRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.6429,
+        "lvl15": 21
       },
       "mana": {
         "base": 390,
-        "perLevel": 43,
-        "lvl15": 992
+        "perLevel": 57,
+        "lvl15": 1188
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.8571,
+        "lvl15": 24
       },
       "armor": {
         "base": 44,
-        "perLevel": 4,
-        "lvl15": 100
+        "perLevel": 4.5,
+        "lvl15": 107
       },
       "mr": {
         "base": 38,
@@ -5169,8 +5169,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       },
       "attackSpeed": {
         "base": 0.7337,
@@ -5268,18 +5268,18 @@
       },
       "hpRegen": {
         "base": 10,
-        "perLevel": 1,
-        "lvl15": 24
+        "perLevel": 0.9286,
+        "lvl15": 23
       },
       "mana": {
         "base": 420,
-        "perLevel": 43,
-        "lvl15": 1022
+        "perLevel": 57,
+        "lvl15": 1218
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.6429,
+        "lvl15": 21
       },
       "armor": {
         "base": 37,
@@ -5288,8 +5288,8 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 345,
@@ -5298,8 +5298,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 4,
-        "lvl15": 118
+        "perLevel": 4.5,
+        "lvl15": 125
       },
       "attackSpeed": {
         "base": 0.8028,
@@ -5415,28 +5415,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5,
+        "lvl15": 13
       },
       "mana": {
         "base": 390,
-        "perLevel": 43,
-        "lvl15": 992
+        "perLevel": 57,
+        "lvl15": 1188
       },
       "manaRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 1.0714,
+        "lvl15": 24
       },
       "armor": {
         "base": 35,
-        "perLevel": 4,
-        "lvl15": 91
+        "perLevel": 4.5,
+        "lvl15": 98
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 340,
@@ -5445,8 +5445,8 @@
       },
       "ad": {
         "base": 60,
-        "perLevel": 4,
-        "lvl15": 116
+        "perLevel": 5,
+        "lvl15": 130
       },
       "attackSpeed": {
         "base": 0.6625,
@@ -5545,19 +5545,19 @@
         "lvl15": 2310
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 0,
-        "lvl15": 8
+        "base": 7,
+        "perLevel": 0.5,
+        "lvl15": 14
       },
       "mana": {
         "base": 345,
-        "perLevel": 37,
-        "lvl15": 863
+        "perLevel": 49,
+        "lvl15": 1031
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 1.2857,
+        "lvl15": 30
       },
       "armor": {
         "base": 35,
@@ -5566,8 +5566,8 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 335,
@@ -5673,18 +5673,18 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5,
+        "lvl15": 13
       },
       "mana": {
         "base": 435,
-        "perLevel": 31,
-        "lvl15": 869
+        "perLevel": 41,
+        "lvl15": 1009
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.6429,
+        "lvl15": 24
       },
       "armor": {
         "base": 35,
@@ -5693,8 +5693,8 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 340,
@@ -5703,8 +5703,8 @@
       },
       "ad": {
         "base": 59,
-        "perLevel": 3,
-        "lvl15": 101
+        "perLevel": 3.5,
+        "lvl15": 108
       },
       "attackSpeed": {
         "base": 0.7535,
@@ -5800,28 +5800,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5714,
+        "lvl15": 14
       },
       "mana": {
         "base": 340,
-        "perLevel": 37,
-        "lvl15": 858
+        "perLevel": 50,
+        "lvl15": 1040
       },
       "manaRegen": {
         "base": 10,
-        "perLevel": 1,
-        "lvl15": 24
+        "perLevel": 0.7857,
+        "lvl15": 21
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 32,
-        "perLevel": 1,
-        "lvl15": 46
+        "perLevel": 1.3571,
+        "lvl15": 51
       },
       "moveSpeed": {
         "base": 335,
@@ -5830,8 +5830,8 @@
       },
       "ad": {
         "base": 57,
-        "perLevel": 5.2,
-        "lvl15": 129.8
+        "perLevel": 5.1429,
+        "lvl15": 129
       },
       "attackSpeed": {
         "base": 0.805,
@@ -5927,18 +5927,18 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.6429,
+        "lvl15": 18
       },
       "mana": {
         "base": 390,
-        "perLevel": 43,
-        "lvl15": 992
+        "perLevel": 57,
+        "lvl15": 1188
       },
       "manaRegen": {
         "base": 21,
-        "perLevel": 1,
-        "lvl15": 35
+        "perLevel": 1.0714,
+        "lvl15": 36
       },
       "armor": {
         "base": 37,
@@ -5947,8 +5947,8 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 360,
@@ -5957,8 +5957,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       },
       "attackSpeed": {
         "base": 0.75,
@@ -6054,23 +6054,23 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "mana": {
         "base": 480,
-        "perLevel": 49,
-        "lvl15": 1166
+        "perLevel": 65,
+        "lvl15": 1390
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 1.2857,
+        "lvl15": 33
       },
       "armor": {
         "base": 30,
-        "perLevel": 4,
-        "lvl15": 86
+        "perLevel": 4.5,
+        "lvl15": 93
       },
       "mr": {
         "base": 34,
@@ -6084,8 +6084,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       },
       "attackSpeed": {
         "base": 0.8,
@@ -6184,9 +6184,9 @@
         "lvl15": 2564
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.7857,
+        "lvl15": 18
       },
       "armor": {
         "base": 34,
@@ -6205,8 +6205,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       },
       "attackSpeed": {
         "base": 0.8028,
@@ -6304,28 +6304,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.6429,
+        "lvl15": 15
       },
       "mana": {
         "base": 345,
-        "perLevel": 31,
-        "lvl15": 779
+        "perLevel": 41,
+        "lvl15": 919
       },
       "manaRegen": {
         "base": 16,
-        "perLevel": 1,
-        "lvl15": 30
+        "perLevel": 0.6429,
+        "lvl15": 25
       },
       "armor": {
         "base": 37,
-        "perLevel": 4,
-        "lvl15": 93
+        "perLevel": 4.5,
+        "lvl15": 100
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 345,
@@ -6564,9 +6564,9 @@
         "lvl15": 2420
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.6429,
+        "lvl15": 16
       },
       "mana": {
         "base": 200,
@@ -6585,8 +6585,8 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 355,
@@ -6595,8 +6595,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 3.5714,
+        "lvl15": 112
       },
       "attackSpeed": {
         "base": 0.7521,
@@ -6693,24 +6693,24 @@
         "lvl15": 2432
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.6429,
+        "lvl15": 16
       },
       "mana": {
         "base": 390,
-        "perLevel": 37,
-        "lvl15": 908
+        "perLevel": 49,
+        "lvl15": 1076
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.8571,
+        "lvl15": 24
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.5,
+        "lvl15": 103
       },
       "mr": {
         "base": 38,
@@ -6724,8 +6724,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       },
       "attackSpeed": {
         "base": 0.8016,
@@ -6823,18 +6823,18 @@
       },
       "hpRegen": {
         "base": 14,
-        "perLevel": 1,
-        "lvl15": 28
+        "perLevel": 0.5714,
+        "lvl15": 22
       },
       "mana": {
         "base": 340,
-        "perLevel": 30,
-        "lvl15": 760
+        "perLevel": 40,
+        "lvl15": 900
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.3571,
+        "lvl15": 17
       },
       "armor": {
         "base": 37,
@@ -6843,8 +6843,8 @@
       },
       "mr": {
         "base": 32,
-        "perLevel": 1,
-        "lvl15": 46
+        "perLevel": 1.3571,
+        "lvl15": 51
       },
       "moveSpeed": {
         "base": 335,
@@ -6945,18 +6945,18 @@
     "baseStats": {
       "hp": {
         "base": 630,
-        "perLevel": 89,
-        "lvl15": 1876
+        "perLevel": 120,
+        "lvl15": 2310
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.5,
+        "lvl15": 15
       },
       "mana": {
         "base": 380,
-        "perLevel": 37,
-        "lvl15": 898
+        "perLevel": 50,
+        "lvl15": 1080
       },
       "manaRegen": {
         "base": 14,
@@ -6965,13 +6965,13 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 32,
-        "perLevel": 2,
-        "lvl15": 60
+        "perLevel": 1.5,
+        "lvl15": 53
       },
       "moveSpeed": {
         "base": 335,
@@ -6980,8 +6980,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5,
+        "lvl15": 107
       },
       "attackSpeed": {
         "base": 0.798,
@@ -7075,29 +7075,29 @@
     "name": "K'Sante",
     "baseStats": {
       "hp": {
-        "base": 690,
-        "perLevel": 95,
-        "lvl15": 2020
+        "base": 660,
+        "perLevel": 146,
+        "lvl15": 2704
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.7857,
+        "lvl15": 19
       },
       "mana": {
         "base": 380,
-        "perLevel": 37,
-        "lvl15": 898
+        "perLevel": 50,
+        "lvl15": 1080
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.7857,
+        "lvl15": 23
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.5,
+        "lvl15": 109
       },
       "mr": {
         "base": 40,
@@ -7111,8 +7111,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 4,
+        "lvl15": 118
       },
       "attackSpeed": {
         "base": 0.8,
@@ -7210,9 +7210,9 @@
         "lvl15": 2508
       },
       "hpRegen": {
-        "base": 11,
-        "perLevel": 1,
-        "lvl15": 25
+        "base": 10,
+        "perLevel": 0.6429,
+        "lvl15": 19
       },
       "mana": {
         "base": 200,
@@ -7226,8 +7226,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.6429,
+        "lvl15": 111
       },
       "mr": {
         "base": 38,
@@ -7241,8 +7241,8 @@
       },
       "ad": {
         "base": 66,
-        "perLevel": 4,
-        "lvl15": 122
+        "perLevel": 4.5,
+        "lvl15": 129
       },
       "attackSpeed": {
         "base": 0.8007,
@@ -7335,8 +7335,8 @@
     "baseStats": {
       "hp": {
         "base": 690,
-        "perLevel": 120,
-        "lvl15": 2370
+        "perLevel": 128,
+        "lvl15": 2482
       },
       "hpRegen": {
         "base": 9,
@@ -7345,18 +7345,18 @@
       },
       "mana": {
         "base": 390,
-        "perLevel": 31,
-        "lvl15": 824
+        "perLevel": 41,
+        "lvl15": 964
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 1.0714,
+        "lvl15": 27
       },
       "armor": {
         "base": 50,
-        "perLevel": 4,
-        "lvl15": 106
+        "perLevel": 4.6429,
+        "lvl15": 115
       },
       "mr": {
         "base": 38,
@@ -7471,13 +7471,13 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.5714,
+        "lvl15": 16
       },
       "mana": {
         "base": 420,
-        "perLevel": 37,
-        "lvl15": 938
+        "perLevel": 50,
+        "lvl15": 1120
       },
       "manaRegen": {
         "base": 14,
@@ -7486,13 +7486,13 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 3,
-        "lvl15": 82
+        "perLevel": 4,
+        "lvl15": 96
       },
       "mr": {
         "base": 32,
-        "perLevel": 1,
-        "lvl15": 46
+        "perLevel": 1.3571,
+        "lvl15": 51
       },
       "moveSpeed": {
         "base": 350,
@@ -7501,8 +7501,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 2,
-        "lvl15": 90
+        "perLevel": 2.5,
+        "lvl15": 97
       },
       "attackSpeed": {
         "base": 0.8,
@@ -7603,13 +7603,13 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.7857,
+        "lvl15": 19
       },
       "mana": {
         "base": 460,
-        "perLevel": 37,
-        "lvl15": 978
+        "perLevel": 50,
+        "lvl15": 1160
       },
       "manaRegen": {
         "base": 10,
@@ -7618,13 +7618,13 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 355,
@@ -7863,29 +7863,29 @@
         "lvl15": 2056
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.6429,
+        "lvl15": 16
       },
       "mana": {
         "base": 480,
-        "perLevel": 43,
-        "lvl15": 1082
+        "perLevel": 57,
+        "lvl15": 1278
       },
       "manaRegen": {
         "base": 21,
-        "perLevel": 1,
-        "lvl15": 35
+        "perLevel": 0.8571,
+        "lvl15": 33
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.2857,
+        "lvl15": 100
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.1429,
+        "lvl15": 46
       },
       "moveSpeed": {
         "base": 345,
@@ -7894,8 +7894,8 @@
       },
       "ad": {
         "base": 46,
-        "perLevel": 2,
-        "lvl15": 74
+        "perLevel": 2.6429,
+        "lvl15": 83
       },
       "attackSpeed": {
         "base": 0.75,
@@ -7990,19 +7990,19 @@
         "lvl15": 2280
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 0,
-        "lvl15": 8
+        "base": 7,
+        "perLevel": 0.5,
+        "lvl15": 14
       },
       "mana": {
         "base": 480,
-        "perLevel": 37,
-        "lvl15": 998
+        "perLevel": 49,
+        "lvl15": 1166
       },
       "manaRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 1.0714,
+        "lvl15": 24
       },
       "armor": {
         "base": 34,
@@ -8011,8 +8011,8 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 360,
@@ -8021,8 +8021,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       },
       "attackSpeed": {
         "base": 0.75,
@@ -8120,18 +8120,18 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "mana": {
         "base": 345,
-        "perLevel": 31,
-        "lvl15": 779
+        "perLevel": 41,
+        "lvl15": 919
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.6429,
+        "lvl15": 24
       },
       "armor": {
         "base": 49,
@@ -8144,14 +8144,14 @@
         "lvl15": 66
       },
       "moveSpeed": {
-        "base": 350,
+        "base": 340,
         "perLevel": 0,
-        "lvl15": 350
+        "lvl15": 340
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       },
       "attackSpeed": {
         "base": 0.7975,
@@ -8249,23 +8249,23 @@
       },
       "hpRegen": {
         "base": 10,
-        "perLevel": 1,
-        "lvl15": 24
+        "perLevel": 0.5714,
+        "lvl15": 18
       },
       "mana": {
         "base": 380,
-        "perLevel": 45,
-        "lvl15": 1010
+        "perLevel": 60,
+        "lvl15": 1220
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.7857,
+        "lvl15": 23
       },
       "armor": {
         "base": 49,
-        "perLevel": 3,
-        "lvl15": 91
+        "perLevel": 4,
+        "lvl15": 105
       },
       "mr": {
         "base": 36,
@@ -8279,8 +8279,8 @@
       },
       "ad": {
         "base": 66,
-        "perLevel": 5,
-        "lvl15": 136
+        "perLevel": 3.5,
+        "lvl15": 115
       },
       "attackSpeed": {
         "base": 0.7992,
@@ -8378,23 +8378,23 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.6429,
+        "lvl15": 18
       },
       "mana": {
         "base": 345,
-        "perLevel": 37,
-        "lvl15": 863
+        "perLevel": 49,
+        "lvl15": 1031
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.6429,
+        "lvl15": 21
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.5,
+        "lvl15": 103
       },
       "mr": {
         "base": 38,
@@ -8408,8 +8408,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5714,
+        "lvl15": 104
       },
       "attackSpeed": {
         "base": 0.8012,
@@ -8500,33 +8500,33 @@
     "baseStats": {
       "hp": {
         "base": 600,
-        "perLevel": 89,
-        "lvl15": 1846
+        "perLevel": 120,
+        "lvl15": 2280
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 0,
-        "lvl15": 8
+        "base": 7,
+        "perLevel": 0.5,
+        "lvl15": 14
       },
       "mana": {
         "base": 480,
-        "perLevel": 37,
-        "lvl15": 998
+        "perLevel": 49,
+        "lvl15": 1166
       },
       "manaRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 1.0714,
+        "lvl15": 24
       },
       "armor": {
         "base": 30,
-        "perLevel": 4,
-        "lvl15": 86
+        "perLevel": 5,
+        "lvl15": 100
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 355,
@@ -8535,8 +8535,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       },
       "attackSpeed": {
         "base": 0.75,
@@ -8636,28 +8636,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5714,
+        "lvl15": 14
       },
       "mana": {
         "base": 420,
-        "perLevel": 45,
-        "lvl15": 1050
+        "perLevel": 60,
+        "lvl15": 1260
       },
       "manaRegen": {
         "base": 20,
-        "perLevel": 1,
-        "lvl15": 34
+        "perLevel": 0.7857,
+        "lvl15": 31
       },
       "armor": {
         "base": 34,
-        "perLevel": 3,
-        "lvl15": 76
+        "perLevel": 4,
+        "lvl15": 90
       },
       "mr": {
         "base": 28,
-        "perLevel": 1,
-        "lvl15": 42
+        "perLevel": 1.1429,
+        "lvl15": 44
       },
       "moveSpeed": {
         "base": 340,
@@ -8666,8 +8666,8 @@
       },
       "ad": {
         "base": 50,
-        "perLevel": 2,
-        "lvl15": 78
+        "perLevel": 2.5,
+        "lvl15": 85
       },
       "attackSpeed": {
         "base": 0.75,
@@ -8761,8 +8761,8 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5,
+        "lvl15": 13
       },
       "mana": {
         "base": 420,
@@ -8771,18 +8771,18 @@
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.8571,
+        "lvl15": 24
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 335,
@@ -8791,8 +8791,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 4,
+        "lvl15": 114
       },
       "attackSpeed": {
         "base": 0.8003,
@@ -8895,8 +8895,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 3,
-        "lvl15": 88
+        "perLevel": 4,
+        "lvl15": 102
       },
       "mr": {
         "base": 40,
@@ -8910,8 +8910,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       },
       "attackSpeed": {
         "base": 0.7312,
@@ -9007,28 +9007,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.6429,
+        "lvl15": 15
       },
       "mana": {
         "base": 435,
-        "perLevel": 37,
-        "lvl15": 953
+        "perLevel": 49,
+        "lvl15": 1121
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.8571,
+        "lvl15": 27
       },
       "armor": {
         "base": 37,
-        "perLevel": 4,
-        "lvl15": 93
+        "perLevel": 4.5,
+        "lvl15": 100
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 360,
@@ -9037,8 +9037,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 2,
-        "lvl15": 86
+        "perLevel": 2.6429,
+        "lvl15": 95
       },
       "attackSpeed": {
         "base": 0.75,
@@ -9136,28 +9136,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.6429,
+        "lvl15": 15
       },
       "mana": {
         "base": 390,
-        "perLevel": 37,
-        "lvl15": 908
+        "perLevel": 49,
+        "lvl15": 1076
       },
       "manaRegen": {
         "base": 18,
-        "perLevel": 1,
-        "lvl15": 32
+        "perLevel": 0.5,
+        "lvl15": 25
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.6429,
+        "lvl15": 105
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.1429,
+        "lvl15": 46
       },
       "moveSpeed": {
         "base": 350,
@@ -9166,8 +9166,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       },
       "attackSpeed": {
         "base": 0.7535,
@@ -9265,23 +9265,23 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "mana": {
         "base": 390,
-        "perLevel": 37,
-        "lvl15": 908
+        "perLevel": 49,
+        "lvl15": 1076
       },
       "manaRegen": {
         "base": 14,
-        "perLevel": 1,
-        "lvl15": 28
+        "perLevel": 0.6429,
+        "lvl15": 23
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.2857,
+        "lvl15": 100
       },
       "mr": {
         "base": 32,
@@ -9392,18 +9392,18 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.6429,
+        "lvl15": 18
       },
       "mana": {
         "base": 390,
-        "perLevel": 43,
-        "lvl15": 992
+        "perLevel": 57,
+        "lvl15": 1188
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.8571,
+        "lvl15": 24
       },
       "armor": {
         "base": 46,
@@ -9422,8 +9422,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 4,
-        "lvl15": 118
+        "perLevel": 4.5,
+        "lvl15": 125
       },
       "attackSpeed": {
         "base": 0.7344,
@@ -9518,18 +9518,18 @@
     "baseStats": {
       "hp": {
         "base": 660,
-        "perLevel": 95,
-        "lvl15": 1990
+        "perLevel": 128,
+        "lvl15": 2452
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.5714,
+        "lvl15": 16
       },
       "mana": {
         "base": 420,
-        "perLevel": 37,
-        "lvl15": 938
+        "perLevel": 50,
+        "lvl15": 1120
       },
       "manaRegen": {
         "base": 14,
@@ -9537,14 +9537,14 @@
         "lvl15": 28
       },
       "armor": {
-        "base": 37,
-        "perLevel": 5,
-        "lvl15": 107
+        "base": 46,
+        "perLevel": 5.5,
+        "lvl15": 123
       },
       "mr": {
-        "base": 36,
+        "base": 40,
         "perLevel": 2,
-        "lvl15": 64
+        "lvl15": 68
       },
       "moveSpeed": {
         "base": 350,
@@ -9791,13 +9791,13 @@
       },
       "hpRegen": {
         "base": 10,
-        "perLevel": 1,
-        "lvl15": 24
+        "perLevel": 0.7857,
+        "lvl15": 21
       },
       "mana": {
         "base": 380,
-        "perLevel": 37,
-        "lvl15": 898
+        "perLevel": 50,
+        "lvl15": 1080
       },
       "manaRegen": {
         "base": 12,
@@ -9806,8 +9806,8 @@
       },
       "armor": {
         "base": 43,
-        "perLevel": 4,
-        "lvl15": 99
+        "perLevel": 4.5,
+        "lvl15": 106
       },
       "mr": {
         "base": 40,
@@ -9821,8 +9821,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 4,
-        "lvl15": 110
+        "perLevel": 5,
+        "lvl15": 124
       },
       "attackSpeed": {
         "base": 0.8003,
@@ -10050,24 +10050,24 @@
         "lvl15": 2366
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.6429,
+        "lvl15": 16
       },
       "mana": {
         "base": 345,
-        "perLevel": 31,
-        "lvl15": 779
+        "perLevel": 41,
+        "lvl15": 919
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.8571,
+        "lvl15": 27
       },
       "armor": {
         "base": 40,
-        "perLevel": 3,
-        "lvl15": 82
+        "perLevel": 3.8571,
+        "lvl15": 94
       },
       "mr": {
         "base": 38,
@@ -10081,8 +10081,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 3,
-        "lvl15": 106
+        "perLevel": 3.5714,
+        "lvl15": 114
       },
       "attackSpeed": {
         "base": 0.8,
@@ -10181,23 +10181,23 @@
       },
       "hpRegen": {
         "base": 12,
-        "perLevel": 10,
-        "lvl15": 152
+        "perLevel": 0.9286,
+        "lvl15": 25
       },
       "mana": {
         "base": 340,
-        "perLevel": 25,
-        "lvl15": 690
+        "perLevel": 33,
+        "lvl15": 802
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.6429,
+        "lvl15": 24
       },
       "armor": {
         "base": 40,
-        "perLevel": 3,
-        "lvl15": 82
+        "perLevel": 3.8571,
+        "lvl15": 94
       },
       "mr": {
         "base": 38,
@@ -10211,8 +10211,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 4,
-        "lvl15": 120
+        "perLevel": 4.5,
+        "lvl15": 127
       },
       "attackSpeed": {
         "base": 0.7356,
@@ -10305,19 +10305,19 @@
         "lvl15": 2310
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 0,
-        "lvl15": 8
+        "base": 7,
+        "perLevel": 0.5,
+        "lvl15": 14
       },
       "mana": {
         "base": 435,
-        "perLevel": 43,
-        "lvl15": 1037
+        "perLevel": 57,
+        "lvl15": 1233
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 1.0714,
+        "lvl15": 27
       },
       "armor": {
         "base": 28,
@@ -10326,8 +10326,8 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 355,
@@ -10336,8 +10336,8 @@
       },
       "ad": {
         "base": 46,
-        "perLevel": 2,
-        "lvl15": 74
+        "perLevel": 2.6429,
+        "lvl15": 83
       },
       "attackSpeed": {
         "base": 0.7501,
@@ -10437,23 +10437,23 @@
       },
       "hpRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 1.1429,
+        "lvl15": 28
       },
       "mana": {
         "base": 380,
-        "perLevel": 45,
-        "lvl15": 1010
+        "perLevel": 60,
+        "lvl15": 1220
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.7857,
+        "lvl15": 23
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 5,
+        "lvl15": 116
       },
       "mr": {
         "base": 40,
@@ -10467,8 +10467,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 4,
+        "lvl15": 118
       },
       "attackSpeed": {
         "base": 0.7312,
@@ -10696,23 +10696,23 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.7857,
+        "lvl15": 19
       },
       "mana": {
         "base": 380,
-        "perLevel": 30,
-        "lvl15": 800
+        "perLevel": 40,
+        "lvl15": 940
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.7857,
+        "lvl15": 26
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.5,
+        "lvl15": 109
       },
       "mr": {
         "base": 36,
@@ -10726,8 +10726,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 4,
+        "lvl15": 118
       },
       "attackSpeed": {
         "base": 0.75,
@@ -10826,24 +10826,24 @@
         "lvl15": 2594
       },
       "hpRegen": {
-        "base": 11,
-        "perLevel": 0,
-        "lvl15": 11
+        "base": 10,
+        "perLevel": 0.5,
+        "lvl15": 17
       },
       "mana": {
         "base": 435,
-        "perLevel": 43,
-        "lvl15": 1037
+        "perLevel": 57,
+        "lvl15": 1233
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 1.2857,
+        "lvl15": 30
       },
       "armor": {
         "base": 50,
-        "perLevel": 5,
-        "lvl15": 120
+        "perLevel": 5.5,
+        "lvl15": 127
       },
       "mr": {
         "base": 38,
@@ -10857,8 +10857,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 3,
-        "lvl15": 106
+        "perLevel": 3.5,
+        "lvl15": 113
       },
       "attackSpeed": {
         "base": 0.7537,
@@ -10954,28 +10954,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5,
+        "lvl15": 13
       },
       "mana": {
         "base": 435,
-        "perLevel": 43,
-        "lvl15": 1037
+        "perLevel": 57,
+        "lvl15": 1233
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.6429,
+        "lvl15": 24
       },
       "armor": {
         "base": 42,
-        "perLevel": 4,
-        "lvl15": 98
+        "perLevel": 4.2857,
+        "lvl15": 102
       },
       "mr": {
         "base": 34,
-        "perLevel": 2,
-        "lvl15": 62
+        "perLevel": 1.5714,
+        "lvl15": 56
       },
       "moveSpeed": {
         "base": 345,
@@ -10984,8 +10984,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       },
       "attackSpeed": {
         "base": 0.7493,
@@ -11081,28 +11081,28 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "mana": {
         "base": 345,
-        "perLevel": 31,
-        "lvl15": 779
+        "perLevel": 41,
+        "lvl15": 919
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.8571,
+        "lvl15": 24
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.6429,
+        "lvl15": 105
       },
       "mr": {
         "base": 38,
-        "perLevel": 1,
-        "lvl15": 52
+        "perLevel": 1.1429,
+        "lvl15": 54
       },
       "moveSpeed": {
         "base": 335,
@@ -11111,8 +11111,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5714,
+        "lvl15": 104
       },
       "attackSpeed": {
         "base": 0.8,
@@ -11203,28 +11203,28 @@
     "baseStats": {
       "hp": {
         "base": 660,
-        "perLevel": 89,
-        "lvl15": 1906
+        "perLevel": 120,
+        "lvl15": 2340
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.7857,
+        "lvl15": 19
       },
       "mana": {
         "base": 380,
-        "perLevel": 30,
-        "lvl15": 800
+        "perLevel": 40,
+        "lvl15": 940
       },
       "manaRegen": {
         "base": 10,
-        "perLevel": 1,
-        "lvl15": 24
+        "perLevel": 0.5714,
+        "lvl15": 18
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.5,
+        "lvl15": 109
       },
       "mr": {
         "base": 36,
@@ -11339,13 +11339,13 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.6429,
+        "lvl15": 111
       },
       "mr": {
         "base": 38,
@@ -11359,8 +11359,8 @@
       },
       "ad": {
         "base": 66,
-        "perLevel": 4,
-        "lvl15": 122
+        "perLevel": 4.5,
+        "lvl15": 129
       },
       "attackSpeed": {
         "base": 0.798,
@@ -11458,13 +11458,13 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.6429,
+        "lvl15": 18
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.5,
+        "lvl15": 103
       },
       "mr": {
         "base": 38,
@@ -11478,8 +11478,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 4,
-        "lvl15": 118
+        "perLevel": 3.5,
+        "lvl15": 111
       },
       "attackSpeed": {
         "base": 0.8004,
@@ -11575,13 +11575,13 @@
       },
       "hpRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.6429,
+        "lvl15": 21
       },
       "armor": {
         "base": 43,
-        "perLevel": 4,
-        "lvl15": 99
+        "perLevel": 4.5,
+        "lvl15": 106
       },
       "mr": {
         "base": 38,
@@ -11595,8 +11595,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 3,
-        "lvl15": 106
+        "perLevel": 3.5714,
+        "lvl15": 114
       },
       "attackSpeed": {
         "base": 0.8,
@@ -11689,18 +11689,18 @@
     "baseStats": {
       "hp": {
         "base": 660,
-        "perLevel": 97,
-        "lvl15": 2018
+        "perLevel": 128,
+        "lvl15": 2452
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.7857,
+        "lvl15": 19
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.5,
+        "lvl15": 109
       },
       "mr": {
         "base": 36,
@@ -11714,8 +11714,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 3.5,
+        "lvl15": 111
       },
       "attackSpeed": {
         "base": 0.7986,
@@ -11808,18 +11808,18 @@
     "baseStats": {
       "hp": {
         "base": 630,
-        "perLevel": 101,
-        "lvl15": 2044
+        "perLevel": 136,
+        "lvl15": 2534
       },
       "hpRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.7857,
+        "lvl15": 23
       },
       "mana": {
         "base": 340,
-        "perLevel": 45,
-        "lvl15": 970
+        "perLevel": 60,
+        "lvl15": 1180
       },
       "manaRegen": {
         "base": 10,
@@ -11827,9 +11827,9 @@
         "lvl15": 24
       },
       "armor": {
-        "base": 37,
+        "base": 36,
         "perLevel": 5,
-        "lvl15": 107
+        "lvl15": 106
       },
       "mr": {
         "base": 40,
@@ -11843,8 +11843,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       },
       "attackSpeed": {
         "base": 0.75,
@@ -11939,19 +11939,19 @@
         "lvl15": 2534
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.6429,
+        "lvl15": 16
       },
       "mana": {
         "base": 345,
-        "perLevel": 37,
-        "lvl15": 863
+        "perLevel": 49,
+        "lvl15": 1031
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.5,
+        "lvl15": 22
       },
       "armor": {
         "base": 35,
@@ -11964,9 +11964,9 @@
         "lvl15": 58
       },
       "moveSpeed": {
-        "base": 330,
+        "base": 340,
         "perLevel": 0,
-        "lvl15": 330
+        "lvl15": 340
       },
       "ad": {
         "base": 60,
@@ -12069,28 +12069,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5,
+        "lvl15": 13
       },
       "mana": {
         "base": 345,
-        "perLevel": 49,
-        "lvl15": 1031
+        "perLevel": 65,
+        "lvl15": 1255
       },
       "manaRegen": {
         "base": 21,
-        "perLevel": 1,
-        "lvl15": 35
+        "perLevel": 0.5,
+        "lvl15": 28
       },
       "armor": {
         "base": 35,
-        "perLevel": 4,
-        "lvl15": 91
+        "perLevel": 4.5,
+        "lvl15": 98
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 340,
@@ -12197,29 +12197,29 @@
         "lvl15": 2168
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 0,
-        "lvl15": 8
+        "base": 7,
+        "perLevel": 0.5,
+        "lvl15": 14
       },
       "mana": {
         "base": 435,
-        "perLevel": 37,
-        "lvl15": 953
+        "perLevel": 49,
+        "lvl15": 1121
       },
       "manaRegen": {
         "base": 16,
-        "perLevel": 1,
-        "lvl15": 30
+        "perLevel": 1.0714,
+        "lvl15": 31
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.6429,
+        "lvl15": 99
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 360,
@@ -12228,8 +12228,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       },
       "attackSpeed": {
         "base": 0.7529,
@@ -12327,13 +12327,13 @@
       },
       "hpRegen": {
         "base": 10,
-        "perLevel": 1,
-        "lvl15": 24
+        "perLevel": 0.7857,
+        "lvl15": 21
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.6429,
+        "lvl15": 111
       },
       "mr": {
         "base": 38,
@@ -12347,8 +12347,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 3.5714,
+        "lvl15": 112
       },
       "attackSpeed": {
         "base": 0.7312,
@@ -12449,8 +12449,8 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "mana": {
         "base": 200,
@@ -12464,8 +12464,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 3,
-        "lvl15": 88
+        "perLevel": 3.8571,
+        "lvl15": 100
       },
       "mr": {
         "base": 38,
@@ -12479,8 +12479,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       },
       "attackSpeed": {
         "base": 0.8007,
@@ -12574,8 +12574,8 @@
       },
       "hpRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.7857,
+        "lvl15": 23
       },
       "armor": {
         "base": 46,
@@ -12594,8 +12594,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 4,
-        "lvl15": 118
+        "perLevel": 4.5,
+        "lvl15": 125
       },
       "attackSpeed": {
         "base": 0.7975,
@@ -12822,24 +12822,24 @@
         "lvl15": 2086
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.9286,
+        "lvl15": 20
       },
       "mana": {
         "base": 345,
-        "perLevel": 37,
-        "lvl15": 863
+        "perLevel": 49,
+        "lvl15": 1031
       },
       "manaRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.6429,
+        "lvl15": 18
       },
       "armor": {
         "base": 46,
-        "perLevel": 3,
-        "lvl15": 88
+        "perLevel": 3.5,
+        "lvl15": 95
       },
       "mr": {
         "base": 38,
@@ -12853,8 +12853,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 4,
-        "lvl15": 120
+        "perLevel": 4.5,
+        "lvl15": 127
       },
       "attackSpeed": {
         "base": 0.8012,
@@ -12952,28 +12952,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.7857,
+        "lvl15": 17
       },
       "mana": {
         "base": 340,
-        "perLevel": 45,
-        "lvl15": 970
+        "perLevel": 60,
+        "lvl15": 1180
       },
       "manaRegen": {
         "base": 10,
-        "perLevel": 1,
-        "lvl15": 24
+        "perLevel": 1.1429,
+        "lvl15": 26
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 28,
-        "perLevel": 1,
-        "lvl15": 42
+        "perLevel": 1.3571,
+        "lvl15": 47
       },
       "moveSpeed": {
         "base": 340,
@@ -13077,23 +13077,23 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "mana": {
         "base": 380,
-        "perLevel": 37,
-        "lvl15": 898
+        "perLevel": 50,
+        "lvl15": 1080
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.7857,
+        "lvl15": 23
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.5,
+        "lvl15": 109
       },
       "mr": {
         "base": 40,
@@ -13203,33 +13203,33 @@
     "baseStats": {
       "hp": {
         "base": 600,
-        "perLevel": 89,
-        "lvl15": 1846
+        "perLevel": 120,
+        "lvl15": 2280
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.5714,
+        "lvl15": 16
       },
       "mana": {
         "base": 390,
-        "perLevel": 37,
-        "lvl15": 908
+        "perLevel": 50,
+        "lvl15": 1090
       },
       "manaRegen": {
         "base": 14,
-        "perLevel": 1,
-        "lvl15": 28
+        "perLevel": 0.8571,
+        "lvl15": 26
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 30,
-        "perLevel": 2,
-        "lvl15": 58
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 335,
@@ -13238,8 +13238,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 4,
-        "lvl15": 110
+        "perLevel": 3.5,
+        "lvl15": 103
       },
       "attackSpeed": {
         "base": 0.7975,
@@ -13342,28 +13342,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5,
+        "lvl15": 13
       },
       "mana": {
         "base": 345,
-        "perLevel": 37,
-        "lvl15": 863
+        "perLevel": 49,
+        "lvl15": 1031
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.8571,
+        "lvl15": 27
       },
       "armor": {
         "base": 40,
-        "perLevel": 3,
-        "lvl15": 82
+        "perLevel": 3.8571,
+        "lvl15": 94
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.1429,
+        "lvl15": 46
       },
       "moveSpeed": {
         "base": 340,
@@ -13372,8 +13372,8 @@
       },
       "ad": {
         "base": 46,
-        "perLevel": 2,
-        "lvl15": 74
+        "perLevel": 2.6429,
+        "lvl15": 83
       },
       "attackSpeed": {
         "base": 0.7535,
@@ -13469,18 +13469,18 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5,
+        "lvl15": 13
       },
       "mana": {
         "base": 345,
-        "perLevel": 49,
-        "lvl15": 1031
+        "perLevel": 65,
+        "lvl15": 1255
       },
       "manaRegen": {
         "base": 18,
-        "perLevel": 1,
-        "lvl15": 32
+        "perLevel": 0.5,
+        "lvl15": 25
       },
       "armor": {
         "base": 37,
@@ -13489,8 +13489,8 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.1429,
+        "lvl15": 46
       },
       "moveSpeed": {
         "base": 340,
@@ -13499,8 +13499,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 2,
-        "lvl15": 80
+        "perLevel": 1.6429,
+        "lvl15": 75
       },
       "attackSpeed": {
         "base": 0.75,
@@ -13594,18 +13594,18 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.7857,
+        "lvl15": 19
       },
       "mana": {
         "base": 460,
-        "perLevel": 30,
-        "lvl15": 880
+        "perLevel": 40,
+        "lvl15": 1020
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.7857,
+        "lvl15": 23
       },
       "armor": {
         "base": 40,
@@ -13717,29 +13717,29 @@
     "name": "Sylas",
     "baseStats": {
       "hp": {
-        "base": 630.0,
-        "perLevel": 106.0,
-        "lvl15": 2114.0
+        "base": 630,
+        "perLevel": 142,
+        "lvl15": 2618
       },
       "hpRegen": {
-        "base": 9.0,
-        "perLevel": 1.0,
-        "lvl15": 23.0
+        "base": 9,
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "mana": {
-        "base": 480.0,
-        "perLevel": 37.0,
-        "lvl15": 998.0
+        "base": 480,
+        "perLevel": 49,
+        "lvl15": 1166
       },
       "manaRegen": {
-        "base": 15.0,
-        "perLevel": 1.0,
-        "lvl15": 29.0
+        "base": 15,
+        "perLevel": 1.2857,
+        "lvl15": 33
       },
       "armor": {
-        "base": 40.0,
-        "perLevel": 5.0,
-        "lvl15": 110.0
+        "base": 40,
+        "perLevel": 5.5,
+        "lvl15": 117
       },
       "mr": {
         "base": 38.0,
@@ -13752,9 +13752,9 @@
         "lvl15": 355.0
       },
       "ad": {
-        "base": 62.0,
-        "perLevel": 3.0,
-        "lvl15": 104.0
+        "base": 62,
+        "perLevel": 3.5,
+        "lvl15": 111
       },
       "attackSpeed": {
         "base": 0.8,
@@ -13848,13 +13848,13 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5714,
+        "lvl15": 14
       },
       "mana": {
         "base": 380,
-        "perLevel": 37,
-        "lvl15": 898
+        "perLevel": 50,
+        "lvl15": 1080
       },
       "manaRegen": {
         "base": 10,
@@ -13863,13 +13863,13 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 360,
@@ -13973,18 +13973,18 @@
     "baseStats": {
       "hp": {
         "base": 630,
-        "perLevel": 89,
-        "lvl15": 1876
+        "perLevel": 120,
+        "lvl15": 2310
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 0,
-        "lvl15": 8
+        "base": 7,
+        "perLevel": 0.5714,
+        "lvl15": 15
       },
       "mana": {
         "base": 460,
-        "perLevel": 37,
-        "lvl15": 978
+        "perLevel": 50,
+        "lvl15": 1160
       },
       "manaRegen": {
         "base": 12,
@@ -13993,13 +13993,13 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 350,
@@ -14008,8 +14008,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       },
       "attackSpeed": {
         "base": 0.75,
@@ -14103,23 +14103,23 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.6429,
+        "lvl15": 18
       },
       "mana": {
         "base": 460,
-        "perLevel": 31,
-        "lvl15": 894
+        "perLevel": 41,
+        "lvl15": 1034
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.6429,
+        "lvl15": 21
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.5,
+        "lvl15": 103
       },
       "mr": {
         "base": 38,
@@ -14133,8 +14133,8 @@
       },
       "ad": {
         "base": 66,
-        "perLevel": 4,
-        "lvl15": 122
+        "perLevel": 4.5,
+        "lvl15": 129
       },
       "attackSpeed": {
         "base": 0.8,
@@ -14232,28 +14232,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.6429,
+        "lvl15": 15
       },
       "mana": {
         "base": 345,
-        "perLevel": 31,
-        "lvl15": 779
+        "perLevel": 41,
+        "lvl15": 919
       },
       "manaRegen": {
         "base": 18,
-        "perLevel": 1,
-        "lvl15": 32
+        "perLevel": 0.6429,
+        "lvl15": 27
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 355,
@@ -14262,8 +14262,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       },
       "attackSpeed": {
         "base": 0.7521,
@@ -14359,19 +14359,19 @@
         "lvl15": 2620
       },
       "hpRegen": {
-        "base": 11,
-        "perLevel": 1,
-        "lvl15": 25
+        "base": 10,
+        "perLevel": 0.7857,
+        "lvl15": 21
       },
       "mana": {
         "base": 435,
-        "perLevel": 31,
-        "lvl15": 869
+        "perLevel": 41,
+        "lvl15": 1009
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 1.2857,
+        "lvl15": 30
       },
       "armor": {
         "base": 34,
@@ -14380,8 +14380,8 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.1429,
+        "lvl15": 46
       },
       "moveSpeed": {
         "base": 345,
@@ -14390,8 +14390,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 2,
-        "lvl15": 86
+        "perLevel": 2.6429,
+        "lvl15": 95
       },
       "attackSpeed": {
         "base": 0.75,
@@ -14486,19 +14486,19 @@
         "lvl15": 2422
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.6429,
+        "lvl15": 16
       },
       "mana": {
         "base": 300,
-        "perLevel": 31,
-        "lvl15": 734
+        "perLevel": 41,
+        "lvl15": 874
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.6429,
+        "lvl15": 21
       },
       "armor": {
         "base": 35,
@@ -14507,8 +14507,8 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 335,
@@ -14614,9 +14614,9 @@
         "lvl15": 2482
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.7857,
+        "lvl15": 18
       },
       "armor": {
         "base": 46,
@@ -14728,18 +14728,18 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.6429,
+        "lvl15": 15
       },
       "mana": {
         "base": 345,
-        "perLevel": 31,
-        "lvl15": 779
+        "perLevel": 41,
+        "lvl15": 919
       },
       "manaRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 1.0714,
+        "lvl15": 24
       },
       "armor": {
         "base": 34,
@@ -14748,8 +14748,8 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 355,
@@ -14758,8 +14758,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 2,
-        "lvl15": 80
+        "perLevel": 2.6429,
+        "lvl15": 89
       },
       "attackSpeed": {
         "base": 0.7487,
@@ -14855,13 +14855,13 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.5714,
+        "lvl15": 16
       },
       "mana": {
         "base": 340,
-        "perLevel": 37,
-        "lvl15": 858
+        "perLevel": 50,
+        "lvl15": 1040
       },
       "manaRegen": {
         "base": 14,
@@ -14980,23 +14980,23 @@
       },
       "hpRegen": {
         "base": 10,
-        "perLevel": 1,
-        "lvl15": 24
+        "perLevel": 0.7857,
+        "lvl15": 21
       },
       "mana": {
         "base": 380,
-        "perLevel": 37,
-        "lvl15": 898
+        "perLevel": 50,
+        "lvl15": 1080
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.7857,
+        "lvl15": 23
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 5,
+        "lvl15": 116
       },
       "mr": {
         "base": 40,
@@ -15004,14 +15004,14 @@
         "lvl15": 68
       },
       "moveSpeed": {
-        "base": 350,
+        "base": 340,
         "perLevel": 0,
-        "lvl15": 350
+        "lvl15": 340
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 3.5,
+        "lvl15": 111
       },
       "attackSpeed": {
         "base": 0.75,
@@ -15111,28 +15111,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5,
+        "lvl15": 13
       },
       "mana": {
         "base": 390,
-        "perLevel": 25,
-        "lvl15": 740
+        "perLevel": 33,
+        "lvl15": 852
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.5,
+        "lvl15": 19
       },
       "armor": {
         "base": 35,
-        "perLevel": 4,
-        "lvl15": 91
+        "perLevel": 4.5,
+        "lvl15": 98
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 340,
@@ -15239,29 +15239,29 @@
         "lvl15": 2250
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 0,
-        "lvl15": 8
+        "base": 7,
+        "perLevel": 0.5,
+        "lvl15": 14
       },
       "mana": {
         "base": 300,
-        "perLevel": 31,
-        "lvl15": 734
+        "perLevel": 41,
+        "lvl15": 874
       },
       "manaRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.5,
+        "lvl15": 16
       },
       "armor": {
         "base": 31,
-        "perLevel": 4,
-        "lvl15": 87
+        "perLevel": 4.5,
+        "lvl15": 94
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 335,
@@ -15367,18 +15367,18 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.5,
+        "lvl15": 16
       },
       "mana": {
         "base": 480,
-        "perLevel": 37,
-        "lvl15": 998
+        "perLevel": 49,
+        "lvl15": 1166
       },
       "manaRegen": {
         "base": 16,
-        "perLevel": 1,
-        "lvl15": 30
+        "perLevel": 1.0714,
+        "lvl15": 31
       },
       "armor": {
         "base": 37,
@@ -15387,8 +15387,8 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 360,
@@ -15397,8 +15397,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       },
       "attackSpeed": {
         "base": 0.75,
@@ -15489,18 +15489,18 @@
     "baseStats": {
       "hp": {
         "base": 630,
-        "perLevel": 89,
-        "lvl15": 1876
+        "perLevel": 120,
+        "lvl15": 2310
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.5714,
+        "lvl15": 16
       },
       "mana": {
         "base": 480,
-        "perLevel": 30,
-        "lvl15": 900
+        "perLevel": 40,
+        "lvl15": 1040
       },
       "manaRegen": {
         "base": 10,
@@ -15509,13 +15509,13 @@
       },
       "armor": {
         "base": 37,
-        "perLevel": 4,
-        "lvl15": 93
+        "perLevel": 4.5,
+        "lvl15": 100
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 360,
@@ -15524,8 +15524,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       },
       "attackSpeed": {
         "base": 0.75,
@@ -15625,29 +15625,29 @@
         "lvl15": 2340
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.7857,
+        "lvl15": 18
       },
       "mana": {
         "base": 480,
-        "perLevel": 37,
-        "lvl15": 998
+        "perLevel": 49,
+        "lvl15": 1166
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.8571,
+        "lvl15": 24
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 360,
@@ -15656,8 +15656,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       },
       "attackSpeed": {
         "base": 0.75,
@@ -15756,24 +15756,24 @@
         "lvl15": 2480
       },
       "hpRegen": {
-        "base": 11,
-        "perLevel": 1,
-        "lvl15": 25
+        "base": 10,
+        "perLevel": 0.9286,
+        "lvl15": 23
       },
       "mana": {
         "base": 390,
-        "perLevel": 37,
-        "lvl15": 908
+        "perLevel": 49,
+        "lvl15": 1076
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.8571,
+        "lvl15": 27
       },
       "armor": {
         "base": 42,
-        "perLevel": 4,
-        "lvl15": 98
+        "perLevel": 5.0714,
+        "lvl15": 113
       },
       "mr": {
         "base": 38,
@@ -15787,8 +15787,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 3,
-        "lvl15": 106
+        "perLevel": 3.5714,
+        "lvl15": 114
       },
       "attackSpeed": {
         "base": 0.7986,
@@ -15886,8 +15886,8 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.7857,
+        "lvl15": 19
       },
       "armor": {
         "base": 46,
@@ -15906,8 +15906,8 @@
       },
       "ad": {
         "base": 60,
-        "perLevel": 4,
-        "lvl15": 116
+        "perLevel": 4.1429,
+        "lvl15": 118
       },
       "attackSpeed": {
         "base": 0.8028,
@@ -16003,13 +16003,13 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.7857,
+        "lvl15": 19
       },
       "mana": {
         "base": 460,
-        "perLevel": 37,
-        "lvl15": 978
+        "perLevel": 50,
+        "lvl15": 1160
       },
       "manaRegen": {
         "base": 10,
@@ -16018,13 +16018,13 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 355,
@@ -16033,8 +16033,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       },
       "attackSpeed": {
         "base": 0.7501,
@@ -16129,9 +16129,9 @@
         "lvl15": 2422
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.6429,
+        "lvl15": 16
       },
       "armor": {
         "base": 37,
@@ -16140,8 +16140,8 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 355,
@@ -16150,8 +16150,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       },
       "attackSpeed": {
         "base": 0.7501,
@@ -16249,23 +16249,23 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "mana": {
         "base": 390,
-        "perLevel": 49,
-        "lvl15": 1076
+        "perLevel": 65,
+        "lvl15": 1300
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.6429,
+        "lvl15": 21
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.6429,
+        "lvl15": 111
       },
       "mr": {
         "base": 38,
@@ -16279,8 +16279,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 4,
+        "lvl15": 118
       },
       "attackSpeed": {
         "base": 0.735,
@@ -16380,23 +16380,23 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.6429,
+        "lvl15": 15
       },
       "mana": {
         "base": 340,
-        "perLevel": 37,
-        "lvl15": 858
+        "perLevel": 49,
+        "lvl15": 1026
       },
       "manaRegen": {
         "base": 16,
-        "perLevel": 1,
-        "lvl15": 30
+        "perLevel": 0.6429,
+        "lvl15": 25
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.2857,
+        "lvl15": 106
       },
       "mr": {
         "base": 38,
@@ -16410,8 +16410,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       },
       "attackSpeed": {
         "base": 0.7975,
@@ -16507,23 +16507,23 @@
       },
       "hpRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.6429,
+        "lvl15": 21
       },
       "mana": {
         "base": 345,
-        "perLevel": 31,
-        "lvl15": 779
+        "perLevel": 41,
+        "lvl15": 919
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.8571,
+        "lvl15": 27
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.2857,
+        "lvl15": 100
       },
       "mr": {
         "base": 38,
@@ -16537,8 +16537,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 4,
-        "lvl15": 120
+        "perLevel": 4.5,
+        "lvl15": 127
       },
       "attackSpeed": {
         "base": 0.8,
@@ -16633,19 +16633,19 @@
         "lvl15": 2310
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.7857,
+        "lvl15": 18
       },
       "mana": {
         "base": 435,
-        "perLevel": 31,
-        "lvl15": 869
+        "perLevel": 41,
+        "lvl15": 1009
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 0.8571,
+        "lvl15": 27
       },
       "armor": {
         "base": 40,
@@ -16654,8 +16654,8 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 335,
@@ -16664,8 +16664,8 @@
       },
       "ad": {
         "base": 60,
-        "perLevel": 4.2,
-        "lvl15": 118.8
+        "perLevel": 4.1429,
+        "lvl15": 118
       },
       "attackSpeed": {
         "base": 0.8028,
@@ -16761,23 +16761,23 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.7857,
+        "lvl15": 20
       },
       "mana": {
         "base": 345,
-        "perLevel": 31,
-        "lvl15": 779
+        "perLevel": 41,
+        "lvl15": 919
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.6429,
+        "lvl15": 21
       },
       "armor": {
         "base": 46,
-        "perLevel": 4.7,
-        "lvl15": 111.8
+        "perLevel": 4.6429,
+        "lvl15": 111
       },
       "mr": {
         "base": 38,
@@ -16791,8 +16791,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 4,
-        "lvl15": 118
+        "perLevel": 4.5,
+        "lvl15": 125
       },
       "attackSpeed": {
         "base": 0.7998,
@@ -16892,8 +16892,8 @@
       },
       "hpRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.9286,
+        "lvl15": 25
       },
       "mana": {
         "base": 100,
@@ -16907,8 +16907,8 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 5.2,
-        "lvl15": 112.8
+        "perLevel": 5.1429,
+        "lvl15": 112
       },
       "mr": {
         "base": 38,
@@ -16922,8 +16922,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       },
       "attackSpeed": {
         "base": 0.804,
@@ -17019,13 +17019,13 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.9286,
+        "lvl15": 22
       },
       "armor": {
         "base": 37,
-        "perLevel": 4,
-        "lvl15": 93
+        "perLevel": 4.2857,
+        "lvl15": 97
       },
       "mr": {
         "base": 38,
@@ -17033,9 +17033,9 @@
         "lvl15": 66
       },
       "moveSpeed": {
-        "base": 345,
+        "base": 355,
         "perLevel": 0,
-        "lvl15": 345
+        "lvl15": 355
       },
       "ad": {
         "base": 54,
@@ -17134,34 +17134,34 @@
     "name": "Yunara",
     "baseStats": {
       "hp": {
-        "base": 600,
-        "perLevel": 95,
-        "lvl15": 1930
+        "base": 630,
+        "perLevel": 128,
+        "lvl15": 2422
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5,
+        "lvl15": 13
       },
       "mana": {
         "base": 345,
-        "perLevel": 25,
-        "lvl15": 695
+        "perLevel": 33,
+        "lvl15": 807
       },
       "manaRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.6429,
+        "lvl15": 18
       },
       "armor": {
         "base": 35,
-        "perLevel": 4,
-        "lvl15": 91
+        "perLevel": 4.5,
+        "lvl15": 98
       },
       "mr": {
         "base": 30,
-        "perLevel": 2,
-        "lvl15": 58
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "moveSpeed": {
         "base": 335,
@@ -17274,29 +17274,29 @@
         "lvl15": 2026
       },
       "hpRegen": {
-        "base": 11,
-        "perLevel": 1,
-        "lvl15": 25
+        "base": 10,
+        "perLevel": 0.6429,
+        "lvl15": 19
       },
       "mana": {
         "base": 435,
-        "perLevel": 37,
-        "lvl15": 953
+        "perLevel": 49,
+        "lvl15": 1121
       },
       "manaRegen": {
         "base": 15,
-        "perLevel": 1,
-        "lvl15": 29
+        "perLevel": 1.2857,
+        "lvl15": 33
       },
       "armor": {
         "base": 40,
-        "perLevel": 3,
-        "lvl15": 82
+        "perLevel": 3.8571,
+        "lvl15": 94
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.1429,
+        "lvl15": 46
       },
       "moveSpeed": {
         "base": 340,
@@ -17305,8 +17305,8 @@
       },
       "ad": {
         "base": 50,
-        "perLevel": 3,
-        "lvl15": 92
+        "perLevel": 3.5714,
+        "lvl15": 100
       },
       "attackSpeed": {
         "base": 0.75,
@@ -17400,8 +17400,8 @@
       },
       "hpRegen": {
         "base": 9,
-        "perLevel": 1,
-        "lvl15": 23
+        "perLevel": 0.6429,
+        "lvl15": 18
       },
       "mana": {
         "base": 200,
@@ -17430,8 +17430,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 4,
-        "lvl15": 120
+        "perLevel": 4.5,
+        "lvl15": 127
       },
       "attackSpeed": {
         "base": 0.8007,
@@ -17529,18 +17529,18 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "perLevel": 0.5714,
+        "lvl15": 16
       },
       "mana": {
         "base": 380,
-        "perLevel": 37,
-        "lvl15": 898
+        "perLevel": 50,
+        "lvl15": 1080
       },
       "manaRegen": {
         "base": 10,
-        "perLevel": 1,
-        "lvl15": 24
+        "perLevel": 0.7857,
+        "lvl15": 21
       },
       "armor": {
         "base": 31,
@@ -17553,9 +17553,9 @@
         "lvl15": 60
       },
       "moveSpeed": {
-        "base": 325,
+        "base": 335,
         "perLevel": 0,
-        "lvl15": 325
+        "lvl15": 335
       },
       "ad": {
         "base": 58,
@@ -17660,19 +17660,19 @@
         "lvl15": 2310
       },
       "hpRegen": {
-        "base": 8,
-        "perLevel": 1,
-        "lvl15": 22
+        "base": 7,
+        "perLevel": 0.6429,
+        "lvl15": 16
       },
       "mana": {
         "base": 460,
-        "perLevel": 31,
-        "lvl15": 894
+        "perLevel": 41,
+        "lvl15": 1034
       },
       "manaRegen": {
         "base": 16,
-        "perLevel": 1,
-        "lvl15": 30
+        "perLevel": 0.8571,
+        "lvl15": 28
       },
       "armor": {
         "base": 34,
@@ -17681,8 +17681,8 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 355,
@@ -17691,8 +17691,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       },
       "attackSpeed": {
         "base": 0.7478,
@@ -17787,33 +17787,33 @@
     "baseStats": {
       "hp": {
         "base": 630,
-        "perLevel": 89,
-        "lvl15": 1876
+        "perLevel": 120,
+        "lvl15": 2310
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5714,
+        "lvl15": 14
       },
       "mana": {
         "base": 460,
-        "perLevel": 37,
-        "lvl15": 978
+        "perLevel": 50,
+        "lvl15": 1160
       },
       "manaRegen": {
         "base": 12,
-        "perLevel": 1,
-        "lvl15": 26
+        "perLevel": 0.7857,
+        "lvl15": 23
       },
       "armor": {
         "base": 45,
-        "perLevel": 4,
-        "lvl15": 101
+        "perLevel": 4.2857,
+        "lvl15": 105
       },
       "mr": {
         "base": 28,
-        "perLevel": 1,
-        "lvl15": 42
+        "perLevel": 1.1429,
+        "lvl15": 44
       },
       "moveSpeed": {
         "base": 360,
@@ -18044,28 +18044,28 @@
       },
       "hpRegen": {
         "base": 6,
-        "perLevel": 1,
-        "lvl15": 20
+        "perLevel": 0.5714,
+        "lvl15": 14
       },
       "mana": {
         "base": 420,
-        "perLevel": 37,
-        "lvl15": 938
+        "perLevel": 50,
+        "lvl15": 1120
       },
       "manaRegen": {
         "base": 14,
-        "perLevel": 1,
-        "lvl15": 28
+        "perLevel": 0.7857,
+        "lvl15": 25
       },
       "armor": {
         "base": 37,
-        "perLevel": 4,
-        "lvl15": 93
+        "perLevel": 4.5,
+        "lvl15": 100
       },
       "mr": {
         "base": 36,
-        "perLevel": 2,
-        "lvl15": 64
+        "perLevel": 1.5,
+        "lvl15": 57
       },
       "moveSpeed": {
         "base": 360,
@@ -18074,8 +18074,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       },
       "attackSpeed": {
         "base": 0.75,
@@ -18173,8 +18173,8 @@
       },
       "hpRegen": {
         "base": 8,
-        "perLevel": 0.65,
-        "lvl15": 17.1
+        "perLevel": 0.5714,
+        "lvl15": 16
       },
       "mana": {
         "base": 480,
@@ -18193,8 +18193,8 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1.2,
-        "lvl15": 52.8
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "moveSpeed": {
         "base": 355,

@@ -220,12 +220,20 @@ def main() -> int:
                    cwd=ROOT / "web-next", check=True, env=env)
     ts = json.loads(ts_out.read_text("utf-8"))
 
+    #: fields both engines round to whole numbers (duel(): Math.round / _js_round)
+    WHOLE_NUMBER_FIELDS = {"duelDamage", "duelDps", "duelOverkill"}
     mismatches = 0
     for key, a in py.items():
         b = ts.get(key, {})
         for f, va in a.items():
             vb = b.get(f, 0)
             tol = max(0.01, abs(va) * 0.005)
+            if f in WHOLE_NUMBER_FIELDS:
+                # Rounded to an integer by both engines. A sum that lands on
+                # x.5 rounds either way depending on float accumulation order:
+                # Aatrox's duel dps is 150.49999999999997 in Python and 150.5
+                # in JS (2026-12-06). One unit is that knife edge, not logic.
+                tol = max(tol, 1.0)
             if abs(va - vb) > tol:
                 print(f"MISMATCH {key} .{f}: py={va} ts={vb}")
                 mismatches += 1

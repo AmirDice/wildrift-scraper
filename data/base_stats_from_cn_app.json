@@ -1,0 +1,7883 @@
+{
+ "source": "CN app 简介 level 1-15 stat tables, capture run 2026-12-06",
+ "applied": "2026-12-06",
+ "evidence": "Owner checked Darius, Ezreal, Vayne and Malphite at level 15 in game on 2026-12-06: the app was closer than our values on every stat. All 22 champion_stat_overrides.json values match the app.",
+ "changes": {
+  "Aatrox": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 5,
+     "lvl15": 132
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 5.5,
+     "lvl15": 139
+    }
+   }
+  },
+  "Ahri": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 3,
+     "lvl15": 94
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 3.5714,
+     "lvl15": 102
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 37,
+     "lvl15": 953
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 49,
+     "lvl15": 1121
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.6429,
+     "lvl15": 16
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 18,
+     "perLevel": 1,
+     "lvl15": 32
+    },
+    "new": {
+     "base": 18,
+     "perLevel": 1.0714,
+     "lvl15": 33
+    }
+   }
+  },
+  "Akali": {
+   "ad": {
+    "old": {
+     "base": 64,
+     "perLevel": 4,
+     "lvl15": 120
+    },
+    "new": {
+     "base": 64,
+     "perLevel": 4.5,
+     "lvl15": 127
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 37,
+     "perLevel": 6,
+     "lvl15": 121
+    },
+    "new": {
+     "base": 37,
+     "perLevel": 5.5,
+     "lvl15": 114
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 10,
+     "perLevel": 1,
+     "lvl15": 24
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.7857,
+     "lvl15": 21
+    }
+   }
+  },
+  "Akshan": {
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 37,
+     "lvl15": 908
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 49,
+     "lvl15": 1076
+    }
+   },
+   "moveSpeed": {
+    "old": {
+     "base": 340,
+     "perLevel": 0,
+     "lvl15": 340
+    },
+    "new": {
+     "base": 350,
+     "perLevel": 0,
+     "lvl15": 350
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 34,
+     "perLevel": 1,
+     "lvl15": 48
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 1.3571,
+     "lvl15": 53
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.6429,
+     "lvl15": 18
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.8571,
+     "lvl15": 27
+    }
+   }
+  },
+  "Alistar": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 3.5714,
+     "lvl15": 108
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 31,
+     "lvl15": 779
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 41,
+     "lvl15": 919
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 52,
+     "perLevel": 4,
+     "lvl15": 108
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 4.6429,
+     "lvl15": 117
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   }
+  },
+  "Ambessa": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 4,
+     "lvl15": 114
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 4.5,
+     "lvl15": 121
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 43,
+     "perLevel": 4,
+     "lvl15": 99
+    },
+    "new": {
+     "base": 43,
+     "perLevel": 4.5,
+     "lvl15": 106
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.7857,
+     "lvl15": 19
+    }
+   }
+  },
+  "Amumu": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 3,
+     "lvl15": 94
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 3.5714,
+     "lvl15": 102
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 49,
+     "lvl15": 1076
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 65,
+     "lvl15": 1300
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 4,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 4.6429,
+     "lvl15": 105
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 99,
+     "perLevel": 1,
+     "lvl15": 113
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.6429,
+     "lvl15": 24
+    }
+   }
+  },
+  "Annie": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 2,
+     "lvl15": 80
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 2.6429,
+     "lvl15": 89
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 43,
+     "lvl15": 1037
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 57,
+     "lvl15": 1233
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 0,
+     "lvl15": 8
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.5,
+     "lvl15": 14
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 1.0714,
+     "lvl15": 27
+    }
+   }
+  },
+  "Ashe": {
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 30,
+     "lvl15": 765
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 33,
+     "lvl15": 807
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 35,
+     "perLevel": 4,
+     "lvl15": 91
+    },
+    "new": {
+     "base": 35,
+     "perLevel": 4.5,
+     "lvl15": 98
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5,
+     "lvl15": 13
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.6429,
+     "lvl15": 18
+    }
+   }
+  },
+  "Aurelion Sol": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 2,
+     "lvl15": 80
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 2.6429,
+     "lvl15": 89
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 43,
+     "lvl15": 1037
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 57,
+     "lvl15": 1233
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.6429,
+     "lvl15": 16
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 1.0714,
+     "lvl15": 24
+    }
+   }
+  },
+  "Aurora": {
+   "ad": {
+    "old": {
+     "base": 54,
+     "perLevel": 3,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 54,
+     "perLevel": 3.5,
+     "lvl15": 103
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 420,
+     "perLevel": 37,
+     "lvl15": 938
+    },
+    "new": {
+     "base": 420,
+     "perLevel": 50,
+     "lvl15": 1120
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.7857,
+     "lvl15": 19
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 14,
+     "perLevel": 1,
+     "lvl15": 28
+    },
+    "new": {
+     "base": 14,
+     "perLevel": 0.7857,
+     "lvl15": 25
+    }
+   }
+  },
+  "Blitzcrank": {
+   "mana": {
+    "old": {
+     "base": 300,
+     "perLevel": 31,
+     "lvl15": 734
+    },
+    "new": {
+     "base": 300,
+     "perLevel": 41,
+     "lvl15": 874
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 45,
+     "perLevel": 4,
+     "lvl15": 101
+    },
+    "new": {
+     "base": 45,
+     "perLevel": 5.0714,
+     "lvl15": 116
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 1.0714,
+     "lvl15": 27
+    }
+   }
+  },
+  "Brand": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 3.5714,
+     "lvl15": 108
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 37,
+     "lvl15": 953
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 49,
+     "lvl15": 1121
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 0,
+     "lvl15": 8
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.5,
+     "lvl15": 14
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.8571,
+     "lvl15": 24
+    }
+   }
+  },
+  "Braum": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 3.5714,
+     "lvl15": 108
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 380,
+     "perLevel": 37,
+     "lvl15": 898
+    },
+    "new": {
+     "base": 380,
+     "perLevel": 49,
+     "lvl15": 1066
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 5.0714,
+     "lvl15": 117
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 1.0714,
+     "lvl15": 27
+    }
+   }
+  },
+  "Caitlyn": {
+   "ad": {
+    "old": {
+     "base": 60,
+     "perLevel": 4.2,
+     "lvl15": 118.8
+    },
+    "new": {
+     "base": 60,
+     "perLevel": 4.1429,
+     "lvl15": 118
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 31,
+     "lvl15": 779
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 41,
+     "lvl15": 919
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 35,
+     "perLevel": 4,
+     "lvl15": 91
+    },
+    "new": {
+     "base": 35,
+     "perLevel": 4.5,
+     "lvl15": 98
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5,
+     "lvl15": 13
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   }
+  },
+  "Camille": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 4,
+     "lvl15": 118
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 4.5,
+     "lvl15": 125
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 25,
+     "lvl15": 740
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 33,
+     "lvl15": 852
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4.6429,
+     "lvl15": 111
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 11,
+     "perLevel": 1,
+     "lvl15": 25
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.6429,
+     "lvl15": 19
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.8571,
+     "lvl15": 27
+    }
+   }
+  },
+  "Cho'Gath": {
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 0.857,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.7857,
+     "lvl15": 19
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 0.857,
+     "lvl15": 24
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.7857,
+     "lvl15": 23
+    }
+   }
+  },
+  "Corki": {
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5,
+     "lvl15": 13
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.6429,
+     "lvl15": 18
+    }
+   }
+  },
+  "Darius": {
+   "ad": {
+    "old": {
+     "base": 70,
+     "perLevel": 5,
+     "lvl15": 140
+    },
+    "new": {
+     "base": 70,
+     "perLevel": 5.5,
+     "lvl15": 147
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 31,
+     "lvl15": 779
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 41,
+     "lvl15": 919
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 45,
+     "perLevel": 4,
+     "lvl15": 101
+    },
+    "new": {
+     "base": 45,
+     "perLevel": 5.0714,
+     "lvl15": 116
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.7857,
+     "lvl15": 18
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.5,
+     "lvl15": 16
+    }
+   }
+  },
+  "Diana": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 3,
+     "lvl15": 94
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 3.5714,
+     "lvl15": 102
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 31,
+     "lvl15": 869
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 41,
+     "lvl15": 1009
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 1.0714,
+     "lvl15": 27
+    }
+   }
+  },
+  "Dr. Mundo": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 4,
+     "lvl15": 114
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 4.5,
+     "lvl15": 121
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 3,
+     "lvl15": 82
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 3.8571,
+     "lvl15": 94
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.6429,
+     "lvl15": 18
+    }
+   }
+  },
+  "Draven": {
+   "ad": {
+    "old": {
+     "base": 66,
+     "perLevel": 3.8,
+     "lvl15": 119.2
+    },
+    "new": {
+     "base": 66,
+     "perLevel": 3.7857,
+     "lvl15": 119
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 480,
+     "perLevel": 49,
+     "lvl15": 1166
+    },
+    "new": {
+     "base": 480,
+     "perLevel": 65,
+     "lvl15": 1390
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 9,
+     "lvl15": 134
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.6429,
+     "lvl15": 16
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 1.0714,
+     "lvl15": 30
+    }
+   }
+  },
+  "Ekko": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 3.5714,
+     "lvl15": 108
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 43,
+     "lvl15": 992
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 57,
+     "lvl15": 1188
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 1.0714,
+     "lvl15": 27
+    }
+   }
+  },
+  "Evelynn": {
+   "ad": {
+    "old": {
+     "base": 64,
+     "perLevel": 3,
+     "lvl15": 106
+    },
+    "new": {
+     "base": 64,
+     "perLevel": 3.5714,
+     "lvl15": 114
+    }
+   },
+   "hp": {
+    "old": {
+     "base": 630,
+     "perLevel": 128,
+     "lvl15": 2422
+    },
+    "new": {
+     "base": 629,
+     "perLevel": 128,
+     "lvl15": 2421
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 37,
+     "lvl15": 863
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 49,
+     "lvl15": 1031
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 11,
+     "perLevel": 1,
+     "lvl15": 25
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.6429,
+     "lvl15": 19
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.6429,
+     "lvl15": 24
+    }
+   }
+  },
+  "Ezreal": {
+   "ad": {
+    "old": {
+     "base": 60,
+     "perLevel": 4,
+     "lvl15": 116
+    },
+    "new": {
+     "base": 60,
+     "perLevel": 4.5,
+     "lvl15": 123
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 37,
+     "lvl15": 908
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 49,
+     "lvl15": 1076
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.6429,
+     "lvl15": 15
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.8571,
+     "lvl15": 21
+    }
+   }
+  },
+  "Fiddlesticks": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 2,
+     "lvl15": 86
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 2.5,
+     "lvl15": 93
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 420,
+     "perLevel": 37,
+     "lvl15": 938
+    },
+    "new": {
+     "base": 420,
+     "perLevel": 50,
+     "lvl15": 1120
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.5714,
+     "lvl15": 16
+    }
+   }
+  },
+  "Fiora": {
+   "ad": {
+    "old": {
+     "base": 70,
+     "perLevel": 4,
+     "lvl15": 126
+    },
+    "new": {
+     "base": 70,
+     "perLevel": 4.5,
+     "lvl15": 133
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 300,
+     "perLevel": 37,
+     "lvl15": 818
+    },
+    "new": {
+     "base": 300,
+     "perLevel": 49,
+     "lvl15": 986
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 42,
+     "perLevel": 4.8,
+     "lvl15": 109.2
+    },
+    "new": {
+     "base": 42,
+     "perLevel": 4.7857,
+     "lvl15": 109
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.6429,
+     "lvl15": 18
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.8571,
+     "lvl15": 21
+    }
+   }
+  },
+  "Fizz": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 3.5714,
+     "lvl15": 108
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 37,
+     "lvl15": 863
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 49,
+     "lvl15": 1031
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.6429,
+     "lvl15": 16
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 18,
+     "perLevel": 1,
+     "lvl15": 32
+    },
+    "new": {
+     "base": 18,
+     "perLevel": 0.8571,
+     "lvl15": 30
+    }
+   }
+  },
+  "Galio": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 3.5714,
+     "lvl15": 108
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 25,
+     "lvl15": 785
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 33,
+     "lvl15": 897
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 4,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 4.5,
+     "lvl15": 103
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.7857,
+     "lvl15": 18
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   }
+  },
+  "Garen": {
+   "ad": {
+    "old": {
+     "base": 64,
+     "perLevel": 5,
+     "lvl15": 134
+    },
+    "new": {
+     "base": 64,
+     "perLevel": 5.5,
+     "lvl15": 141
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 38,
+     "perLevel": 2,
+     "lvl15": 66
+    },
+    "new": {
+     "base": 38,
+     "perLevel": 2.5714,
+     "lvl15": 74
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 0,
+     "lvl15": 8
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.5,
+     "lvl15": 14
+    }
+   }
+  },
+  "Gnar": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 3,
+     "lvl15": 104
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 3.5,
+     "lvl15": 111
+    }
+   },
+   "hp": {
+    "old": {
+     "base": 600,
+     "perLevel": 66,
+     "lvl15": 1524
+    },
+    "new": {
+     "base": 600,
+     "perLevel": 88,
+     "lvl15": 1832
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 43,
+     "perLevel": 3,
+     "lvl15": 85
+    },
+    "new": {
+     "base": 43,
+     "perLevel": 3.5,
+     "lvl15": 92
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 32,
+     "perLevel": 3,
+     "lvl15": 74
+    },
+    "new": {
+     "base": 32,
+     "perLevel": 2,
+     "lvl15": 60
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 7,
+     "lvl15": 104
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    }
+   }
+  },
+  "Graves": {
+   "ad": {
+    "old": {
+     "base": 66,
+     "perLevel": 3,
+     "lvl15": 108
+    },
+    "new": {
+     "base": 66,
+     "perLevel": 3.5714,
+     "lvl15": 116
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 37,
+     "lvl15": 908
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 49,
+     "lvl15": 1076
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 11,
+     "perLevel": 1,
+     "lvl15": 25
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.9286,
+     "lvl15": 23
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.8571,
+     "lvl15": 24
+    }
+   }
+  },
+  "Gwen": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 3.5714,
+     "lvl15": 108
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 31,
+     "lvl15": 779
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 41,
+     "lvl15": 919
+    }
+   },
+   "moveSpeed": {
+    "old": {
+     "base": 340,
+     "perLevel": 0,
+     "lvl15": 340
+    },
+    "new": {
+     "base": 350,
+     "perLevel": 0,
+     "lvl15": 350
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 48,
+     "perLevel": 4,
+     "lvl15": 104
+    },
+    "new": {
+     "base": 48,
+     "perLevel": 4.6429,
+     "lvl15": 113
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 11,
+     "perLevel": 1,
+     "lvl15": 25
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.6429,
+     "lvl15": 19
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.8571,
+     "lvl15": 24
+    }
+   }
+  },
+  "Hecarim": {
+   "mana": {
+    "old": {
+     "base": 380,
+     "perLevel": 43,
+     "lvl15": 982
+    },
+    "new": {
+     "base": 380,
+     "perLevel": 57,
+     "lvl15": 1178
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 42,
+     "perLevel": 5.4,
+     "lvl15": 117.6
+    },
+    "new": {
+     "base": 42,
+     "perLevel": 5.3571,
+     "lvl15": 117
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.7857,
+     "lvl15": 19
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 1.0714,
+     "lvl15": 27
+    }
+   }
+  },
+  "Heimerdinger": {
+   "ad": {
+    "old": {
+     "base": 54,
+     "perLevel": 3,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 54,
+     "perLevel": 3.5,
+     "lvl15": 103
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 420,
+     "perLevel": 45,
+     "lvl15": 1050
+    },
+    "new": {
+     "base": 420,
+     "perLevel": 60,
+     "lvl15": 1260
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 40,
+     "perLevel": 1,
+     "lvl15": 54
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 1.1429,
+     "lvl15": 56
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.5714,
+     "lvl15": 16
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 1.1429,
+     "lvl15": 28
+    }
+   }
+  },
+  "Irelia": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 4,
+     "lvl15": 118
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 4.5,
+     "lvl15": 121
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 25,
+     "lvl15": 695
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 33,
+     "lvl15": 807
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.9286,
+     "lvl15": 22
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.6429,
+     "lvl15": 24
+    }
+   }
+  },
+  "Janna": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 2,
+     "lvl15": 80
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 2.6429,
+     "lvl15": 89
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 43,
+     "lvl15": 1037
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 57,
+     "lvl15": 1233
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 45,
+     "perLevel": 4,
+     "lvl15": 101
+    },
+    "new": {
+     "base": 45,
+     "perLevel": 4.2857,
+     "lvl15": 105
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.1429,
+     "lvl15": 46
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5,
+     "lvl15": 13
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 21,
+     "perLevel": 1,
+     "lvl15": 35
+    },
+    "new": {
+     "base": 21,
+     "perLevel": 0.6429,
+     "lvl15": 30
+    }
+   }
+  },
+  "Jarvan IV": {
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 31,
+     "lvl15": 824
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 41,
+     "lvl15": 964
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4.2857,
+     "lvl15": 106
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   }
+  },
+  "Jax": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 4,
+     "lvl15": 114
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 4.5,
+     "lvl15": 121
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 43,
+     "lvl15": 992
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 57,
+     "lvl15": 1188
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 44,
+     "perLevel": 4,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 44,
+     "perLevel": 4.5,
+     "lvl15": 107
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.8571,
+     "lvl15": 24
+    }
+   }
+  },
+  "Jayce": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 4,
+     "lvl15": 118
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 4.5,
+     "lvl15": 125
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 420,
+     "perLevel": 43,
+     "lvl15": 1022
+    },
+    "new": {
+     "base": 420,
+     "perLevel": 57,
+     "lvl15": 1218
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 10,
+     "perLevel": 1,
+     "lvl15": 24
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.9286,
+     "lvl15": 23
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   }
+  },
+  "Jhin": {
+   "ad": {
+    "old": {
+     "base": 60,
+     "perLevel": 4,
+     "lvl15": 116
+    },
+    "new": {
+     "base": 60,
+     "perLevel": 5,
+     "lvl15": 130
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 43,
+     "lvl15": 992
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 57,
+     "lvl15": 1188
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 35,
+     "perLevel": 4,
+     "lvl15": 91
+    },
+    "new": {
+     "base": 35,
+     "perLevel": 4.5,
+     "lvl15": 98
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5,
+     "lvl15": 13
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 1.0714,
+     "lvl15": 24
+    }
+   }
+  },
+  "Jinx": {
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 37,
+     "lvl15": 863
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 49,
+     "lvl15": 1031
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 0,
+     "lvl15": 8
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.5,
+     "lvl15": 14
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 1.2857,
+     "lvl15": 30
+    }
+   }
+  },
+  "Kai'Sa": {
+   "ad": {
+    "old": {
+     "base": 59,
+     "perLevel": 3,
+     "lvl15": 101
+    },
+    "new": {
+     "base": 59,
+     "perLevel": 3.5,
+     "lvl15": 108
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 31,
+     "lvl15": 869
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 41,
+     "lvl15": 1009
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5,
+     "lvl15": 13
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.6429,
+     "lvl15": 24
+    }
+   }
+  },
+  "Kalista": {
+   "ad": {
+    "old": {
+     "base": 57,
+     "perLevel": 5.2,
+     "lvl15": 129.8
+    },
+    "new": {
+     "base": 57,
+     "perLevel": 5.1429,
+     "lvl15": 129
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 340,
+     "perLevel": 37,
+     "lvl15": 858
+    },
+    "new": {
+     "base": 340,
+     "perLevel": 50,
+     "lvl15": 1040
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 32,
+     "perLevel": 1,
+     "lvl15": 46
+    },
+    "new": {
+     "base": 32,
+     "perLevel": 1.3571,
+     "lvl15": 51
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5714,
+     "lvl15": 14
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 10,
+     "perLevel": 1,
+     "lvl15": 24
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.7857,
+     "lvl15": 21
+    }
+   }
+  },
+  "Karma": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 3.5714,
+     "lvl15": 108
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 43,
+     "lvl15": 992
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 57,
+     "lvl15": 1188
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.6429,
+     "lvl15": 18
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 21,
+     "perLevel": 1,
+     "lvl15": 35
+    },
+    "new": {
+     "base": 21,
+     "perLevel": 1.0714,
+     "lvl15": 36
+    }
+   }
+  },
+  "Kassadin": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 4,
+     "lvl15": 114
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 4.5,
+     "lvl15": 121
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 480,
+     "perLevel": 49,
+     "lvl15": 1166
+    },
+    "new": {
+     "base": 480,
+     "perLevel": 65,
+     "lvl15": 1390
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 30,
+     "perLevel": 4,
+     "lvl15": 86
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 4.5,
+     "lvl15": 93
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 1.2857,
+     "lvl15": 33
+    }
+   }
+  },
+  "Katarina": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 3.5714,
+     "lvl15": 108
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.7857,
+     "lvl15": 18
+    }
+   }
+  },
+  "Kayle": {
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 31,
+     "lvl15": 779
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 41,
+     "lvl15": 919
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 37,
+     "perLevel": 4,
+     "lvl15": 93
+    },
+    "new": {
+     "base": 37,
+     "perLevel": 4.5,
+     "lvl15": 100
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.6429,
+     "lvl15": 15
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 16,
+     "perLevel": 1,
+     "lvl15": 30
+    },
+    "new": {
+     "base": 16,
+     "perLevel": 0.6429,
+     "lvl15": 25
+    }
+   }
+  },
+  "Kayn": {
+   "ad": {
+    "old": {
+     "base": 70,
+     "perLevel": 3,
+     "lvl15": 112
+    },
+    "new": {
+     "base": 70,
+     "perLevel": 4,
+     "lvl15": 126
+    }
+   },
+   "mana": {
+    "old": null,
+    "new": {
+     "base": 420,
+     "perLevel": 60,
+     "lvl15": 1260
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.7857,
+     "lvl15": 19
+    }
+   },
+   "manaRegen": {
+    "old": null,
+    "new": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    }
+   }
+  },
+  "Kennen": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 3,
+     "lvl15": 104
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 3.5714,
+     "lvl15": 112
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.6429,
+     "lvl15": 16
+    }
+   }
+  },
+  "Kha'Zix": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 4,
+     "lvl15": 114
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 4.5,
+     "lvl15": 121
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 37,
+     "lvl15": 908
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 49,
+     "lvl15": 1076
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 4,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 4.5,
+     "lvl15": 103
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.6429,
+     "lvl15": 16
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.8571,
+     "lvl15": 24
+    }
+   }
+  },
+  "Kindred": {
+   "mana": {
+    "old": {
+     "base": 340,
+     "perLevel": 30,
+     "lvl15": 760
+    },
+    "new": {
+     "base": 340,
+     "perLevel": 40,
+     "lvl15": 900
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 32,
+     "perLevel": 1,
+     "lvl15": 46
+    },
+    "new": {
+     "base": 32,
+     "perLevel": 1.3571,
+     "lvl15": 51
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 14,
+     "perLevel": 1,
+     "lvl15": 28
+    },
+    "new": {
+     "base": 14,
+     "perLevel": 0.5714,
+     "lvl15": 22
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.3571,
+     "lvl15": 17
+    }
+   }
+  },
+  "Kog'Maw": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 3.5,
+     "lvl15": 107
+    }
+   },
+   "hp": {
+    "old": {
+     "base": 630,
+     "perLevel": 89,
+     "lvl15": 1876
+    },
+    "new": {
+     "base": 630,
+     "perLevel": 120,
+     "lvl15": 2310
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 380,
+     "perLevel": 37,
+     "lvl15": 898
+    },
+    "new": {
+     "base": 380,
+     "perLevel": 50,
+     "lvl15": 1080
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 32,
+     "perLevel": 2,
+     "lvl15": 60
+    },
+    "new": {
+     "base": 32,
+     "perLevel": 1.5,
+     "lvl15": 53
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.5,
+     "lvl15": 15
+    }
+   }
+  },
+  "K'Sante": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 3,
+     "lvl15": 104
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 4,
+     "lvl15": 118
+    }
+   },
+   "hp": {
+    "old": {
+     "base": 690,
+     "perLevel": 95,
+     "lvl15": 2020
+    },
+    "new": {
+     "base": 660,
+     "perLevel": 146,
+     "lvl15": 2704
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 380,
+     "perLevel": 37,
+     "lvl15": 898
+    },
+    "new": {
+     "base": 380,
+     "perLevel": 50,
+     "lvl15": 1080
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4.5,
+     "lvl15": 109
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.7857,
+     "lvl15": 19
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.7857,
+     "lvl15": 23
+    }
+   }
+  },
+  "Lee Sin": {
+   "ad": {
+    "old": {
+     "base": 66,
+     "perLevel": 4,
+     "lvl15": 122
+    },
+    "new": {
+     "base": 66,
+     "perLevel": 4.5,
+     "lvl15": 129
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4.6429,
+     "lvl15": 111
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 11,
+     "perLevel": 1,
+     "lvl15": 25
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.6429,
+     "lvl15": 19
+    }
+   }
+  },
+  "Leona": {
+   "hp": {
+    "old": {
+     "base": 690,
+     "perLevel": 120,
+     "lvl15": 2370
+    },
+    "new": {
+     "base": 690,
+     "perLevel": 128,
+     "lvl15": 2482
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 31,
+     "lvl15": 824
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 41,
+     "lvl15": 964
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 50,
+     "perLevel": 4,
+     "lvl15": 106
+    },
+    "new": {
+     "base": 50,
+     "perLevel": 4.6429,
+     "lvl15": 115
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 1.0714,
+     "lvl15": 27
+    }
+   }
+  },
+  "Lillia": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 2,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 2.5,
+     "lvl15": 97
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 420,
+     "perLevel": 37,
+     "lvl15": 938
+    },
+    "new": {
+     "base": 420,
+     "perLevel": 50,
+     "lvl15": 1120
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 3,
+     "lvl15": 82
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 4,
+     "lvl15": 96
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 32,
+     "perLevel": 1,
+     "lvl15": 46
+    },
+    "new": {
+     "base": 32,
+     "perLevel": 1.3571,
+     "lvl15": 51
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.5714,
+     "lvl15": 16
+    }
+   }
+  },
+  "Lissandra": {
+   "mana": {
+    "old": {
+     "base": 460,
+     "perLevel": 37,
+     "lvl15": 978
+    },
+    "new": {
+     "base": 460,
+     "perLevel": 50,
+     "lvl15": 1160
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.7857,
+     "lvl15": 19
+    }
+   }
+  },
+  "Lucian": {
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 37,
+     "lvl15": 908
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 49,
+     "lvl15": 1076
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.5,
+     "lvl15": 51
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.8571,
+     "lvl15": 27
+    }
+   }
+  },
+  "Lulu": {
+   "ad": {
+    "old": {
+     "base": 46,
+     "perLevel": 2,
+     "lvl15": 74
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 2.6429,
+     "lvl15": 83
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 480,
+     "perLevel": 43,
+     "lvl15": 1082
+    },
+    "new": {
+     "base": 480,
+     "perLevel": 57,
+     "lvl15": 1278
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 4,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 4.2857,
+     "lvl15": 100
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.1429,
+     "lvl15": 46
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.6429,
+     "lvl15": 16
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 21,
+     "perLevel": 1,
+     "lvl15": 35
+    },
+    "new": {
+     "base": 21,
+     "perLevel": 0.8571,
+     "lvl15": 33
+    }
+   }
+  },
+  "Lux": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 3,
+     "lvl15": 94
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 3.5714,
+     "lvl15": 102
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 480,
+     "perLevel": 37,
+     "lvl15": 998
+    },
+    "new": {
+     "base": 480,
+     "perLevel": 49,
+     "lvl15": 1166
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 0,
+     "lvl15": 8
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.5,
+     "lvl15": 14
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 1.0714,
+     "lvl15": 24
+    }
+   }
+  },
+  "Malphite": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 3.5714,
+     "lvl15": 108
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 31,
+     "lvl15": 779
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 41,
+     "lvl15": 919
+    }
+   },
+   "moveSpeed": {
+    "old": {
+     "base": 350,
+     "perLevel": 0,
+     "lvl15": 350
+    },
+    "new": {
+     "base": 340,
+     "perLevel": 0,
+     "lvl15": 340
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.6429,
+     "lvl15": 24
+    }
+   }
+  },
+  "Maokai": {
+   "ad": {
+    "old": {
+     "base": 66,
+     "perLevel": 5,
+     "lvl15": 136
+    },
+    "new": {
+     "base": 66,
+     "perLevel": 3.5,
+     "lvl15": 115
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 380,
+     "perLevel": 45,
+     "lvl15": 1010
+    },
+    "new": {
+     "base": 380,
+     "perLevel": 60,
+     "lvl15": 1220
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 49,
+     "perLevel": 3,
+     "lvl15": 91
+    },
+    "new": {
+     "base": 49,
+     "perLevel": 4,
+     "lvl15": 105
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 10,
+     "perLevel": 1,
+     "lvl15": 24
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.5714,
+     "lvl15": 18
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.7857,
+     "lvl15": 23
+    }
+   }
+  },
+  "Master Yi": {
+   "ad": {
+    "old": {
+     "base": 54,
+     "perLevel": 3,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 54,
+     "perLevel": 3.5714,
+     "lvl15": 104
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 37,
+     "lvl15": 863
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 49,
+     "lvl15": 1031
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 4,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 4.5,
+     "lvl15": 103
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.6429,
+     "lvl15": 18
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   }
+  },
+  "Mel": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 3,
+     "lvl15": 94
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 3.5714,
+     "lvl15": 102
+    }
+   },
+   "hp": {
+    "old": {
+     "base": 600,
+     "perLevel": 89,
+     "lvl15": 1846
+    },
+    "new": {
+     "base": 600,
+     "perLevel": 120,
+     "lvl15": 2280
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 480,
+     "perLevel": 37,
+     "lvl15": 998
+    },
+    "new": {
+     "base": 480,
+     "perLevel": 49,
+     "lvl15": 1166
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 30,
+     "perLevel": 4,
+     "lvl15": 86
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 5,
+     "lvl15": 100
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 0,
+     "lvl15": 8
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.5,
+     "lvl15": 14
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 1.0714,
+     "lvl15": 24
+    }
+   }
+  },
+  "Milio": {
+   "ad": {
+    "old": {
+     "base": 50,
+     "perLevel": 2,
+     "lvl15": 78
+    },
+    "new": {
+     "base": 50,
+     "perLevel": 2.5,
+     "lvl15": 85
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 420,
+     "perLevel": 45,
+     "lvl15": 1050
+    },
+    "new": {
+     "base": 420,
+     "perLevel": 60,
+     "lvl15": 1260
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 3,
+     "lvl15": 76
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 28,
+     "perLevel": 1,
+     "lvl15": 42
+    },
+    "new": {
+     "base": 28,
+     "perLevel": 1.1429,
+     "lvl15": 44
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5714,
+     "lvl15": 14
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 20,
+     "perLevel": 1,
+     "lvl15": 34
+    },
+    "new": {
+     "base": 20,
+     "perLevel": 0.7857,
+     "lvl15": 31
+    }
+   }
+  },
+  "Miss Fortune": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 4,
+     "lvl15": 114
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5,
+     "lvl15": 13
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.8571,
+     "lvl15": 24
+    }
+   }
+  },
+  "Mordekaiser": {
+   "ad": {
+    "old": {
+     "base": 54,
+     "perLevel": 3,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 54,
+     "perLevel": 3.5,
+     "lvl15": 103
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 3,
+     "lvl15": 88
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    }
+   }
+  },
+  "Morgana": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 2,
+     "lvl15": 86
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 2.6429,
+     "lvl15": 95
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 37,
+     "lvl15": 953
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 49,
+     "lvl15": 1121
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 37,
+     "perLevel": 4,
+     "lvl15": 93
+    },
+    "new": {
+     "base": 37,
+     "perLevel": 4.5,
+     "lvl15": 100
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.6429,
+     "lvl15": 15
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.8571,
+     "lvl15": 27
+    }
+   }
+  },
+  "Nami": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 3,
+     "lvl15": 94
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 3.5714,
+     "lvl15": 102
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 37,
+     "lvl15": 908
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 49,
+     "lvl15": 1076
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 4,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 4.6429,
+     "lvl15": 105
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.1429,
+     "lvl15": 46
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.6429,
+     "lvl15": 15
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 18,
+     "perLevel": 1,
+     "lvl15": 32
+    },
+    "new": {
+     "base": 18,
+     "perLevel": 0.5,
+     "lvl15": 25
+    }
+   }
+  },
+  "Nasus": {
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 37,
+     "lvl15": 908
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 49,
+     "lvl15": 1076
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 4,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 4.2857,
+     "lvl15": 100
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 14,
+     "perLevel": 1,
+     "lvl15": 28
+    },
+    "new": {
+     "base": 14,
+     "perLevel": 0.6429,
+     "lvl15": 23
+    }
+   }
+  },
+  "Nautilus": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 4,
+     "lvl15": 118
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 4.5,
+     "lvl15": 125
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 43,
+     "lvl15": 992
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 57,
+     "lvl15": 1188
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.6429,
+     "lvl15": 18
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.8571,
+     "lvl15": 24
+    }
+   }
+  },
+  "Nidalee": {
+   "hp": {
+    "old": {
+     "base": 660,
+     "perLevel": 95,
+     "lvl15": 1990
+    },
+    "new": {
+     "base": 660,
+     "perLevel": 128,
+     "lvl15": 2452
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 420,
+     "perLevel": 37,
+     "lvl15": 938
+    },
+    "new": {
+     "base": 420,
+     "perLevel": 50,
+     "lvl15": 1120
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 37,
+     "perLevel": 5,
+     "lvl15": 107
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 5.5,
+     "lvl15": 123
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 2,
+     "lvl15": 64
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 2,
+     "lvl15": 68
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.5714,
+     "lvl15": 16
+    }
+   }
+  },
+  "Nocturne": {
+   "ad": {
+    "old": {
+     "base": 54,
+     "perLevel": 4,
+     "lvl15": 110
+    },
+    "new": {
+     "base": 54,
+     "perLevel": 5,
+     "lvl15": 124
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 380,
+     "perLevel": 37,
+     "lvl15": 898
+    },
+    "new": {
+     "base": 380,
+     "perLevel": 50,
+     "lvl15": 1080
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 43,
+     "perLevel": 4,
+     "lvl15": 99
+    },
+    "new": {
+     "base": 43,
+     "perLevel": 4.5,
+     "lvl15": 106
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 10,
+     "perLevel": 1,
+     "lvl15": 24
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.7857,
+     "lvl15": 21
+    }
+   }
+  },
+  "Nunu & Willump": {
+   "ad": {
+    "old": {
+     "base": 64,
+     "perLevel": 3,
+     "lvl15": 106
+    },
+    "new": {
+     "base": 64,
+     "perLevel": 3.5714,
+     "lvl15": 114
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 31,
+     "lvl15": 779
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 41,
+     "lvl15": 919
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 3,
+     "lvl15": 82
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 3.8571,
+     "lvl15": 94
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.6429,
+     "lvl15": 16
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.8571,
+     "lvl15": 27
+    }
+   }
+  },
+  "Olaf": {
+   "ad": {
+    "old": {
+     "base": 64,
+     "perLevel": 4,
+     "lvl15": 120
+    },
+    "new": {
+     "base": 64,
+     "perLevel": 4.5,
+     "lvl15": 127
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 340,
+     "perLevel": 25,
+     "lvl15": 690
+    },
+    "new": {
+     "base": 340,
+     "perLevel": 33,
+     "lvl15": 802
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 3,
+     "lvl15": 82
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 3.8571,
+     "lvl15": 94
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 10,
+     "lvl15": 152
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.9286,
+     "lvl15": 25
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.6429,
+     "lvl15": 24
+    }
+   }
+  },
+  "Orianna": {
+   "ad": {
+    "old": {
+     "base": 46,
+     "perLevel": 2,
+     "lvl15": 74
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 2.6429,
+     "lvl15": 83
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 43,
+     "lvl15": 1037
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 57,
+     "lvl15": 1233
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 0,
+     "lvl15": 8
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.5,
+     "lvl15": 14
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 1.0714,
+     "lvl15": 27
+    }
+   }
+  },
+  "Ornn": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 3,
+     "lvl15": 104
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 4,
+     "lvl15": 118
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 380,
+     "perLevel": 45,
+     "lvl15": 1010
+    },
+    "new": {
+     "base": 380,
+     "perLevel": 60,
+     "lvl15": 1220
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 5,
+     "lvl15": 116
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 1.1429,
+     "lvl15": 28
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.7857,
+     "lvl15": 23
+    }
+   }
+  },
+  "Pantheon": {
+   "ad": {
+    "old": {
+     "base": 64,
+     "perLevel": 3,
+     "lvl15": 106
+    },
+    "new": {
+     "base": 64,
+     "perLevel": 3.5714,
+     "lvl15": 114
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 420,
+     "perLevel": 25,
+     "lvl15": 770
+    },
+    "new": {
+     "base": 420,
+     "perLevel": 33,
+     "lvl15": 882
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 48,
+     "perLevel": 4,
+     "lvl15": 104
+    },
+    "new": {
+     "base": 48,
+     "perLevel": 4.6429,
+     "lvl15": 113
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.6429,
+     "lvl15": 18
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   }
+  },
+  "Poppy": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 3,
+     "lvl15": 104
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 4,
+     "lvl15": 118
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 380,
+     "perLevel": 30,
+     "lvl15": 800
+    },
+    "new": {
+     "base": 380,
+     "perLevel": 40,
+     "lvl15": 940
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4.5,
+     "lvl15": 109
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.7857,
+     "lvl15": 19
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.7857,
+     "lvl15": 26
+    }
+   }
+  },
+  "Pyke": {
+   "ad": {
+    "old": {
+     "base": 64,
+     "perLevel": 3,
+     "lvl15": 106
+    },
+    "new": {
+     "base": 64,
+     "perLevel": 3.5,
+     "lvl15": 113
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 43,
+     "lvl15": 1037
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 57,
+     "lvl15": 1233
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 50,
+     "perLevel": 5,
+     "lvl15": 120
+    },
+    "new": {
+     "base": 50,
+     "perLevel": 5.5,
+     "lvl15": 127
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 11,
+     "perLevel": 0,
+     "lvl15": 11
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.5,
+     "lvl15": 17
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 1.2857,
+     "lvl15": 30
+    }
+   }
+  },
+  "Rakan": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 3.5714,
+     "lvl15": 108
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 43,
+     "lvl15": 1037
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 57,
+     "lvl15": 1233
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 42,
+     "perLevel": 4,
+     "lvl15": 98
+    },
+    "new": {
+     "base": 42,
+     "perLevel": 4.2857,
+     "lvl15": 102
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 34,
+     "perLevel": 2,
+     "lvl15": 62
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 1.5714,
+     "lvl15": 56
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5,
+     "lvl15": 13
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.6429,
+     "lvl15": 24
+    }
+   }
+  },
+  "Rammus": {
+   "ad": {
+    "old": {
+     "base": 54,
+     "perLevel": 3,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 54,
+     "perLevel": 3.5714,
+     "lvl15": 104
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 31,
+     "lvl15": 779
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 41,
+     "lvl15": 919
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 4,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 4.6429,
+     "lvl15": 105
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 38,
+     "perLevel": 1,
+     "lvl15": 52
+    },
+    "new": {
+     "base": 38,
+     "perLevel": 1.1429,
+     "lvl15": 54
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.8571,
+     "lvl15": 24
+    }
+   }
+  },
+  "Rell": {
+   "hp": {
+    "old": {
+     "base": 660,
+     "perLevel": 89,
+     "lvl15": 1906
+    },
+    "new": {
+     "base": 660,
+     "perLevel": 120,
+     "lvl15": 2340
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 380,
+     "perLevel": 30,
+     "lvl15": 800
+    },
+    "new": {
+     "base": 380,
+     "perLevel": 40,
+     "lvl15": 940
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4.5,
+     "lvl15": 109
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.7857,
+     "lvl15": 19
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 10,
+     "perLevel": 1,
+     "lvl15": 24
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.5714,
+     "lvl15": 18
+    }
+   }
+  },
+  "Renekton": {
+   "ad": {
+    "old": {
+     "base": 66,
+     "perLevel": 4,
+     "lvl15": 122
+    },
+    "new": {
+     "base": 66,
+     "perLevel": 4.5,
+     "lvl15": 129
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4.6429,
+     "lvl15": 111
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   }
+  },
+  "Rengar": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 4,
+     "lvl15": 118
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 3.5,
+     "lvl15": 111
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 4,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 4.5,
+     "lvl15": 103
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.6429,
+     "lvl15": 18
+    }
+   }
+  },
+  "Riven": {
+   "ad": {
+    "old": {
+     "base": 64,
+     "perLevel": 3,
+     "lvl15": 106
+    },
+    "new": {
+     "base": 64,
+     "perLevel": 3.5714,
+     "lvl15": 114
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 43,
+     "perLevel": 4,
+     "lvl15": 99
+    },
+    "new": {
+     "base": 43,
+     "perLevel": 4.5,
+     "lvl15": 106
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   }
+  },
+  "Rumble": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 3,
+     "lvl15": 104
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 3.5,
+     "lvl15": 111
+    }
+   },
+   "hp": {
+    "old": {
+     "base": 660,
+     "perLevel": 97,
+     "lvl15": 2018
+    },
+    "new": {
+     "base": 660,
+     "perLevel": 128,
+     "lvl15": 2452
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4.5,
+     "lvl15": 109
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.7857,
+     "lvl15": 19
+    }
+   }
+  },
+  "Ryze": {
+   "ad": {
+    "old": {
+     "base": 54,
+     "perLevel": 3,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 54,
+     "perLevel": 3.5,
+     "lvl15": 103
+    }
+   },
+   "hp": {
+    "old": {
+     "base": 630,
+     "perLevel": 101,
+     "lvl15": 2044
+    },
+    "new": {
+     "base": 630,
+     "perLevel": 136,
+     "lvl15": 2534
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 340,
+     "perLevel": 45,
+     "lvl15": 970
+    },
+    "new": {
+     "base": 340,
+     "perLevel": 60,
+     "lvl15": 1180
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 37,
+     "perLevel": 5,
+     "lvl15": 107
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 5,
+     "lvl15": 106
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.7857,
+     "lvl15": 23
+    }
+   }
+  },
+  "Samira": {
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 37,
+     "lvl15": 863
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 49,
+     "lvl15": 1031
+    }
+   },
+   "moveSpeed": {
+    "old": {
+     "base": 330,
+     "perLevel": 0,
+     "lvl15": 330
+    },
+    "new": {
+     "base": 340,
+     "perLevel": 0,
+     "lvl15": 340
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.6429,
+     "lvl15": 16
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.5,
+     "lvl15": 22
+    }
+   }
+  },
+  "Senna": {
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 49,
+     "lvl15": 1031
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 65,
+     "lvl15": 1255
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 35,
+     "perLevel": 4,
+     "lvl15": 91
+    },
+    "new": {
+     "base": 35,
+     "perLevel": 4.5,
+     "lvl15": 98
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5,
+     "lvl15": 13
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 21,
+     "perLevel": 1,
+     "lvl15": 35
+    },
+    "new": {
+     "base": 21,
+     "perLevel": 0.5,
+     "lvl15": 28
+    }
+   }
+  },
+  "Seraphine": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 3,
+     "lvl15": 94
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 3.5714,
+     "lvl15": 102
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 37,
+     "lvl15": 953
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 49,
+     "lvl15": 1121
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.6429,
+     "lvl15": 99
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 0,
+     "lvl15": 8
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.5,
+     "lvl15": 14
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 16,
+     "perLevel": 1,
+     "lvl15": 30
+    },
+    "new": {
+     "base": 16,
+     "perLevel": 1.0714,
+     "lvl15": 31
+    }
+   }
+  },
+  "Sett": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 3,
+     "lvl15": 104
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 3.5714,
+     "lvl15": 112
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4.6429,
+     "lvl15": 111
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 10,
+     "perLevel": 1,
+     "lvl15": 24
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.7857,
+     "lvl15": 21
+    }
+   }
+  },
+  "Shen": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 4,
+     "lvl15": 114
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 4.5,
+     "lvl15": 121
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 3,
+     "lvl15": 88
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 3.8571,
+     "lvl15": 100
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   }
+  },
+  "Shyvana": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 4,
+     "lvl15": 118
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 4.5,
+     "lvl15": 125
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.7857,
+     "lvl15": 23
+    }
+   }
+  },
+  "Sion": {
+   "ad": {
+    "old": {
+     "base": 64,
+     "perLevel": 4,
+     "lvl15": 120
+    },
+    "new": {
+     "base": 64,
+     "perLevel": 4.5,
+     "lvl15": 127
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 37,
+     "lvl15": 863
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 49,
+     "lvl15": 1031
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 3,
+     "lvl15": 88
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 3.5,
+     "lvl15": 95
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.9286,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.6429,
+     "lvl15": 18
+    }
+   }
+  },
+  "Sivir": {
+   "mana": {
+    "old": {
+     "base": 340,
+     "perLevel": 45,
+     "lvl15": 970
+    },
+    "new": {
+     "base": 340,
+     "perLevel": 60,
+     "lvl15": 1180
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 28,
+     "perLevel": 1,
+     "lvl15": 42
+    },
+    "new": {
+     "base": 28,
+     "perLevel": 1.3571,
+     "lvl15": 47
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.7857,
+     "lvl15": 17
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 10,
+     "perLevel": 1,
+     "lvl15": 24
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 1.1429,
+     "lvl15": 26
+    }
+   }
+  },
+  "Skarner": {
+   "mana": {
+    "old": {
+     "base": 380,
+     "perLevel": 37,
+     "lvl15": 898
+    },
+    "new": {
+     "base": 380,
+     "perLevel": 50,
+     "lvl15": 1080
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4.5,
+     "lvl15": 109
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.7857,
+     "lvl15": 23
+    }
+   }
+  },
+  "Smolder": {
+   "ad": {
+    "old": {
+     "base": 54,
+     "perLevel": 4,
+     "lvl15": 110
+    },
+    "new": {
+     "base": 54,
+     "perLevel": 3.5,
+     "lvl15": 103
+    }
+   },
+   "hp": {
+    "old": {
+     "base": 600,
+     "perLevel": 89,
+     "lvl15": 1846
+    },
+    "new": {
+     "base": 600,
+     "perLevel": 120,
+     "lvl15": 2280
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 37,
+     "lvl15": 908
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 50,
+     "lvl15": 1090
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 2,
+     "lvl15": 58
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.5714,
+     "lvl15": 16
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 14,
+     "perLevel": 1,
+     "lvl15": 28
+    },
+    "new": {
+     "base": 14,
+     "perLevel": 0.8571,
+     "lvl15": 26
+    }
+   }
+  },
+  "Sona": {
+   "ad": {
+    "old": {
+     "base": 46,
+     "perLevel": 2,
+     "lvl15": 74
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 2.6429,
+     "lvl15": 83
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 37,
+     "lvl15": 863
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 49,
+     "lvl15": 1031
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 3,
+     "lvl15": 82
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 3.8571,
+     "lvl15": 94
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.1429,
+     "lvl15": 46
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5,
+     "lvl15": 13
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.8571,
+     "lvl15": 27
+    }
+   }
+  },
+  "Soraka": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 2,
+     "lvl15": 80
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 1.6429,
+     "lvl15": 75
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 49,
+     "lvl15": 1031
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 65,
+     "lvl15": 1255
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.1429,
+     "lvl15": 46
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5,
+     "lvl15": 13
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 18,
+     "perLevel": 1,
+     "lvl15": 32
+    },
+    "new": {
+     "base": 18,
+     "perLevel": 0.5,
+     "lvl15": 25
+    }
+   }
+  },
+  "Swain": {
+   "mana": {
+    "old": {
+     "base": 460,
+     "perLevel": 30,
+     "lvl15": 880
+    },
+    "new": {
+     "base": 460,
+     "perLevel": 40,
+     "lvl15": 1020
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.7857,
+     "lvl15": 19
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.7857,
+     "lvl15": 23
+    }
+   }
+  },
+  "Sylas": {
+   "ad": {
+    "old": {
+     "base": 62.0,
+     "perLevel": 3.0,
+     "lvl15": 104.0
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 3.5,
+     "lvl15": 111
+    }
+   },
+   "hp": {
+    "old": {
+     "base": 630.0,
+     "perLevel": 106.0,
+     "lvl15": 2114.0
+    },
+    "new": {
+     "base": 630,
+     "perLevel": 142,
+     "lvl15": 2618
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 480.0,
+     "perLevel": 37.0,
+     "lvl15": 998.0
+    },
+    "new": {
+     "base": 480,
+     "perLevel": 49,
+     "lvl15": 1166
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40.0,
+     "perLevel": 5.0,
+     "lvl15": 110.0
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 5.5,
+     "lvl15": 117
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9.0,
+     "perLevel": 1.0,
+     "lvl15": 23.0
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15.0,
+     "perLevel": 1.0,
+     "lvl15": 29.0
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 1.2857,
+     "lvl15": 33
+    }
+   }
+  },
+  "Syndra": {
+   "mana": {
+    "old": {
+     "base": 380,
+     "perLevel": 37,
+     "lvl15": 898
+    },
+    "new": {
+     "base": 380,
+     "perLevel": 50,
+     "lvl15": 1080
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5714,
+     "lvl15": 14
+    }
+   }
+  },
+  "Taliyah": {
+   "ad": {
+    "old": {
+     "base": 54,
+     "perLevel": 3,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 54,
+     "perLevel": 3.5,
+     "lvl15": 103
+    }
+   },
+   "hp": {
+    "old": {
+     "base": 630,
+     "perLevel": 89,
+     "lvl15": 1876
+    },
+    "new": {
+     "base": 630,
+     "perLevel": 120,
+     "lvl15": 2310
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 460,
+     "perLevel": 37,
+     "lvl15": 978
+    },
+    "new": {
+     "base": 460,
+     "perLevel": 50,
+     "lvl15": 1160
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 0,
+     "lvl15": 8
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.5714,
+     "lvl15": 15
+    }
+   }
+  },
+  "Talon": {
+   "ad": {
+    "old": {
+     "base": 66,
+     "perLevel": 4,
+     "lvl15": 122
+    },
+    "new": {
+     "base": 66,
+     "perLevel": 4.5,
+     "lvl15": 129
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 460,
+     "perLevel": 31,
+     "lvl15": 894
+    },
+    "new": {
+     "base": 460,
+     "perLevel": 41,
+     "lvl15": 1034
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 4,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 4.5,
+     "lvl15": 103
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.6429,
+     "lvl15": 18
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   }
+  },
+  "Teemo": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 3,
+     "lvl15": 94
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 3.5714,
+     "lvl15": 102
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 31,
+     "lvl15": 779
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 41,
+     "lvl15": 919
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.6429,
+     "lvl15": 15
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 18,
+     "perLevel": 1,
+     "lvl15": 32
+    },
+    "new": {
+     "base": 18,
+     "perLevel": 0.6429,
+     "lvl15": 27
+    }
+   }
+  },
+  "Thresh": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 2,
+     "lvl15": 86
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 2.6429,
+     "lvl15": 95
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 31,
+     "lvl15": 869
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 41,
+     "lvl15": 1009
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.1429,
+     "lvl15": 46
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 11,
+     "perLevel": 1,
+     "lvl15": 25
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.7857,
+     "lvl15": 21
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 1.2857,
+     "lvl15": 30
+    }
+   }
+  },
+  "Tristana": {
+   "mana": {
+    "old": {
+     "base": 300,
+     "perLevel": 31,
+     "lvl15": 734
+    },
+    "new": {
+     "base": 300,
+     "perLevel": 41,
+     "lvl15": 874
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.6429,
+     "lvl15": 16
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   }
+  },
+  "Tryndamere": {
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.7857,
+     "lvl15": 18
+    }
+   }
+  },
+  "Twisted Fate": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 2,
+     "lvl15": 80
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 2.6429,
+     "lvl15": 89
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 31,
+     "lvl15": 779
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 41,
+     "lvl15": 919
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.6429,
+     "lvl15": 15
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 1.0714,
+     "lvl15": 24
+    }
+   }
+  },
+  "Twitch": {
+   "mana": {
+    "old": {
+     "base": 340,
+     "perLevel": 37,
+     "lvl15": 858
+    },
+    "new": {
+     "base": 340,
+     "perLevel": 50,
+     "lvl15": 1040
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.5714,
+     "lvl15": 16
+    }
+   }
+  },
+  "Urgot": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 3,
+     "lvl15": 104
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 3.5,
+     "lvl15": 111
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 380,
+     "perLevel": 37,
+     "lvl15": 898
+    },
+    "new": {
+     "base": 380,
+     "perLevel": 50,
+     "lvl15": 1080
+    }
+   },
+   "moveSpeed": {
+    "old": {
+     "base": 350,
+     "perLevel": 0,
+     "lvl15": 350
+    },
+    "new": {
+     "base": 340,
+     "perLevel": 0,
+     "lvl15": 340
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 5,
+     "lvl15": 116
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 10,
+     "perLevel": 1,
+     "lvl15": 24
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.7857,
+     "lvl15": 21
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.7857,
+     "lvl15": 23
+    }
+   }
+  },
+  "Varus": {
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 25,
+     "lvl15": 740
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 33,
+     "lvl15": 852
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 35,
+     "perLevel": 4,
+     "lvl15": 91
+    },
+    "new": {
+     "base": 35,
+     "perLevel": 4.5,
+     "lvl15": 98
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5,
+     "lvl15": 13
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.5,
+     "lvl15": 19
+    }
+   }
+  },
+  "Vayne": {
+   "mana": {
+    "old": {
+     "base": 300,
+     "perLevel": 31,
+     "lvl15": 734
+    },
+    "new": {
+     "base": 300,
+     "perLevel": 41,
+     "lvl15": 874
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 31,
+     "perLevel": 4,
+     "lvl15": 87
+    },
+    "new": {
+     "base": 31,
+     "perLevel": 4.5,
+     "lvl15": 94
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 0,
+     "lvl15": 8
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.5,
+     "lvl15": 14
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.5,
+     "lvl15": 16
+    }
+   }
+  },
+  "Veigar": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 3.5714,
+     "lvl15": 108
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 480,
+     "perLevel": 37,
+     "lvl15": 998
+    },
+    "new": {
+     "base": 480,
+     "perLevel": 49,
+     "lvl15": 1166
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.5,
+     "lvl15": 16
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 16,
+     "perLevel": 1,
+     "lvl15": 30
+    },
+    "new": {
+     "base": 16,
+     "perLevel": 1.0714,
+     "lvl15": 31
+    }
+   }
+  },
+  "Vel'Koz": {
+   "ad": {
+    "old": {
+     "base": 54,
+     "perLevel": 3,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 54,
+     "perLevel": 3.5,
+     "lvl15": 103
+    }
+   },
+   "hp": {
+    "old": {
+     "base": 630,
+     "perLevel": 89,
+     "lvl15": 1876
+    },
+    "new": {
+     "base": 630,
+     "perLevel": 120,
+     "lvl15": 2310
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 480,
+     "perLevel": 30,
+     "lvl15": 900
+    },
+    "new": {
+     "base": 480,
+     "perLevel": 40,
+     "lvl15": 1040
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 37,
+     "perLevel": 4,
+     "lvl15": 93
+    },
+    "new": {
+     "base": 37,
+     "perLevel": 4.5,
+     "lvl15": 100
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.5714,
+     "lvl15": 16
+    }
+   }
+  },
+  "Vex": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 3,
+     "lvl15": 100
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 3.5714,
+     "lvl15": 108
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 480,
+     "perLevel": 37,
+     "lvl15": 998
+    },
+    "new": {
+     "base": 480,
+     "perLevel": 49,
+     "lvl15": 1166
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.7857,
+     "lvl15": 18
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.8571,
+     "lvl15": 24
+    }
+   }
+  },
+  "Vi": {
+   "ad": {
+    "old": {
+     "base": 64,
+     "perLevel": 3,
+     "lvl15": 106
+    },
+    "new": {
+     "base": 64,
+     "perLevel": 3.5714,
+     "lvl15": 114
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 37,
+     "lvl15": 908
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 49,
+     "lvl15": 1076
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 42,
+     "perLevel": 4,
+     "lvl15": 98
+    },
+    "new": {
+     "base": 42,
+     "perLevel": 5.0714,
+     "lvl15": 113
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 11,
+     "perLevel": 1,
+     "lvl15": 25
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.9286,
+     "lvl15": 23
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.8571,
+     "lvl15": 27
+    }
+   }
+  },
+  "Viego": {
+   "ad": {
+    "old": {
+     "base": 60,
+     "perLevel": 4,
+     "lvl15": 116
+    },
+    "new": {
+     "base": 60,
+     "perLevel": 4.1429,
+     "lvl15": 118
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.7857,
+     "lvl15": 19
+    }
+   }
+  },
+  "Viktor": {
+   "ad": {
+    "old": {
+     "base": 54,
+     "perLevel": 3,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 54,
+     "perLevel": 3.5,
+     "lvl15": 103
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 460,
+     "perLevel": 37,
+     "lvl15": 978
+    },
+    "new": {
+     "base": 460,
+     "perLevel": 50,
+     "lvl15": 1160
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 34,
+     "perLevel": 4,
+     "lvl15": 90
+    },
+    "new": {
+     "base": 34,
+     "perLevel": 4.5,
+     "lvl15": 97
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.7857,
+     "lvl15": 19
+    }
+   }
+  },
+  "Vladimir": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 3,
+     "lvl15": 94
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 3.5714,
+     "lvl15": 102
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.6429,
+     "lvl15": 16
+    }
+   }
+  },
+  "Volibear": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 3,
+     "lvl15": 104
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 4,
+     "lvl15": 118
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 390,
+     "perLevel": 49,
+     "lvl15": 1076
+    },
+    "new": {
+     "base": 390,
+     "perLevel": 65,
+     "lvl15": 1300
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4.6429,
+     "lvl15": 111
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   }
+  },
+  "Warwick": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 4,
+     "lvl15": 114
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 4.5,
+     "lvl15": 121
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 340,
+     "perLevel": 37,
+     "lvl15": 858
+    },
+    "new": {
+     "base": 340,
+     "perLevel": 49,
+     "lvl15": 1026
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4,
+     "lvl15": 102
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4.2857,
+     "lvl15": 106
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.6429,
+     "lvl15": 15
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 16,
+     "perLevel": 1,
+     "lvl15": 30
+    },
+    "new": {
+     "base": 16,
+     "perLevel": 0.6429,
+     "lvl15": 25
+    }
+   }
+  },
+  "Wukong": {
+   "ad": {
+    "old": {
+     "base": 64,
+     "perLevel": 4,
+     "lvl15": 120
+    },
+    "new": {
+     "base": 64,
+     "perLevel": 4.5,
+     "lvl15": 127
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 31,
+     "lvl15": 779
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 41,
+     "lvl15": 919
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 4,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 4.2857,
+     "lvl15": 100
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.8571,
+     "lvl15": 27
+    }
+   }
+  },
+  "Xayah": {
+   "ad": {
+    "old": {
+     "base": 60,
+     "perLevel": 4.2,
+     "lvl15": 118.8
+    },
+    "new": {
+     "base": 60,
+     "perLevel": 4.1429,
+     "lvl15": 118
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 31,
+     "lvl15": 869
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 41,
+     "lvl15": 1009
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.7857,
+     "lvl15": 18
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 0.8571,
+     "lvl15": 27
+    }
+   }
+  },
+  "Xin Zhao": {
+   "ad": {
+    "old": {
+     "base": 62,
+     "perLevel": 4,
+     "lvl15": 118
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 4.5,
+     "lvl15": 125
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 31,
+     "lvl15": 779
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 41,
+     "lvl15": 919
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46,
+     "perLevel": 4.7,
+     "lvl15": 111.8
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4.6429,
+     "lvl15": 111
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.7857,
+     "lvl15": 20
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.6429,
+     "lvl15": 21
+    }
+   }
+  },
+  "Yasuo": {
+   "ad": {
+    "old": {
+     "base": 58,
+     "perLevel": 4,
+     "lvl15": 114
+    },
+    "new": {
+     "base": 58,
+     "perLevel": 4.5,
+     "lvl15": 121
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 5.2,
+     "lvl15": 112.8
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 5.1429,
+     "lvl15": 112
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.9286,
+     "lvl15": 25
+    }
+   }
+  },
+  "Yone": {
+   "moveSpeed": {
+    "old": {
+     "base": 345,
+     "perLevel": 0,
+     "lvl15": 345
+    },
+    "new": {
+     "base": 355,
+     "perLevel": 0,
+     "lvl15": 355
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 37,
+     "perLevel": 4,
+     "lvl15": 93
+    },
+    "new": {
+     "base": 37,
+     "perLevel": 4.2857,
+     "lvl15": 97
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.9286,
+     "lvl15": 22
+    }
+   }
+  },
+  "Yunara": {
+   "hp": {
+    "old": {
+     "base": 600,
+     "perLevel": 95,
+     "lvl15": 1930
+    },
+    "new": {
+     "base": 630,
+     "perLevel": 128,
+     "lvl15": 2422
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 345,
+     "perLevel": 25,
+     "lvl15": 695
+    },
+    "new": {
+     "base": 345,
+     "perLevel": 33,
+     "lvl15": 807
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 35,
+     "perLevel": 4,
+     "lvl15": 91
+    },
+    "new": {
+     "base": 35,
+     "perLevel": 4.5,
+     "lvl15": 98
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 2,
+     "lvl15": 58
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.3571,
+     "lvl15": 49
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5,
+     "lvl15": 13
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.6429,
+     "lvl15": 18
+    }
+   }
+  },
+  "Yuumi": {
+   "ad": {
+    "old": {
+     "base": 50,
+     "perLevel": 3,
+     "lvl15": 92
+    },
+    "new": {
+     "base": 50,
+     "perLevel": 3.5714,
+     "lvl15": 100
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 435,
+     "perLevel": 37,
+     "lvl15": 953
+    },
+    "new": {
+     "base": 435,
+     "perLevel": 49,
+     "lvl15": 1121
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 40,
+     "perLevel": 3,
+     "lvl15": 82
+    },
+    "new": {
+     "base": 40,
+     "perLevel": 3.8571,
+     "lvl15": 94
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 30,
+     "perLevel": 1,
+     "lvl15": 44
+    },
+    "new": {
+     "base": 30,
+     "perLevel": 1.1429,
+     "lvl15": 46
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 11,
+     "perLevel": 1,
+     "lvl15": 25
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.6429,
+     "lvl15": 19
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 15,
+     "perLevel": 1,
+     "lvl15": 29
+    },
+    "new": {
+     "base": 15,
+     "perLevel": 1.2857,
+     "lvl15": 33
+    }
+   }
+  },
+  "Zed": {
+   "ad": {
+    "old": {
+     "base": 64,
+     "perLevel": 4,
+     "lvl15": 120
+    },
+    "new": {
+     "base": 64,
+     "perLevel": 4.5,
+     "lvl15": 127
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 9,
+     "perLevel": 1,
+     "lvl15": 23
+    },
+    "new": {
+     "base": 9,
+     "perLevel": 0.6429,
+     "lvl15": 18
+    }
+   }
+  },
+  "Zeri": {
+   "mana": {
+    "old": {
+     "base": 380,
+     "perLevel": 37,
+     "lvl15": 898
+    },
+    "new": {
+     "base": 380,
+     "perLevel": 50,
+     "lvl15": 1080
+    }
+   },
+   "moveSpeed": {
+    "old": {
+     "base": 325,
+     "perLevel": 0,
+     "lvl15": 325
+    },
+    "new": {
+     "base": 335,
+     "perLevel": 0,
+     "lvl15": 335
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.5714,
+     "lvl15": 16
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 10,
+     "perLevel": 1,
+     "lvl15": 24
+    },
+    "new": {
+     "base": 10,
+     "perLevel": 0.7857,
+     "lvl15": 21
+    }
+   }
+  },
+  "Ziggs": {
+   "ad": {
+    "old": {
+     "base": 52,
+     "perLevel": 3,
+     "lvl15": 94
+    },
+    "new": {
+     "base": 52,
+     "perLevel": 3.5714,
+     "lvl15": 102
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 460,
+     "perLevel": 31,
+     "lvl15": 894
+    },
+    "new": {
+     "base": 460,
+     "perLevel": 41,
+     "lvl15": 1034
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1,
+     "lvl15": 50
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 1,
+     "lvl15": 22
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.6429,
+     "lvl15": 16
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 16,
+     "perLevel": 1,
+     "lvl15": 30
+    },
+    "new": {
+     "base": 16,
+     "perLevel": 0.8571,
+     "lvl15": 28
+    }
+   }
+  },
+  "Zilean": {
+   "hp": {
+    "old": {
+     "base": 630,
+     "perLevel": 89,
+     "lvl15": 1876
+    },
+    "new": {
+     "base": 630,
+     "perLevel": 120,
+     "lvl15": 2310
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 460,
+     "perLevel": 37,
+     "lvl15": 978
+    },
+    "new": {
+     "base": 460,
+     "perLevel": 50,
+     "lvl15": 1160
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 45,
+     "perLevel": 4,
+     "lvl15": 101
+    },
+    "new": {
+     "base": 45,
+     "perLevel": 4.2857,
+     "lvl15": 105
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 28,
+     "perLevel": 1,
+     "lvl15": 42
+    },
+    "new": {
+     "base": 28,
+     "perLevel": 1.1429,
+     "lvl15": 44
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5714,
+     "lvl15": 14
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 12,
+     "perLevel": 1,
+     "lvl15": 26
+    },
+    "new": {
+     "base": 12,
+     "perLevel": 0.7857,
+     "lvl15": 23
+    }
+   }
+  },
+  "Zyra": {
+   "ad": {
+    "old": {
+     "base": 54,
+     "perLevel": 3,
+     "lvl15": 96
+    },
+    "new": {
+     "base": 54,
+     "perLevel": 3.5,
+     "lvl15": 103
+    }
+   },
+   "mana": {
+    "old": {
+     "base": 420,
+     "perLevel": 37,
+     "lvl15": 938
+    },
+    "new": {
+     "base": 420,
+     "perLevel": 50,
+     "lvl15": 1120
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 37,
+     "perLevel": 4,
+     "lvl15": 93
+    },
+    "new": {
+     "base": 37,
+     "perLevel": 4.5,
+     "lvl15": 100
+    }
+   },
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 2,
+     "lvl15": 64
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.5,
+     "lvl15": 57
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 6,
+     "perLevel": 1,
+     "lvl15": 20
+    },
+    "new": {
+     "base": 6,
+     "perLevel": 0.5714,
+     "lvl15": 14
+    }
+   },
+   "manaRegen": {
+    "old": {
+     "base": 14,
+     "perLevel": 1,
+     "lvl15": 28
+    },
+    "new": {
+     "base": 14,
+     "perLevel": 0.7857,
+     "lvl15": 25
+    }
+   }
+  },
+  "Hwei": {
+   "mr": {
+    "old": {
+     "base": 36,
+     "perLevel": 1.2,
+     "lvl15": 52.8
+    },
+    "new": {
+     "base": 36,
+     "perLevel": 1.1429,
+     "lvl15": 52
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 8,
+     "perLevel": 0.65,
+     "lvl15": 17.1
+    },
+    "new": {
+     "base": 8,
+     "perLevel": 0.5714,
+     "lvl15": 16
+    }
+   }
+  },
+  "Rek'Sai": {
+   "ad": {
+    "old": {
+     "base": 62.0,
+     "perLevel": 3.0,
+     "lvl15": 104.0
+    },
+    "new": {
+     "base": 62,
+     "perLevel": 4,
+     "lvl15": 118
+    }
+   },
+   "hp": {
+    "old": {
+     "base": 630.0,
+     "perLevel": 95.0,
+     "lvl15": 1960.0
+    },
+    "new": {
+     "base": 630,
+     "perLevel": 128,
+     "lvl15": 2422
+    }
+   },
+   "armor": {
+    "old": {
+     "base": 46.0,
+     "perLevel": 4.0,
+     "lvl15": 102.0
+    },
+    "new": {
+     "base": 46,
+     "perLevel": 4.5,
+     "lvl15": 109
+    }
+   },
+   "hpRegen": {
+    "old": {
+     "base": 7.0,
+     "perLevel": 1.0,
+     "lvl15": 21.0
+    },
+    "new": {
+     "base": 7,
+     "perLevel": 0.5714,
+     "lvl15": 15
+    }
+   }
+  }
+ }
+}

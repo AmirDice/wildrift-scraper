@@ -62,8 +62,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 5,
-        "lvl15": 132
+        "perLevel": 5.5,
+        "lvl15": 139
       }
     }
   },
@@ -116,18 +116,18 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       }
     }
   },
@@ -181,8 +181,8 @@
       },
       "armor": {
         "base": 37,
-        "perLevel": 6,
-        "lvl15": 121
+        "perLevel": 5.5,
+        "lvl15": 114
       },
       "mr": {
         "base": 38,
@@ -191,8 +191,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 4,
-        "lvl15": 120
+        "perLevel": 4.5,
+        "lvl15": 127
       }
     }
   },
@@ -249,8 +249,8 @@
       },
       "mr": {
         "base": 34,
-        "perLevel": 1,
-        "lvl15": 48
+        "perLevel": 1.3571,
+        "lvl15": 53
       },
       "ad": {
         "base": 52,
@@ -311,8 +311,8 @@
       },
       "armor": {
         "base": 52,
-        "perLevel": 4,
-        "lvl15": 108
+        "perLevel": 4.6429,
+        "lvl15": 117
       },
       "mr": {
         "base": 38,
@@ -321,8 +321,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       }
     }
   },
@@ -380,8 +380,8 @@
       },
       "armor": {
         "base": 43,
-        "perLevel": 4,
-        "lvl15": 99
+        "perLevel": 4.5,
+        "lvl15": 106
       },
       "mr": {
         "base": 36,
@@ -390,8 +390,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       }
     }
   },
@@ -447,8 +447,8 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.6429,
+        "lvl15": 105
       },
       "mr": {
         "base": 38,
@@ -457,8 +457,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       }
     }
   },
@@ -511,18 +511,18 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 52,
-        "perLevel": 2,
-        "lvl15": 80
+        "perLevel": 2.6429,
+        "lvl15": 89
       }
     }
   },
@@ -578,13 +578,13 @@
       },
       "armor": {
         "base": 35,
-        "perLevel": 4,
-        "lvl15": 91
+        "perLevel": 4.5,
+        "lvl15": 98
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 60,
@@ -643,18 +643,18 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 52,
-        "perLevel": 2,
-        "lvl15": 80
+        "perLevel": 2.6429,
+        "lvl15": 89
       }
     }
   },
@@ -707,8 +707,8 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
@@ -717,8 +717,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       }
     }
   },
@@ -835,8 +835,8 @@
       },
       "armor": {
         "base": 45,
-        "perLevel": 4,
-        "lvl15": 101
+        "perLevel": 5.0714,
+        "lvl15": 116
       },
       "mr": {
         "base": 38,
@@ -900,18 +900,18 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       }
     }
   },
@@ -964,8 +964,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 5.0714,
+        "lvl15": 117
       },
       "mr": {
         "base": 38,
@@ -974,8 +974,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       }
     }
   },
@@ -1030,18 +1030,18 @@
       },
       "armor": {
         "base": 35,
-        "perLevel": 4,
-        "lvl15": 91
+        "perLevel": 4.5,
+        "lvl15": 98
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 60,
-        "perLevel": 4.2,
-        "lvl15": 118.8
+        "perLevel": 4.1429,
+        "lvl15": 118
       }
     }
   },
@@ -1100,8 +1100,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.6429,
+        "lvl15": 111
       },
       "mr": {
         "base": 38,
@@ -1110,8 +1110,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 4,
-        "lvl15": 118
+        "perLevel": 4.5,
+        "lvl15": 125
       }
     }
   },
@@ -1237,8 +1237,8 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 54,
@@ -1300,8 +1300,8 @@
       },
       "armor": {
         "base": 45,
-        "perLevel": 4,
-        "lvl15": 101
+        "perLevel": 5.0714,
+        "lvl15": 116
       },
       "mr": {
         "base": 38,
@@ -1310,8 +1310,8 @@
       },
       "ad": {
         "base": 70,
-        "perLevel": 5,
-        "lvl15": 140
+        "perLevel": 5.5,
+        "lvl15": 147
       }
     }
   },
@@ -1378,8 +1378,8 @@
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       }
     }
   },
@@ -1431,8 +1431,8 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 3,
-        "lvl15": 82
+        "perLevel": 3.8571,
+        "lvl15": 94
       },
       "mr": {
         "base": 38,
@@ -1441,8 +1441,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       }
     }
   },
@@ -1501,13 +1501,13 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 66,
-        "perLevel": 3.8,
-        "lvl15": 119.2
+        "perLevel": 3.7857,
+        "lvl15": 119
       }
     }
   },
@@ -1572,8 +1572,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       }
     }
   },
@@ -1621,9 +1621,9 @@
     "ccImmune": false,
     "baseStats": {
       "hp": {
-        "base": 630,
+        "base": 629,
         "perLevel": 128,
-        "lvl15": 2422
+        "lvl15": 2421
       },
       "armor": {
         "base": 45,
@@ -1637,8 +1637,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 3,
-        "lvl15": 106
+        "perLevel": 3.5714,
+        "lvl15": 114
       }
     }
   },
@@ -1700,13 +1700,13 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 60,
-        "perLevel": 4,
-        "lvl15": 116
+        "perLevel": 4.5,
+        "lvl15": 123
       }
     }
   },
@@ -1761,18 +1761,18 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 58,
-        "perLevel": 2,
-        "lvl15": 86
+        "perLevel": 2.5,
+        "lvl15": 93
       }
     }
   },
@@ -1832,8 +1832,8 @@
       },
       "armor": {
         "base": 42,
-        "perLevel": 4.8,
-        "lvl15": 109.2
+        "perLevel": 4.7857,
+        "lvl15": 109
       },
       "mr": {
         "base": 38,
@@ -1842,8 +1842,8 @@
       },
       "ad": {
         "base": 70,
-        "perLevel": 4,
-        "lvl15": 126
+        "perLevel": 4.5,
+        "lvl15": 133
       }
     }
   },
@@ -1907,8 +1907,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       }
     }
   },
@@ -1968,8 +1968,8 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.5,
+        "lvl15": 103
       },
       "mr": {
         "base": 44,
@@ -1978,8 +1978,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       }
     }
   },
@@ -2039,13 +2039,13 @@
       },
       "mr": {
         "base": 38,
-        "perLevel": 2,
-        "lvl15": 66
+        "perLevel": 2.5714,
+        "lvl15": 74
       },
       "ad": {
         "base": 64,
-        "perLevel": 5,
-        "lvl15": 134
+        "perLevel": 5.5,
+        "lvl15": 141
       }
     }
   },
@@ -2096,23 +2096,23 @@
     "baseStats": {
       "hp": {
         "base": 600,
-        "perLevel": 66,
-        "lvl15": 1524
+        "perLevel": 88,
+        "lvl15": 1832
       },
       "armor": {
         "base": 43,
-        "perLevel": 3,
-        "lvl15": 85
+        "perLevel": 3.5,
+        "lvl15": 92
       },
       "mr": {
         "base": 32,
-        "perLevel": 3,
-        "lvl15": 74
+        "perLevel": 2,
+        "lvl15": 60
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 3.5,
+        "lvl15": 111
       }
     }
   },
@@ -2245,8 +2245,8 @@
       },
       "ad": {
         "base": 66,
-        "perLevel": 3,
-        "lvl15": 108
+        "perLevel": 3.5714,
+        "lvl15": 116
       }
     }
   },
@@ -2303,8 +2303,8 @@
       },
       "armor": {
         "base": 48,
-        "perLevel": 4,
-        "lvl15": 104
+        "perLevel": 4.6429,
+        "lvl15": 113
       },
       "mr": {
         "base": 38,
@@ -2313,8 +2313,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       }
     }
   },
@@ -2370,8 +2370,8 @@
       },
       "armor": {
         "base": 42,
-        "perLevel": 5.4,
-        "lvl15": 117.6
+        "perLevel": 5.3571,
+        "lvl15": 117
       },
       "mr": {
         "base": 36,
@@ -2440,13 +2440,13 @@
       },
       "mr": {
         "base": 40,
-        "perLevel": 1,
-        "lvl15": 54
+        "perLevel": 1.1429,
+        "lvl15": 56
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       }
     }
   },
@@ -2513,9 +2513,9 @@
         "lvl15": 66
       },
       "ad": {
-        "base": 62,
-        "perLevel": 4,
-        "lvl15": 118
+        "base": 58,
+        "perLevel": 4.5,
+        "lvl15": 121
       }
     }
   },
@@ -2568,18 +2568,18 @@
       },
       "armor": {
         "base": 45,
-        "perLevel": 4,
-        "lvl15": 101
+        "perLevel": 4.2857,
+        "lvl15": 105
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.1429,
+        "lvl15": 46
       },
       "ad": {
         "base": 52,
-        "perLevel": 2,
-        "lvl15": 80
+        "perLevel": 2.6429,
+        "lvl15": 89
       }
     }
   },
@@ -2636,8 +2636,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.2857,
+        "lvl15": 106
       },
       "mr": {
         "base": 38,
@@ -2705,8 +2705,8 @@
       },
       "armor": {
         "base": 44,
-        "perLevel": 4,
-        "lvl15": 100
+        "perLevel": 4.5,
+        "lvl15": 107
       },
       "mr": {
         "base": 38,
@@ -2715,8 +2715,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       }
     }
   },
@@ -2780,13 +2780,13 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 62,
-        "perLevel": 4,
-        "lvl15": 118
+        "perLevel": 4.5,
+        "lvl15": 125
       }
     }
   },
@@ -2840,18 +2840,18 @@
       },
       "armor": {
         "base": 35,
-        "perLevel": 4,
-        "lvl15": 91
+        "perLevel": 4.5,
+        "lvl15": 98
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 60,
-        "perLevel": 4,
-        "lvl15": 116
+        "perLevel": 5,
+        "lvl15": 130
       }
     }
   },
@@ -2912,8 +2912,8 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 58,
@@ -2978,13 +2978,13 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 59,
-        "perLevel": 3,
-        "lvl15": 101
+        "perLevel": 3.5,
+        "lvl15": 108
       }
     }
   },
@@ -3038,18 +3038,18 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 32,
-        "perLevel": 1,
-        "lvl15": 46
+        "perLevel": 1.3571,
+        "lvl15": 51
       },
       "ad": {
         "base": 57,
-        "perLevel": 5.2,
-        "lvl15": 129.8
+        "perLevel": 5.1429,
+        "lvl15": 129
       }
     }
   },
@@ -3110,13 +3110,13 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       }
     }
   },
@@ -3170,8 +3170,8 @@
       },
       "armor": {
         "base": 30,
-        "perLevel": 4,
-        "lvl15": 86
+        "perLevel": 4.5,
+        "lvl15": 93
       },
       "mr": {
         "base": 34,
@@ -3180,8 +3180,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       }
     }
   },
@@ -3246,8 +3246,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       }
     }
   },
@@ -3304,13 +3304,13 @@
       },
       "armor": {
         "base": 37,
-        "perLevel": 4,
-        "lvl15": 93
+        "perLevel": 4.5,
+        "lvl15": 100
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 54,
@@ -3441,13 +3441,13 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 3.5714,
+        "lvl15": 112
       }
     }
   },
@@ -3501,8 +3501,8 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.5,
+        "lvl15": 103
       },
       "mr": {
         "base": 38,
@@ -3511,8 +3511,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       }
     }
   },
@@ -3572,8 +3572,8 @@
       },
       "mr": {
         "base": 32,
-        "perLevel": 1,
-        "lvl15": 46
+        "perLevel": 1.3571,
+        "lvl15": 51
       },
       "ad": {
         "base": 62,
@@ -3626,23 +3626,23 @@
     "baseStats": {
       "hp": {
         "base": 630,
-        "perLevel": 89,
-        "lvl15": 1876
+        "perLevel": 120,
+        "lvl15": 2310
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 32,
-        "perLevel": 2,
-        "lvl15": 60
+        "perLevel": 1.5,
+        "lvl15": 53
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5,
+        "lvl15": 107
       }
     }
   },
@@ -3690,14 +3690,14 @@
     "ccImmune": false,
     "baseStats": {
       "hp": {
-        "base": 690,
-        "perLevel": 95,
-        "lvl15": 2020
+        "base": 660,
+        "perLevel": 146,
+        "lvl15": 2704
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.5,
+        "lvl15": 109
       },
       "mr": {
         "base": 40,
@@ -3706,8 +3706,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 4,
+        "lvl15": 118
       }
     }
   },
@@ -3765,8 +3765,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.6429,
+        "lvl15": 111
       },
       "mr": {
         "base": 38,
@@ -3775,8 +3775,8 @@
       },
       "ad": {
         "base": 66,
-        "perLevel": 4,
-        "lvl15": 122
+        "perLevel": 4.5,
+        "lvl15": 129
       }
     }
   },
@@ -3826,13 +3826,13 @@
     "baseStats": {
       "hp": {
         "base": 690,
-        "perLevel": 120,
-        "lvl15": 2370
+        "perLevel": 128,
+        "lvl15": 2482
       },
       "armor": {
         "base": 50,
-        "perLevel": 4,
-        "lvl15": 106
+        "perLevel": 4.6429,
+        "lvl15": 115
       },
       "mr": {
         "base": 38,
@@ -3895,18 +3895,18 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 3,
-        "lvl15": 82
+        "perLevel": 4,
+        "lvl15": 96
       },
       "mr": {
         "base": 32,
-        "perLevel": 1,
-        "lvl15": 46
+        "perLevel": 1.3571,
+        "lvl15": 51
       },
       "ad": {
         "base": 62,
-        "perLevel": 2,
-        "lvl15": 90
+        "perLevel": 2.5,
+        "lvl15": 97
       }
     }
   },
@@ -3961,13 +3961,13 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 54,
@@ -4089,18 +4089,18 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.2857,
+        "lvl15": 100
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.1429,
+        "lvl15": 46
       },
       "ad": {
         "base": 46,
-        "perLevel": 2,
-        "lvl15": 74
+        "perLevel": 2.6429,
+        "lvl15": 83
       }
     }
   },
@@ -4160,13 +4160,13 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       }
     }
   },
@@ -4233,8 +4233,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       }
     }
   },
@@ -4291,8 +4291,8 @@
       },
       "armor": {
         "base": 49,
-        "perLevel": 3,
-        "lvl15": 91
+        "perLevel": 4,
+        "lvl15": 105
       },
       "mr": {
         "base": 36,
@@ -4301,8 +4301,8 @@
       },
       "ad": {
         "base": 66,
-        "perLevel": 5,
-        "lvl15": 136
+        "perLevel": 3.5,
+        "lvl15": 115
       }
     }
   },
@@ -4354,8 +4354,8 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.5,
+        "lvl15": 103
       },
       "mr": {
         "base": 38,
@@ -4364,8 +4364,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5714,
+        "lvl15": 104
       }
     }
   },
@@ -4412,23 +4412,23 @@
     "baseStats": {
       "hp": {
         "base": 600,
-        "perLevel": 89,
-        "lvl15": 1846
+        "perLevel": 120,
+        "lvl15": 2280
       },
       "armor": {
         "base": 30,
-        "perLevel": 4,
-        "lvl15": 86
+        "perLevel": 5,
+        "lvl15": 100
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       }
     }
   },
@@ -4482,18 +4482,18 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 3,
-        "lvl15": 76
+        "perLevel": 4,
+        "lvl15": 90
       },
       "mr": {
         "base": 28,
-        "perLevel": 1,
-        "lvl15": 42
+        "perLevel": 1.1429,
+        "lvl15": 44
       },
       "ad": {
         "base": 50,
-        "perLevel": 2,
-        "lvl15": 78
+        "perLevel": 2.5,
+        "lvl15": 85
       }
     }
   },
@@ -4549,18 +4549,18 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 4,
+        "lvl15": 114
       }
     }
   },
@@ -4616,8 +4616,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 3,
-        "lvl15": 88
+        "perLevel": 4,
+        "lvl15": 102
       },
       "mr": {
         "base": 40,
@@ -4626,8 +4626,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       }
     }
   },
@@ -4681,18 +4681,18 @@
       },
       "armor": {
         "base": 37,
-        "perLevel": 4,
-        "lvl15": 93
+        "perLevel": 4.5,
+        "lvl15": 100
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 58,
-        "perLevel": 2,
-        "lvl15": 86
+        "perLevel": 2.6429,
+        "lvl15": 95
       }
     }
   },
@@ -4746,18 +4746,18 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.6429,
+        "lvl15": 105
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.1429,
+        "lvl15": 46
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       }
     }
   },
@@ -4811,8 +4811,8 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.2857,
+        "lvl15": 100
       },
       "mr": {
         "base": 32,
@@ -4886,8 +4886,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 4,
-        "lvl15": 118
+        "perLevel": 4.5,
+        "lvl15": 125
       }
     }
   },
@@ -4940,18 +4940,18 @@
     "baseStats": {
       "hp": {
         "base": 660,
-        "perLevel": 95,
-        "lvl15": 1990
+        "perLevel": 128,
+        "lvl15": 2452
       },
       "armor": {
-        "base": 37,
-        "perLevel": 5,
-        "lvl15": 107
+        "base": 46,
+        "perLevel": 5.5,
+        "lvl15": 123
       },
       "mr": {
-        "base": 36,
+        "base": 40,
         "perLevel": 2,
-        "lvl15": 64
+        "lvl15": 68
       },
       "ad": {
         "base": 54,
@@ -5081,8 +5081,8 @@
       },
       "armor": {
         "base": 43,
-        "perLevel": 4,
-        "lvl15": 99
+        "perLevel": 4.5,
+        "lvl15": 106
       },
       "mr": {
         "base": 40,
@@ -5091,8 +5091,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 4,
-        "lvl15": 110
+        "perLevel": 5,
+        "lvl15": 124
       }
     }
   },
@@ -5214,8 +5214,8 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 3,
-        "lvl15": 82
+        "perLevel": 3.8571,
+        "lvl15": 94
       },
       "mr": {
         "base": 38,
@@ -5224,8 +5224,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 3,
-        "lvl15": 106
+        "perLevel": 3.5714,
+        "lvl15": 114
       }
     }
   },
@@ -5282,8 +5282,8 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 3,
-        "lvl15": 82
+        "perLevel": 3.8571,
+        "lvl15": 94
       },
       "mr": {
         "base": 38,
@@ -5292,8 +5292,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 4,
-        "lvl15": 120
+        "perLevel": 4.5,
+        "lvl15": 127
       }
     }
   },
@@ -5352,13 +5352,13 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 46,
-        "perLevel": 2,
-        "lvl15": 74
+        "perLevel": 2.6429,
+        "lvl15": 83
       }
     }
   },
@@ -5415,8 +5415,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 5,
+        "lvl15": 116
       },
       "mr": {
         "base": 40,
@@ -5425,8 +5425,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 4,
+        "lvl15": 118
       }
     }
   },
@@ -5550,8 +5550,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.5,
+        "lvl15": 109
       },
       "mr": {
         "base": 36,
@@ -5560,8 +5560,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 4,
+        "lvl15": 118
       }
     }
   },
@@ -5615,8 +5615,8 @@
       },
       "armor": {
         "base": 50,
-        "perLevel": 5,
-        "lvl15": 120
+        "perLevel": 5.5,
+        "lvl15": 127
       },
       "mr": {
         "base": 38,
@@ -5625,8 +5625,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 3,
-        "lvl15": 106
+        "perLevel": 3.5,
+        "lvl15": 113
       }
     }
   },
@@ -5682,18 +5682,18 @@
       },
       "armor": {
         "base": 42,
-        "perLevel": 4,
-        "lvl15": 98
+        "perLevel": 4.2857,
+        "lvl15": 102
       },
       "mr": {
         "base": 34,
-        "perLevel": 2,
-        "lvl15": 62
+        "perLevel": 1.5714,
+        "lvl15": 56
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       }
     }
   },
@@ -5746,18 +5746,18 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.6429,
+        "lvl15": 105
       },
       "mr": {
         "base": 38,
-        "perLevel": 1,
-        "lvl15": 52
+        "perLevel": 1.1429,
+        "lvl15": 54
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5714,
+        "lvl15": 104
       }
     }
   },
@@ -5810,13 +5810,13 @@
     "baseStats": {
       "hp": {
         "base": 660,
-        "perLevel": 89,
-        "lvl15": 1906
+        "perLevel": 120,
+        "lvl15": 2340
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.5,
+        "lvl15": 109
       },
       "mr": {
         "base": 36,
@@ -5884,8 +5884,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.6429,
+        "lvl15": 111
       },
       "mr": {
         "base": 38,
@@ -5894,8 +5894,8 @@
       },
       "ad": {
         "base": 66,
-        "perLevel": 4,
-        "lvl15": 122
+        "perLevel": 4.5,
+        "lvl15": 129
       }
     }
   },
@@ -5952,8 +5952,8 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.5,
+        "lvl15": 103
       },
       "mr": {
         "base": 38,
@@ -5962,8 +5962,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 4,
-        "lvl15": 118
+        "perLevel": 3.5,
+        "lvl15": 111
       }
     }
   },
@@ -6018,8 +6018,8 @@
       },
       "armor": {
         "base": 43,
-        "perLevel": 4,
-        "lvl15": 99
+        "perLevel": 4.5,
+        "lvl15": 106
       },
       "mr": {
         "base": 38,
@@ -6028,8 +6028,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 3,
-        "lvl15": 106
+        "perLevel": 3.5714,
+        "lvl15": 114
       }
     }
   },
@@ -6078,13 +6078,13 @@
     "baseStats": {
       "hp": {
         "base": 660,
-        "perLevel": 97,
-        "lvl15": 2018
+        "perLevel": 128,
+        "lvl15": 2452
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.5,
+        "lvl15": 109
       },
       "mr": {
         "base": 36,
@@ -6093,8 +6093,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 3.5,
+        "lvl15": 111
       }
     }
   },
@@ -6143,13 +6143,13 @@
     "baseStats": {
       "hp": {
         "base": 630,
-        "perLevel": 101,
-        "lvl15": 2044
+        "perLevel": 136,
+        "lvl15": 2534
       },
       "armor": {
-        "base": 37,
+        "base": 36,
         "perLevel": 5,
-        "lvl15": 107
+        "lvl15": 106
       },
       "mr": {
         "base": 40,
@@ -6158,8 +6158,8 @@
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       }
     }
   },
@@ -6280,13 +6280,13 @@
       },
       "armor": {
         "base": 35,
-        "perLevel": 4,
-        "lvl15": 91
+        "perLevel": 4.5,
+        "lvl15": 98
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 50,
@@ -6348,18 +6348,18 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.6429,
+        "lvl15": 99
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       }
     }
   },
@@ -6415,8 +6415,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.6429,
+        "lvl15": 111
       },
       "mr": {
         "base": 38,
@@ -6425,8 +6425,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 3.5714,
+        "lvl15": 112
       }
     }
   },
@@ -6483,8 +6483,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 3,
-        "lvl15": 88
+        "perLevel": 3.8571,
+        "lvl15": 100
       },
       "mr": {
         "base": 38,
@@ -6493,8 +6493,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       }
     }
   },
@@ -6560,8 +6560,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 4,
-        "lvl15": 118
+        "perLevel": 4.5,
+        "lvl15": 125
       }
     }
   },
@@ -6680,8 +6680,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 3,
-        "lvl15": 88
+        "perLevel": 3.5,
+        "lvl15": 95
       },
       "mr": {
         "base": 38,
@@ -6690,8 +6690,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 4,
-        "lvl15": 120
+        "perLevel": 4.5,
+        "lvl15": 127
       }
     }
   },
@@ -6745,13 +6745,13 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 28,
-        "perLevel": 1,
-        "lvl15": 42
+        "perLevel": 1.3571,
+        "lvl15": 47
       },
       "ad": {
         "base": 60,
@@ -6813,8 +6813,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.5,
+        "lvl15": 109
       },
       "mr": {
         "base": 40,
@@ -6874,23 +6874,23 @@
     "baseStats": {
       "hp": {
         "base": 600,
-        "perLevel": 89,
-        "lvl15": 1846
+        "perLevel": 120,
+        "lvl15": 2280
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 30,
-        "perLevel": 2,
-        "lvl15": 58
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 54,
-        "perLevel": 4,
-        "lvl15": 110
+        "perLevel": 3.5,
+        "lvl15": 103
       }
     }
   },
@@ -6946,18 +6946,18 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 3,
-        "lvl15": 82
+        "perLevel": 3.8571,
+        "lvl15": 94
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.1429,
+        "lvl15": 46
       },
       "ad": {
         "base": 46,
-        "perLevel": 2,
-        "lvl15": 74
+        "perLevel": 2.6429,
+        "lvl15": 83
       }
     }
   },
@@ -7015,13 +7015,13 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.1429,
+        "lvl15": 46
       },
       "ad": {
         "base": 52,
-        "perLevel": 2,
-        "lvl15": 80
+        "perLevel": 1.6429,
+        "lvl15": 75
       }
     }
   },
@@ -7135,14 +7135,14 @@
     "ccImmune": false,
     "baseStats": {
       "hp": {
-        "base": 630.0,
-        "perLevel": 106.0,
-        "lvl15": 2114.0
+        "base": 630,
+        "perLevel": 142,
+        "lvl15": 2618
       },
       "armor": {
-        "base": 40.0,
-        "perLevel": 5.0,
-        "lvl15": 110.0
+        "base": 40,
+        "perLevel": 5.5,
+        "lvl15": 117
       },
       "mr": {
         "base": 38.0,
@@ -7150,9 +7150,9 @@
         "lvl15": 66.0
       },
       "ad": {
-        "base": 62.0,
-        "perLevel": 3.0,
-        "lvl15": 104.0
+        "base": 62,
+        "perLevel": 3.5,
+        "lvl15": 111
       }
     }
   },
@@ -7203,13 +7203,13 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 54,
@@ -7262,23 +7262,23 @@
     "baseStats": {
       "hp": {
         "base": 630,
-        "perLevel": 89,
-        "lvl15": 1876
+        "perLevel": 120,
+        "lvl15": 2310
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       }
     }
   },
@@ -7331,8 +7331,8 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.5,
+        "lvl15": 103
       },
       "mr": {
         "base": 38,
@@ -7341,8 +7341,8 @@
       },
       "ad": {
         "base": 66,
-        "perLevel": 4,
-        "lvl15": 122
+        "perLevel": 4.5,
+        "lvl15": 129
       }
     }
   },
@@ -7395,18 +7395,18 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       }
     }
   },
@@ -7466,13 +7466,13 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.1429,
+        "lvl15": 46
       },
       "ad": {
         "base": 58,
-        "perLevel": 2,
-        "lvl15": 86
+        "perLevel": 2.6429,
+        "lvl15": 95
       }
     }
   },
@@ -7532,8 +7532,8 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 60,
@@ -7667,13 +7667,13 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 52,
-        "perLevel": 2,
-        "lvl15": 80
+        "perLevel": 2.6429,
+        "lvl15": 89
       }
     }
   },
@@ -7791,8 +7791,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 5,
+        "lvl15": 116
       },
       "mr": {
         "base": 40,
@@ -7801,8 +7801,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 3.5,
+        "lvl15": 111
       }
     }
   },
@@ -7859,13 +7859,13 @@
       },
       "armor": {
         "base": 35,
-        "perLevel": 4,
-        "lvl15": 91
+        "perLevel": 4.5,
+        "lvl15": 98
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 58,
@@ -7925,13 +7925,13 @@
       },
       "armor": {
         "base": 31,
-        "perLevel": 4,
-        "lvl15": 87
+        "perLevel": 4.5,
+        "lvl15": 94
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 60,
@@ -7992,13 +7992,13 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       }
     }
   },
@@ -8047,23 +8047,23 @@
     "baseStats": {
       "hp": {
         "base": 630,
-        "perLevel": 89,
-        "lvl15": 1876
+        "perLevel": 120,
+        "lvl15": 2310
       },
       "armor": {
         "base": 37,
-        "perLevel": 4,
-        "lvl15": 93
+        "perLevel": 4.5,
+        "lvl15": 100
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       }
     }
   },
@@ -8119,18 +8119,18 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 58,
-        "perLevel": 3,
-        "lvl15": 100
+        "perLevel": 3.5714,
+        "lvl15": 108
       }
     }
   },
@@ -8187,8 +8187,8 @@
       },
       "armor": {
         "base": 42,
-        "perLevel": 4,
-        "lvl15": 98
+        "perLevel": 5.0714,
+        "lvl15": 113
       },
       "mr": {
         "base": 38,
@@ -8197,8 +8197,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 3,
-        "lvl15": 106
+        "perLevel": 3.5714,
+        "lvl15": 114
       }
     }
   },
@@ -8265,8 +8265,8 @@
       },
       "ad": {
         "base": 60,
-        "perLevel": 4,
-        "lvl15": 116
+        "perLevel": 4.1429,
+        "lvl15": 118
       }
     }
   },
@@ -8320,18 +8320,18 @@
       },
       "armor": {
         "base": 34,
-        "perLevel": 4,
-        "lvl15": 90
+        "perLevel": 4.5,
+        "lvl15": 97
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       }
     }
   },
@@ -8388,13 +8388,13 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       }
     }
   },
@@ -8453,8 +8453,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.6429,
+        "lvl15": 111
       },
       "mr": {
         "base": 38,
@@ -8463,8 +8463,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 3,
-        "lvl15": 104
+        "perLevel": 4,
+        "lvl15": 118
       }
     }
   },
@@ -8522,8 +8522,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 4,
-        "lvl15": 102
+        "perLevel": 4.2857,
+        "lvl15": 106
       },
       "mr": {
         "base": 38,
@@ -8532,8 +8532,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       }
     }
   },
@@ -8592,8 +8592,8 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 4,
-        "lvl15": 96
+        "perLevel": 4.2857,
+        "lvl15": 100
       },
       "mr": {
         "base": 38,
@@ -8602,8 +8602,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 4,
-        "lvl15": 120
+        "perLevel": 4.5,
+        "lvl15": 127
       }
     }
   },
@@ -8662,13 +8662,13 @@
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 60,
-        "perLevel": 4.2,
-        "lvl15": 118.8
+        "perLevel": 4.1429,
+        "lvl15": 118
       }
     }
   },
@@ -8726,8 +8726,8 @@
       },
       "armor": {
         "base": 46,
-        "perLevel": 4.7,
-        "lvl15": 111.8
+        "perLevel": 4.6429,
+        "lvl15": 111
       },
       "mr": {
         "base": 38,
@@ -8736,8 +8736,8 @@
       },
       "ad": {
         "base": 62,
-        "perLevel": 4,
-        "lvl15": 118
+        "perLevel": 4.5,
+        "lvl15": 125
       }
     }
   },
@@ -8796,8 +8796,8 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 5.2,
-        "lvl15": 112.8
+        "perLevel": 5.1429,
+        "lvl15": 112
       },
       "mr": {
         "base": 38,
@@ -8806,8 +8806,8 @@
       },
       "ad": {
         "base": 58,
-        "perLevel": 4,
-        "lvl15": 114
+        "perLevel": 4.5,
+        "lvl15": 121
       }
     }
   },
@@ -8866,8 +8866,8 @@
       },
       "armor": {
         "base": 37,
-        "perLevel": 4,
-        "lvl15": 93
+        "perLevel": 4.2857,
+        "lvl15": 97
       },
       "mr": {
         "base": 38,
@@ -8926,19 +8926,19 @@
     "ccImmune": false,
     "baseStats": {
       "hp": {
-        "base": 600,
-        "perLevel": 95,
-        "lvl15": 1930
+        "base": 630,
+        "perLevel": 128,
+        "lvl15": 2422
       },
       "armor": {
         "base": 35,
-        "perLevel": 4,
-        "lvl15": 91
+        "perLevel": 4.5,
+        "lvl15": 98
       },
       "mr": {
         "base": 30,
-        "perLevel": 2,
-        "lvl15": 58
+        "perLevel": 1.3571,
+        "lvl15": 49
       },
       "ad": {
         "base": 58,
@@ -8999,18 +8999,18 @@
       },
       "armor": {
         "base": 40,
-        "perLevel": 3,
-        "lvl15": 82
+        "perLevel": 3.8571,
+        "lvl15": 94
       },
       "mr": {
         "base": 30,
-        "perLevel": 1,
-        "lvl15": 44
+        "perLevel": 1.1429,
+        "lvl15": 46
       },
       "ad": {
         "base": 50,
-        "perLevel": 3,
-        "lvl15": 92
+        "perLevel": 3.5714,
+        "lvl15": 100
       }
     }
   },
@@ -9074,8 +9074,8 @@
       },
       "ad": {
         "base": 64,
-        "perLevel": 4,
-        "lvl15": 120
+        "perLevel": 4.5,
+        "lvl15": 127
       }
     }
   },
@@ -9199,13 +9199,13 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1,
-        "lvl15": 50
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 52,
-        "perLevel": 3,
-        "lvl15": 94
+        "perLevel": 3.5714,
+        "lvl15": 102
       }
     }
   },
@@ -9254,18 +9254,18 @@
     "baseStats": {
       "hp": {
         "base": 630,
-        "perLevel": 89,
-        "lvl15": 1876
+        "perLevel": 120,
+        "lvl15": 2310
       },
       "armor": {
         "base": 45,
-        "perLevel": 4,
-        "lvl15": 101
+        "perLevel": 4.2857,
+        "lvl15": 105
       },
       "mr": {
         "base": 28,
-        "perLevel": 1,
-        "lvl15": 42
+        "perLevel": 1.1429,
+        "lvl15": 44
       },
       "ad": {
         "base": 54,
@@ -9391,18 +9391,18 @@
       },
       "armor": {
         "base": 37,
-        "perLevel": 4,
-        "lvl15": 93
+        "perLevel": 4.5,
+        "lvl15": 100
       },
       "mr": {
         "base": 36,
-        "perLevel": 2,
-        "lvl15": 64
+        "perLevel": 1.5,
+        "lvl15": 57
       },
       "ad": {
         "base": 54,
-        "perLevel": 3,
-        "lvl15": 96
+        "perLevel": 3.5,
+        "lvl15": 103
       }
     }
   },
@@ -9462,8 +9462,8 @@
       },
       "mr": {
         "base": 36,
-        "perLevel": 1.2,
-        "lvl15": 52.8
+        "perLevel": 1.1429,
+        "lvl15": 52
       },
       "ad": {
         "base": 54,

@@ -453,7 +453,9 @@ export function buildCacheKey(request: BuildRequestKey): string {
   // v92: base stats grow on the game's curve (perLevel x (0.7 + 0.04 x l)),
   // not a straight line, so every mid-level stat the engine computes moved;
   // plus Draven Q's 7.3a ratio and Kai'Sa R's shield AD ratio.
-  return `build:v92:${crypto.createHash("sha256").update(shape).digest("hex").slice(0, 32)}`;
+  // v93: base stats for 138 champions from the CN app's level 1-15 tables
+  // (owner-checked in game); AD, mana and armor at 15 mostly went up.
+  return `build:v93:${crypto.createHash("sha256").update(shape).digest("hex").slice(0, 32)}`;
 }
 
 export async function readCachedBuild(key: string): Promise<Record<string, unknown> | null> {
