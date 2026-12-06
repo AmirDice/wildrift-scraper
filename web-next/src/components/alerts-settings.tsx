@@ -86,6 +86,12 @@ export function AlertsSettings({ champions }: { champions: Champ[] }) {
       const permission = await Notification.requestPermission();
       if (permission !== "granted") {
         setStatus(permission === "denied" ? "denied" : "off");
+        // "default" means no answer: the popup was closed, or the browser never
+        // showed one (Chrome's quieter prompts put only a small crossed-out bell
+        // in the address bar). Without this the button seemed to do nothing.
+        if (permission === "default") {
+          setNote({ kind: "error", text: "Your browser did not confirm. If no popup appeared, look for a small bell or the lock icon at the left of the address bar, allow notifications for this site, then press Turn on alerts again." });
+        }
         return;
       }
       const reg = await registration();
