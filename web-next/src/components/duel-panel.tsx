@@ -732,6 +732,14 @@ function Results({ result, attacker, enemy, scaled, dummy = false, mutual = null
           </p>
         </>
       )}
+      {/* Shown for the one-sided and the mutual fight alike: the headline
+          counts the target's hard CC as time you cannot act, a practice-tool
+          bot never casts it, and in-game timings match this second number. */}
+      {result.ttkNoCc != null && result.ttkNoCc !== result.ttk && (
+        <p className="mt-1 text-center text-xs text-muted">
+          {`Your kill: ${result.ttk != null ? `${result.ttk}s` : "none inside 20 seconds"}, or ${result.ttkNoCc}s if ${enemy}'s crowd control never lands (as in practice mode)`}
+        </p>
+      )}
 
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Stat label="Time to kill" value={killed ? `${result.ttk}s` : "—"} accent={killed} />

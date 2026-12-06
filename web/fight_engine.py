@@ -5613,6 +5613,18 @@ def duel(name: str, items: list[str], runes: list[str], target: dict,
             break
         t += 0.25
 
+    # The same kill with none of the target's crowd control landing: what a
+    # practice-tool bot gives you, and what in-game timings were checked
+    # against (2026-12-06). Mirrors engine.ts duel().ttkNoCc.
+    ttk_no_cc = ttk if lockdown <= 0 else None
+    if lockdown > 0:
+        t = 0.25
+        while t <= cap + 1e-9:
+            if rotation(name, foe, target, t, level)["total"] >= fixed_need + heal_rate * t:
+                ttk_no_cc = _js_round(t * 100) / 100
+                break
+            t += 0.25
+
     window = ttk if ttk is not None else cap
     acting = max(0.25, window - lockdown)
     need = fixed_need + heal_rate * window
@@ -5628,6 +5640,7 @@ def duel(name: str, items: list[str], runes: list[str], target: dict,
         # already carries for 137 champions.
         "combo": list((FORMULAS.get(name) or {}).get("combo") or []),
         "ttk": ttk,
+        "ttkNoCc": ttk_no_cc,
         "damage": _js_round(detail["total"]),
         "autos": detail["nAutos"],
         # The short-window combo path does not report an ideal count.

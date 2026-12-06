@@ -3841,6 +3841,8 @@ export interface DuelResult {
   combo: string[];
   /** Seconds to take the target from full to zero, or null if it never gets there. */
   ttk: number | null;
+  /** The same kill if the target's crowd control never lands (a practice-tool bot). */
+  ttkNoCc: number | null;
   /** Damage in the window that killed, or the full cap window if it did not. */
   damage: number;
   autos: number;
@@ -3979,6 +3981,20 @@ export function duel(name: string, items: string[], runes: string[],
     }
   }
 
+  // The same kill with none of the target's crowd control landing: what a
+  // practice-tool bot gives you, and what in-game timings were checked against
+  // (2026-12-06: Annie on Fizz, 16.0 s here against ~16.2 s in the game, while
+  // ttk carries Fizz's 1.5 s knock-up on top). Equal to ttk when nothing locks.
+  let ttkNoCc: number | null = lockdown > 0 ? null : ttk;
+  if (lockdown > 0) {
+    for (let t = 0.25; t <= cap; t += 0.25) {
+      if (rotation(name, foe, target, t, level) >= fixedNeed + healRate * t) {
+        ttkNoCc = Math.round(t * 100) / 100;
+        break;
+      }
+    }
+  }
+
   const window = ttk ?? cap;
   const acting = Math.max(0.25, window - lockdown);
   const need = fixedNeed + healRate * window;
@@ -3994,6 +4010,7 @@ export function duel(name: string, items: string[], runes: string[],
     // already carries for 137 champions and nothing was showing.
     combo: (DATA.formulas[name]?.combo ?? []) as string[],
     ttk,
+    ttkNoCc,
     damage: Math.round(detail.damage),
     autos: detail.autos,
     autosIdeal: detail.autosIdeal,

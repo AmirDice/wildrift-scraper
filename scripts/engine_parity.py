@@ -64,7 +64,7 @@ FIELDS = ["ap", "bonusAd", "hp", "bonusHp", "mana", "haste", "crit", "critMult",
           # Low-level duels (2026-12-06): ability ranks now follow the level,
           # and everything above ran at 15, where the old fixed ranks happened
           # to be right. Level 4 has no ultimate; level 8 has rank 1.
-          "duelTtk4", "duelDamage4", "duelTtk8", "duelDamage8",
+          "duelTtk4", "duelDamage4", "duelTtk8", "duelDamage8", "duelTtkNoCc",
           "compTtk", "compEhp", "compScore"]
 
 # A plain stat block, so the two engines are compared on their own maths
@@ -202,6 +202,7 @@ def main() -> int:
             tgtShield=round(float(tgt.get("shield", 0)), 2),
             tgtCcDepth=tgt.get("ccDepth", 0), tgtCcSeconds=tgt.get("ccSeconds", 0),
             duelTtk=NO_KILL if d.get("ttk") is None else d["ttk"],
+            duelTtkNoCc=NO_KILL if d.get("ttkNoCc") is None else d["ttkNoCc"],
             duelDamage=d.get("damage", 0), duelDps=d.get("dps", 0),
             duelLockdown=d.get("lockdown", 0), duelOverkill=d.get("overkill", 0),
             duelAutos=d.get("autos", 0),
