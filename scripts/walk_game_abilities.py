@@ -64,8 +64,12 @@ class Phone:
         time.sleep(wait)
 
     def shot(self) -> Image.Image:
-        raw = subprocess.run(["adb", "-s", self.device, "exec-out", "screencap", "-p"], capture_output=True, timeout=30).stdout
-        return Image.open(io.BytesIO(raw)).convert("RGB")
+        # Raw RGBA, not -p: PNG-encoding 2340x1080 on the phone took ~1.5 s a
+        # shot, most of the walk's time. Encoded on the PC when saved instead.
+        raw = subprocess.run(["adb", "-s", self.device, "exec-out", "screencap"], capture_output=True, timeout=30).stdout
+        w, h = int.from_bytes(raw[0:4], "little"), int.from_bytes(raw[4:8], "little")
+        header = len(raw) - w * h * 4
+        return Image.frombuffer("RGBA", (w, h), raw[header:], "raw", "RGBA", 0, 1).convert("RGB")
 
 
 def rail_icon_present(img: Image.Image, phone: Phone, y_ref: int) -> bool:
@@ -79,10 +83,10 @@ def rail_icon_present(img: Image.Image, phone: Phone, y_ref: int) -> bool:
 def capture_abilities(phone: Phone, out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     for i, icon in enumerate(ICONS):
-        phone.tap(icon, 1.0)
-        phone.tap(TEXT_TOGGLE, 0.7)
+        phone.tap(icon, 0.6)
+        phone.tap(TEXT_TOGGLE, 0.4)
         phone.shot().save(out / f"ability{i}_text.png")
-        phone.tap(TABLE_TOGGLE, 0.7)
+        phone.tap(TABLE_TOGGLE, 0.4)
         phone.shot().save(out / f"ability{i}_table.png")
 
 
@@ -117,8 +121,8 @@ def main() -> int:
         log.append({"index": k, "forms": 3 if has_forms else 1})
         print(f"{k:03d} captured, forms={'3' if has_forms else '1'}", flush=True)
         (run / "_log.json").write_text(json.dumps(log, indent=1), encoding="utf-8")
-        phone.tap(CLOSE_PANEL, 1.0)
-        phone.tap(NEXT, 2.5)
+        phone.tap(CLOSE_PANEL, 0.6)
+        phone.tap(NEXT, 2.0)
     return 0
 
 
