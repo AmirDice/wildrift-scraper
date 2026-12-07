@@ -97,6 +97,15 @@ CORRECTIONS = [
     ("Akshan", "4", "Comeuppance", {"hits": [5, 6, 7], "missingHealthAmp": {"maxAmp": 2.0, "capMissing": 1.0, "expectedMissing": 0.3}},
      "Table: Bullets 5/6/7. Text: 25 + 15% AD per bullet, up to 75 + 45% (3x) by missing Health; linear to 100% missing assumed. Patch 7.3: per bullet 25/35/45 + 15% AD to 75/105/135 + 45% AD.",
      "R fires every bullet (was one) with missing-health amplification (x1.6 at the engine's 30% missing)."),
+    ("Cho'Gath", "4", "Feast", {"base": [300, 450, 600]},
+     "Table: Base Damage 300/450/600. Text rank 1: 300 true damage (300 + 50% AP + 10% bonus Health) to champions.",
+     "Feast base damage by rank (was a flat 300)."),
+    ("Nunu & Willump", "4", "Absolute Zero (full channel)", {"base": [915, 1245, 1575]},
+     "Table: Max. Damage 915/1,245/1,575 (thousands commas). Text: 180 - 915 (180 + 50% AP - 915 + 275% AP).",
+     "Full-channel damage by rank (was a flat 915)."),
+    ("Nunu & Willump", "4", "Absolute Zero (instant)", {"base": [180, 240, 300]},
+     "Table: Min. Damage 180/240/300.",
+     "Instant-release damage by rank (was a flat 180)."),
     ("Miss Fortune", "P", "Love Tap (third attack)", {"ratios": [{"stat": "bonusAd", "pct": 50}]},
      "Text: (15 + 50% bonus AD) x (60% + crit part) at 3 stacks. Patch 7.3d: bonus AD 40% -> 50%; 7.3 set the multiplier to (0.6 + crit x 0.4), as stored.",
      "Love Tap bonus AD 50% (was 40%); multiplier unchanged."),
@@ -163,10 +172,12 @@ def main() -> int:
            "- **Smolder W**: base and ratios match the readable text (65 + 60% bonus AD; Sneeze Blast 10 + 55% bonus AD + 80% AP); the trailing '55% magic damage' clause is garbled. Kept as is.",
            "- **Master Yi P**: Double Strike stores base 78 with 50% AD x2; the game's 150% is the normal attack plus a 50% strike. The stored base needs checking.",
            "- **Miss Fortune P**: the crit part of the x(60% + ...) multiplier is not readable; critScale left as stored.",
+           "- **Akali R, Annie R second damage, Fiddlesticks W**: the game's per-rank rows do not pair cleanly with ours (Fiddlesticks W is exactly double); not changed.",
+           "- **Colour band**: cyan/blue covers magic-damage text, mana and magic resist; spans there are now labelled magicManaOrMr, not mana.",
            "- **Lee Sin Q2, Akshan R**: endpoints verified; the curve between them (linear to 100% missing Health) is assumed.",
            "- **Rek'Sai E/R ratios, Lucian/Yone/Corki/Tristana/Varus/Jinx/Fiddlesticks ratios**: constant across ranks because the game's table lists no ratio row for them.",
            "", "## Missing mechanics, not added as ratios", "",
-           "Annie R (Tibbers' attacks), Caitlyn W (trapped-target bonus), Swain R (recast), Mordekaiser Q (isolated x1.45: stored as an alt component the engine never uses), Rek'Sai burrowed Q/W, Samira P, Yuumi Q (ally on-hit), Sona Q (aura attacks), Sylas P (splash), Yunara W (lingering bead), Kai'Sa P (per-stack growth), Mel P/E (Overwhelm boost, Solar Snare zone), Heimerdinger R variants, Kayn Rhaast heal."]
+           "Hwei Q Molten Fissure explosion (20/35/50/65; ours stores only its damage over time), Ryze Q 2% bonus mana and passive (the engines have no bonus-mana stat), Annie R (Tibbers' attacks), Caitlyn W (trapped-target bonus), Swain R (recast), Mordekaiser Q (isolated x1.45: stored as an alt component the engine never uses), Rek'Sai burrowed Q/W, Samira P, Yuumi Q (ally on-hit), Sona Q (aura attacks), Sylas P (splash), Yunara W (lingering bead), Kai'Sa P (per-stack growth), Mel P/E (Overwhelm boost, Solar Snare zone), Heimerdinger R variants, Kayn Rhaast heal."]
     CHANGELOG.write_text("\n".join(md) + "\n", encoding="utf-8")
     print("changelog:", CHANGELOG.relative_to(ROOT))
     return 0

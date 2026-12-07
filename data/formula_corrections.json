@@ -1390,7 +1390,25 @@
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
     },
     "Cho'Gath": {
-      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference.",
+      "abilities": {
+        "4": {
+          "components": {
+            "Feast": {
+              "_was": {
+                "base": 300
+              },
+              "base": [
+                300,
+                450,
+                600
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Table: Base Damage 300/450/600. Text rank 1: 300 true damage (300 + 50% AP + 10% bonus Health) to champions."
+            }
+          }
+        }
+      }
     },
     "Dr. Mundo": {
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
@@ -1548,7 +1566,41 @@
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
     },
     "Nunu & Willump": {
-      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference.",
+      "abilities": {
+        "4": {
+          "components": {
+            "Absolute Zero (full channel)": {
+              "_was": {
+                "base": [
+                  915
+                ]
+              },
+              "base": [
+                915,
+                1245,
+                1575
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Table: Max. Damage 915/1,245/1,575 (thousands commas). Text: 180 - 915 (180 + 50% AP - 915 + 275% AP)."
+            },
+            "Absolute Zero (instant)": {
+              "_was": {
+                "base": [
+                  180
+                ]
+              },
+              "base": [
+                180,
+                240,
+                300
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Table: Min. Damage 180/240/300."
+            }
+          }
+        }
+      }
     },
     "Rek'Sai": {
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference.",

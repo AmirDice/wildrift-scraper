@@ -131,8 +131,11 @@ def hue_stat(hue: int, text: str) -> str:
         return "armorOrAs"
     if 70 <= hue < 165:
         return "hp"
+    # Cyan/blue is shared by "magic damage" text, mana AND magic resist
+    # (audit 2026-12-07: of 74 percentages read here, 5 were really mana), so
+    # the colour alone cannot name the stat.
     if 165 <= hue < 215:
-        return "mana" if "%" in text else "magic"
+        return "magicManaOrMr" if "%" in text else "magic"
     if 215 <= hue < 295:
         return "ap"
     if 295 <= hue < 335:

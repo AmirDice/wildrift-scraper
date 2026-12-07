@@ -31,7 +31,8 @@ COMPATIBLE = {
     "ad": {"ad", "bonusAd"},
     "ap": {"ap"},
     "hp": {"ownMaxHp", "ownBonusHp", "targetMaxHp", "targetCurrentHp", "targetMissingHp", "hp", "bonusHp"},
-    "mana": {"mana", "maxMana", "bonusMana"},
+    "mana": {"mana", "maxMana", "bonusMana", "mr", "bonusMr"},          # captures before the relabel
+    "magicManaOrMr": {"mana", "maxMana", "bonusMana", "mr", "bonusMr"},
     "armorOrAs": {"armor", "bonusArmor", "attackSpeed", "bonusAs", "mr", "bonusMr"},
 }
 
