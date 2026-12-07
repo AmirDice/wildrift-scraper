@@ -1688,6 +1688,110 @@
               "_evidence": "Text: 150 (150 + 100% bonus AD + 15% of the target's max Health). Table: Percent Health Damage 15/17.5/20."
             }
           }
+        },
+        "1": {
+          "_wasDamage": [
+            {
+              "name": "Queen's Wrath empowered attack",
+              "type": "physical",
+              "base": [
+                25,
+                25,
+                25,
+                25
+              ],
+              "ratios": [
+                {
+                  "stat": "ad",
+                  "pct": [
+                    40,
+                    45,
+                    50,
+                    55
+                  ]
+                }
+              ],
+              "hits": 3,
+              "when": "per cast",
+              "note": "bonus damage on each of the next 3 basic attacks, to the target and enemies around it"
+            }
+          ],
+          "damage": [
+            {
+              "name": "Queen's Wrath empowered attack",
+              "type": "physical",
+              "base": [
+                25,
+                25,
+                25,
+                25
+              ],
+              "ratios": [
+                {
+                  "stat": "ad",
+                  "pct": [
+                    40,
+                    45,
+                    50,
+                    55
+                  ]
+                }
+              ],
+              "hits": 3,
+              "when": "per cast"
+            },
+            {
+              "name": "Prey Seeker (burrowed)",
+              "type": "magic",
+              "base": [
+                55,
+                90,
+                125,
+                160
+              ],
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": 25
+                },
+                {
+                  "stat": "ap",
+                  "pct": 70
+                }
+              ],
+              "hits": 1,
+              "when": "per cast",
+              "oncePerFight": true
+            }
+          ],
+          "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_mechanics.py)",
+          "_mechanicEvidence": "Table (burrowed Q): Prey Seeker Damage 55/90/125/160. Text: 55 magic damage (25% bonus AD + 70% AP). No ratio row: constant. Queen's Wrath kept as stored (table AD 40/45/50/55, 3 empowered attacks). Rek'Sai opens burrowed: Prey Seeker, then Un-burrow (eruption + knock-up), then fights unburrowed. Both burrowed hits are oncePerFight: re-burrowing mid-fight to repeat them is a play pattern the game gives no number for, so they are counted once, at the engage."
+        },
+        "2": {
+          "_wasDamage": [],
+          "damage": [
+            {
+              "name": "Un-burrow eruption",
+              "type": "magic",
+              "base": [
+                35,
+                65,
+                95,
+                125
+              ],
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": 80
+                }
+              ],
+              "hits": 1,
+              "when": "per cast",
+              "oncePerFight": true
+            }
+          ],
+          "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_mechanics.py)",
+          "_mechanicEvidence": "Table (burrowed W): Unburrow Damage 35/65/95/125, Knock Up Immunity 10/9/8/7 s. Text: 35 (35 + 80% AP) and a 1 s knock-up. No ratio row: constant. Rek'Sai opens burrowed: Prey Seeker, then Un-burrow (eruption + knock-up), then fights unburrowed. Both burrowed hits are oncePerFight: re-burrowing mid-fight to repeat them is a play pattern the game gives no number for, so they are counted once, at the engage."
         }
       }
     },

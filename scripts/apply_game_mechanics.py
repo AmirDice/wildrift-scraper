@@ -46,7 +46,24 @@ MECHANICS = [
 ]
 
 # Whole damage lists for abilities gaining a new damage event.
+REKSAI_ENGAGE = ("Rek'Sai opens burrowed: Prey Seeker, then Un-burrow (eruption + knock-up), then fights "
+                 "unburrowed. Both burrowed hits are oncePerFight: re-burrowing mid-fight to repeat them is a "
+                 "play pattern the game gives no number for, so they are counted once, at the engage.")
 DAMAGE_LISTS = [
+    ("Rek'Sai", "1", [
+        {"name": "Queen's Wrath empowered attack", "type": "physical", "base": [25, 25, 25, 25],
+         "ratios": [{"stat": "ad", "pct": [40, 45, 50, 55]}], "hits": 3, "when": "per cast"},
+        {"name": "Prey Seeker (burrowed)", "type": "magic", "base": [55, 90, 125, 160],
+         "ratios": [{"stat": "bonusAd", "pct": 25}, {"stat": "ap", "pct": 70}], "hits": 1,
+         "when": "per cast", "oncePerFight": True},
+    ], "Table (burrowed Q): Prey Seeker Damage 55/90/125/160. Text: 55 magic damage (25% bonus AD + 70% AP). "
+       "No ratio row: constant. Queen's Wrath kept as stored (table AD 40/45/50/55, 3 empowered attacks). " + REKSAI_ENGAGE),
+    ("Rek'Sai", "2", [
+        {"name": "Un-burrow eruption", "type": "magic", "base": [35, 65, 95, 125],
+         "ratios": [{"stat": "ap", "pct": 80}], "hits": 1, "when": "per cast", "oncePerFight": True},
+    ], "Table (burrowed W): Unburrow Damage 35/65/95/125, Knock Up Immunity 10/9/8/7 s. Text: 35 (35 + 80% AP) "
+       "and a 1 s knock-up. No ratio row: constant. " + REKSAI_ENGAGE),
+
     ("Swain", "4", [
         {"name": "Demonic Ascension", "type": "magic", "base": [15, 25, 35],
          "ratios": [{"stat": "ap", "pct": 6}], "when": "dot total"},

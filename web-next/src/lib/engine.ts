@@ -2417,6 +2417,9 @@ export function rotation(name: string, st: any, target: any, window: number,
       } else {
         comps = raw.filter((c: any) => !c.alt && !c.dropped && c.when !== "per auto");
       }
+      // oncePerFight: a hit the fight only gets once (Rek'Sai's burrowed
+      // engage), so later casts of the slot leave it out.
+      if (castIndex > 0) comps = comps.filter((c: any) => !c.oncePerFight);
       if (ab.stackGated && seq.slice(0, actionIndex).filter((a) => a === "auto").length < 4)
         comps = [];
       for (const c of raw)
@@ -2616,6 +2619,7 @@ export function rotation(name: string, st: any, target: any, window: number,
         && !c.dropped && c.when !== "per auto");
       if (preferred.length) damageEntries = preferred.map((c: any) => [c, castMultiplierSum]);
     }
+    damageEntries = damageEntries.map(([c, n]) => [c, c.oncePerFight ? Math.min(1, n) : n] as [any, number]);
     let abilityDamage = 0;
     for (const [c, componentCasts] of damageEntries) {
       const cd2 = compDmg(c, rank, slot) * componentCasts * ampA;

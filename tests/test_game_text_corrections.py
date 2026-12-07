@@ -166,3 +166,14 @@ def test_swain_r_has_its_recast():
     names = [c["name"] for c in fe.FORMULAS["Swain"]["abilities"]["4"]["damage"]]
     assert "Demonflare (recast)" in names
     assert ratios("Swain", "4", "Demonflare (recast)") == {"ap": 45}
+
+
+def test_reksai_burrowed_engage_counts_once_per_fight():
+    st = fe.resolve_stats("Rek'Sai", LEVEL, ["black-cleaver"], [])
+    short = fe.rotation("Rek'Sai", st, SOFT, 8, LEVEL)["bySlot"].get("2", 0.0)
+    long = fe.rotation("Rek'Sai", st, SOFT, 20, LEVEL)["bySlot"].get("2", 0.0)
+    assert short > 0 and long == pytest.approx(short)            # the eruption lands once
+    names = {c["name"]: c for c in fe.FORMULAS["Rek'Sai"]["abilities"]["1"]["damage"]}
+    assert names["Prey Seeker (burrowed)"]["oncePerFight"] is True
+    assert ratios("Rek'Sai", "1", "Prey Seeker (burrowed)") == {"bonusAd": 25, "ap": 70}
+    assert ratios("Rek'Sai", "2", "Un-burrow eruption") == {"ap": 80}

@@ -327,7 +327,7 @@ def _apply_formula_corrections(formulas: dict) -> int:
                     if "crossRatios" in fix:
                         component["crossRatios"] = fix["crossRatios"]
                     for key in ("baseAdd", "hits", "when", "recastIndex",
-                                "empowerLimit", "mortalWill", "gritScale", "missingHealthAmp", "dropped",
+                                "empowerLimit", "mortalWill", "gritScale", "missingHealthAmp", "dropped", "oncePerFight",
                                 "comboState", "preferredAlt"):
                         if key in fix:
                             component[key] = fix[key]
@@ -3658,6 +3658,10 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                 comps = [c for c in raw_damage
                          if not c.get("alt") and not c.get("dropped")
                          and c.get("when") != "per auto"]
+            # oncePerFight: a hit the fight only gets once (Rek'Sai's burrowed
+            # engage), so later casts of the slot leave it out.
+            if cast_index > 0:
+                comps = [c for c in comps if not c.get("oncePerFight")]
             if ability.get("stackGated"):
                 attack_stacks = sum(1 for a in seq[:action_index] if a == "auto")
                 if attack_stacks < 4:
@@ -3928,6 +3932,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                          and not c.get("dropped") and c.get("when") != "per auto"]
             if preferred:
                 damage_entries = [(c, cast_multiplier_sum) for c in preferred]
+        damage_entries = [(c, min(1.0, n) if c.get("oncePerFight") else n) for c, n in damage_entries]
         d = 0.0
         for c, component_casts in damage_entries:
             cd = comp_dmg(c, rank, slot) * component_casts * amp_a
