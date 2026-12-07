@@ -121,10 +121,64 @@ def parse_table(img: np.ndarray) -> dict:
     return out
 
 
+#: Hue (degrees) of coloured tooltip text -> what it means. Measured on
+#: captures 2026-12-07: AD ratio orange ~30, physical damage ~20, AP ratio
+#: purple ~244, magic damage cyan ~188, crowd control magenta ~312.
+def hue_stat(hue: int, text: str) -> str:
+    if 10 <= hue < 42:
+        return "ad" if "%" in text else "physical"
+    if 42 <= hue < 70:
+        return "armorOrAs"
+    if 70 <= hue < 165:
+        return "hp"
+    if 165 <= hue < 215:
+        return "mana" if "%" in text else "magic"
+    if 215 <= hue < 295:
+        return "ap"
+    if 295 <= hue < 335:
+        return "cc"
+    return "crit"
+
+
+def coloured_spans(crop: np.ndarray, wd) -> list[dict]:
+    """Coloured stretches inside one OCR line: a ratio's stat is shown only by
+    its colour and icon, so each stretch is OCR'd on its own with its hue."""
+    x0, y0 = max(0, int(wd.x - wd.w / 2)), max(0, int(wd.y - wd.h / 2))
+    box = crop[y0:y0 + wd.h, x0:x0 + wd.w]
+    if box.size == 0:
+        return []
+    hsv = cv2.cvtColor(box, cv2.COLOR_BGR2HSV)
+    mask = (hsv[:, :, 1] > 90) & (hsv[:, :, 2] > 120)
+    cols = mask.sum(0) > 0
+    out, i, width, gap = [], 0, len(cols), max(4, int(wd.h * 0.8))
+    while i < width:
+        if not cols[i]:
+            i += 1
+            continue
+        j = last = i
+        while j < width and (cols[j] or j - last < gap):
+            if cols[j]:
+                last = j
+            j += 1
+        if last - i >= 6:
+            seg = box[:, max(0, i - 3):last + 4]
+            hue = int(np.median(hsv[:, i:last + 1, 0][mask[:, i:last + 1]]) * 2)
+            big = cv2.copyMakeBorder(cv2.resize(seg, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC),
+                                     20, 20, 20, 20, cv2.BORDER_REPLICATE)
+            text = "".join(w.text for w in ocr.read_words(big))
+            out.append({"text": text, "hue": hue, "stat": hue_stat(hue, text)})
+        i = j
+    return out
+
+
 def parse_text(img: np.ndarray) -> dict:
-    _crop, words = words_in(img)
-    lines = [" ".join(w.text for w in r) for r in rows_of(words)]
-    return {"lines": lines}
+    crop, words = words_in(img)
+    lines = []
+    for row in rows_of(words):
+        text = " ".join(w.text for w in row)
+        spans = [sp for w in row for sp in coloured_spans(crop, w)]
+        lines.append({"text": text, "spans": spans})
+    return {"lines": [l["text"] for l in lines], "rich": lines}
 
 
 def extract_folder(champ: Path) -> dict:
@@ -171,6 +225,20 @@ def main() -> int:
         if only and champ.name != only:
             continue
         out = champ / "extracted.json"
+        if "--text-only" in argv:
+            if not out.exists():
+                continue
+            entry = json.loads(out.read_text(encoding="utf-8"))
+            if any("rich" in (a.get("text") or {}) for f in entry.values() for a in f):
+                continue                                   # already re-read
+            for form, abilities in entry.items():
+                for i, ab in enumerate(abilities):
+                    tx = champ / form / f"ability{i}_text.png"
+                    if tx.exists():
+                        ab["text"] = parse_text(cv2.imread(str(tx)))
+            out.write_text(json.dumps(entry, ensure_ascii=False, indent=1), encoding="utf-8")
+            print(champ.name, "text", flush=True)
+            continue
         if out.exists() and not only:
             continue
         entry = extract_folder(champ)
