@@ -127,29 +127,55 @@ def parse_text(img: np.ndarray) -> dict:
     return {"lines": lines}
 
 
+def extract_folder(champ: Path) -> dict:
+    entry = {}
+    for form in sorted(p for p in champ.iterdir() if p.is_dir()):
+        abilities = []
+        for i in range(5):
+            t, tx = form / f"ability{i}_table.png", form / f"ability{i}_text.png"
+            ab = {"slot": ["P", "Q", "W", "E", "R"][i]}
+            if t.exists():
+                ab["table"] = parse_table(cv2.imread(str(t)))
+            if tx.exists():
+                ab["text"] = parse_text(cv2.imread(str(tx)))
+            abilities.append(ab)
+        entry[form.name] = abilities
+    return entry
+
+
 def main() -> int:
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
+    """Each champion is saved to <folder>/extracted.json as soon as it is read,
+    and skipped when that file exists, so a stopped run resumes. --shard i/n
+    takes every n-th folder, for n processes in parallel. --merge writes the
+    combined <run>/abilities.json."""
+    argv = sys.argv[1:]
+    flag = lambda name: argv[argv.index(name) + 1] if name in argv else None  # noqa: E731
+    only, shard, merge = flag("--only"), flag("--shard"), "--merge" in argv
+    args = [a for k, a in enumerate(argv) if not a.startswith("--") and (k == 0 or argv[k - 1] not in ("--only", "--shard"))]
     run = Path(args[0]) if args else max(p for p in (ROOT / "data/captures/game_abilities").glob("20*") if p.is_dir())
-    result = {}
-    for champ in sorted(p for p in run.iterdir() if p.is_dir()):
+    folders = sorted(p for p in run.iterdir() if p.is_dir() and p.name[0].isdigit())
+    if merge:
+        names = json.loads((run / "_champions.json").read_text(encoding="utf-8")) if (run / "_champions.json").exists() else {}
+        result = {}
+        for f in folders:
+            out = f / "extracted.json"
+            if out.exists():
+                result[f.name] = {"champion": names.get(f.name), **json.loads(out.read_text(encoding="utf-8"))}
+        (run / "abilities.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"merged {len(result)} of {len(folders)}")
+        return 0
+    if shard:
+        k, n = map(int, shard.split("/"))
+        folders = folders[k::n]
+    for champ in folders:
         if only and champ.name != only:
             continue
-        entry = {}
-        for form in sorted(p for p in champ.iterdir() if p.is_dir()):
-            abilities = []
-            for i in range(5):
-                t, tx = form / f"ability{i}_table.png", form / f"ability{i}_text.png"
-                ab = {"slot": ["P", "Q", "W", "E", "R"][i]}
-                if t.exists():
-                    ab["table"] = parse_table(cv2.imread(str(t)))
-                if tx.exists():
-                    ab["text"] = parse_text(cv2.imread(str(tx)))
-                abilities.append(ab)
-            entry[form.name] = abilities
-        result[champ.name] = entry
+        out = champ / "extracted.json"
+        if out.exists() and not only:
+            continue
+        entry = extract_folder(champ)
+        out.write_text(json.dumps(entry, ensure_ascii=False, indent=1), encoding="utf-8")
         print(champ.name, {f: [a.get("table", {}).get("name") for a in v] for f, v in entry.items()}, flush=True)
-    (run / "abilities.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
 
