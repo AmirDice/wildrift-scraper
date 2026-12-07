@@ -22,6 +22,9 @@ const _flag = process.env.NEXT_PUBLIC_BUILD_TOOLS?.toLowerCase();
 
 export const BUILD_TOOLS_LIVE = !(_flag === "0" || _flag === "false");
 
+/** Hold Battle Simulator behind its Coming soon screen until its next launch. */
+export const BATTLE_SIM_LIVE = false;
+
 // DRAFT_TOOL_LIVE gates the Draft Assistant (/draft) SEPARATELY from the rest
 // of the build tools, which are launched and must stay up.
 //

@@ -5,6 +5,7 @@ import { CURRENT_PATCH } from "@/lib/patch";
 import { useCallback, useEffect, useState } from "react";
 import { Card } from "@/components/ui";
 import { ShareBuildButton } from "@/components/share-build";
+import { BATTLE_SIM_LIVE } from "@/lib/flags";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -193,7 +194,7 @@ export function AlbumDetail({ id }: { id: string }) {
                 >
                   Open in Build Studio →
                 </Link>
-                {build.items.length > 0 && (
+                {BATTLE_SIM_LIVE && build.items.length > 0 && (
                   <Link
                     href={`/build?champion=${build.championSlug}&tab=lab&items=${build.items.join(",")}&runes=${encodeURIComponent(build.runes.join(","))}`}
                     className="text-xs font-semibold text-accent transition hover:opacity-80"

@@ -24,7 +24,7 @@ import { track } from "@/components/share-build";
 import { CounterBuilderCta, GenerateBuildCta } from "@/components/tool-crosslinks";
 import { BuildTour, type TourStep } from "@/components/build-tour";
 import { getChampions, pendingChampions } from "@/lib/data";
-import { recommendedBuildsLive } from "@/lib/flags";
+import { BATTLE_SIM_LIVE, recommendedBuildsLive } from "@/lib/flags";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -60,7 +60,9 @@ const TABS = [
     id: "customize",
     label: "Battle Sim",
     shortLabel: "Battle Sim",
-    help: "Build from scratch or load a generated build, then fight with it: duel any champion, run 200 fights against another build, write your own combo, and see burst and kill thresholds.",
+    help: BATTLE_SIM_LIVE
+      ? "Build from scratch or load a generated build, then test it against another champion."
+      : "Battle Simulator is coming soon. The other Build Studio tools are available now.",
   },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
@@ -170,13 +172,12 @@ export function BuildStudio({ initialChampion, initialTab, initialLab, initialCo
   const comparisonChoices = builds && recommendedBuildsLive(rec.champion.name)
     ? variants.map((key) => comparableFromBuild(key, builds.builds[key]))
     : [];
-  // The Lab seeds itself from the curated record, so it only opens for a
-  // champion that has one. Both generators compute their answer live and work
-  // for everyone.
-  const availableTabs = builds ? TABS : TABS.filter((entry) => entry.id !== "customize");
+  // The Coming soon page is available for every champion. Once launched,
+  // the simulator needs a curated record to seed its loadout.
+  const availableTabs = !BATTLE_SIM_LIVE || builds ? TABS : TABS.filter((entry) => entry.id !== "customize");
   const effectiveTab = availableTabs.some((entry) => entry.id === tab) ? tab : "generate";
   useEffect(() => {
-    if (effectiveTab === "customize" && !labSeen.current) {
+    if (BATTLE_SIM_LIVE && effectiveTab === "customize" && !labSeen.current) {
       labSeen.current = true;
       track("custom_opened");
     }
@@ -223,15 +224,15 @@ export function BuildStudio({ initialChampion, initialTab, initialLab, initialCo
           describe the tab that happened to be open. Keying by tab remounts the
           tour, so opening a tab for the first time starts its own -- and a tab
           already seen stays quiet. */}
-      <BuildTour
+      {(effectiveTab !== "customize" || BATTLE_SIM_LIVE) && <BuildTour
         key={effectiveTab}
         storageKey={tours[effectiveTab].storageKey}
         steps={tours[effectiveTab].steps}
         label="Tour"
         inline
-      />
+      />}
       {/* champion search + selector strip */}
-      <details className="mb-3 rounded-xl border border-line bg-surface p-3">
+      <details hidden={effectiveTab === "customize" && !BATTLE_SIM_LIVE} className="mb-3 rounded-xl border border-line bg-surface p-3">
         <summary className="cursor-pointer text-sm text-muted">Champion · <strong className="text-text">{name}</strong> · Change</summary>
       <section className="glass rounded-[1.5rem] border border-white/[0.1] p-3.5 sm:p-4" data-studio-champion-picker>
         <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -267,7 +268,7 @@ export function BuildStudio({ initialChampion, initialTab, initialLab, initialCo
       </details>
 
       {/* champion header with splash-art banner */}
-      <div hidden={forms.length < 2} data-studio-champion-header className="relative mt-3 min-h-[8.5rem] overflow-hidden rounded-[1.5rem] border border-white/[0.1] shadow-[inset_0_1px_rgba(255,255,255,.1)]">
+      <div hidden={forms.length < 2 || (effectiveTab === "customize" && !BATTLE_SIM_LIVE)} data-studio-champion-header className="relative mt-3 min-h-[8.5rem] overflow-hidden rounded-[1.5rem] border border-white/[0.1] shadow-[inset_0_1px_rgba(255,255,255,.1)]">
         {rec.champion.splash && (
           <>
             <img src={rec.champion.splash} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover object-top opacity-40" />
@@ -355,6 +356,7 @@ export function BuildStudio({ initialChampion, initialTab, initialLab, initialCo
           >
             <span className="sm:hidden">{entry.shortLabel}</span>
             <span className="hidden sm:inline">{entry.label}</span>
+            {entry.id === "customize" && !BATTLE_SIM_LIVE && <span className="mt-0.5 block text-[9px] font-medium uppercase tracking-wide text-gold">Coming soon</span>}
           </a>
         ))}
       </div>
@@ -400,7 +402,24 @@ export function BuildStudio({ initialChampion, initialTab, initialLab, initialCo
         {effectiveTab === "ranked" && (
           <RankedBuilds champion={rec.champion.name} slug={rec.champion.slug} />
         )}
-        {effectiveTab === "customize" && builds && (
+        {effectiveTab === "customize" && !BATTLE_SIM_LIVE && (
+          <section aria-labelledby="battle-sim-coming-soon" data-battle-sim-coming-soon className="glass mx-auto max-w-3xl rounded-2xl border border-line px-5 py-12 text-center sm:px-10 sm:py-20">
+            <div aria-hidden="true" className="mx-auto mb-6 grid h-16 w-16 place-items-center rounded-2xl border border-accent/25 bg-accent/10 text-accent">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Battle Simulator</p>
+            <h2 id="battle-sim-coming-soon" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Coming soon</h2>
+            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted">We&rsquo;re getting the Battle Simulator ready. In the meantime, generate a build, plan against an enemy team, or explore ranked builds.</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <button type="button" onClick={() => setTab("generate")} className="min-h-11 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-black transition hover:opacity-90">Generate a build</button>
+              <button type="button" onClick={() => setTab("ranked")} className="min-h-11 rounded-xl border border-line px-5 py-3 text-sm font-semibold text-text transition hover:bg-white/5">Explore ranked builds</button>
+            </div>
+          </section>
+        )}
+        {effectiveTab === "customize" && BATTLE_SIM_LIVE && builds && (
           <BuildCustomizer
             key={labSeed?.id ?? "empty"}
             name={engineName}
@@ -700,7 +719,7 @@ function GenerateTab({
           {/* The generator has no fight of its own; the Lab does. Rebuilding a
               generated loadout by hand to run it through the damage check was
               the only way across, which nobody was going to do. */}
-          <button
+          {BATTLE_SIM_LIVE && <button
             onClick={() => onTestInLab({
               items: [...(advice?.items ?? [])],
               // The Lab holds ONE boots slot. Send the tier-3 the build
@@ -729,7 +748,7 @@ function GenerateTab({
               </span>
             </span>
             <span aria-hidden className="shrink-0 text-sm font-semibold text-accent">→</span>
-          </button>
+          </button>}
           <BuildFeedback champion={name} />
         </>
       )}
