@@ -462,7 +462,9 @@ export function buildCacheKey(request: BuildRequestKey): string {
   // own ability tables (100 cooldowns, 18 bases, 4 ratios, 2 bonus-AD fixes).
   // v96: 22 ability ratio/base fixes from the game's tooltips (Volibear R
   // landing damage, Akshan R bullets, Rek'Sai, Lucian, Yone, Lee Sin, Kayn...).
-  return `build:v96:${crypto.createHash("sha256").update(shape).digest("hex").slice(0, 32)}`;
+  // v97: mechanics from the game's tooltips: Mordekaiser Q isolation and level
+  // damage, Ryze Q bonus mana, Swain R recast.
+  return `build:v97:${crypto.createHash("sha256").update(shape).digest("hex").slice(0, 32)}`;
 }
 
 export async function readCachedBuild(key: string): Promise<Record<string, unknown> | null> {

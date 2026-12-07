@@ -287,6 +287,9 @@ def _apply_formula_corrections(formulas: dict) -> int:
             if ability is not None and "recastMultiplier" in patch:
                 ability["recastMultiplier"] = patch["recastMultiplier"]
                 applied += 1
+            if ability is not None and "isolatedMultiplier" in patch:
+                ability["isolatedMultiplier"] = patch["isolatedMultiplier"]
+                applied += 1
             if ability is not None and "nextCastMultiplier" in patch:
                 ability["nextCastMultiplier"] = patch["nextCastMultiplier"]
                 applied += 1
@@ -324,7 +327,7 @@ def _apply_formula_corrections(formulas: dict) -> int:
                     if "crossRatios" in fix:
                         component["crossRatios"] = fix["crossRatios"]
                     for key in ("baseAdd", "hits", "when", "recastIndex",
-                                "empowerLimit", "mortalWill", "gritScale", "missingHealthAmp",
+                                "empowerLimit", "mortalWill", "gritScale", "missingHealthAmp", "dropped",
                                 "comboState", "preferredAlt"):
                         if key in fix:
                             component[key] = fix[key]
@@ -997,6 +1000,8 @@ def resolve_stats(name: str, level: int, item_slugs: list[str],
         # it nothing without any special-casing.
         "haste": 0.0, "basicHaste": 0.0, "ultimateHaste": 0.0,
         "mana": base("mana", 0.0),
+        # Kept apart so "bonus mana" ratios (Ryze) can be told from the base pool.
+        "baseMana": base("mana", 0.0),
         "flatPen": 0.0, "pctPenFactors": [], "flatMagicPen": 0.0, "pctMagicPen": 0.0,
         "tenacity": 0.0, "grievousWounds": 0.0, "shieldCut": 0.0,
         "ccRemoval": 0.0, "stasisSec": 0.0, "basicAttackDr": 0.0, "targetAsSlow": 0.0,
@@ -3440,7 +3445,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                    "targetMaxHp": target["hp"], "targetCurrentHp": target["hp"] * 0.7,
                    "targetMissingHp": target["hp"] * 0.3, "ownMaxHp": st["hp"],
                    "ownBonusHp": st["bonusHp"], "armor": st["armor"], "mr": st["mr"],
-                   "bonusMs": st["bonusMs"], "bonusArmor": 0, "bonusMr": 0}.get(stat, 0)
+                   "bonusMs": st["bonusMs"], "bonusArmor": 0, "bonusMr": 0,
+                   "bonusMana": max(0.0, st.get("mana", 0.0) - st.get("baseMana", 0.0))}.get(stat, 0)
             val += pct * src
         for r in comp.get("crossRatios") or []:
             left = {"targetMaxHp": target["hp"],
@@ -3668,6 +3674,10 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                 cast_multiplier = float(multipliers[min(cast_index, len(multipliers) - 1)])
             elif ability.get("nextCastMultiplier") and cast_index > 0:
                 cast_multiplier = float(ability["nextCastMultiplier"])
+            # "Damage is increased by X% if it hits only a single enemy"
+            # (Mordekaiser Q). A fight with no secondary targets is isolated.
+            if ability.get("isolatedMultiplier") and not secondary_targets:
+                cast_multiplier *= float(_rank_val(ability["isolatedMultiplier"], rank) or 1.0)
             for c in comps:
                 cd = comp_dmg(c, rank, slot) * cast_multiplier * amp_a
                 add_t(c["type"], cd)
@@ -3903,6 +3913,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         cast_multiplier_sum = float(casts)
         if ab.get("nextCastMultiplier") and casts > 1:
             cast_multiplier_sum = 1.0 + (casts - 1) * float(ab["nextCastMultiplier"])
+        if ab.get("isolatedMultiplier") and not secondary_targets:
+            cast_multiplier_sum *= float(_rank_val(ab["isolatedMultiplier"], rank) or 1.0)
         damage_entries = [(c, cast_multiplier_sum) for c in dmg_comps]
         if ab.get("statefulCombo"):
             initial = [c for c in dmg_comps if c.get("comboState") == "initial"]

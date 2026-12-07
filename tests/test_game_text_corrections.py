@@ -139,3 +139,30 @@ def test_akshan_r_fires_every_bullet():
     # Five bullets at rank 1 against one bullet before: well over 3x a single shot.
     comp = component("Akshan", "4", "Comeuppance")
     assert fe._rank_val(comp["hits"], 0) == 5
+
+
+# ------------------------------------------------------------ mechanics (scripts/apply_game_mechanics.py)
+
+def test_mordekaiser_q_isolation_multiplier_and_level_damage():
+    q = fe.FORMULAS["Mordekaiser"]["abilities"]["1"]
+    assert q["isolatedMultiplier"] == [1.45, 1.5, 1.55, 1.6]
+    assert component("Mordekaiser", "1", "Obliterate")["baseAdd"] == {"lvlRange": [4, 70]}
+    assert component("Mordekaiser", "1", "Obliterate Single-Target Bonus")["dropped"] is True
+    st = fe.resolve_stats("Mordekaiser", LEVEL, ["rabadons-deathcap"], [])
+    alone = fe.rotation("Mordekaiser", st, SOFT, 2.5, LEVEL)["bySlot"]["1"]
+    crowd = fe.rotation("Mordekaiser", st, SOFT, 2.5, LEVEL, secondary_targets=2)["bySlot"]["1"]
+    assert alone == pytest.approx(crowd * 1.6, rel=1e-6)          # rank 4 at level 13
+
+
+def test_ryze_q_scales_with_bonus_mana_not_base_mana():
+    assert ratios("Ryze", "1", "Overload") == {"ap": 45, "bonusMana": 2}
+    bare = slot_damage("Ryze", "1", [], SOFT, 2.5)
+    st = fe.resolve_stats("Ryze", LEVEL, [], [])
+    assert st["baseMana"] == pytest.approx(st["mana"])          # no items: no bonus mana
+    assert slot_damage("Ryze", "1", ["archangels-staff"], SOFT, 2.5) > bare
+
+
+def test_swain_r_has_its_recast():
+    names = [c["name"] for c in fe.FORMULAS["Swain"]["abilities"]["4"]["damage"]]
+    assert "Demonflare (recast)" in names
+    assert ratios("Swain", "4", "Demonflare (recast)") == {"ap": 45}

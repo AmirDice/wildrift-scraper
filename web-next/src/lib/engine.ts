@@ -366,7 +366,7 @@ export function resolveStats(name: string, level: number, itemSlugs: string[],
     // feeds the AD/AP/HP-from-mana conversions, so a flat assumption
     // short-changed every Manamune/Archangel's/Winter's build.
     crit: 0, critMult: BASE_CRIT_MULT, critDisabled: 0,
-    haste: 0, basicHaste: 0, ultimateHaste: 0, mana: base("mana", 0),
+    haste: 0, basicHaste: 0, ultimateHaste: 0, mana: base("mana", 0), baseMana: base("mana", 0),
     flatPen: 0, pctPenFactors: [] as number[], flatMagicPen: 0, pctMagicPen: 0,
     baseMs: bs.moveSpeed?.base || 330, bonusMs: 0, tenacity: 0,
     abilityAmp: 0, damageAmp: 0, attackDamageAmp: 0,
@@ -1834,6 +1834,8 @@ export function rotation(name: string, st: any, target: any, window: number,
         targetMaxHp: target.hp, targetCurrentHp: target.hp * 0.7,
         targetMissingHp: target.hp * 0.3, ownMaxHp: st.hp, ownBonusHp: st.bonusHp,
         armor: st.armor, mr: st.mr, bonusMs: st.bonusMs, bonusArmor: 0, bonusMr: 0,
+        // Kept apart so "bonus mana" ratios (Ryze) can be told from the base pool.
+        bonusMana: Math.max(0, Number(st.mana ?? 0) - Number(st.baseMana ?? 0)),
       };
       val += pct * (src[r.stat] ?? 0);
     }
@@ -2422,9 +2424,13 @@ export function rotation(name: string, st: any, target: any, window: number,
       const rank = rankOf[slot] ?? 3;
       const ampA = 1 + st.abilityAmp + rampAbilityAmp;
       const recastMultipliers = ab.recastMultiplier as number[] | undefined;
-      const castMultiplier = recastMultipliers?.length
+      // "Damage is increased by X% if it hits only a single enemy"
+      // (Mordekaiser Q). A fight with no secondary targets is isolated.
+      const isolated = ab.isolatedMultiplier && !secondaryTargets
+        ? (rankVal(ab.isolatedMultiplier, rank) || 1) : 1;
+      const castMultiplier = (recastMultipliers?.length
         ? Number(recastMultipliers[Math.min(castIndex, recastMultipliers.length - 1)]) || 1
-        : (ab.nextCastMultiplier && castIndex > 0 ? Number(ab.nextCastMultiplier) : 1);
+        : (ab.nextCastMultiplier && castIndex > 0 ? Number(ab.nextCastMultiplier) : 1)) * isolated;
       let abilityDamage = 0;
       for (const c of comps) {
         const cd = compDmg(c, rank, slot) * castMultiplier * ampA;
@@ -2595,8 +2601,9 @@ export function rotation(name: string, st: any, target: any, window: number,
       castLog[slot] = { name: ab.name ?? slot, casts: hwei ? hwei.casts[slot] : casts,
         max: hwei ? hwei.casts[slot] : maxCasts };
     const ampA = 1 + st.abilityAmp + rampAbilityAmp;
-    const castMultiplierSum = ab.nextCastMultiplier && casts > 1
-      ? 1 + (casts - 1) * Number(ab.nextCastMultiplier) : casts;
+    const castMultiplierSum = (ab.nextCastMultiplier && casts > 1
+      ? 1 + (casts - 1) * Number(ab.nextCastMultiplier) : casts)
+      * (ab.isolatedMultiplier && !secondaryTargets ? (rankVal(ab.isolatedMultiplier, rank) || 1) : 1);
     let damageEntries: Array<[any, number]> = dmgComps.map((c: any) => [c, castMultiplierSum]);
     if (ab.statefulCombo) {
       const initial = dmgComps.filter((c: any) => c.comboState === "initial");

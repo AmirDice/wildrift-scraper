@@ -133,6 +133,9 @@ def _apply_formula_corrections(formulas: dict) -> int:
             if ability is not None and "recastMultiplier" in patch:
                 ability["recastMultiplier"] = patch["recastMultiplier"]
                 applied += 1
+            if ability is not None and "isolatedMultiplier" in patch:
+                ability["isolatedMultiplier"] = patch["isolatedMultiplier"]
+                applied += 1
             if ability is not None and "nextCastMultiplier" in patch:
                 ability["nextCastMultiplier"] = patch["nextCastMultiplier"]
                 applied += 1
@@ -170,7 +173,7 @@ def _apply_formula_corrections(formulas: dict) -> int:
                     if "crossRatios" in fix:
                         component["crossRatios"] = fix["crossRatios"]
                     for key in ("baseAdd", "hits", "when", "recastIndex",
-                                "empowerLimit", "mortalWill", "gritScale", "missingHealthAmp",
+                                "empowerLimit", "mortalWill", "gritScale", "missingHealthAmp", "dropped",
                                 "comboState", "preferredAlt"):
                         if key in fix:
                             component[key] = fix[key]

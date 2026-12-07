@@ -21,7 +21,40 @@
         "resource": "none",
         "asEfficiency": 0.3
       },
-      "reason": "Extraction says resource=mana; Mordekaiser is manaless (base mana=null, no costs). Unlike Garen he has NO noResource mechanic either, so nothing told the model mana stats are dead on him. 7.2d drift: asEfficiency 0.3 -> 0.2. The 7.2d re-extraction moved this value without the patch touching the champion's attack pattern (asEfficiency 0.3 -> asEfficiency 0.3 -> 0.2); the pre-patch value is what the current builds were judged on. Re-litigate with evidence rather than letting an unrelated patch re-tune it."
+      "reason": "Extraction says resource=mana; Mordekaiser is manaless (base mana=null, no costs). Unlike Garen he has NO noResource mechanic either, so nothing told the model mana stats are dead on him. 7.2d drift: asEfficiency 0.3 -> 0.2. The 7.2d re-extraction moved this value without the patch touching the champion's attack pattern (asEfficiency 0.3 -> asEfficiency 0.3 -> 0.2); the pre-patch value is what the current builds were judged on. Re-litigate with evidence rather than letting an unrelated patch re-tune it.",
+      "abilities": {
+        "1": {
+          "_was_isolatedMultiplier": null,
+          "isolatedMultiplier": [
+            1.45,
+            1.5,
+            1.55,
+            1.6
+          ],
+          "components": {
+            "Obliterate": {
+              "_was": {
+                "baseAdd": null
+              },
+              "baseAdd": {
+                "lvlRange": [
+                  4,
+                  70
+                ]
+              },
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_mechanics.py)"
+            },
+            "Obliterate Single-Target Bonus": {
+              "_was": {
+                "dropped": null
+              },
+              "dropped": true,
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_mechanics.py)"
+            }
+          },
+          "_mechanicEvidence": "Text: 'Damage is increased by 45% ... if it hits only a single enemy'; the table row the extraction read as 'Bonus AD Ratio' 45/50/55/60 is this increase by rank. Text base '80 + (4-70)': 4-70 more by champion level. The old 'Single-Target Bonus' component (bonus AD 45-60%) was that row misread and is dropped."
+        }
+      }
     },
     "Graves": {
       "knowledge": {
@@ -1680,7 +1713,68 @@
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
     },
     "Swain": {
-      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference.",
+      "abilities": {
+        "4": {
+          "_wasDamage": [
+            {
+              "name": "Demonic Ascension",
+              "type": "magic",
+              "base": [
+                15,
+                25,
+                35
+              ],
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": 6
+                }
+              ],
+              "hits": 1,
+              "when": "dot total",
+              "durationS": 4
+            }
+          ],
+          "damage": [
+            {
+              "name": "Demonic Ascension",
+              "type": "magic",
+              "base": [
+                15,
+                25,
+                35
+              ],
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": 6
+                }
+              ],
+              "when": "dot total"
+            },
+            {
+              "name": "Demonflare (recast)",
+              "type": "magic",
+              "base": [
+                150,
+                150,
+                150
+              ],
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": 45
+                }
+              ],
+              "hits": 1,
+              "when": "per cast"
+            }
+          ],
+          "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_mechanics.py)",
+          "_mechanicEvidence": "Text: Recast deals 150 (150 + 45% AP). The table lists per-rank rows only for values that change (the damage over time 15/25/35, the heal); it has no recast row, so 150 at every rank. FLAG: that rule is well established for ratios, less so for base damage."
+        }
+      }
     },
     "Sylas": {
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
@@ -1858,6 +1952,58 @@
               "_evidence": "Text (Darkin Slayer): 15% max Health (15% + 0.13% per bonus AD). The old 36% was an assumed total at one bonus AD value; the 0.13% was marked unmodeled."
             }
           }
+        }
+      }
+    },
+    "Ryze": {
+      "reason": "Values from the Wild Rift client's ability table and tooltip (2026-12-07): the game is the reference.",
+      "abilities": {
+        "1": {
+          "components": {
+            "Overload": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "ap",
+                    "pct": 45
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": 45
+                },
+                {
+                  "stat": "bonusMana",
+                  "pct": 2
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_mechanics.py)"
+            },
+            "Overload vs Flux": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "ap",
+                    "pct": 56.25
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": 56.25
+                },
+                {
+                  "stat": "bonusMana",
+                  "pct": 2.5
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_mechanics.py)"
+            }
+          },
+          "_mechanicEvidence": "Text: 70 + 45% AP + 2% bonus Mana; Flux adds 25% (so 2.5%). No ratio row in the table: constant."
         }
       }
     }
