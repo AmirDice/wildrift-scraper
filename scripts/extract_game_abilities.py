@@ -68,6 +68,25 @@ def read_cell(crop: np.ndarray, cx: int, cy: int, half_w: int, half_h: int) -> s
     return text
 
 
+def read_row(crop: np.ndarray, cols: list[int], cy: int, step: int, hh: int) -> list[str]:
+    """All of a row's value cells in ONE enlarged strip, split back into
+    columns by x. One OCR call per row instead of one per cell."""
+    h, w = crop.shape[:2]
+    x0 = max(0, int(cols[0] - step * 0.5)); x1 = min(w, int(cols[-1] + step * 0.5))
+    y0 = max(0, int(cy - hh * 0.9)); y1 = min(h, int(cy + hh * 0.9))
+    strip = cv2.resize(crop[y0:y1, x0:x1], None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
+    strip = cv2.copyMakeBorder(strip, 20, 20, 20, 20, cv2.BORDER_REPLICATE)
+    out = [""] * len(cols)
+    for wd in ocr.read_words(strip):
+        x = (wd.x - 20) / 3 + x0
+        i = min(range(len(cols)), key=lambda k: abs(cols[k] - x))
+        t = wd.text.replace(" ", "").replace(",", ".").replace("o", "0").replace("O", "0")
+        if re.fullmatch(r"%\d+", t):
+            t = t[1:][::-1] + "%"
+        out[i] += t
+    return out
+
+
 def parse_table(img: np.ndarray) -> dict:
     crop, words = words_in(img)
     rows = rows_of(words)
@@ -88,7 +107,9 @@ def parse_table(img: np.ndarray) -> dict:
             continue
         step = cols[1] - cols[0]
         hh = max(w.h for w in r)
-        vals = [read_cell(crop, cx, r[0].y, int(step * 0.45), int(hh * 0.9)) for cx in cols]
+        vals = read_row(crop, cols, r[0].y, step, hh)
+        if sum(1 for v in vals if v) < len(cols) - 1:      # strip read lost cells: fall back per cell
+            vals = [read_cell(crop, cx, r[0].y, int(step * 0.45), int(hh * 0.9)) for cx in cols]
         if not any(vals):
             continue
         pct = any(v.endswith("%") for v in vals)
