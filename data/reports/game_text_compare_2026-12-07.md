@@ -1,0 +1,332 @@
+# Game ability text colours vs our ratio stats (2026-12-07)
+
+healthWording 18, match 789, missing 273, statConflict 28
+
+## statConflict
+
+- **Amumu** E: game 4% mana; ours: armor 4% (defensive heal), mr 4% (defensive heal). _Passive: Takes 1 (1 + 4% bonus  + 4% bonus O) reduced physical damage._
+- **Brand** P: game 10% mana; ours: targetMaxHp 10% (damage 'Blaze Detonation'). _detonate after 2 seconds, dealing 10% (10% + 0.02% ) of each nearby enemy's_
+- **Galio** P: game 60% mana; ours: mr 60% (damage 'Colossal Smash'). _damage (15 + 10 x  +100% + 45%  + 60% bonus 0) to nearby enemies._
+- **Kalista** W: game 16% mana; ours: targetMaxHp 16% (damage 'Sentinel Passive'). _andbothhitthesametargetwithin4susingattacksorPierce,Kalistadeals16%_
+- **K'Sante** P: game 1% ad; ours: targetMaxHp 1% (damage 'Dauntless Instinct Mark'), targetMaxHp 1% (damage 'All Out Passive'). _AllOut:K'Sante'sattacks,activeabilities,andpassivedealanadditional1%ofth_
+- **K'Sante** Q: game 35% mana; ours: bonusArmor 35% (damage 'Ntofo Strikes'), bonusMr 35% (damage 'Ntofo Strikes'). _Slams his weapon, dealing 80 physical damage (80 + 35% bonus  + 35% bonus_
+- **K'Sante** W: game 8% ad; ours: targetMaxHp 8% (damage 'Path Maker'). _- Deals 50 plus 8% (8% + 0.02% bonus  + 0.02% bonus O) of the target's max_
+- **Malphite** E: game 45% ap; ours: armor 45% (damage 'Ground Slam'). _Slams the ground, dealing 80 magic damage (60 + 45%  + 40% ) to nearby_
+- **Malphite** E: game 40% armorOrAs; ours: ap 40% (damage 'Ground Slam'). _Slams the ground, dealing 80 magic damage (60 + 45%  + 40% ) to nearby_
+- **Mordekaiser** P: game 30% mana; ours: ad 30% (damage 'Darkness Rise On-Hit'). _Gains3% Magic Pen ().Attacks deal 30% bonus magic damage._
+- **Nasus** R: game 3% mana; ours: targetMaxHp 3% (damage 'Fury of the Sands aura'). _Resist by 40 for 12 seconds. Nearby enemies take 3% (3% + 0.01% ) of their ma_
+- **Nidalee** E: game 30% armorOrAs; ours: ap 30% (defensive heal). _60%)basedon their missingHealth,andgrants them30%AttackSpeedfor7_
+- **Ornn** E: game 40% mana; ours: bonusArmor 40% (damage 'Searing Charge'), bonusMr 40% (damage 'Searing Charge'). _Ornn charges, dealing 80 physical damage (80 + 40% bonus  + 40% bonus _
+- **Rell** P: game 5% mana; ours: armor 5% (damage 'Passive On-Hit'), mr 5% (damage 'Passive On-Hit'). _Her attacks additionally deal 5 magic damage (5%  + 5% O) on hit._
+- **Rell** P: game 5% mana; ours: armor 5% (damage 'Passive On-Hit'), mr 5% (damage 'Passive On-Hit'). _Her attacks additionally deal 5 magic damage (5%  + 5% O) on hit._
+- **Rell** E: game 5.5% mana; ours: targetMaxHp 5.5% (damage 'Full Tilt Empower'). _Rell's next attack or Shattering Strike explodes in an area, dealing 5.5%(5.5% +_
+- **Rengar** Q: game 40% armorOrAs; ours: ad 40% (damage 'Savagery Ferocity (first attack)'). _The next 2 attack(s) within 3 seconds gain 40% Attack Speed. The first attack is_
+- **Sion** E: game 55% mana; ours: ap 55% (damage 'Roar of the Slayer'). _Sion fires a shockwave, dealing 75 (75 + 55% ) magic damage and Slowing _
+- **Sivir** E: game 65% hp; ours: ad 65% (defensive heal). _Gains a spell shield for 2 second(s). Heals herself for 39 Health (65%  + 50%)_
+- **Smolder** W: game 55% mana; ours: bonusAd 55% (damage 'Sneeze Blast Explosion'). _bonus  + 80% ) and 55%  magic damage in an area._
+- **Sylas** P: game 130% mana; ours: ad 130% (damage 'Petricite Burst'). _- Deals 81 magic damage (130%/ + 30% )to the primary target._
+- **Twitch** E: game 35% mana; ours: bonusAd 35% (damage 'Contaminate Per Stack'), ap 35% (damage 'Contaminate Magic Per Stack'). _- 0 magic damage (35% )_
+- **Varus** W: game 6% mana; ours: targetMissingHp 6% (damage 'Blighted Quiver active bonus'). _Active:Varus'snextPiercingArrowdeals6%-9%()ofthetarget'smissingHeal_
+- **Vi** P: game 4.8% ad; ours: targetMaxHp 4.8% (damage 'Denting Blows'). _Every 3rd attack on the same enemy deals 4.8%(4.8% + 0.03%bonus oftheir_
+- **Viego** P: game 5% armorOrAs; ours: targetMaxHp 5% (defensive heal). _·Heals for5%(5 +4%bonus   + 2%  + 5% per 100% bonus 7) of the target's_
+- **Volibear** P: game 40% mana; ours: ap 40% (damage 'The Relentless Storm'). _additional 12 (12 - 12 + 40%>) magic damage to the target and 4 closest_
+- **Yunara** P: game 8% mana; ours: ap 8% (damage 'Vow of the First Lands'). _Critical Strikes deal an additional 8% magic damage (8% per 100_
+- **Zeri** R: game 30% armorOrAs; ours: ad 30% (damage 'Overcharged Triple Shot'). _If Zeri hitsanenemychampion,shegains10%MovementSpeedanda30%Attac_
+
+## missing
+
+- **Akali** R: game 90% ap; ours: bonusAd 50% (damage 'Perfect Execution - Dash'), ap 30% (damage 'Perfect Execution - Dash'), ap 30% (damage 'Perfect Execution - Recast'). _30% to 210 + 90% ) based upon enemies' missing Health._
+- **Akshan** R: game 45% ad; ours: ad 15% (damage 'Comeuppance'). _enemy or structure hit, increased up to 99 physical damage (75 + 45%) based_
+- **Ambessa** P: game 50% armorOrAs; ours: bonusAd 25% (damage 'Drakehound's Step Empowered Attack'). _50% faster, has increased range, deals 5 bonus physical damage (5 + 2.5() +_
+- **Ambessa** Q: game 0.02% ad; ours: bonusAd 30% (damage 'Cunning Sweep'), targetMaxHp 2% (damage 'Cunning Sweep'), bonusAd 60% (damage 'Cunning Sweep Edge'), targetMaxHp 4% (damage 'Cunning Sweep Edge'). _max Health (2% + 0.02% bonus ). Damage is increased to 60 (60 + 60% bonus_
+- **Ambessa** Q: game 0.04% ad; ours: bonusAd 30% (damage 'Cunning Sweep'), targetMaxHp 2% (damage 'Cunning Sweep'), bonusAd 60% (damage 'Cunning Sweep Edge'), targetMaxHp 4% (damage 'Cunning Sweep Edge'). _) plus 4% of the target's max Health (4% + 0.04% bonus ) for enemies at the_
+- **Ambessa** Q: game 0.04% ad; ours: bonusAd 30% (damage 'Cunning Sweep'), targetMaxHp 2% (damage 'Cunning Sweep'), bonusAd 60% (damage 'Cunning Sweep Edge'), targetMaxHp 4% (damage 'Cunning Sweep Edge'). _(70 + 90% bonus ) plus 4% of the target's max Health (4% + 0.04% bonus _
+- **Ambessa** Q: game 0.02% ad; ours: bonusAd 30% (damage 'Cunning Sweep'), targetMaxHp 2% (damage 'Cunning Sweep'), bonusAd 60% (damage 'Cunning Sweep Edge'), targetMaxHp 4% (damage 'Cunning Sweep Edge'). _theirmaxHealth(2%+0.02%bonus_
+- **Amumu** W: game 1.2% mana; ours: ap 0.4% (damage 'Despair %MaxHP'). _Toggle: Begins weeping to deal magic damage equal to 25 plus 1.2% (1.2% +_
+- **Annie** R: game 20% ap; ours: ap 60% (damage 'Summon Tibbers'), ap 30% (damage 'Tibbers Pounce'). _For the next 20 seconds, Tibbers' attack deals 70 magic damage (70 + 20% )._
+- **Annie** R: game 210% armorOrAs; ours: ap 60% (damage 'Summon Tibbers'), ap 30% (damage 'Tibbers Pounce'). _Tibbers Enrages (granting him 100% Movement Speed and 210% Attack Speed):_
+- **Aurelion Sol** R: game 82% ap; ours: ap 65% (damage 'Falling Star'), ap 65% (damage 'The Skies Descend Main'), ap 65% (damage 'The Skies Descend Shockwave'). _damage (188 + 82% ) over a larger area and knocking targets hit Airborne for 1_
+- **Bard** P: game 12% mana; ours: ap 40% (damage 'Meep Empowered Attack'). _-Restores12%maxMana_
+- **Bard** W: game 0.05% ap; ours: ap 60% (defensive heal), ap 30% (defensive heal). _second(s), granting 22.5% Movement Speed (22.5% + 0.05% ) for 1.5 second(s_
+- **Braum** W: game 10% armorOrAs; ours: no ratios. _Leaps to an ally. Braum and the ally gain 10 Armor (10 + 10% bonus and10_
+- **Braum** W: game 10% mana; ours: no ratios. _Magic Resist (10 + 10% bonus O) for 3 second(s) on arrival._
+- **Caitlyn** W: game 30% ad; ours: no ratios. _Targets rooted by this ability take an additional 40 physical damage (40 + 30%_
+- **Corki** Q: game 110% ad; ours: bonusAd 125% (damage 'Phosphorus Bomb'), ap 100% (damage 'Phosphorus Bomb'). _Firesa bomb, dealing60magic damage(60 +110%bonus +100% )and_
+- **Darius** W: game 100% mana; ours: ad 30% (damage 'Crippling Strike'). _This ability refunds 100% Mana and reduces its cooldown by 50% if it kills the_
+- **Diana** P: game 30% armorOrAs; ours: ap 50% (damage 'Moonsilver Blade'). _After casting an ability, Diana gains 30% Attack Speed () for 4 second(s)._
+- **Dr. Mundo** W: game 30% hp; ours: ownBonusHp 5% (damage 'Heart Zapper - Detonation'). _monsterheheals30%instead._
+- **Ekko** Q: game 30% ap; ours: ap 90% (damage 'Timewinder'). _Throws a temporal device, dealing 90 magic damage (90 + 30% ). 0n hitting a_
+- **Ekko** Q: game 60% ap; ours: ap 90% (damage 'Timewinder'). _then returns to Ekko, dealing 70 magic damage(70 + 60% )._
+- **Ekko** W: game 3% mana; ours: targetMissingHp 2% (damage 'Parallel Convergence - Passive'), ap 150% (defensive shield). _Passive:AttacksagainstlowHealthtargetsdealanadditional3%missingHealth_
+- **Ekko** W: game 0.025% ap; ours: targetMissingHp 2% (damage 'Parallel Convergence - Passive'), ap 150% (defensive shield). _magic damage (3% + 0.025% )_
+- **Evelynn** P: game 7.5% ap; ours: no ratios. _InDemonShade,Evelynnregenerates17Health(17+7.5%)everysecondwhe_
+- **Evelynn** W: game 60% ap; ours: no ratios. _60%)_
+- **Evelynn** E: game 0.01% ap; ours: targetMaxHp 2% (damage 'Whiplash'), targetMaxHp 4% (damage 'Whiplash Enhanced'). _equal to 55 plus 2%(2% + 0.01%) of their max Health. Then, gain 30% Moveme_
+- **Evelynn** E: game 0.015% ap; ours: targetMaxHp 2% (damage 'Whiplash'), targetMaxHp 4% (damage 'Whiplash Enhanced'). _increased magic damage equal to 80 plus 4% (4% + 0.015% ) of their max Healt_
+- **Ezreal** P: game 13% armorOrAs; ours: no ratios. _Gains13%AttackSpeedfor8secondswhenhittingtargetswithabilities,stackin_
+- **Fiddlesticks** W: game 30% ap; ours: ap 60% (damage 'Bountiful Harvest channel'), targetMissingHp 10% (damage 'Bountiful Harvest missing health'). _30% ) per second for 2 seconds, plus 10% of the target's missing Health as_
+- **Fiddlesticks** W: game 40% hp; ours: ap 60% (damage 'Bountiful Harvest channel'), targetMissingHp 10% (damage 'Bountiful Harvest missing health'). _Pain to Gain:Restores 40% of the damage as Health(calculated based on_
+- **Fiddlesticks** W: game 40% hp; ours: ap 60% (damage 'Bountiful Harvest channel'), targetMissingHp 10% (damage 'Bountiful Harvest missing health'). _- Champions: 40%_
+- **Fiddlesticks** W: game 15% hp; ours: ap 60% (damage 'Bountiful Harvest channel'), targetMissingHp 10% (damage 'Bountiful Harvest missing health'). _- Minions: 15%_
+- **Fiddlesticks** W: game 45% hp; ours: ap 60% (damage 'Bountiful Harvest channel'), targetMissingHp 10% (damage 'Bountiful Harvest missing health'). _-Monsters: 45%_
+- **Fiddlesticks** R: game 10% ap; ours: ap 400% (damage 'Crowstorm'). _Crowstorm, dealing 30 magic damage (30 + 10% ) every 0.25 second(s) to near_
+- **Fiora** P: game 0.055% ad; ours: targetMaxHp 4% (damage 'Duelist's Dance'). _enemy champion. Striking a Vital deals 4% (4% + 0.055% bonus ) of the target'_
+- **Galio** P: game 40% armorOrAs; ours: ad 100% (damage 'Colossal Smash'), ap 45% (damage 'Colossal Smash'), mr 60% (damage 'Colossal Smash'). _Empowers his next attack to gain 40% bonus Attack Speed and deal 73 magic_
+- **Galio** W: game 4% mana; ours: ap 55% (damage 'Shield Release'). _4%  +8% bonus O + 1% bonus )reducedmagicdamageand 12.5%(12.5 +2%_
+- **Galio** W: game 1% hp; ours: ap 55% (damage 'Shield Release'). _4%  +8% bonus O + 1% bonus )reducedmagicdamageand 12.5%(12.5 +2%_
+- **Galio** W: game 2% ap; ours: ap 55% (damage 'Shield Release'). _4%  +8% bonus O + 1% bonus )reducedmagicdamageand 12.5%(12.5 +2%_
+- **Galio** W: game 4% mana; ours: ap 55% (damage 'Shield Release'). _+ 4% bonus O + 0.5% bonus ) reduced physical damage._
+- **Galio** W: game 0.5% hp; ours: ap 55% (damage 'Shield Release'). _+ 4% bonus O + 0.5% bonus ) reduced physical damage._
+- **Garen** P: game 1.2% hp; ours: no ratios. _seconds,he regenerates 1.2% missing Health () per second._
+- **Garen** R: game 0.06% ad; ours: ad 0.12% (damage 'Demacian Justice'), targetMissingHp 15% (damage 'Demacian Justice'). _Health. Nearby enemies take true damage equal to 75 plus 7.5% (7.5% + 0.06%_
+- **Gnar** P: game 0% armorOrAs; ours: no ratios. _and0%AttackSpeed(max90%)()._
+- **Gnar** W: game 35% armorOrAs; ours: ap 100% (damage 'Hyper (Passive)'), targetMaxHp 7% (damage 'Hyper (Passive)'), ad 100% (damage 'Wallop'). _Mini Gnar (Active): Gains 35% Attack Speed for 6 second(s)._
+- **Gwen** P: game 0.005% ap; ours: targetMaxHp 1% (damage 'Thousand Cuts on-hit'), damageDealt 70% (defensive heal). _Attacks deal bonus magic damage equal to 1% (1% + 0.005% ) of the target's m_
+- **Gwen** P: game 7% ap; ours: targetMaxHp 1% (damage 'Thousand Cuts on-hit'), damageDealt 70% (defensive heal). _() +7% )._
+- **Gwen** P: game 3% ap; ours: targetMaxHp 1% (damage 'Thousand Cuts on-hit'), damageDealt 70% (defensive heal). _Deals a max of 2 magic damage (2 + 3% ) to monsters._
+- **Gwen** W: game 5% ap; ours: no ratios. _outsidethezonewhileinside.Gwengains18(18+5%)ArmorandMagicResis_
+- **Gwen** R: game 30% ap; ours: ap 10% (damage 'Needlework first cast'), ap 24% (damage 'Needlework second cast'), ap 40% (damage 'Needlework third cast'). _Second Cast: Fires 3 needles, dealing a total of 105 magic damage (105 + 30% _
+- **Gwen** R: game 50% ap; ours: ap 10% (damage 'Needlework first cast'), ap 24% (damage 'Needlework second cast'), ap 40% (damage 'Needlework third cast'). _Third Cast:Fires5 needles,dealing a total of 175magic damage(175+50%1_
+- **Heimerdinger** Q: game 8% ap; ours: ap 25% (damage 'Turret Basic Attack'), ap 55% (damage 'Turret Beam'). _Base : 110 (110 () + 8%-50%  （)_
+- **Heimerdinger** W: game 60% ap; ours: ap 108% (damage 'Micro-Rockets'). _Unleashes a barrage of 5 rockets that deal 60 magic damage (60 + 60%) to th_
+- **Heimerdinger** W: game 20% mana; ours: ap 108% (damage 'Micro-Rockets'). _20%magicdamage.Thisdamage is increased to60%forminions._
+- **Heimerdinger** W: game 60% mana; ours: ap 108% (damage 'Micro-Rockets'). _20%magicdamage.Thisdamage is increased to60%forminions._
+- **Heimerdinger** R: game 45% ap; ours: ap 35% (damage 'Apex Turret Basic'), ap 60% (damage 'Apex Turret Max Charge'), ap 175% (damage 'Rocket Swarm Total'), ap 180% (damage 'Lightning Grenade Total'). _damage (135 + 45% ) to the first enemy hit._
+- **Heimerdinger** R: game 25% mana; ours: ap 35% (damage 'Apex Turret Basic'), ap 60% (damage 'Apex Turret Max Charge'), ap 175% (damage 'Rocket Swarm Total'), ap 180% (damage 'Lightning Grenade Total'). _25% magic damage per hit. Once the target is hit by five rockets, the damage_
+- **Hwei** Q: game 60% ap; ours: ap 70% (damage 'Devastating Fire'), targetMaxHp 4% (damage 'Devastating Fire'), ap 30% (damage 'Severing Bolt'), ap 30% (damage 'Molten Fissure'). _ + )   t  n  s  o _
+- **Hwei** W: game 3% ap; ours: ap 15% (damage 'Stirring Lights'), ap 60% (defensive shield). _Speed (30 + 3% ) to himself and allied champions._
+- **Hwei** W: game 30% ap; ours: ap 15% (damage 'Stirring Lights'), ap 60% (defensive shield). _shield that absorbs 50 damage (50 + 30% ) to allied champions in the area. The_
+- **Irelia** W: game 7% ap; ours: ad 50% (damage 'Defiant Dance Release'), ap 40% (damage 'Defiant Dance Release'). _Hold: Defends with her blades for up to 1.5 seconds, taking 60%(60 + 7% _
+- **Janna** E: game 10% ap; ours: ap 50% (defensive shield). _Damage while it holds (10+10% ). Lasts for 3 seconds._
+- **Jax** R: game 10% ad; ours: ap 70% (damage 'Grandmaster-at-Arms Passive'), ap 100% (damage 'Grandmaster-at-Arms Active'), bonusAd 50% (steroids armor), bonusAd 30% (steroids mr). _If he hits more than one champion, he gains 15Armor(15 + 10%bonus and9_
+- **Jax** R: game 6% ad; ours: ap 70% (damage 'Grandmaster-at-Arms Passive'), ap 100% (damage 'Grandmaster-at-Arms Active'), bonusAd 50% (steroids armor), bonusAd 30% (steroids mr). _MagicResist(9+6%bonus)for8second(s)peradditional championhit.Duri_
+- **Jhin** P: game 12% ad; ours: targetMissingHp 11.5% (damage 'Whisper 4th Shot'). _always Critically Strikes, and deals an additional 12% of the target's missingHealt_
+- **Jhin** P: game 0.44% armorOrAs; ours: targetMissingHp 11.5% (damage 'Whisper 4th Shot'). _Whisper's Critical Strikesgrant him14%MovementSpeed(14%+0.44%per 19_
+- **Jinx** P: game 25% armorOrAs; ours: no ratios. _-25%bonusAttackSpeed_
+- **Jinx** P: game 10% mana; ours: no ratios. _-Restores10%ofmissingMana_
+- **Jinx** R: game 12% ad; ours: ad 150% (damage 'Super Mega Death Rocket!'), targetMissingHp 25% (damage 'Super Mega Death Rocket!'). _enemy champion hit, dealing 25-250 physical damage (25 + 12% bonus  to 25(_
+- **Jinx** R: game 120% ad; ours: ad 150% (damage 'Super Mega Death Rocket!'), targetMissingHp 25% (damage 'Super Mega Death Rocket!'). _+ 120% bonus ) plus 25% of their missing Health. Nearby enemies take 80%_
+- **Kai'Sa** P: game 2% ap; ours: ap 12% (damage 'Caustic Wounds On-Hit'), targetMissingHp 15% (damage 'Plasma Detonation'). _This bonus damage is increased by 2 (2 () + 2% ) for every Plasma stack the_
+- **Kai'Sa** P: game 5% ap; ours: ap 12% (damage 'Caustic Wounds On-Hit'), targetMissingHp 15% (damage 'Plasma Detonation'). _5% ) as bonus magic damage._
+- **Kai'Sa** E: game 50% armorOrAs; ours: no ratios. _Charges up for 0.92 second(s), gaining 59% Movement Speed (50% +50% 7). Fo_
+- **Kassadin** W: game 5% mana; ours: ap 50% (damage 'Nether Blade'). _damage (50 + 50% ≥) and restore 5% of missing mana (15% vs. champions)._
+- **Kassadin** R: game 1.5% mana; ours: ap 30% (damage 'Riftwalk'). _Blinks to target location and deals 88 magic damage (80 + 30%  + 1.5% ) to_
+- **Kayle** P: game 4% armorOrAs; ours: no ratios. _Level 1:Attacksgrant 4%AttackSpeed (4%+1%)for5 seconds,stackingup to_
+- **Kayle** P: game 1% ap; ours: no ratios. _Level 1:Attacksgrant 4%AttackSpeed (4%+1%)for5 seconds,stackingup to_
+- **Kayle** W: game 0.08% ap; ours: ap 30% (defensive heal). _MovementSpeed(25%+0.08%)for2seconds._
+- **Kayle** E: game 0.02% ap; ours: bonusAd 5% (damage 'Starfire Spellblade Passive'), ap 15% (damage 'Starfire Spellblade Passive'), targetMissingHp 7% (damage 'Starfire Spellblade Active'). _equal to 7% (7% + 0.02% ) of the targets' missing health._
+- **Kayn** P: game 52% mana; ours: no ratios. _UmbralTrespassfor5seconds,hisattacksandabilitiesdealanadditional52%_
+- **Kayn** P: game 24% hp; ours: no ratios. _DarkinSlayer:Whendealingdamage toenemychampions,Kaynhealsfor24%(_
+- **Kayn** Q: game 7% ad; ours: bonusAd 60% (damage 'Reaping Slash main'). _DarkinSlayer:Deals42(60%) plus7%(+7%+0.06%bonus of the target's_
+- **Kayn** E: game 50% ad; ours: no ratios. _restores100health(1o0+50%bonus)uponenteringterrainforthefirsttime_
+- **Kayn** R: game 15% ad; ours: ad 165% (damage 'Umbral Trespass'). _DarkinSlayer:Deals15%maxHealth(15%+0.13%bonus )asphysicaldamage_
+- **Kayn** R: game 0.13% ad; ours: ad 165% (damage 'Umbral Trespass'). _DarkinSlayer:Deals15%maxHealth(15%+0.13%bonus )asphysicaldamage_
+- **Kayn** R: game 0.1% ad; ours: ad 165% (damage 'Umbral Trespass'). _insteadandhealsfor12%(12%+0.1%bonus)ofthe target'smaxHealth._
+- **Kennen** W: game 70% ad; ours: bonusAd 100% (damage 'Electrical Surge Passive'), ap 30% (damage 'Electrical Surge Passive'), ap 80% (damage 'Electrical Surge Active'). _Passive: Every 5th attack deals 55 bonus magic damage (55 + 70% bonus_
+- **Kindred** P: game 0% armorOrAs; ours: no ratios. _DanceofArrows:GainO%bonusAttackSpeed(5%ofMarkoftheKindredstack_
+- **Kindred** Q: game 25% armorOrAs; ours: bonusAd 70% (damage 'Dance of Arrows'). _damage (50 + 70%bonus) and gaining 25% Attack Speed (25 +5% of Mark of_
+- **Kindred** W: game 30% hp; ours: bonusAd 20% (damage 'Wolf's Frenzy'), ap 20% (damage 'Wolf's Frenzy'), targetCurrentHp 1.5% (damage 'Wolf's Frenzy'). _Healthrestored isthegreatestwhenbelow30%Health._
+- **Kindred** E: game 5% ap; ours: bonusAd 80% (damage 'Mounting Dread (normal pounce)'), targetMissingHp 8% (damage 'Mounting Dread (normal pounce)'), bonusAd 80% (damage 'Mounting Dread (execute pounce)'), targetMissingHp 12% (damage 'Mounting Dread (execute pounce)'). _Slows an enemy by 50% (50 + 5% ) for 1 second(s)._
+- **Kindred** E: game 25% hp; ours: bonusAd 80% (damage 'Mounting Dread (normal pounce)'), targetMissingHp 8% (damage 'Mounting Dread (normal pounce)'), bonusAd 80% (damage 'Mounting Dread (execute pounce)'), targetMissingHp 12% (damage 'Mounting Dread (execute pounce)'). _enemies below 25% Health(25% + 40%))_
+- **Kindred** R: game 10% hp; ours: no ratios. _unitswithincannotbekilled.Whenunitsinsidethezonefallto1o%Healthor_
+- **Kog'Maw** W: game 0.01% ap; ours: targetMaxHp 1.5% (damage 'Bio-Arcane Barrage (on-hit)'). _(1.5% + 0.01% ) for 8 second(s)._
+- **Kog'Maw** R: game 10% armorOrAs; ours: ap 25% (damage 'Acid Shot'), bonusAd 75% (damage 'Acid Shot'), ap 50% (damage 'Acid Shot (low health)'), bonusAd 150% (damage 'Acid Shot (low health)'). _CorrosionSpecialist(Passive):Gains10%AttackSpeed._
+- **Kog'Maw** R: game 0% hp; ours: ap 25% (damage 'Acid Shot'), bonusAd 75% (damage 'Acid Shot'), ap 50% (damage 'Acid Shot (low health)'), bonusAd 150% (damage 'Acid Shot (low health)'). _basedon0%-60%missingHealth._
+- **K'Sante** P: game 0.01% armorOrAs; ours: targetMaxHp 12% (damage 'Dauntless Instinct Mark'), targetMaxHp 1% (damage 'Dauntless Instinct Mark'), targetMaxHp 1% (damage 'All Out Passive'). _target's max Health (1% + 0.01% bonus  + 0.01% bonus O) as physical damag_
+- **K'Sante** P: game 0.01% mana; ours: targetMaxHp 12% (damage 'Dauntless Instinct Mark'), targetMaxHp 1% (damage 'Dauntless Instinct Mark'), targetMaxHp 1% (damage 'All Out Passive'). _target's max Health (1% + 0.01% bonus  + 0.01% bonus O) as physical damag_
+- **K'Sante** W: game 0.02% armorOrAs; ours: targetMaxHp 8% (damage 'Path Maker'). _- Deals 50 plus 8% (8% + 0.02% bonus  + 0.02% bonus O) of the target's max_
+- **K'Sante** W: game 0.02% mana; ours: targetMaxHp 8% (damage 'Path Maker'). _- Deals 50 plus 8% (8% + 0.02% bonus  + 0.02% bonus O) of the target's max_
+- **K'Sante** R: game 40% armorOrAs; ours: ownBonusHp 5% (damage 'All Out Wall Strike'). _- Gains 40% Attack Speed._
+- **K'Sante** R: game 30% hp; ours: ownBonusHp 5% (damage 'All Out Wall Strike'). _- Loses 30% max Health._
+- **K'Sante** R: game 75% armorOrAs; ours: ownBonusHp 5% (damage 'All Out Wall Strike'). _- Loses 75% bonus Armor._
+- **K'Sante** R: game 75% mana; ours: ownBonusHp 5% (damage 'All Out Wall Strike'). _- Loses 75% bonus Magic Resist._
+- **Lee Sin** P: game 40% armorOrAs; ours: no ratios. _LeeSin'sAbilitiesgranthim40%AttackSpeedfor2attackswithin3seconds.Th_
+- **Lee Sin** Q: game 180% ad; ours: ad 90% (damage 'Sonic Wave'), ad 90% (damage 'Resonating Strike'). _physical damage (60 + 90% bonus  to 120 + 180% bonus 1 )basedonits_
+- **Leona** W: game 20% armorOrAs; ours: ap 40% (damage 'Eclipse'). _For3secondsgain30Armor(30+20%bonus )and 30MagicResist(30+20_
+- **Lillia** Q: game 2% ap; ours: ap 40% (damage 'Blooming Blows Inner'), ap 40% (damage 'Blooming Blows Outer'), ap 0.02% (steroids moveSpeed). _Passive:Lillia's ability hits grant 4.5%(4.5 +2%) Movement Speed for 6seconc_
+- **Lissandra** R: game 0% hp; ours: ap 75% (damage 'Frozen Tomb (Enemy)'), ap 40% (defensive heal). _restoring 200 Health (100 + 40% ), increased by 0%-100% based on her missins_
+- **Lucian** Q: game 120% ad; ours: ad 65% (damage 'Piercing Light'). _for75physical damage(75 +120%bonus_
+- **Lulu** W: game 5% ap; ours: no ratios. _OnAllies:Grants20%MovementSpeed(20+5%)and25%AttackSpeedfor3_
+- **Maokai** E: game 200% mana; ours: ap 25% (damage 'Magic Damage (default)'), ownBonusHp 6% (damage 'Magic Damage (default)'), ap 50% (damage 'Magic Damage (brush)'), ownBonusHp 12% (damage 'Magic Damage (brush)'). _explosion upon catching up to targets, dealing 200% magic damage and slowing_
+- **Master Yi** P: game 150% ad; ours: ad 50% (damage 'Double Strike'). _Every 4th consecutive attack strikes twice for 81 physical damage (150% _
+- **Master Yi** W: game 25% ap; ours: no ratios. _Health (40 + 25% ) per second. During the first 0.5 second(s) of channeling,_
+- **Master Yi** E: game 8% ad; ours: bonusAd 25% (damage 'Wuju Style Active'). _Passive:Gains5AttackDamage(8%)whileWujuStyleisoffcooldown._
+- **Mel** P: game 8% ap; ours: ap 3% (damage 'Projectile Burst'). _- Stores 60 (60 + 8% ) plus 3 (3 + 0.5% ) damage per stack of magic damage._
+- **Mel** P: game 0.5% ap; ours: ap 3% (damage 'Projectile Burst'). _- Stores 60 (60 + 8% ) plus 3 (3 + 0.5% ) damage per stack of magic damage._
+- **Mel** Q: game 6% ap; ours: ap 49% (damage 'Radiant Volley total'). _Each explosion deals 11 magic damage (11 + 6% ), adding up to a maximum of _
+- **Mel** Q: game 42% ap; ours: ap 49% (damage 'Radiant Volley total'). _magic damage (77 + 42% ) in total._
+- **Mel** E: game 6% ap; ours: ap 50% (damage 'Solar Snare initial'). _magic damage (20 + 6% ) per 1 second(s)._
+- **Mel** R: game 8% ap; ours: ap 25% (damage 'Golden Eclipse base'), ap 2.5% (damage 'Golden Eclipse per stack'). _- Base damage: 60 magic damage (60 + 8% )_
+- **Mel** R: game 0.5% ap; ours: ap 25% (damage 'Golden Eclipse base'), ap 2.5% (damage 'Golden Eclipse per stack'). _- Additional damage: 3 magic damage (3 + 0.5% ) per stack_
+- **Milio** Q: game 5% ap; ours: ap 80% (damage 'Ultra Mega Fire Kick'). _enemiesandslowingthemby40%(40+5%)for1.5second(s)._
+- **Milio** R: game 65% ap; ours: ap 50% (defensive heal). _(150 + 50% ), and granting them 65% Tenacity for 3 second(s)._
+- **Miss Fortune** P: game 50% ad; ours: bonusAd 40% (damage 'Love Tap (third attack)'). _- Deals 9 physical damage (15 + 50% bonus ) x (60% + 0% ≥) at 3 stacks._
+- **Miss Fortune** E: game 6% ap; ours: ap 10% (damage 'Make it Rain'). _ +)  ss(_
+- **Mordekaiser** P: game 3% ap; ours: ad 30% (damage 'Darkness Rise On-Hit'), ap 25% (damage 'Darkness Rise Aura'), targetMaxHp 1% (damage 'Darkness Rise Aura'). _Gains3% Magic Pen ().Attacks deal 30% bonus magic damage._
+- **Mordekaiser** Q: game 101.5% ap; ours: ap 70% (damage 'Obliterate'), bonusAd 120% (damage 'Obliterate'), bonusAd 45% (damage 'Obliterate Single-Target Bonus'). _Damage is increased by 45% to 122 magic damage (122 + 101.5%  + 174% bonu_
+- **Mordekaiser** Q: game 174% ad; ours: ap 70% (damage 'Obliterate'), bonusAd 120% (damage 'Obliterate'), bonusAd 45% (damage 'Obliterate Single-Target Bonus'). _Damage is increased by 45% to 122 magic damage (122 + 101.5%  + 174% bonu_
+- **Mordekaiser** W: game 5% hp; ours: damageDealt 35% (defensive shield), damageDealt 12.25% (defensive heal). _Minimumshield:5%ofHealth_
+- **Mordekaiser** W: game 30% hp; ours: damageDealt 35% (defensive shield), damageDealt 12.25% (defensive heal). _Maximum shield: 30% of Health_
+- **Morgana** W: game 7% ap; ours: ap 70% (damage 'Tormented Shadow'). _Curses an area for 5 seconds, dealing 7 magic damage (7 +7% ) every 0.5_
+- **Nami** W: game 7.5% ap; ours: ap 50% (damage 'Ebb and Flow Damage'), ap 30% (defensive heal). _7.5% ) each bounce._
+- **Nami** E: game 5% ap; ours: ap 20% (damage 'Tidecaller's Blessing'). _25 magic damage (25 + 20% ) and slow by 15% (15 + 5% ) for 1 second._
+- **Nasus** R: game 0.01% ap; ours: targetMaxHp 3% (damage 'Fury of the Sands aura'). _Resist by 40 for 12 seconds. Nearby enemies take 3% (3% + 0.01% ) of their ma_
+- **Nidalee** R: game 2.5% ap; ours: no ratios. _level,and shegains 3bonusArmorand MagicResist(2+(1x) +2.5%)._
+- **Nidalee** Q: game 1% mana; ours: ap 50% (damage 'Javelin Toss (short range)'), ap 125% (damage 'Javelin Toss (max range)'), ad 75% (damage 'Takedown'), ap 40% (damage 'Takedown'). _1% per 1% of the target's missing Health._
+- **Nidalee** R: game 2.5% ap; ours: no ratios. _level,and shegains3bonusArmorand MagicResist(2+(1×) +2.5%)._
+- **Nilah** Q: game 10% armorOrAs; ours: ad 90% (damage 'Formless Blade'). _AfterFormlessBladehits anenemy,Nilahgains10%AttackSpeed()and125_
+- **Nilah** Q: game 100% ad; ours: ad 90% (damage 'Formless Blade'). _bonus attack range. Her attacks also deal 100% physical damage to enemies in a_
+- **Nocturne** W: game 35% armorOrAs; ours: no ratios. _Passive:Gains35%AttackSpeed._
+- **Nocturne** W: game 70% armorOrAs; ours: no ratios. _70%AttackSpeedfor5second(s)andslowsnearbyenemiesby20%for2_
+- **Norra** R: game 40% mana; ours: ap 55% (damage 'Magic Bolt (1st-3rd)'), ap 77% (damage 'Magic Bolt (4th)'). _The fourth magic bolt deals 40%bonus magic damage._
+- **Nunu & Willump** P: game 40% armorOrAs; ours: no ratios. _Gains40%AttackSpeedand15%MovementSpeedfor4secondsupondamagin_
+- **Nunu & Willump** E: game 0.008% ap; ours: ap 5% (damage 'Snowball (per hit)'), targetMaxHp 15% (damage 'Snowball Barrage explosion (max)'), ap 4% (damage 'Snowball Barrage explosion (max)'), targetMaxHp 3% (damage 'Snowball Barrage explosion (min)'). _enemies' max Health (3% + 0.008%to 15% + 0.04% ) and roots them for 0.5_
+- **Nunu & Willump** E: game 0.04% ap; ours: ap 5% (damage 'Snowball (per hit)'), targetMaxHp 15% (damage 'Snowball Barrage explosion (max)'), ap 4% (damage 'Snowball Barrage explosion (max)'), targetMaxHp 3% (damage 'Snowball Barrage explosion (min)'). _enemies' max Health (3% + 0.008%to 15% + 0.04% ) and roots them for 0.5_
+- **Olaf** P: game 1% armorOrAs; ours: no ratios. _Gains 1% Attack Speed () and 0.2% Physical Vamp () per 1% of his missing_
+- **Olaf** P: game 1% hp; ours: no ratios. _Gains 1% Attack Speed () and 0.2% Physical Vamp () per 1% of his missing_
+- **Olaf** P: game 70% armorOrAs; ours: no ratios. _Health,capped at 70%Attack Speed ()and 15%Physical Vamp() after losing_
+- **Olaf** P: game 70% hp; ours: no ratios. _70%ofhisHealth._
+- **Olaf** E: game 15% ad; ours: ad 55% (damage 'Reckless Swing'). _die,0laftakes28truedamage(18+15%)_
+- **Ornn** W: game 10% mana; ours: no ratios. _OrnnstompsforwardUnstoppablywhilebreathingfire,dealing10%maxHealth_
+- **Ornn** W: game 7% mana; ours: no ratios. _deal an additional 7% max Health magic damage (7% - 22% ). Ornn's Attacks_
+- **Poppy** W: game 12% armorOrAs; ours: ap 70% (damage 'Steadfast Presence'). _Passive: Gains 12% Armor and 12% Magic Resist. This bonus doubles when Poppy_
+- **Poppy** W: game 12% mana; ours: ap 70% (damage 'Steadfast Presence'). _Passive: Gains 12% Armor and 12% Magic Resist. This bonus doubles when Poppy_
+- **Pyke** P: game 65% hp; ours: no ratios. _storedcannotexceed160(lowervaluebetween65%and160+800%bonus_
+- **Pyke** P: game 800% ad; ours: no ratios. _storedcannotexceed160(lowervaluebetween65%and160+800%bonus_
+- **Pyke** R: game 80% ad; ours: lethality 125% (damage 'Death from Below'). _+ 80% bonus  + 250%). Non-champions and champions above the thresholc_
+- **Rammus** W: game 30% armorOrAs; ours: armor 10% (damage 'Spiked Shell (on hit)'). _Active: Brace for up to 6 seconds, gaining 51 Armor (30 +30% ) and 27 Magic_
+- **Rammus** W: game 35% mana; ours: armor 10% (damage 'Spiked Shell (on hit)'). _Resist (10 +35% O). While curled Spiked Shell deals 40% more damage and also_
+- **Rek'Sai** Q: game 35% armorOrAs; ours: ad 40% (damage 'Queen's Wrath empowered attack'). _-Gains35%AttackSpeedfor3second(s)._
+- **Rek'Sai** E: game 80% ad; ours: no ratios. _Bitesatarget,dealing80physical damage(80+80%bonus_
+- **Rek'Sai** R: game 100% ad; ours: targetMissingHp 15% (damage 'Void Rush'). _dealing150physical damage（150+100%bonus +15%ofthe target'smax_
+- **Rek'Sai** Q: game 25% mana; ours: ad 40% (damage 'Queen's Wrath empowered attack'). _first enemy hit, dealing55 magic damage (25% bonus  + 70%) in an area and_
+- **Rek'Sai** Q: game 70% ap; ours: ad 40% (damage 'Queen's Wrath empowered attack'). _first enemy hit, dealing55 magic damage (25% bonus  + 70%) in an area and_
+- **Rek'Sai** W: game 80% ap; ours: no ratios. _-Eruptsfrom theground,dealing35magicdamage(35+80%)toall nearby_
+- **Rek'Sai** R: game 100% ad; ours: targetMissingHp 15% (damage 'Void Rush'). _dealing 150physical damage(150 +100%bonus+15%of the target's max_
+- **Rell** P: game 2.5% armorOrAs; ours: armor 5% (damage 'Passive On-Hit'), mr 5% (damage 'Passive On-Hit'). _Rell'sattacksand abilitiessteal2.5%Armorand2.5%MagicResistfromenemies_
+- **Rell** P: game 2.5% mana; ours: armor 5% (damage 'Passive On-Hit'), mr 5% (damage 'Passive On-Hit'). _Rell'sattacksand abilitiessteal2.5%Armorand2.5%MagicResistfromenemies_
+- **Rell** E: game 0.03% ap; ours: targetMaxHp 5.5% (damage 'Full Tilt Empower'), ap 3% (damage 'Full Tilt Empower'). _0.03% ) of the target's max Health as magic damage._
+- **Renekton** P: game 50% hp; ours: no ratios. _Attacks generate 5 Fury. Fury gains are increased by 50% when under 50% Health_
+- **Renekton** Q: game 25% ad; ours: ad 100% (damage 'Cull the Meek'), ad 135% (damage 'Cull the Meek (Fury)'), bonusAd 5% (defensive heal), bonusAd 15% (defensive heal). _-Eachcastrestoresamaximumof50Health(50+25%bonus_
+- **Rengar** P: game 4% ad; ours: no ratios. _BonetoothNecklace:Gains4%-20%AttackDamageforeachuniquechampion_
+- **Rengar** Q: game 45% armorOrAs; ours: ad 5% (damage 'Savagery (first attack)'), ad 40% (damage 'Savagery Ferocity (first attack)'). _Ferocity:Gains45%AttackSpeedfor3 second(s) instead.Thefirst attackdealsa_
+- **Rengar** W: game 60% hp; ours: ap 80% (damage 'Battle Roar'), ap 80% (damage 'Battle Roar Ferocity'). _Roars, dealing 60 magic damage (60 + 80% ) and healing for 60% of damage_
+- **Rengar** W: game 60% hp; ours: ap 80% (damage 'Battle Roar'), ap 80% (damage 'Battle Roar Ferocity'). _60% of damage taken in the last 2 second(s) and removes all crowd control effec_
+- **Riven** Q: game 55% ad; ours: ad 70% (damage 'Broken Wings'). _55%)to nearbyenemies._
+- **Riven** R: game 25% ad; ours: ad 60% (damage 'Wind Slash (min)'), ad 180% (damage 'Wind Slash (max)'). _ExpandsRiven'sbladefor12seconds,granting25%AttackDamage,increasing t_
+- **Rumble** P: game 55% armorOrAs; ours: ap 25% (damage 'Overheated Empowered Attacks'), targetMaxHp 5% (damage 'Overheated Empowered Attacks'). _Overheated:Silenceshimself,butgains55%bonusAttackSpeed()and_
+- **Rumble** Q: game 188% ap; ours: ap 125% (damage 'Flamespitter'), targetMaxHp 7% (damage 'Flamespitter'), ap 187.5% (damage 'Flamespitter Danger Zone'), targetMaxHp 10.5% (damage 'Flamespitter Danger Zone'). _Danger Zone: Deals 150 (150 + 188% ) plus 11% of the target's max Health as_
+- **Rumble** Q: game 11% hp; ours: ap 125% (damage 'Flamespitter'), targetMaxHp 7% (damage 'Flamespitter'), ap 187.5% (damage 'Flamespitter Danger Zone'), targetMaxHp 10.5% (damage 'Flamespitter Danger Zone'). _Danger Zone: Deals 150 (150 + 188% ) plus 11% of the target's max Health as_
+- **Rumble** W: game 52.5% ap; ours: ownMaxHp 4% (defensive shield), ap 35% (defensive shield), ownMaxHp 6% (defensive shield), ap 45% (defensive shield). _(60 + 6% of max Health  + 52.5% ≥) instead._
+- **Rumble** E: game 88% mana; ours: ap 50% (damage 'Electro-Harpoon'), ap 75% (damage 'Electro-Harpoon Danger Zone'). _by 30% for 1.5 second(s), and reducing the enemy's Magic Resist by 8% for 4_
+- **Ryze** P: game 0% mana; ours: no ratios. _Gains 0% max Mana (10% ). Ryze's abilities deal additional damage based on h_
+- **Ryze** Q: game 2% mana; ours: ap 45% (damage 'Overload'), ap 56.25% (damage 'Overload vs Flux'). _2%bonus ）to thefirstenemy hit.If thetarget hasFluxon them,it is consumec_
+- **Ryze** W: game 3% mana; ours: ap 55% (damage 'Rune Prison'). _Deals 50 magic damage (50 + 55%  + 3% bonus )andslowsby50%for1.5_
+- **Ryze** E: game 2% mana; ours: ap 40% (damage 'Spell Flux'). _Fires an orb, dealing 80 magic damage (80 + 40%  + 2% bonus andapplying_
+- **Samira** P: game 5.8% ad; ours: no ratios. _(6 + 5.8% ) increased to 19 magic damage (12 + 11.6% ) based on the target'_
+- **Samira** P: game 11.6% ad; ours: no ratios. _(6 + 5.8% ) increased to 19 magic damage (12 + 11.6% ) based on the target'_
+- **Samira** E: game 25% armorOrAs; ours: ad 20% (damage 'Wild Rush'). _passes through, dealing 45 magic damage (45 + 20% bonus ) and gaining 25%_
+- **Senna** Q: game 0.1% ad; ours: ad 60% (damage 'Piercing Darkness'), ad 40% (defensive heal), ap 25% (defensive heal). _(30+60%bonus)toenemies,slowingenemiesby15%(15%+0.1%bonus_
+- **Senna** Q: game 0.06% ap; ours: ad 60% (damage 'Piercing Darkness'), ad 40% (defensive heal), ap 25% (defensive heal). _0.06% ) for 0.75s,and restoring 40 Health (40 + 40% bonus  +25%)toall_
+- **Seraphine** P: game 4% ap; ours: ap 40% (damage 'Harmony Note'). _magic damage (4 + 4% )._
+- **Sett** Q: game 1.6% ad; ours: targetMaxHp 1% (damage 'Knuckle Down'). _Additionallyempowersthenexttwoattackstodealanadditional5plus1.6%(1%_
+- **Sett** Q: game 0.01% ad; ours: targetMaxHp 1% (damage 'Knuckle Down'). _0.01% /) max health physical damage._
+- **Sett** W: game 50% hp; ours: no ratios. _Passive: Stores 100% of damage taken as Grit, up to 345(50% ).Grit decays_
+- **Sett** W: game 100% hp; ours: no ratios. _Active: Consumes all Grit, gaining a 100% Grit consumed shield decaying over 3_
+- **Sion** P: game 100% hp; ours: targetMaxHp 10% (damage 'Glory in Death on-hit'). _reanimates with 100% health, attacks at 1.75 attacks per second, gains 100%_
+- **Sion** R: game 40% ad; ours: bonusAd 80% (damage 'Unstoppable Onslaught (full charge)'), bonusAd 80% (damage 'Unstoppable Onslaught (short charge)'). _between 150 (150 + 40% bonus )and 400 (400 + 80% bonus ) physical_
+- **Sivir** W: game 25% armorOrAs; ours: ad 30% (damage 'Ricochet Bounce'). _For the next 4 seconds, Sivir gains 25% Attack Speed and her attacks can bounce_
+- **Skarner** Q: game 25% armorOrAs; ours: bonusAd 100% (damage 'Shattered Earth empowered attacks'), ownBonusHp 4% (damage 'Shattered Earth empowered attacks'), targetMaxHp 11% (damage 'Shattered Earth third attack bonus'), bonusAd 100% (damage 'Upheaval throw'). _Grabsaboulder,empoweringhisnext3attackstogain25%AttackSpeedandde_
+- **Smolder** Q: game 30% mana; ours: bonusAd 110% (damage 'Super Scorcher Breath'). _Belches flame, dealing 45 physical damage (45 + 110% bonus ) and 30% _
+- **Smolder** Q: game 0.025% ad; ours: bonusAd 110% (damage 'Super Scorcher Breath'). _（0.025%bonus +0.005%)over3seconds.Enemychampionsthatdrop_
+- **Smolder** E: game 12% mana; ours: ad 30% (damage 'Flap, Flap, Flap Bombardment'). _- Each hit deals 32 physical damage (15 + 30%) and 12%  magic damage._
+- **Sona** Q: game 20% ap; ours: ap 40% (damage 'Hymn of Valor'). _within the aura is empowered to deal an additional 8 magic damage(8 +20%_
+- **Sona** E: game 3% ap; ours: no ratios. _Gains 15% Movement Speed (15 + 3% ) for 5 second(s)._
+- **Sona** E: game 3% ap; ours: no ratios. _10%Movement Speed (10 +3%)._
+- **Swain** R: game 45% ap; ours: ap 6% (damage 'Demonic Ascension'), ap 10% (defensive heal). _Recast: Deals 150 magic damage (150 + 45% ) and slows by 60%, decaying ove_
+- **Sylas** P: game 40% mana; ours: ad 130% (damage 'Petricite Burst'), ap 30% (damage 'Petricite Burst'). _- Deals 25 magic damage (40%  + 20% ) to other nearby enemies._
+- **Sylas** P: game 20% ap; ours: ad 130% (damage 'Petricite Burst'), ap 30% (damage 'Petricite Burst'). _- Deals 25 magic damage (40%  + 20% ) to other nearby enemies._
+- **Sylas** P: game 125% armorOrAs; ours: ad 130% (damage 'Petricite Burst'), ap 30% (damage 'Petricite Burst'). _- Gains 125% Attack Speed while he has at least 1 charge._
+- **Sylas** W: game 1.67% hp; ours: ap 60% (damage 'Kingslayer'), ap 30% (defensive heal), ownBonusHp 6.5% (defensive heal), ap 60% (defensive heal). _increasedby1.67%for every1%ofownmax he is missing, up to 60 Health (60_
+- **Sylas** W: game 1% hp; ours: ap 60% (damage 'Kingslayer'), ap 30% (defensive heal), ownBonusHp 6.5% (defensive heal), ap 60% (defensive heal). _increasedby1.67%for every1%ofownmax he is missing, up to 60 Health (60_
+- **Sylas** R: game 1% ad; ours: no ratios. _Every1%bonusAttackDamage is converted into0.4%bonus Ability Power._
+- **Sylas** R: game 0.4% ap; ours: no ratios. _Every1%bonusAttackDamage is converted into0.4%bonus Ability Power._
+- **Sylas** R: game 1% ad; ours: no ratios. _Every 1%total AttackDamage is converted into0.6%bonusAbilityPower._
+- **Sylas** R: game 0.6% ap; ours: no ratios. _Every 1%total AttackDamage is converted into0.6%bonusAbilityPower._
+- **Syndra** P: game 12% ap; ours: no ratios. _Transcendence:Gains12%AbilityPower after collecting150Splinter(s)ofWrath._
+- **Teemo** P: game 9% ap; ours: ap 20% (damage 'Toxic Shot on-hit'), ap 36% (damage 'Toxic Shot DoT'). _magic damage(8+9%)eachsecond for4 seconds._
+- **Tristana** E: game 120% ad; ours: bonusAd 100% (damage 'Explosive Charge (Active)'), ap 50% (damage 'Explosive Charge (Active)'). _dealing 80 physical damage (80 + 120% bonus  + 50% ) to all nearby enemie_
+- **Tryndamere** Q: game 1.2% ap; ours: ap 30% (defensive heal). _plus an additional 1.5 Health (1.5 + 1.2% ) per Fury consumed._
+- **Twitch** Q: game 35% armorOrAs; ours: no ratios. _Afterexitingcamouflage,gains35%AttackSpeedfor6second(s)._
+- **Twitch** W: game 0.06% ap; ours: no ratios. _Enemiesinsidethetoxinzoneareslowedby30%(30%+0.06%) )andhave1_
+- **Varus** P: game 55% armorOrAs; ours: no ratios. _-55%AttackSpeed thatcan exceed the AttackSpeed cap_
+- **Varus** P: game 20% armorOrAs; ours: no ratios. _-20%AttackSpeed_
+- **Varus** Q: game 165% ad; ours: ad 110% (damage 'Piercing Arrow (min)'), ad 150% (damage 'Piercing Arrow (max)'). _120 + 165% bonus ), reduced by15% per enemy hit(minimum 33%)._
+- **Varus** W: game 0.012% ap; ours: ap 35% (damage 'Blighted Quiver on-hit'), targetMaxHp 3% (damage 'Blight detonation (max stacks)'), targetMissingHp 6% (damage 'Blighted Quiver active bonus'). _of the target's max Health (3% + 0.012% ) as magic damage._
+- **Varus** W: game 0% mana; ours: ap 35% (damage 'Blighted Quiver on-hit'), targetMaxHp 3% (damage 'Blight detonation (max stacks)'), targetMissingHp 6% (damage 'Blighted Quiver active bonus'). _as bonus magic damage, increased by 0% to 50% based on charge time._
+- **Varus** W: game 50% mana; ours: ap 35% (damage 'Blighted Quiver on-hit'), targetMaxHp 3% (damage 'Blight detonation (max stacks)'), targetMissingHp 6% (damage 'Blighted Quiver active bonus'). _as bonus magic damage, increased by 0% to 50% based on charge time._
+- **Varus** R: game 80% ap; ours: ap 85% (damage 'Chain of Corruption'). _Flings out a tendril of corruption that deals 150 magic damage (150 + 80% and_
+- **Vayne** W: game 10% armorOrAs; ours: targetMaxHp 5.5% (damage 'Silver Bolts passive'). _Active: Gains 10% Attack Speed and 10% Omnivamp for 3 second(s)._
+- **Vi** P: game 0.03% ad; ours: targetMaxHp 4.8% (damage 'Denting Blows'). _Every 3rd attack on the same enemy deals 4.8%(4.8% + 0.03%bonus oftheir_
+- **Vi** P: game 20% armorOrAs; ours: targetMaxHp 4.8% (damage 'Denting Blows'). _maxHealthasbonusphysical damage,reducestheirArmorby20%,andgrantsV_
+- **Viego** P: game 4% ad; ours: targetMaxHp 5% (defensive heal). _·Heals for5%(5 +4%bonus   + 2%  + 5% per 100% bonus 7) of the target's_
+- **Viego** P: game 2% ap; ours: targetMaxHp 5% (defensive heal). _·Heals for5%(5 +4%bonus   + 2%  + 5% per 100% bonus 7) of the target's_
+- **Viego** Q: game 135% hp; ours: targetCurrentHp 3% (damage 'Passive On-Hit'), ad 70% (damage 'Active'), ad 15% (damage 'Double Strike'), ap 15% (damage 'Double Strike'). _restoring135%ofdamagedealtasHealth.ThisattackcanCriticallyStrikeand_
+- **Viego** E: game 0.04% ap; ours: no ratios. _Speed(25+0.04%)and35%AttackSpeed._
+- **Viego** E: game 35% armorOrAs; ours: no ratios. _Speed(25+0.04%)and35%AttackSpeed._
+- **Vladimir** P: game 5% hp; ours: no ratios. _GainsAbilityPower equalto5%ofbonusHealthandbonusHealthequal to150_
+- **Vladimir** Q: game 85% ap; ours: ap 60% (damage 'Transfusion'), ap 111% (damage 'Crimson Rush Transfusion'), ap 35% (defensive heal), missingHp 5% (defensive heal). _85% bonus damage and heal himself for 30 () plus 170% of missing Health (5 +_
+- **Vladimir** Q: game 170% hp; ours: ap 60% (damage 'Transfusion'), ap 111% (damage 'Crimson Rush Transfusion'), ap 35% (defensive heal), missingHp 5% (defensive heal). _85% bonus damage and heal himself for 30 () plus 170% of missing Health (5 +_
+- **Vladimir** Q: game 0.03% ap; ours: ap 60% (damage 'Transfusion'), ap 111% (damage 'Crimson Rush Transfusion'), ap 35% (defensive heal), missingHp 5% (defensive heal). _0.03% ). When cast, consumes all Bloodthirst stacks and ends Crimson Rush._
+- **Vladimir** W: game 20% hp; ours: targetMaxHp 8% (damage 'Sanguine Pool'), damageDealt 15% (defensive heal). _Sacrifices20%ofhisHealthtosinkintoabloodpool,becominguntargetablefor_
+- **Vladimir** W: game 2% hp; ours: targetMaxHp 8% (damage 'Sanguine Pool'), damageDealt 15% (defensive heal). _damage (20 + 2% of max Health) every 0.5 seconds and are slowed by 40%.Also_
+- **Vladimir** E: game 8% hp; ours: ap 35% (damage 'Tides of Blood (no charge)'), ownMaxHp 3% (damage 'Tides of Blood (no charge)'), ap 70% (damage 'Tides of Blood (full charge)'), ownMaxHp 6% (damage 'Tides of Blood (full charge)'). _Charges for up to 1.5 seconds at the cost of 2-8% of his Health, dealing 49 magic_
+- **Vladimir** R: game 40% hp; ours: ap 70% (damage 'Hemoplague Explosion'), ap 70% (defensive heal). _champion provides 40%healing._
+- **Volibear** P: game 5% armorOrAs; ours: ap 40% (damage 'The Relentless Storm'). _Volibear gains 5% (5% + 4% ) Attack Speed for 6 seconds whenever he deals_
+- **Volibear** P: game 4% armorOrAs; ours: ap 40% (damage 'The Relentless Storm'). _Volibear gains 5% (5% + 4% ) Attack Speed for 6 seconds whenever he deals_
+- **Volibear** R: game 100% ap; ours: no ratios. _     (    +  _
+- **Volibear** R: game 210% ad; ours: no ratios. _     (    +  _
+- **Volibear** R: game 100% ap; ours: no ratios. _Volibear suffering 300 (300 + 100%  + 210% bonus ) physical damage._
+- **Volibear** R: game 210% ad; ours: no ratios. _Volibear suffering 300 (300 + 100%  + 210% bonus ) physical damage._
+- **Warwick** P: game 50% hp; ours: bonusAd 15% (damage 'Eternal Hunger on-hit'), ap 10% (damage 'Eternal Hunger on-hit'), damageDealt 100% (defensive heal). _Whilebelow50%health healfor100%ofthedamagedealt._
+- **Warwick** W: game 60% armorOrAs; ours: no ratios. _Speed towardthemandgaining60%AttackSpeedagainstanyenemybelow50%_
+- **Wukong** P: game 0.35% hp; ours: no ratios. _0.35%ofhismaxHealth persecond()._
+- **Yone** Q: game 100% ad; ours: ad 175% (damage 'Mortal Steel'), ad 175% (damage 'Mortal Steel (Empowered)'). _Thrusts forward, dealing 84 physical damage (30 + 100% /). 0n hit, he gains a_
+- **Yunara** Q: game 25% armorOrAs; ours: ap 20% (damage 'Spirit Charge'), ad 30% (damage 'Spread'). _Oncast,consumesUnleash,gaining25%AttackSpeedfor5second(s).Attacks_
+- **Yunara** W: game 12% ad; ours: bonusAd 85% (damage 'Arc of Judgment Initial'), ap 50% (damage 'Arc of Judgment Initial'), bonusAd 48% (damage 'Arc of Judgment Lingering'), ap 30% (damage 'Arc of Judgment Lingering'). _- When lingering, the bead deals an additional 9 magic damage (8 + 12% bonus 1_
+- **Yunara** W: game 7.5% ap; ours: bonusAd 85% (damage 'Arc of Judgment Initial'), ap 50% (damage 'Arc of Judgment Initial'), bonusAd 48% (damage 'Arc of Judgment Lingering'), ap 30% (damage 'Arc of Judgment Lingering'). _7.5% ) to nearby enemies every 0.25 second(s)._
+- **Yuumi** Q: game 5% ap; ours: ap 20% (damage 'Prowling Projectile'), ap 35% (damage 'Prowling Projectile (empowered after 1s flight)'). _damage (18 + 5% ) on-hit for 5 second(s)._
+- **Yuumi** W: game 0.01% ap; ours: no ratios. _Heal and Shield Power (6% + 0.01% )_
+- **Yuumi** E: game 24% armorOrAs; ours: ap 40% (defensive shield). _Gains a shield that absorbs 80 damage (80 + 40% ) and 24% Attack Speed (24_
+- **Yuumi** E: game 8% ap; ours: ap 40% (defensive shield). _8%)for3second(s)._
+- **Yuumi** R: game 15% ap; ours: ap 45% (damage 'Final Chapter (all 7 waves vs one target)'), ap 35% (defensive heal), ap 56% (defensive heal). _Deals 80 magic damage (80 + 15% _
+- **Yuumi** R: game 5% ap; ours: ap 45% (damage 'Final Chapter (all 7 waves vs one target)'), ap 35% (defensive heal), ap 56% (defensive heal). _Restores20Health(20+5%)_
+- **Yuumi** R: game 8% ap; ours: ap 45% (damage 'Final Chapter (all 7 waves vs one target)'), ap 35% (defensive heal), ap 56% (defensive heal). _ForherBestFriend,theheal isincreased to26Health(26+8%_
+- **Yuumi** R: game 5% ap; ours: ap 45% (damage 'Final Chapter (all 7 waves vs one target)'), ap 35% (defensive heal), ap 56% (defensive heal). _Waves after the first deal 20 magic damage (20 + 5% 1_
+- **Zed** Q: game 77% ad; ours: bonusAd 110% (damage 'Razor Shuriken (first enemy)'). _110% bonus ) to the first enemy they hit and 49 physical damage (49 + 77%_
+- **Zilean** W: game 6% ap; ours: ap 45% (defensive shield). _(25+6%)_
+- **Zilean** E: game 5% ap; ours: no ratios. _enemychampions are slowedby 20%(20 +5%) and projectilesby80%._
+- **Zyra** W: game 35% hp; ours: no ratios. _NearbyThornSpittersbecomeenraged,resettingtheirdurationandgaining35%_
+- **Zyra** W: game 50% armorOrAs; ours: no ratios. _bonusHealthand5o%AttackSpeed._
+
+## healthWording
+
+- **Camille** W `HP% Damage (%)`: targetMaxHp (thetarget'smaximumHealthasphysical damage.)
+- **Camille** R `HP%Damage (%)`: targetCurrentHp (currentHealth,knockingawayotherenemiesandcreatinganinescapablezonef)
+- **Dr. Mundo** Q `HP% Damage (%)`: targetCurrentHp (Health(min:90)andslowingthemby40%for2seconds.)
+- **Jayce** E `HP%Damage (%)`: targetMaxHp (10%of their max Health plus 0 (100%bonus )
+- **Jinx** R `HP%Damage (%)`: targetMissingHp (+ 120% bonus ) plus 25% of their missing Health. Nearby enemies take 80%)
+- **Kog'Maw** W `HP%Damage (%)`: targetMaxHp (Attacks gain 90 range and deal an additional 1.5% max Health as magic damage)
+- **Lee Sin** R `HP%Damage (%)`: unclear ()
+- **Ornn** W `HP% Damage (%)`: targetMaxHp (OrnnstompsforwardUnstoppablywhilebreathingfire,dealing10%maxHealth)
+- **Rek'Sai** R `Percent Health Damage (%)`: unclear ()
+- **Rek'Sai** R `PercentHealth Damage (%)`: unclear ()
+- **Sett** R `HP%Damage (%)`: unclear (bonus ) plus 35% of the champion's bonus Health to nearby enemies and)
+- **Shen** Q `Enhanced HP% (%)`: targetMaxHp (3% of the target's max Health (3 + 1.5% ) as magic damage. If the Spirit Blade)
+- **Singed** E `HP% Damage (%)`: targetMaxHp ((40 + 50% ) plus 5% of the target's max Health.)
+- **Sion** W `HP% Damage (%)`: targetMaxHp (deal 60 (60 + 40%) plus 10%of their max Health to all nearby enemies.)
+- **Tryndamere** Q `HP% AD`: targetMissingHp (Gains0.3AttackDamageper1%missingHealth,reachingmaxbonusat10%)
+- **Vayne** W `HP% Damage (%)`: targetMaxHp (truedamageequal to5.5%of theirmaxHealth.)
+- **Warwick** Q `HP%Damage (%)`: targetMaxHp ((120% + 85% ) plus 6% of the target's max Health and healing for 42.5% of)
+- **Ziggs** W `HP%Damage (%)`: unclear (Damages turrets anddemolishes them if theyarebelow20%Health.)
+
