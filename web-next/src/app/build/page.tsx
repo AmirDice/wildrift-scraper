@@ -54,7 +54,7 @@ export default async function BuildPage(props: PageProps<"/build">) {
   return (
     <div className="build-studio-page no-plate min-h-screen overflow-x-clip">
       <div className="mx-auto max-w-[1280px] px-4 pb-14 pt-8 sm:px-6 sm:pt-10">
-        <section className="glass relative overflow-hidden rounded-[1.75rem] border border-white/[0.11] p-5 shadow-[0_28px_90px_rgba(0,0,0,.28)] sm:p-7">
+        <section data-studio-overview className="glass relative overflow-hidden rounded-[1.75rem] border border-white/[0.11] p-5 shadow-[0_28px_90px_rgba(0,0,0,.28)] sm:p-7">
           <div aria-hidden className="absolute -right-20 -top-32 h-96 w-96 rounded-full bg-accent/12 blur-3xl" />
           <div aria-hidden className="absolute -bottom-24 left-[28%] h-56 w-56 rounded-full bg-emerald-400/[0.07] blur-3xl" />
           <div className="relative grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">

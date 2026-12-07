@@ -217,7 +217,7 @@ export function BuildStudio({ initialChampion, initialTab, initialLab, initialCo
     : champs;
 
   return (
-    <div className="build-studio-shell">
+    <div className={"build-studio-shell" + (effectiveTab === "customize" ? " battle-studio-active" : "")}>
       {/* One tour per tab, not one for the studio. Each tab is a different
           tool with different controls, and a single walkthrough could only ever
           describe the tab that happened to be open. Keying by tab remounts the
@@ -228,9 +228,12 @@ export function BuildStudio({ initialChampion, initialTab, initialLab, initialCo
         storageKey={tours[effectiveTab].storageKey}
         steps={tours[effectiveTab].steps}
         label="Tour"
+        inline={effectiveTab === "customize"}
       />
       {/* champion search + selector strip */}
-      <section className="glass rounded-[1.5rem] border border-white/[0.1] p-3.5 sm:p-4">
+      <details open={effectiveTab !== "customize"} className={effectiveTab === "customize" ? "mb-3 rounded-xl border border-line bg-surface p-3" : ""}>
+        <summary className={effectiveTab === "customize" ? "cursor-pointer text-sm text-muted" : "hidden"}>Champion · <strong className="text-text">{name}</strong> · Change</summary>
+      <section className="glass rounded-[1.5rem] border border-white/[0.1] p-3.5 sm:p-4" data-studio-champion-picker>
         <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-[0.62rem] font-bold uppercase tracking-[0.18em] text-accent">Choose champion</p>
@@ -261,9 +264,10 @@ export function BuildStudio({ initialChampion, initialTab, initialLab, initialCo
         {filteredChamps.length === 0 && <span className="py-3 text-sm text-faint">No champion matches.</span>}
         </div>
       </section>
+      </details>
 
       {/* champion header with splash-art banner */}
-      <div className="relative mt-3 min-h-[8.5rem] overflow-hidden rounded-[1.5rem] border border-white/[0.1] shadow-[inset_0_1px_rgba(255,255,255,.1)]">
+      <div hidden={effectiveTab === "customize" && forms.length < 2} data-studio-champion-header className="relative mt-3 min-h-[8.5rem] overflow-hidden rounded-[1.5rem] border border-white/[0.1] shadow-[inset_0_1px_rgba(255,255,255,.1)]">
         {rec.champion.splash && (
           <>
             <img src={rec.champion.splash} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover object-top opacity-40" />
@@ -395,10 +399,6 @@ export function BuildStudio({ initialChampion, initialTab, initialLab, initialCo
             generator page long before a build was even asked for. */}
         {effectiveTab === "ranked" && (
           <RankedBuilds champion={rec.champion.name} slug={rec.champion.slug} />
-        )}
-        {effectiveTab === "customize" && builds && (
-          <img src="/battle-sim-banner.jpg" alt="Battle Sim" width={1584} height={672}
-               className="mb-3 h-36 w-full rounded-[1.4rem] border border-white/[0.1] object-cover object-center sm:h-44" />
         )}
         {effectiveTab === "customize" && builds && (
           <BuildCustomizer

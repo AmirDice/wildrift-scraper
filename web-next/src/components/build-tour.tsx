@@ -52,10 +52,12 @@ export function BuildTour({
   storageKey,
   steps,
   label = "Tour",
+  inline = false,
 }: {
   storageKey: string;
   steps: TourStep[];
   label?: string;
+  inline?: boolean;
 }) {
   const [index, setIndex] = useState<number | null>(null);
   const [rect, setRect] = useState<Rect | null>(null);
@@ -157,13 +159,13 @@ export function BuildTour({
     <>
       <button
         onClick={restart}
-        className={`dock-bottom fixed right-[4.5rem] z-40 grid h-11 place-items-center rounded-full border px-4 text-xs font-bold shadow-2xl backdrop-blur transition ${
+        className={`${inline ? "relative mb-3 inline-grid min-h-11" : "dock-bottom fixed right-[4.5rem] z-40 grid h-11"} place-items-center rounded-full border px-4 text-xs font-bold shadow-2xl backdrop-blur transition ${
           seen
             ? "border-line bg-[#0e1322]/90 text-accent hover:border-accent/60"
             : "border-accent/60 bg-accent text-black hover:opacity-90"
         }`}
       >
-        {seen ? label : <><T>{"New here? Take the tour"}</T></>}
+        {inline ? "How to use" : seen ? label : <><T>{"New here? Take the tour"}</T></>}
       </button>
 
       {open && step && (
