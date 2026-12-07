@@ -79,7 +79,12 @@ export function BuildTour({
 
   /** Steps whose target is on the page right now. */
   const present = useCallback(
-    () => steps.filter((s) => !s.target || document.querySelector(`[data-tour="${s.target}"]`)),
+    () => steps.filter((s) => {
+      if (!s.target) return true;
+      const target = document.querySelector(`[data-tour="${s.target}"]`);
+      const rect = target?.getBoundingClientRect();
+      return Boolean(rect && (rect.width > 0 || rect.height > 0));
+    }),
     [steps],
   );
 

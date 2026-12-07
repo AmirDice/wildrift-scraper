@@ -8,7 +8,7 @@ import { rankByBalance, recommendedRow, tabAverage } from "@/lib/loadout-score";
 import { Card } from "@/components/ui";
 import { Marquee } from "@/components/marquee";
 import { AskAgent } from "@/components/site-agent";
-import type { ChampionLoadoutLane, LoadoutEntity, LoadoutPatches, LoadoutPatchRow, LoadoutRow, LoadoutTab } from "@/lib/cn-loadouts";
+import type { ChampionLoadoutLane, LoadoutEntity, LoadoutPatches, LoadoutPatchRow, LoadoutRow } from "@/lib/cn-loadouts";
 import { tk } from "@/lib/ui-i18n";
 
 /* eslint-disable @next/next/no-img-element */
@@ -193,7 +193,7 @@ function Trend({ points }: { points?: [string, number, number][] }) {
   );
 }
 
-function StandardRow({ row, kind, since, position, recommended = false, week, trend }: { row: LoadoutRow; kind: TabKey; since: string | null; position: number; recommended?: boolean; week?: number; trend?: [string, number, number][] }) {
+function StandardRow({ row, kind, since, position, recommended = false, week, trend, studio = false }: { row: LoadoutRow; kind: TabKey; since: string | null; position: number; recommended?: boolean; week?: number; trend?: [string, number, number][]; studio?: boolean }) {
   const names = row.entities.map((entity) => entity.name).join(" · ");
   return (
     <article className={`group relative overflow-hidden rounded-2xl border p-3 transition hover:border-accent/25 hover:bg-white/[0.035] ${recommended ? "border-gold/40 bg-gold/[0.06]" : "border-white/[0.075] bg-black/[0.16]"}`}>
@@ -212,7 +212,7 @@ function StandardRow({ row, kind, since, position, recommended = false, week, tr
         <div className="min-w-0 flex-1">
           {/* Scrolls when the names do not fit, instead of cutting a core
               off mid-item on a phone ("Lich Bane · Rabadon's Deathcap · Infi..."). */}
-          <Marquee text={names} className="text-xs font-semibold" textClassName="text-text" />
+          {studio ? <p className="text-xs font-semibold leading-relaxed text-text">{names}</p> : <Marquee text={names} className="text-xs font-semibold" textClassName="text-text" />}
           {/* Wraps: on a phone the Recommended and captures chips beside the
               label pushed "Three-item core" onto three lines and ran off the card. */}
           <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.64rem] text-faint">
@@ -238,12 +238,12 @@ function StandardRow({ row, kind, since, position, recommended = false, week, tr
         </div>
         <span className="hidden sm:block"><Trend points={trend} /></span>
         <div className="hidden shrink-0 grid-cols-2 gap-3 border-l border-white/[0.07] pl-3 sm:grid">
-          <Rate label="WR" value={row.winRate} accent move={week ? undefined : <WinRateMove row={row} since={since} />} />
-          <Rate label="Pick" value={row.pickRate} move={week ? undefined : <PickRateMove row={row} since={since} />} />
+          <Rate label="Win rate" value={row.winRate} accent move={week ? undefined : <WinRateMove row={row} since={since} />} />
+          <Rate label="Pick rate" value={row.pickRate} move={week ? undefined : <PickRateMove row={row} since={since} />} />
         </div>
       </div>
       <div className="mt-2.5 grid grid-cols-2 gap-3 border-t border-white/[0.07] pt-2.5 sm:hidden">
-        <Rate label="WR" value={row.winRate} accent move={week ? undefined : <WinRateMove row={row} since={since} />} />
+        <Rate label="Win rate" value={row.winRate} accent move={week ? undefined : <WinRateMove row={row} since={since} />} />
         <Rate label="Pick rate" value={row.pickRate} move={week ? undefined : <PickRateMove row={row} since={since} />} />
       </div>
     </article>
@@ -390,7 +390,7 @@ function PartnersPanel({ champion, lane, queues }: { champion: string; lane: str
 /** Localized hrefs of the champion's lane, runes and counters pages. */
 export type ChampionPageLinks = { lanes: Record<string, string>; runes?: string; counters?: string };
 
-export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks, displayName }: { champion: string; loadouts: ChampionLoadoutLane[]; partners?: PartnerQueue[]; pageLinks?: ChampionPageLinks; displayName?: string }) {
+export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks, displayName, studio = false }: { champion: string; loadouts: ChampionLoadoutLane[]; partners?: PartnerQueue[]; pageLinks?: ChampionPageLinks; displayName?: string; studio?: boolean }) {
   const t = useT();
   const [laneIndex, setLaneIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<TabKey | "partners">("items");
@@ -465,7 +465,7 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
               <span className="rounded-full border border-sky-300/20 bg-sky-300/10 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-sky-200"><T>{"CN server"}</T></span>
               <span className="rounded-full border border-white/[0.08] bg-white/[0.035] px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-faint"><T>{"Legendary ranked"}</T></span>
             </div>
-            <h2 className="mt-3 text-xl font-semibold tracking-tight"><T vars={{ name: champion }}>{"What top {name} players are running"}</T></h2>
+            <h2 className="mt-3 text-xl font-semibold tracking-tight">{studio ? "CN performance & popularity" : <T vars={{ name: champion }}>{"What top {name} players are running"}</T>}</h2>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted"><T>{"Lane-specific loadouts from the CN server, with win rate and popularity kept side by side."}</T></p>
           </div>
           {loadouts.length > 1 ? (
@@ -490,7 +490,7 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
       </div>
 
       <div className="relative px-4 pb-5 pt-4 sm:px-5 sm:pb-6">
-        <div className="overflow-x-auto pb-1" role="tablist" aria-label="Loadout category">
+        <div data-loadout-categories className="overflow-x-auto pb-1" role="tablist" aria-label="Loadout category">
           <div className="flex min-w-max gap-1 rounded-xl border border-white/[0.07] bg-black/15 p-1">
             {tabs.map((item) => (
               <button
@@ -507,7 +507,7 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
           </div>
         </div>
         {showPartners ? <PartnersPanel champion={champion} lane={lane.lane} queues={partnerQueuesHere} /> : <>
-        {activeTab !== "partners" && TAB_QUESTION[activeTab] && (
+        {!studio && activeTab !== "partners" && TAB_QUESTION[activeTab] && (
           <div className="mt-3">
             <AskAgent question={TAB_QUESTION[activeTab]!(champion)} />
           </div>
@@ -538,7 +538,7 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
         )}
 
         {activeTab !== "versus" && rows.length > 1 && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div data-loadout-filters className="mt-4 flex flex-wrap items-center justify-between gap-3">
             {recommended && average != null ? (
               <p className="max-w-xl text-xs leading-relaxed text-muted">
                 <span className="font-semibold text-gold">{usingWeek ? <><T>{"Recommended this week:"}</T></> : <><T>{"Recommended:"}</T></>}</span>{" "}
@@ -579,6 +579,8 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
           </div>
         )}
 
+        {studio && <p className="mt-3 text-xs leading-relaxed text-muted">Best balance weighs win rate against pick share. Game counts are not supplied by the source; these rates are not a guarantee of results.</p>}
+
         {usingPatches && patchView ? (
           <>
             <p className="mt-4 max-w-3xl text-xs leading-relaxed text-muted">
@@ -608,7 +610,7 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
           ) : (
             <>
               <div className="mt-4 grid grid-cols-1 gap-2.5 lg:grid-cols-2">
-                {visibleRows.map((row, index) => <StandardRow key={`${activeTab}-${row.rank}-${row.entities.map((entity) => entity.name).join("-")}`} row={row} kind={tabKey} since={since} position={index + 1} recommended={row === recommended} week={usingWeek ? week!.captures : undefined} trend={trendOf.get(rowKey(row))} />)}
+                {visibleRows.map((row, index) => <StandardRow key={`${activeTab}-${row.rank}-${row.entities.map((entity) => entity.name).join("-")}`} row={row} kind={tabKey} since={since} position={index + 1} recommended={row === recommended} week={usingWeek ? week!.captures : undefined} trend={trendOf.get(rowKey(row))} studio={studio} />)}
               </div>
               {rows.length > 6 && (
                 <div className="mt-4 flex justify-center">
@@ -652,6 +654,7 @@ export function ChampionLoadouts({ champion, loadouts, partners = [], pageLinks,
             </p>
           )}
         </div>}
+        {studio && activeTab !== "partners" && TAB_QUESTION[activeTab] && <div className="mt-4"><AskAgent question={TAB_QUESTION[activeTab]!(champion)} /></div>}
       </div>
     </Card>
   );

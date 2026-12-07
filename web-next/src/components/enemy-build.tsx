@@ -2,6 +2,7 @@
 
 import { LANGUAGE_LABEL, SUPPORTED, clientLanguage, saveLanguage, type SiteLanguage } from "@/lib/preferred-language";
 import Link from "next/link";
+import styles from "./build-advisor.module.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { rosterList, type RosterChampion } from "@/lib/threat";
 import { CounterReasoning, EnemyRead } from "@/components/counter-intel";
@@ -587,11 +588,11 @@ function Picker({ value, onPick, onClear, excluded, placeholder, size = 44 }: {
     : available.slice(0, 8);
 
   return (
-    <div className="relative">
-      <div className="flex items-stretch">
-        <button type="button" onClick={() => setOpen((o) => !o)}
+    <div className={styles.picker}>
+      <div className={styles.pickerControl}>
+        <button type="button" aria-label={`${placeholder}: ${value || "Choose champion"}`} aria-expanded={open} onClick={() => setOpen((o) => !o)}
           className={`flex items-center gap-2 border border-line bg-white/[0.03] px-2 py-1.5 text-sm transition hover:border-accent/50 ${value && onClear ? "rounded-l-lg" : "rounded-lg"}`}
-          style={{ minWidth: size + 90 }}>
+          style={{ minWidth: 0 }}>
           {picked ? <ChampIcon name={picked.name} icon={picked.icon} size={size} /> :
             <span className="grid place-items-center rounded-md bg-white/5 text-faint" style={{ width: size, height: size }}>+</span>}
           <span className={picked ? "font-medium" : "text-faint"}>{picked?.name ?? placeholder}</span>
@@ -605,10 +606,11 @@ function Picker({ value, onPick, onClear, excluded, placeholder, size = 44 }: {
         )}
       </div>
       {open && (
-        <div className="glass-menu absolute z-30 mt-1 w-56 rounded-xl p-2">
-          <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…"
+        <div className={`glass-menu rounded-xl p-2 ${styles.pickerMenu}`}>
+          <input aria-label={`Search ${placeholder.toLowerCase()}`} autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…"
             className="mb-2 w-full rounded-md border border-line bg-white/5 px-2 py-1 text-sm outline-none" />
           <div className="max-h-64 overflow-y-auto">
+            {results.length === 0 && <p className="p-2 text-sm text-muted">No available champion matches.</p>}
             {results.map((c) => (
               <button key={c.name} onClick={() => { onPick(c.name); setOpen(false); setQ(""); }}
                 className="flex w-full items-center gap-2 rounded-md px-2 py-1 text-left text-sm hover:bg-white/5">
@@ -843,7 +845,7 @@ function ItemStrip({ advice, lockedItems, onToggleLock }: {
     && coreBeforeBoots >= upAfter);
   return (
     <div>
-    <div className="flex flex-wrap items-center gap-2.5">
+    <div className={styles.purchaseStrip}>
       {displayOrder.map((slug) => {
         if (slug === advice.boots) {
           return (
@@ -857,6 +859,7 @@ function ItemStrip({ advice, lockedItems, onToggleLock }: {
                 >
                   {stayT2 ? "T2 all game" : "T2 boots"}
                 </span>
+                <span className={styles.itemName}>{itemName(slug)}</span>
               </span>
             </ItemTip>
             {t3AfterBoots && (
@@ -902,6 +905,7 @@ function ItemStrip({ advice, lockedItems, onToggleLock }: {
             {/* The first three purchases are the build's core: the part worth
                 finishing even in a game that ends early. */}
             {i < 3 && <span className="mt-0.5 text-[0.5rem] font-black uppercase tracking-wide text-accent/80">core</span>}
+            <span className={styles.itemName}>{itemName(slug)}</span>
           </span>
           {advice.bootsUpgrade && !stayT2 && !t3AfterBoots && i + 1 === upAfter && (
             <ItemTip slug={advice.bootsUpgrade} advice={advice}>
@@ -919,7 +923,7 @@ function ItemStrip({ advice, lockedItems, onToggleLock }: {
     </div>
     {authoredOrder.length > 0 && (
       <p className="mt-2 text-[0.65rem] text-faint">
-        Gemini order: <span className="font-semibold text-text">
+        Purchase order: <span className="font-semibold text-text">
           {authoredOrder.map((slug) => itemName(slug)).join(" → ")}
         </span>
       </p>
@@ -1034,10 +1038,13 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
     champ: string; slug: string; role?: string; playstyle?: string; bias?: string;
   }[]>([]);
   useEffect(() => {
-    try {
-      const raw = JSON.parse(localStorage.getItem("wtm_recent_setups") ?? "[]");
-      if (Array.isArray(raw)) setRecents(raw.filter((r) => r?.champ && r?.slug).slice(0, 6));
-    } catch { /* private mode */ }
+    const timer = window.setTimeout(() => {
+      try {
+        const raw = JSON.parse(localStorage.getItem("wtm_recent_setups") ?? "[]");
+        if (Array.isArray(raw)) setRecents(raw.filter((r) => r?.champ && r?.slug).slice(0, 6));
+      } catch { /* private mode */ }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
   const [damagePath, setDamagePath] = useState<string>("standard");
   const [damageStyle, setDamageStyle] = useState<string>("auto");
@@ -1054,7 +1061,10 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
   // Language of the build's explanations (2026-11-28): the visitor's saved
   // choice, else their browser language. Item and rune names stay as shown.
   const [outputLanguage, setOutputLanguage] = useState<SiteLanguage>("en");
-  useEffect(() => { setOutputLanguage(clientLanguage()); }, []);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setOutputLanguage(clientLanguage()), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [elapsed, setElapsed] = useState(0);
@@ -1090,10 +1100,13 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
   // mode on the server and the other in the browser.
   useEffect(() => {
     if (initialConfig?.playstyle || initialConfig?.bias) return;
-    try {
-      const stored = localStorage.getItem(MODE_KEY);
-      if (stored === "advanced") setAdvanced(true);
-    } catch { /* private mode: everyone starts in Beginner */ }
+    const timer = window.setTimeout(() => {
+      try {
+        const stored = localStorage.getItem(MODE_KEY);
+        if (stored === "advanced") setAdvanced(true);
+      } catch { /* private mode: everyone starts in Beginner */ }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [initialConfig?.playstyle, initialConfig?.bias]);
 
   // the champion's home role, to flag off-role picks (Support Graves etc.)
@@ -1122,11 +1135,9 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
   // Shared links and older localStorage entries can carry a playstyle that
   // this champion no longer exposes. Keep the UI on a valid preset instead
   // of sending a stale value and surfacing a server error.
-  useEffect(() => {
-    if (champ && !availablePlaystyles.some((style) => style.key === playstyle)) {
-      setPlaystyle(defaultPlaystyle);
-    }
-  }, [champ, availablePlaystyles, defaultPlaystyle, playstyle]);
+  if (champ && !availablePlaystyles.some((style) => style.key === playstyle) && playstyle !== defaultPlaystyle) {
+    setPlaystyle(defaultPlaystyle);
+  }
 
   const pickChamp = (name: string) => {
     setChamp(name);
@@ -1236,7 +1247,7 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
    *  Passed by the experimental button, which is a one-click request rather
    *  than a setting -- and it cannot set the state and then call this, because
    *  the state would not have landed by the time the request is built. */
-  async function generate(styleOverride?: string) {
+  const handleGenerate = async (styleOverride?: string) => {
     if (!champ || needsEnemy) return;
     const requestedStyle = styleOverride
       ?? (availablePlaystyles.some((style) => style.key === playstyle)
@@ -1245,6 +1256,8 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
     // The menu follows the button, so the form explains the build under it.
     if (styleOverride && styleOverride !== playstyle) setPlaystyle(styleOverride);
     setUsedStyle(requestedStyle);
+    // Sample the clock only in this button event handler, never during render.
+    // eslint-disable-next-line react-hooks/purity -- User-triggered request timing.
     const startedAt = Date.now();
     setProgress(4);
     setElapsed(0);
@@ -1302,6 +1315,7 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
       // way a generated one does. Only ever a floor: a slow cache read is not
       // delayed further, and a real generation never waits at all.
       if (res.ok && payload.cached) {
+        // eslint-disable-next-line react-hooks/purity -- Continuation of the button request.
         const elapsed = Date.now() - startedAt;
         if (elapsed < CACHED_MIN_MS) {
           await new Promise((resolve) => setTimeout(resolve, CACHED_MIN_MS - elapsed));
@@ -1335,6 +1349,7 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
           const prev = Array.isArray(raw) ? raw : [];
           const entry = {
             champ, slug: championMeta?.slug ?? champ.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+            // eslint-disable-next-line react-hooks/purity -- Record when the user generated this setup.
             role, playstyle, bias: biasKey, at: Date.now(),
           };
           const next = [entry, ...prev.filter((r) => r?.champ !== champ)].slice(0, 6);
@@ -1351,10 +1366,15 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
       void refresh();
       setLoading(false);
     }
-  }
+  };
 
   return (
-    <div className="space-y-6">
+    <div className={`space-y-5 ${styles.advisor}`} data-build-advisor>
+      <header className={styles.heading}>
+        <p className={styles.eyebrow}>{isCounter ? "Matchup-aware recommendations" : "A build for your champion"}</p>
+        <h2>{isCounter ? "Build vs Enemy Team" : "Personal Build Generator"}</h2>
+        <p>{isCounter ? "Pick their champions. Get a purchase order with choices that answer their threats." : "Choose your role and get an item order, runes and practical reasons for each choice."}</p>
+      </header>
       {/* inputs */}
       {!isCounter && recents.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
@@ -1400,23 +1420,18 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
           <span aria-hidden className="shrink-0 text-accent">⌄</span>
         </button>
       )}
-      <div className={`glass space-y-4 rounded-2xl p-4 ${formOpen ? "" : "hidden"}`}>
-        {/* Two modes, said in two words, above the controls they govern.
-            A collapsed "advanced settings" section was the other option and it
-            loses the thing that makes this work: in Beginner the settings are
-            not merely folded away, they are BACK AT THEIR DEFAULTS, so the
-            form and the request cannot disagree. */}
+      <div className={`glass rounded-2xl p-4 sm:p-5 ${styles.setup} ${formOpen ? "" : "hidden"}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
             <p className="text-sm font-bold text-text">
-              {advanced ? "Every setting" : "Just the essentials"}
+              {advanced ? "Advanced setup" : "Quick setup"}
             </p>
             <p className="mt-0.5 text-xs text-muted">
               {advanced
-                ? "Power spike, rank, playstyle, optimisation, bias and locked picks."
+                ? isCounter ? "Choose your matchup first, then fine-tune the settings below." : "Set your role, then fine-tune the settings below."
                 : isCounter
-                  ? "Pick your champion, your role and who you are up against. Everything else uses the default."
-                  : "Pick your champion and your role. Everything else uses the default, which is the build most people want."}
+                  ? "Choose your role and enemies. We will adapt the build to their threats."
+                  : "Choose your role. The default balances damage and durability."}
             </p>
           </div>
           <div className="glass inline-flex shrink-0 rounded-full p-0.5" role="group" aria-label="How much to configure">
@@ -1435,7 +1450,10 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
             ))}
           </div>
         </div>
-        <div className="flex flex-wrap items-end gap-4">
+
+        <section>
+          <h3 className={styles.sectionTitle}>{isCounter ? "1. Your setup" : "Your setup"}</h3>
+          <div className={styles.essentialGrid}>
           <div data-tour="your-champion">
             <p className="mb-1 text-[0.65rem] font-bold uppercase tracking-wide text-faint">Your champion</p>
             {presetChampion ? (
@@ -1445,10 +1463,105 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
                 excluded={new Set([...selectedEnemies, ...selectedAllies])} />
             )}
           </div>
+          <div data-tour="role">
+            <p className="mb-1 text-[0.65rem] font-bold uppercase tracking-wide text-faint">Role</p>
+            <select aria-label="Role" value={role} onChange={(e) => setRole(e.target.value)} title="Choose where you plan to play this champion"
+              className={`rounded-lg border bg-[#0e1322] px-2 py-2 text-sm outline-none ${roleMismatch ? "border-amber-500/60 text-amber-300" : "border-line text-text"}`}>
+              {!role && <option value="">Any</option>}
+              {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
+            </select>
+          </div>
+          {champ === "Kayn" && !presetForm && (
+            <div>
+              <p className="mb-1 text-[0.65rem] font-bold uppercase tracking-wide text-faint">Kayn form</p>
+              <select aria-label="Kayn form" value={championForm}
+                onChange={(e) => { setChampionForm(e.target.value); onFormChange?.(e.target.value); }}
+                title={KAYN_FORMS.find((form) => form.key === championForm)?.description}
+                className="rounded-lg border border-line bg-[#0e1322] px-2 py-2 text-sm text-text outline-none">
+                {KAYN_FORMS.map((form) => <option key={form.key} value={form.key}>{form.label}</option>)}
+              </select>
+            </div>
+          )}
+          </div>
+        {roleMismatch && (
+          <p className="text-xs text-amber-300">
+            Not recommended: {champ} is usually played {naturalRole}, not {role}. The build may be off-meta.
+          </p>
+        )}
+        </section>
+        {isCounter && (
+          <section data-tour="enemy-team" className={styles.enemySection}>
+            <div className="mb-1 flex flex-wrap items-center gap-2">
+              <h3 className={styles.sectionTitle}>2. Pick the enemy team <span>{selectedEnemies.length}/5</span></h3>
+              <p className={styles.helper}>At least one enemy is required. Add more for a more complete matchup.</p>
+            </div>
+            <div className={styles.teamGrid}>
+              {enemies.map((e, i) => (
+                <Picker key={i} value={e} placeholder={`Enemy ${i + 1}`} size={38}
+                  excluded={new Set([
+                    ...(champ ? [champ] : []),
+                    ...selectedAllies,
+                    ...enemies.filter((enemy, index): enemy is string => index !== i && Boolean(enemy)),
+                  ])}
+                  onPick={(name) => setEnemies((current) => current.map((enemy, index) => index === i ? name : enemy))}
+                  onClear={() => setEnemies((current) => current.map((enemy, index) => index === i ? null : enemy))} />
+              ))}
+            </div>
+            {needsEnemy && <p className="mt-2 text-xs text-amber-300">Select at least one enemy to generate a counter build.</p>}
+            {/* Derived on the spot, so it answers while the comp is still
+                being picked rather than after a 20-second generation. */}
+            {selectedEnemies.length > 0 && (
+              <div className="mt-3">
+                <EnemyRead enemies={selectedEnemies} myRole={role} />
+              </div>
+            )}
+            {selectedEnemies.length > 0 && (
+              <details className={styles.optional}><summary>Enemy already ahead? <span>{safeAheadEnemy || "Optional"}</span></summary><div className="mt-3 max-w-sm">
+                <label className="mb-1 block text-[0.65rem] font-bold uppercase tracking-wide text-faint" htmlFor="ahead-enemy">
+                  Snowball threat <span className="normal-case font-normal">· optional</span>
+                </label>
+                <select id="ahead-enemy" value={safeAheadEnemy} onChange={(e) => setAheadEnemy(e.target.value)}
+                  title="Mark an enemy who is already ahead to receive one explicit item-over-item emergency swap"
+                  className="w-full rounded-lg border border-line bg-[#0e1322] px-2 py-2 text-sm text-text outline-none">
+                  <option value="">No enemy is specifically ahead</option>
+                  {selectedEnemies.map((enemy) => <option key={enemy} value={enemy}>{enemy} is ahead</option>)}
+                </select>
+              </div></details>
+            )}
+            <details className={styles.optional} data-tour="ally-team"><summary>Add your teammates <span>{selectedAllies.length ? `${selectedAllies.length}/4 selected` : "Optional"}</span></summary><div className="pt-3">
+              <div className="mb-1 flex flex-wrap items-center gap-2">
+                <p className="text-[0.65rem] font-bold uppercase tracking-wide text-faint">Your teammates (up to 4)</p>
+                <span className="text-[0.65rem] text-faint">Improves team synergy and role coverage</span>
+              </div>
+              <div className={styles.teamGrid}>
+                {allies.map((ally, i) => (
+                  <Picker key={i} value={ally} placeholder={`Teammate ${i + 1}`} size={38}
+                    excluded={new Set([
+                      ...(champ ? [champ] : []),
+                      ...selectedEnemies,
+                      ...allies.filter((name, index): name is string => index !== i && Boolean(name)),
+                    ])}
+                    onPick={(name) => setAllies((current) => current.map((currentAlly, index) => index === i ? name : currentAlly))}
+                    onClear={() => setAllies((current) => current.map((currentAlly, index) => index === i ? null : currentAlly))} />
+                ))}
+              </div>
+            </div></details>
+          </section>
+        )}
+
+        {!isCounter && (
+          <p className={styles.context}>This is an all-round build without a specific enemy team. Know the matchup?{" "}
+            <Link href={champ ? `/build?champion=${encodeURIComponent(champ)}&tab=counter` : "/build?tab=counter"}>Build against their team →</Link>
+          </p>
+        )}
+        {advanced && (
+          <section className={styles.advanced} aria-label="Advanced build settings">
+            <h3 className={styles.sectionTitle}>Fine-tune your build</h3>
+            <div className={styles.advancedGrid}>
           {advanced && (
             <div data-tour="power-spike">
               <p className="mb-1 text-[0.65rem] font-bold uppercase tracking-wide text-faint">Power spike</p>
-              <select value={gamePhase} onChange={(e) => setGamePhase(e.target.value)}
+              <select aria-label="Power spike" value={gamePhase} onChange={(e) => setGamePhase(e.target.value)}
                 title={GAME_PHASES.find((phase) => phase.key === gamePhase)?.description}
                 className="rounded-lg border border-line bg-[#0e1322] px-2 py-2 text-sm text-text outline-none">
                 {GAME_PHASES.map((phase) => <option key={phase.key} value={phase.key}>{phase.label}</option>)}
@@ -1458,7 +1571,7 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
           {advanced && (
             <div data-tour="damage">
               <p className="mb-1 text-[0.65rem] font-bold uppercase tracking-wide text-faint">Damage path</p>
-              <select value={damagePath} onChange={(e) => setDamagePath(e.target.value)}
+              <select aria-label="Damage path" value={damagePath} onChange={(e) => setDamagePath(e.target.value)}
                 title={DAMAGE_PATHS.find((path) => path.key === damagePath)?.description}
                 className="rounded-lg border border-line bg-[#0e1322] px-2 py-2 text-sm text-text outline-none">
                 {DAMAGE_PATHS.map((path) => <option key={path.key} value={path.key}>{path.label}</option>)}
@@ -1468,28 +1581,17 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
           {advanced && (
             <div>
               <p className="mb-1 text-[0.65rem] font-bold uppercase tracking-wide text-faint">Damage type</p>
-              <select value={damageStyle} onChange={(e) => setDamageStyle(e.target.value)}
+              <select aria-label="Damage type" value={damageStyle} onChange={(e) => setDamageStyle(e.target.value)}
                 title={DAMAGE_STYLES.find((style) => style.key === damageStyle)?.description}
                 className="rounded-lg border border-line bg-[#0e1322] px-2 py-2 text-sm text-text outline-none">
                 {DAMAGE_STYLES.map((style) => <option key={style.key} value={style.key}>{style.label}</option>)}
               </select>
             </div>
           )}
-          {champ === "Kayn" && !presetForm && (
-            <div>
-              <p className="mb-1 text-[0.65rem] font-bold uppercase tracking-wide text-faint">Kayn form</p>
-              <select value={championForm}
-                onChange={(e) => { setChampionForm(e.target.value); onFormChange?.(e.target.value); }}
-                title={KAYN_FORMS.find((form) => form.key === championForm)?.description}
-                className="rounded-lg border border-line bg-[#0e1322] px-2 py-2 text-sm text-text outline-none">
-                {KAYN_FORMS.map((form) => <option key={form.key} value={form.key}>{form.label}</option>)}
-              </select>
-            </div>
-          )}
           {advanced && (
             <div>
               <p className="mb-1 text-[0.65rem] font-bold uppercase tracking-wide text-faint">Your rank</p>
-              <select value={skillLevel} onChange={(e) => setSkillLevel(e.target.value)}
+              <select aria-label="Your rank" value={skillLevel} onChange={(e) => setSkillLevel(e.target.value)}
                 title={SKILL_LEVELS.find((lvl) => lvl.key === skillLevel)?.description}
                 className="rounded-lg border border-line bg-[#0e1322] px-2 py-2 text-sm text-text outline-none">
                 {SKILL_LEVELS.map((lvl) => <option key={lvl.key} value={lvl.key}>{lvl.label}</option>)}
@@ -1499,7 +1601,7 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
           {advanced && (
             <div data-tour="playstyle">
               <p className="mb-1 text-[0.65rem] font-bold uppercase tracking-wide text-faint">Playstyle</p>
-              <select value={playstyle} onChange={(e) => setPlaystyle(e.target.value)} title={selectedPlaystyle?.description}
+              <select aria-label="Playstyle" value={playstyle} onChange={(e) => setPlaystyle(e.target.value)} title={selectedPlaystyle?.description}
                 className="rounded-lg border border-line bg-[#0e1322] px-2 py-2 text-sm text-text outline-none">
                 {availablePlaystyles.map((style) => <option key={style.key} value={style.key}>{style.label}</option>)}
               </select>
@@ -1508,21 +1610,13 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
           {advanced && (
             <div data-tour="objective">
               <p className="mb-1 text-[0.65rem] font-bold uppercase tracking-wide text-faint">Optimize for</p>
-              <select value={objective} onChange={(e) => setObjective(e.target.value)} title={OBJECTIVE_HELP[objective]}
+              <select aria-label="Optimize for" value={objective} onChange={(e) => setObjective(e.target.value)} title={OBJECTIVE_HELP[objective]}
                 className="rounded-lg border border-line bg-[#0e1322] px-2 py-2 text-sm text-text outline-none">
                 {OBJECTIVES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
               </select>
             </div>
           )}
-          <div data-tour="role">
-            <p className="mb-1 text-[0.65rem] font-bold uppercase tracking-wide text-faint">Role</p>
-            <select value={role} onChange={(e) => setRole(e.target.value)} title="Choose where you plan to play this champion"
-              className={`rounded-lg border bg-[#0e1322] px-2 py-2 text-sm outline-none ${roleMismatch ? "border-amber-500/60 text-amber-300" : "border-line text-text"}`}>
-              {!role && <option value="">Any</option>}
-              {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
-            </select>
-          </div>
-        </div>
+            </div>
         {/* Build bias: a lean between damage and durability, applied inside the
             selected playstyle, never over it. The CATEGORY is the value; the
             slider is just how you pick one of five. No percentages anywhere,
@@ -1553,20 +1647,6 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
           <p className="mt-1.5 text-xs text-muted">{BIAS_STOPS[biasIdx].blurb}</p>
         </div>
         )}
-        {!advanced && (
-          <p className="rounded-xl bg-white/[0.03] px-3 py-2.5 text-xs leading-relaxed text-muted">
-            <span className="font-semibold text-text">Default build: Balanced.</span>{" "}
-            The engine aims for about <span className="font-semibold text-accent">60% damage</span>{" "}
-            and <span className="font-semibold text-emerald-300">40% durability</span> — a practical
-            all-around build rather than the absolute highest damage or the tankiest option.
-          </p>
-        )}
-
-        {roleMismatch && (
-          <p className="text-xs text-amber-300">
-            Not recommended: {champ} is usually played {naturalRole}, not {role}. The build may be off-meta.
-          </p>
-        )}
         {advanced && selectedPlaystyle && (
           <div className="space-y-1 text-xs text-muted">
             <p>{selectedPlaystyle.description}</p>
@@ -1574,95 +1654,6 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
             {damagePath !== "standard" && <p><span className="font-medium text-text">Damage path:</span> {DAMAGE_PATHS.find((path) => path.key === damagePath)?.description}</p>}
             {damageStyle !== "auto" && <p><span className="font-medium text-text">Damage type:</span> {DAMAGE_STYLES.find((style) => style.key === damageStyle)?.description}</p>}
             {champ === "Kayn" && <p><span className="font-medium text-text">Form:</span> {KAYN_FORMS.find((form) => form.key === championForm)?.description}</p>}
-          </div>
-        )}
-        {/* What this tool is actually optimising for, said before the player
-            waits a minute for an answer. A blind build is solving a different
-            problem from a counter build, and someone who picks Standard and
-            Balanced and expects a one-shot page has been misled by silence
-            rather than by anything the generator said. */}
-        {!isCounter && (
-          <div className="rounded-xl border border-line/70 bg-white/[0.02] p-3">
-            <p className="text-xs leading-relaxed text-muted">
-              <span className="font-semibold text-text">This build is made blind.</span>{" "}
-              No enemy team is supplied, so it optimises for the most consistent
-              first-pick loadout: the one that holds up whoever you end up against.
-              Standard with everything balanced will return a solid, safe build rather
-              than a one-shot or maximum-damage page, because a build that gambles is
-              the wrong answer when the matchup is unknown.{" "}
-              {advanced
-                ? "Pick a playstyle if you want it to commit to something."
-                : "Switch to Advanced if you want it to commit to a playstyle instead."}
-            </p>
-            <p className="mt-2 text-xs leading-relaxed text-muted">
-              Already know who you are up against?{" "}
-              <Link
-                href={champ ? `/build?champion=${encodeURIComponent(champ)}&tab=counter` : "/build?tab=counter"}
-                className="font-semibold text-emerald-300 underline decoration-emerald-300/40 underline-offset-2 transition hover:decoration-emerald-300"
-              >
-                Build against their team
-              </Link>{" "}
-              instead. It reads all five enemies and itemises against them specifically.
-            </p>
-          </div>
-        )}
-        {isCounter && (
-          <div data-tour="enemy-team">
-            <div className="mb-1 flex flex-wrap items-center gap-2">
-              <p className="text-[0.65rem] font-bold uppercase tracking-wide text-faint">Enemy team (up to 5)</p>
-              <span className="text-[0.65rem] text-faint">· every playstyle adapts to these picks</span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {enemies.map((e, i) => (
-                <Picker key={i} value={e} placeholder="Enemy" size={38}
-                  excluded={new Set([
-                    ...(champ ? [champ] : []),
-                    ...selectedAllies,
-                    ...enemies.filter((enemy, index): enemy is string => index !== i && Boolean(enemy)),
-                  ])}
-                  onPick={(name) => setEnemies((current) => current.map((enemy, index) => index === i ? name : enemy))}
-                  onClear={() => setEnemies((current) => current.map((enemy, index) => index === i ? null : enemy))} />
-              ))}
-            </div>
-            {needsEnemy && <p className="mt-2 text-xs text-amber-300">Select at least one enemy to generate a counter build.</p>}
-            {/* Derived on the spot, so it answers while the comp is still
-                being picked rather than after a 20-second generation. */}
-            {selectedEnemies.length > 0 && (
-              <div className="mt-3">
-                <EnemyRead enemies={selectedEnemies} myRole={role} />
-              </div>
-            )}
-            {selectedEnemies.length > 0 && (
-              <div className="mt-3 max-w-sm">
-                <label className="mb-1 block text-[0.65rem] font-bold uppercase tracking-wide text-faint" htmlFor="ahead-enemy">
-                  Snowball threat <span className="normal-case font-normal">· optional</span>
-                </label>
-                <select id="ahead-enemy" value={safeAheadEnemy} onChange={(e) => setAheadEnemy(e.target.value)}
-                  title="Mark an enemy who is already ahead to receive one explicit item-over-item emergency swap"
-                  className="w-full rounded-lg border border-line bg-[#0e1322] px-2 py-2 text-sm text-text outline-none">
-                  <option value="">No enemy is specifically ahead</option>
-                  {selectedEnemies.map((enemy) => <option key={enemy} value={enemy}>{enemy} is ahead</option>)}
-                </select>
-              </div>
-            )}
-            <div className="mt-4 border-t border-line/70 pt-4" data-tour="ally-team">
-              <div className="mb-1 flex flex-wrap items-center gap-2">
-                <p className="text-[0.65rem] font-bold uppercase tracking-wide text-faint">Your teammates (up to 4)</p>
-                <span className="text-[0.65rem] text-faint">- optional, improves team synergy and role coverage</span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {allies.map((ally, i) => (
-                  <Picker key={i} value={ally} placeholder="Teammate" size={38}
-                    excluded={new Set([
-                      ...(champ ? [champ] : []),
-                      ...selectedEnemies,
-                      ...allies.filter((name, index): name is string => index !== i && Boolean(name)),
-                    ])}
-                    onPick={(name) => setAllies((current) => current.map((currentAlly, index) => index === i ? name : currentAlly))}
-                    onClear={() => setAllies((current) => current.map((currentAlly, index) => index === i ? null : currentAlly))} />
-                ))}
-              </div>
-            </div>
           </div>
         )}
         {advanced && (
@@ -1697,11 +1688,14 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
             </label>
           </div>
         )}
-        <div className="flex flex-wrap items-center gap-2" data-tour="generate">
-          <button onClick={() => generate()} disabled={!champ || needsEnemy || loading || outOfBudget} title="Generate the optimal item order, boots, runes, and build evaluation"
+          </section>
+        )}
+        {!advanced && <p className={styles.helper}>Balanced defaults are active. Choose Advanced to set a playstyle, build bias or locked picks.</p>}
+        <div className={styles.actions} data-tour="generate">
+          <button onClick={() => handleGenerate()} disabled={!champ || needsEnemy || loading || outOfBudget} title="Generate the optimal item order, boots, runes, and build evaluation"
             className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-5 py-2 text-sm font-bold text-black transition hover:opacity-90 disabled:opacity-40">
             {!loading && <Sparkles />}
-            {loading ? "Building…" : "Generate optimal build"}
+            {loading ? "Building…" : isCounter ? "Generate counter build" : "Generate my build"}
           </button>
           {/* The experiment, as a button rather than a menu entry.
               It has to work in Beginner, where there is no playstyle menu to
@@ -1711,7 +1705,7 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
               their setup. */}
           {!isCounter && (
             <button
-              onClick={() => generate(EXPERIMENTAL)}
+              onClick={() => handleGenerate(EXPERIMENTAL)}
               disabled={!champ || loading || outOfBudget}
               title="An off-meta build for this champion: unusual items with a real reason behind them. Good for ARAM or a PvP game, not for ranked."
               className="glass glass-hover inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-bold text-gold transition disabled:opacity-40"
@@ -1724,7 +1718,7 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
             className="rounded-lg border border-line px-4 py-2 text-sm font-medium text-muted transition hover:text-text disabled:opacity-40">
             Reset
           </button>
-          <label className="ml-auto flex items-center gap-1.5 text-xs text-muted" title="Language of the explanations. Item and rune names stay in English.">
+          <label className={styles.language} title="Language of the explanations. Item and rune names stay in English.">
             <span>Language</span>
             <select
               value={outputLanguage}
@@ -1808,7 +1802,7 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
                   exploiting and what it gives up.
                 </p>
                 <button
-                  onClick={() => generate("standard")}
+                  onClick={() => handleGenerate("standard")}
                   disabled={loading || outOfBudget}
                   className="mt-2.5 rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-text transition hover:border-accent/60 disabled:opacity-40"
                 >
@@ -1826,8 +1820,8 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
               </div>
             )}
             <div className="glass rounded-2xl p-4">
-              <div className="mb-3 flex items-center gap-3">
-                <p className="text-[0.65rem] font-bold uppercase tracking-wide text-faint">Optimal build order{isCounter ? " · vs your enemy comp" : ` · ${selectedPlaystyle?.label ?? playstyle}`}</p>
+              <div className="mb-3 flex flex-wrap items-center gap-3">
+                <h3 className={styles.sectionTitle}>Your purchase order <span>{isCounter ? "vs your enemy team" : selectedPlaystyle?.label ?? playstyle}</span></h3>
                 {advice.provenance && (
                   <span
                     className={`ml-1 rounded-md px-2 py-0.5 text-[0.65rem] font-black tracking-wide ${
@@ -1865,19 +1859,25 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
                 ) : null}
               </div>
               <ItemStrip advice={advice} lockedItems={lockedItems} onToggleLock={toggleItemLock} />
+              {(isCounter ? advice.counterSummary?.counterPriorities?.length : advice.why?.length) ? (
+                <div className={styles.resultReason}>
+                  <h4>{isCounter ? "What this build answers" : "Why these choices"}</h4>
+                  <ul>{(isCounter ? advice.counterSummary!.counterPriorities : advice.why!).slice(0, 3).map((reason, i) => <li key={i}>{reason}</li>)}</ul>
+                </div>
+              ) : null}
               {/* The padlocks on the strip lock what the build already has;
                   this picker locks anything. People who want Eclipse do not
                   reliably know it is called Eclipse, so the full catalogue is
                   browsable and searchable -- the same component, and the same
                   lock state, as the picker in the form above. */}
-              <div className="mt-3">
+              <details className={styles.optional}><summary>Keep specific items or runes <span>{lockedItems.length + lockedRunes.length || "Optional"}</span></summary><div className="mt-3">
                 <LockPicker
                   lockedItems={lockedItems}
                   lockedRunes={lockedRunes}
                   onItemsChange={setLockedItems}
                   onRunesChange={setLockedRunes}
                 />
-              </div>
+              </div></details>
               {(lockedItems.length > 0 || lockedRunes.length > 0) && (
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gold/25 bg-gold/[0.06] px-3 py-2">
                   <p className="text-xs text-muted">
@@ -1889,7 +1889,7 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
                             className="rounded-lg border border-line px-2.5 py-1 text-xs text-muted transition hover:text-text">
                       Clear
                     </button>
-                    <button onClick={() => generate()} disabled={loading || outOfBudget}
+                    <button onClick={() => handleGenerate()} disabled={loading || outOfBudget}
                             className="rounded-lg bg-gold px-3 py-1 text-xs font-bold text-black transition hover:opacity-90 disabled:opacity-40">
                       Regenerate around locks
                     </button>
@@ -2031,7 +2031,7 @@ export function EnemyBuildAdvisor({ presetChampion, presetForm, initialChampion,
                 {!isCounter && (
                   <div className="mb-3">
                     <p className="text-sm font-bold text-text">Adapt this build</p>
-                    <p className="text-xs text-faint">The default order wins most games; these swaps are for the games it does not</p>
+                    <p className="text-xs text-faint">Adjust the purchase order when the matchup or game state calls for it</p>
                   </div>
                 )}
                 <div className="space-y-4">

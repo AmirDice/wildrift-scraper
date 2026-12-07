@@ -1,0 +1,60 @@
+.advisor { min-width: 0; }
+.heading { padding: 8px 0 2px; }
+.eyebrow { color: var(--color-accent); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.heading h2 { margin: 5px 0; font-size: clamp(22px, 3vw, 28px); font-weight: 700; letter-spacing: -.025em; }
+.heading > p:last-child { max-width: 680px; color: var(--color-muted); font-size: 13px; line-height: 1.65; }
+.setup { display: grid; gap: 22px; background: var(--color-surface); }
+.sectionTitle { margin-bottom: 12px; color: var(--color-text); font-size: 14px; font-weight: 650; }
+.sectionTitle > span { margin-left: 8px; color: var(--color-muted); font-size: 11px; font-weight: 400; }
+.helper { color: var(--color-muted); font-size: 12px; line-height: 1.6; }
+.essentialGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 12px; max-width: 680px; }
+.advancedGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.advisor select { min-height: 42px; max-width: 100%; }
+.essentialGrid select, .advancedGrid select { width: 100%; }
+.essentialGrid > div > span { display: flex; align-items: center; min-height: 42px; width: 100%; }
+.advanced { display: grid; gap: 16px; border: 1px solid var(--color-line); border-radius: 12px; padding: 16px; background: rgb(255 255 255 / .015); }
+.advanced > .sectionTitle { margin-bottom: 0; }
+.enemySection { border-top: 1px solid var(--color-line); padding-top: 20px; }
+.enemySection > div:first-child { display: block; margin-bottom: 14px; }
+.enemySection > div:first-child h3 { margin-bottom: 4px; }
+.teamGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.picker { position: relative; min-width: 0; }
+.pickerControl { display: flex; align-items: stretch; }
+.pickerControl > button:first-child { width: 100%; min-height: 52px; text-align: left; }
+.pickerControl > button:first-child > span:last-child { overflow-wrap: anywhere; font-size: 12px; }
+.pickerControl > button:last-child:not(:first-child) { padding: 0 8px; }
+.pickerMenu { position: absolute; z-index: 40; top: 100%; left: 0; width: min(260px, calc(100vw - 64px)); margin-top: 6px; border: 1px solid var(--color-line-strong); }
+.pickerMenu input { min-height: 40px; }
+.pickerMenu button { min-height: 40px; }
+.teamGrid > .picker:nth-child(n+4) .pickerMenu { left: auto; right: 0; }
+.optional { margin-top: 16px; border-top: 1px solid var(--color-line); padding-top: 12px; }
+.optional > summary { cursor: pointer; color: var(--color-text); font-size: 12px; font-weight: 550; min-height: 30px; }
+.optional > summary > span { margin-left: 8px; color: var(--color-muted); font-size: 11px; font-weight: 400; }
+.context { border-left: 2px solid var(--color-accent); padding-left: 12px; color: var(--color-muted); font-size: 12px; line-height: 1.7; }
+.context a { color: var(--color-accent); white-space: normal; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-top: 1px solid var(--color-line); padding-top: 18px; }
+.actions > button { min-height: 44px; }
+.actions > button:first-child { margin-right: auto; }
+.language { display: flex; align-items: center; gap: 8px; width: 100%; color: var(--color-muted); font-size: 12px; }
+.actions > span:last-child { color: var(--color-muted); font-size: 12px; }
+.resultReason { margin-top: 18px; border-left: 2px solid var(--color-accent); padding: 2px 0 2px 12px; font-size: 12px; line-height: 1.7; }
+.resultReason h4 { margin-bottom: 4px; font-weight: 650; }
+.resultReason ul { padding-left: 16px; list-style: disc; color: var(--color-muted); }
+.purchaseStrip { display: flex; flex-wrap: wrap; align-items: start; gap: 18px; padding: 12px 4px 4px; }
+.itemName { display: block; max-width: 88px; margin-top: 6px; color: var(--color-text); font-size: 11px; line-height: 1.4; text-align: center; }
+.advisor :is(button, select, input, summary):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .advancedGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .teamGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .teamGrid > .picker:nth-child(n) .pickerMenu { left: 0; right: auto; }
+  .teamGrid > .picker:nth-child(even) .pickerMenu { left: auto; right: 0; }
+  .heading h2 { font-size: 23px; }
+  .actions > button:first-child { width: 100%; justify-content: center; }
+  .advanced { padding: 12px; }
+  .purchaseStrip { gap: 16px 10px; }
+  .itemName { max-width: 76px; }
+}
+@media (max-width: 360px) {
+  .essentialGrid, .advancedGrid { grid-template-columns: minmax(0, 1fr); }
+  .pickerControl > button:first-child { flex-wrap: wrap; }
+}

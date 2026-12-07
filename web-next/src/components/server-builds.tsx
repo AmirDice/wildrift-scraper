@@ -1,6 +1,7 @@
 "use client";
 
 import { T } from "@/components/t";
+import studioStyles from "./ranked-studio.module.css";
 import { useEffect, useState } from "react";
 import { useRegionScope } from "@/components/region-scope";
 import Link from "next/link";
@@ -196,6 +197,7 @@ export function ServerBuilds({
   gaps,
   collected,
   compact = false,
+  studio = false,
   personalizeHref,
 }: {
   champion: string;
@@ -206,6 +208,7 @@ export function ServerBuilds({
   collected?: Partial<Record<BuildServer, string>>;
   /** Dense champion-profile presentation matching the analytics concept. */
   compact?: boolean;
+  studio?: boolean;
   personalizeHref?: string;
 }) {
   // Open on a server that actually has something, so the card never greets
@@ -226,7 +229,7 @@ export function ServerBuilds({
   const pills = comparisonPills(server, builds);
 
   return (
-    <div className={compact ? "relative" : ""}>
+    <div className={studio ? studioStyles.server : compact ? "relative" : ""}>
       {compact && (
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -237,7 +240,8 @@ export function ServerBuilds({
             {BUILD_SERVERS.map((s) => (
               <button
                 key={s}
-                onClick={() => setServer(s)}
+                aria-pressed={server === s}
+                onClick={() => { setServer(s); setExpanded(false); }}
                 className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                   server === s ? "bg-accent/20 text-accent ring-1 ring-accent/25"
                     : builds[s] ? "glass text-muted hover:text-text"
@@ -255,7 +259,8 @@ export function ServerBuilds({
         {BUILD_SERVERS.map((s) => (
           <button
             key={s}
-            onClick={() => setServer(s)}
+            aria-pressed={server === s}
+                onClick={() => { setServer(s); setExpanded(false); }}
             className={`${compact ? "rounded-lg px-3.5 py-1.5" : "rounded-full px-3 py-1"} text-xs font-semibold transition ${
               server === s ? "bg-accent/20 text-accent ring-1 ring-accent/25"
                 : builds[s] ? "glass text-muted hover:text-text"
@@ -276,12 +281,12 @@ export function ServerBuilds({
               them first or second, so tacking them on at the end misstated
               the build. Without one, a number would read as an order that is
               really a popularity rank, so there is none. */}
-          {build.ordered && !compact && (
+          {(build.ordered || studio) && !compact && (
             <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-faint">
-              <T>{"In the order they buy them"}</T>
+              {build.ordered ? <T>{"In the order they buy them"}</T> : "Most popular items · purchase order not recorded"}
             </p>
           )}
-          <div className={compact
+          <div data-server-items className={compact
             ? "mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"
             : `${build.ordered ? "mt-2" : "mt-4"} flex flex-wrap items-start gap-2.5`}>
             {sequenceOf(build).map((it, i) => (
@@ -303,7 +308,7 @@ export function ServerBuilds({
               empty is filled from the whole ladder (see runePage) and has no
               share of its own, so it shows none rather than a made-up one. */}
           {build.runes.keystone && (
-            <div className={compact
+            <div data-server-runes className={compact
               ? "mt-3 grid grid-cols-3 gap-2 border-t border-white/[0.07] pt-3 sm:grid-cols-5"
               : "mt-3 flex flex-wrap items-start gap-2.5"}>
               {[
@@ -335,7 +340,7 @@ export function ServerBuilds({
               })}
             </div>
           )}
-          {(pills.length > 0 || build.stats?.profile) && !compact && (
+          {(pills.length > 0 || build.stats?.profile) && !compact && !studio && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {build.stats?.profile.map((label) => (
                 <span key={label} className="rounded-full bg-accent/10 px-2.5 py-1 text-[10px] font-semibold text-accent">
@@ -359,6 +364,7 @@ export function ServerBuilds({
               : <T vars={{ server: SERVER_LABEL[server] }}>{"From the {server} boards"}</T>}
             {collected?.[server] ? ` · collected ${collected[server]}` : ""}
           </p>
+          {studio && <p className="mt-2 text-xs leading-relaxed text-muted">Item and rune consensus is aggregated from player records; this is not a full-build win rate.</p>}
           {build.stats && (
             <button
               type="button"
@@ -368,7 +374,7 @@ export function ServerBuilds({
                 : "border-accent/50 bg-accent/15 text-accent hover:bg-accent/25"}`}
               aria-expanded={expanded}
             >
-              <span>{expanded ? <><T>{"Show less"}</T></> : compact ? <><T>{"Build stats"}</T></> : <><T>{"Show more · build stats"}</T></>}</span>
+              <span>{expanded ? <><T>{"Show less"}</T></> : studio ? "Compare engine estimates" : compact ? <><T>{"Build stats"}</T></> : <><T>{"Show more · build stats"}</T></>}</span>
               <span aria-hidden="true" className={`text-sm leading-none transition-transform ${expanded ? "rotate-180" : ""}`}>⌄</span>
             </button>
           )}
@@ -395,42 +401,43 @@ export function ServerBuilds({
  * /api/ladder-build instead, which keeps the per-server records off the
  * browser bundle.
  */
-export function ServerBuildsPanel({ champion }: { champion: string }) {
-  const [data, setData] = useState<{
+export function ServerBuildsPanel({ champion, studio = false }: { champion: string; studio?: boolean }) {
+  const [loaded, setLoaded] = useState<{
+    champion: string;
     builds: Partial<Record<BuildServer, ServerBuild | null>>;
     collected?: Partial<Record<BuildServer, string>>;
+    error?: boolean;
   } | null>(null);
-
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let live = true;
-    setData(null);
     fetch(`/api/ladder-build?champion=${encodeURIComponent(champion)}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (live && d) setData(d); })
-      .catch(() => {});
+      .then((r) => { if (!r.ok) throw new Error("Server builds unavailable"); return r.json(); })
+      .then((d) => { if (live) setLoaded({ ...d, champion }); })
+      .catch(() => { if (live) setLoaded({ champion, builds: {}, error: true }); });
     return () => { live = false; };
-  }, [champion]);
-
+  }, [champion, attempt]);
+  // A previous champion's response must never appear under the new selection.
+  const data = loaded?.champion === champion ? loaded : null;
   return (
-    <div className="glass rounded-2xl p-4 sm:p-5">
+    <section className="glass rounded-2xl p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-bold uppercase tracking-wide text-muted">
-          <T>{"Most-built by server"}</T>
+        <h3 className={studio ? studioStyles.sectionTitle : "text-sm font-bold uppercase tracking-wide text-muted"}>
+          {studio ? "Most popular by server" : <T>{"Most-built by server"}</T>}
         </h3>
-        <span className="text-[11px] text-faint"><T>{"what the top players hold, not what we recommend"}</T></span>
+        <span className="text-[11px] text-faint">{studio ? "Source: top-player boards" : <T>{"what the top players hold, not what we recommend"}</T>}</span>
       </div>
-      <div className="mt-3">
-        {data ? (
-          <ServerBuilds
-            champion={champion}
-            builds={data.builds}
-            gaps={SERVER_GAP}
-            collected={data.collected}
-          />
-        ) : (
-          <p className="text-sm text-faint"><T>{"Reading the boards…"}</T></p>
-        )}
+      {studio && <p className="mt-1 text-xs leading-relaxed text-muted">Observed item and rune choices. Popularity shows what players use; it does not prove which build is strongest.</p>}
+      <div className="mt-4">
+        {data?.error ? (
+          <div role="status" className="text-sm text-muted">
+            <p>Server builds could not be loaded.</p>
+            <button type="button" className={studioStyles.retry} onClick={() => { setLoaded(null); setAttempt(value => value + 1); }}>Try again</button>
+          </div>
+        ) : data ? (
+          <ServerBuilds key={champion} champion={champion} builds={data.builds} gaps={SERVER_GAP} collected={data.collected} studio={studio} />
+        ) : <p className="text-sm text-faint" role="status"><T>{"Reading the boards…"}</T></p>}
       </div>
-    </div>
+    </section>
   );
 }
