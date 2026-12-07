@@ -9509,7 +9509,7 @@
       "globalPressure": 0.0
     },
     "iconLocal": "/champions/reksai.png",
-    "pctHpDamage": false,
+    "pctHpDamage": true,
     "trueDamage": false,
     "ccImmune": false,
     "baseStats": {

@@ -1,6 +1,6 @@
 # Game client ability tables vs ours (2026-12-07)
 
-The game is the reference. gameOnly 71, match 1144, mismatch 144, skipped 155, statMismatch 10, textOnly 9, unpaired 98
+The game is the reference. gameOnly 70, match 1149, mismatch 142, skipped 155, statMismatch 8, textOnly 9, unpaired 98
 
 ## statMismatch
 
@@ -10,8 +10,6 @@ The game is the reference. gameOnly 71, match 1144, mismatch 144, skipped 155, s
 | Camille | R THEHEXTECHULTIMATUM | HP%Damage (%) (targetMaxHp in game, targetCurrentHp ours) | 15 / 20 / 25 | 15 / 20 / 25 | damage 'Hextech Ultimatum' targetCurrentHp ratio |
 | Dr. Mundo | Q INFECTEDBONESAW | HP% Damage (%) (targetMaxHp in game, targetCurrentHp ours) | 20 / 23 / 26 / 29 | 20 / 23 / 26 / 29 | damage 'Infected Bonesaw' targetCurrentHp ratio |
 | Jinx | R SUPERMEGADEATHROCKET! | HP%Damage (%) (targetMaxHp in game, targetMissingHp ours) | 25 / 30 / 35 | 25 / 30 / 35 | damage 'Super Mega Death Rocket!' targetMissingHp ratio |
-| Rek'Sai | R VOIDRUSH | Percent Health Damage (%) (targetMaxHp in game, targetMissingHp ours) | 15 / 17.5 / 20 | 15 / 17.5 / 20 | damage 'Void Rush' targetMissingHp ratio |
-| Rek'Sai | R VOIDRUSH | PercentHealth Damage (%) (targetMaxHp in game, targetMissingHp ours) | 15 / 17.5 / 20 | 15 / 17.5 / 20 | damage 'Void Rush' targetMissingHp ratio |
 | Sett | R THESHOWSTOPPER | HP%Damage (%) (targetMaxHp in game, ownBonusHp ours) | 35 / 45 / 55 | 35 / 45 / 55 | damage 'The Show Stopper' ownBonusHp ratio |
 | Viego | R HEARTBREAKER | Target's missing Health (%) (targetMaxHp in game, targetMissingHp ours) | 14 / 17 / 20 | 14 / 17 / 20 | damage 'Missing Health' targetMissingHp ratio |
 | Wukong | R CYCLONE | Maximum Health (%) (ownMaxHp in game, targetMaxHp ours) | 10 / 14 / 18 | 10 / 14 / 18 | damage 'Cyclone Max HP' targetMaxHp ratio |
@@ -55,7 +53,7 @@ The game is the reference. gameOnly 71, match 1144, mismatch 144, skipped 155, s
 | Galio | W SHIELD OFDURAND | Shield (%) | 8 / 12 / 16 / 20 | 18 / 17 / 16 / 15 | cooldowns |
 | Gnar | Q BOOMERANGTHROW | Slow (%) | 20 / 25 / 30 / 35 | 16 / 14 / 12 / 10 | cooldowns |
 | Gragas | Q BARRELROLL | Slow (%) | 30 / 35 / 40 / 45 | 70 | damage 'Barrel Roll' ap ratio |
-| Gwen | R NEEDLEWORK | Slow (%) | 35 / 40 / 45 | 40 | damage 'Needlework third cast' ap ratio |
+| Gwen | R NEEDLEWORK | Slow (%) | 35 / 40 / 45 | 35 / 50 / 65 | damage 'Needlework first cast' base |
 | Heimerdinger | W HEXTECHMICRO-ROCKETS | BaseDamage | 60 / 85 / 110 / 135 | 108 / 153 / 198 / 243 | damage 'Micro-Rockets' base |
 | Hwei | Q SUBJECT:DISASTER | Damage Molten FissurelExplosion | 20 / 35 / 50 / 65 | 20 / 40 / 60 / 80 | damage 'Molten Fissure' base |
 | Hwei | W SUBJECT:SERENITY | Movement Speed Fleeting Current/Bonus (%) | 30 / 32 / 35 / 37 | 20 / 30 / 40 / 50 | damage 'Stirring Lights' base |
@@ -77,7 +75,6 @@ The game is the reference. gameOnly 71, match 1144, mismatch 144, skipped 155, s
 | Kayle | Q RADIANTBLAST | Slow (%) | 26 / 34 / 42 / 50 | 50 | damage 'Radiant Blast' ap ratio |
 | Kayn | W BLADE'SREACH | Cooldown | 12 / 11 / 10 / 9 | 11 / 10 / 9 / 8 | cooldowns |
 | Kayn | E SHADOWSTEP | Duration | 5 / 5.5 / 6 / 6.5 | 7 / 7 / 7 / 7 | cooldowns |
-| Kennen | W ELECTRICALSURGE | BonusAD Ratio (%) | 70 / 80 / 90 / 100 | 100 | damage 'Electrical Surge Passive' bonusAd ratio |
 | Kog'Maw | E VOIDOOZE | Slow (%) | 45 / 50 / 55 / 60 | 55 | damage 'Void Ooze' ap ratio |
 | Lee Sin | E TEMPEST | Slow (%) | 30 / 40 / 50 / 60 | 35 / 70 / 105 / 140 | damage 'Tempest' base |
 | Lissandra | R FROZENTOMB | Slow (%) | 30 / 45 / 60 | 40 | defensiv heal ap ratio |
@@ -138,8 +135,7 @@ The game is the reference. gameOnly 71, match 1144, mismatch 144, skipped 155, s
 | Talon | W RAKE | Slow (%) | 40 / 45 / 50 / 55 | 50 | damage 'Rake (outgoing)' bonusAd ratio |
 | Teemo | R NOXIOUS TRAP | Slow (%) | 30 / 40 / 50 | 50 | damage 'Noxious Trap' ap ratio |
 | Teemo | R NOXIOUS TRAP | Recharge CD | 30 / 25 / 20 | 50 | damage 'Noxious Trap' ap ratio |
-| Tristana | E EXPLOSIVECHARGE | PassiveDamage | 60 / 90 / 120 / 150 | 80 / 100 / 120 / 140 | damage 'Explosive Charge (Active)' base |
-| Tristana | E EXPLOSIVECHARGE | Active Damage | 80 / 110 / 140 / 170 | 80 / 100 / 120 / 140 | damage 'Explosive Charge (Active)' base |
+| Tristana | E EXPLOSIVECHARGE | PassiveDamage | 60 / 90 / 120 / 150 | 80 / 110 / 140 / 170 | damage 'Explosive Charge (Active)' base |
 | Tryndamere | R UNDYING RAGE | Fury Regen | 50 / 75 / 100 | 90 / 80 / 70 | cooldowns |
 | Twisted Fate | W PICKACARD | Slow (%) | 35 / 40 / 45 / 50 | 50 | damage 'Gold Card' ap ratio |
 | Twisted Fate | W PICKACARD | Mana Regen | 60 / 90 / 120 / 150 | 100 | damage 'Blue Card' ad ratio |
@@ -229,7 +225,6 @@ The game is the reference. gameOnly 71, match 1144, mismatch 144, skipped 155, s
 | Viego | Q BLADEOFTHERUINEDKING | Bonus Damage | 10 / 15 / 20 / 25 |  |  |
 | Vladimir | W SANGUINEPOOL | BaseDamage | 20 / 40 / 60 / 80 |  |  |
 | Volibear | E SKYSPLITTER | Max Monster Damage | 150 / 250 / 350 / 450 |  |  |
-| Volibear | R STORMBRINGER | BaseDamage | 300 / 500 / 700 |  |  |
 | Yasuo | E SWEEPINGBLADE | Cooldown | 0.4 / 0.3 / 0.2 / 0.1 |  |  |
 | Yone | E SOUL UNBOUND | Damage Ratio (%) | 27.5 / 30 / 32.5 / 35 |  |  |
 | Yunara | W ARCOFJUDGMENT | Damage | 8 / 14 / 20 / 26 |  |  |

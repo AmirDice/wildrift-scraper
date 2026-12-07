@@ -250,10 +250,62 @@
               "recastIndex": 0
             },
             "Needlework second cast": {
-              "recastIndex": 1
+              "recastIndex": 1,
+              "_was": {
+                "base": [
+                  90,
+                  135,
+                  180
+                ],
+                "ratios": [
+                  {
+                    "stat": "ap",
+                    "pct": 24
+                  }
+                ]
+              },
+              "base": [
+                105,
+                150,
+                195
+              ],
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": 30
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text: second cast fires 3 needles for a total of 105 (105 + 30% AP). Per needle = first cast (table 35/50/65), so 3 x 35/50/65."
             },
             "Needlework third cast": {
-              "recastIndex": 2
+              "recastIndex": 2,
+              "_was": {
+                "base": [
+                  150,
+                  225,
+                  300
+                ],
+                "ratios": [
+                  {
+                    "stat": "ap",
+                    "pct": 40
+                  }
+                ]
+              },
+              "base": [
+                175,
+                250,
+                325
+              ],
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": 50
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text: third cast fires 5 needles for a total of 175 (175 + 50% AP); 5 x 35/50/65."
             }
           }
         }
@@ -382,15 +434,25 @@
             "Piercing Light": {
               "ratios": [
                 {
-                  "stat": "ad",
-                  "pct": [
-                    65,
-                    85,
-                    105,
-                    125
-                  ]
+                  "stat": "bonusAd",
+                  "pct": 120
                 }
-              ]
+              ],
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "ad",
+                    "pct": [
+                      65,
+                      85,
+                      105,
+                      125
+                    ]
+                  }
+                ]
+              },
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text: 75 (75 + 120% bonus AD). Table has no ratio row: constant."
             }
           }
         }
@@ -555,7 +617,27 @@
                 "perCrit": 0.4
               }
             }
-          ]
+          ],
+          "components": {
+            "Love Tap (third attack)": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "bonusAd",
+                    "pct": 40
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": 50
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text: (15 + 50% bonus AD) x (60% + crit part) at 3 stacks. The crit part (critScale) is left as stored: its value is not readable (shown as 0% at 0 crit)."
+            }
+          }
         },
         "1": {
           "components": {
@@ -637,6 +719,28 @@
                 390.0
               ],
               "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        },
+        "4": {
+          "components": {
+            "Chain of Corruption": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "ap",
+                    "pct": 85
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": 80
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text: 150 + 80% AP. Table has no ratio row: constant."
             }
           }
         }
@@ -823,7 +927,30 @@
                 180.0,
                 240.0
               ],
-              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "bonusAd",
+                    "pct": 125
+                  },
+                  {
+                    "stat": "ap",
+                    "pct": 100
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": 110
+                },
+                {
+                  "stat": "ap",
+                  "pct": 100
+                }
+              ],
+              "_evidence": "Text: 60 + 110% bonus AD + 100% AP. Table has no ratio row: constant."
             }
           }
         },
@@ -880,6 +1007,28 @@
               "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
             }
           }
+        },
+        "4": {
+          "components": {
+            "Umbral Trespass": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "ad",
+                    "pct": 165
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": 165
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text: 200 (200 + 165% bonus AD)."
+            }
+          }
         }
       },
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
@@ -923,6 +1072,52 @@
               "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
             }
           }
+        },
+        "1": {
+          "components": {
+            "Sonic Wave": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "ad",
+                    "pct": 90
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": 90
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text: 60 + 90% bonus AD."
+            },
+            "Resonating Strike": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "ad",
+                    "pct": 90
+                  }
+                ],
+                "missingHealthAmp": null
+              },
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": 90
+                }
+              ],
+              "missingHealthAmp": {
+                "maxAmp": 1.0,
+                "capMissing": 1.0,
+                "expectedMissing": 0.3
+              },
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text: 60 to 120 (60 + 90% bonus AD to 120 + 180% bonus AD) based on missing Health: up to 2x. Linear to 100% missing assumed (the conservative cap)."
+            }
+          }
         }
       },
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
@@ -938,7 +1133,27 @@
                 153.0,
                 200.0
               ],
-              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "ap",
+                    "pct": 49
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": [
+                    42,
+                    48,
+                    54,
+                    60
+                  ]
+                }
+              ],
+              "_evidence": "Text: each explosion 11 + 6% AP, total 77 + 42% at rank 1. Table: Explosion Count 7/8/9/10, Detonation damage 77/112/153/200. Total = 6% x count."
             }
           }
         }
@@ -1061,7 +1276,42 @@
         "3": {
           "components": {
             "Explosive Charge (Active)": {
-              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_was": {
+                "base": [
+                  80,
+                  100,
+                  120,
+                  140
+                ],
+                "ratios": [
+                  {
+                    "stat": "bonusAd",
+                    "pct": 100
+                  },
+                  {
+                    "stat": "ap",
+                    "pct": 50
+                  }
+                ]
+              },
+              "base": [
+                80,
+                110,
+                140,
+                170
+              ],
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": 120
+                },
+                {
+                  "stat": "ap",
+                  "pct": 50
+                }
+              ],
+              "_evidence": "Table: Active Damage 80/110/140/170. Text: 80 + 120% bonus AD + 50% AP; no ratio row: constant."
             }
           }
         }
@@ -1104,7 +1354,31 @@
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
     },
     "Akshan": {
-      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference.",
+      "abilities": {
+        "4": {
+          "components": {
+            "Comeuppance": {
+              "_was": {
+                "hits": null,
+                "missingHealthAmp": null
+              },
+              "hits": [
+                5,
+                6,
+                7
+              ],
+              "missingHealthAmp": {
+                "maxAmp": 2.0,
+                "capMissing": 1.0,
+                "expectedMissing": 0.3
+              },
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Table: Bullets 5/6/7. Text: 25 + 15% AD per bullet, up to 75 + 45% (3x) by missing Health; linear to 100% missing assumed."
+            }
+          }
+        }
+      }
     },
     "Blitzcrank": {
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
@@ -1131,7 +1405,31 @@
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
     },
     "Fiddlesticks": {
-      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference.",
+      "abilities": {
+        "4": {
+          "components": {
+            "Crowstorm": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "ap",
+                    "pct": 400
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": 200
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text: 30 + 10% AP every 0.25 s for 5 s = 20 ticks; 'maximum of 600'. Total 20 x 10% = 200% AP. Base 600/1000/1400 already = 20 x 30/50/70."
+            }
+          }
+        }
+      }
     },
     "Fizz": {
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
@@ -1146,7 +1444,47 @@
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
     },
     "Jinx": {
-      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference.",
+      "abilities": {
+        "4": {
+          "components": {
+            "Super Mega Death Rocket!": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "ad",
+                    "pct": 150
+                  },
+                  {
+                    "stat": "targetMissingHp",
+                    "pct": [
+                      25,
+                      30,
+                      35
+                    ]
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": 120
+                },
+                {
+                  "stat": "targetMissingHp",
+                  "pct": [
+                    25,
+                    30,
+                    35
+                  ]
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text: 25-250 (25 + 12% bonus AD to 250 + 120% bonus AD) plus 25% missing Health. We model the maximum: base 250/350/450 (table Max Damage) with its 120% bonus AD."
+            }
+          }
+        }
+      }
     },
     "Kalista": {
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
@@ -1155,7 +1493,44 @@
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
     },
     "Kennen": {
-      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference.",
+      "abilities": {
+        "2": {
+          "components": {
+            "Electrical Surge Passive": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "bonusAd",
+                    "pct": 100
+                  },
+                  {
+                    "stat": "ap",
+                    "pct": 30
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": [
+                    70,
+                    80,
+                    90,
+                    100
+                  ]
+                },
+                {
+                  "stat": "ap",
+                  "pct": 30
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Table row 'BonusAD Ratio' 70/80/90/100; text rank 1: 55 + 70% bonus AD + 30% AP."
+            }
+          }
+        }
+      }
     },
     "Lux": {
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
@@ -1176,7 +1551,60 @@
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
     },
     "Rek'Sai": {
-      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference.",
+      "abilities": {
+        "3": {
+          "components": {
+            "Furious Bite": {
+              "_was": {
+                "ratios": []
+              },
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": 80
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text: 80 (80 + 80% bonus AD). Table has no ratio row, so 80% at every rank."
+            }
+          }
+        },
+        "4": {
+          "components": {
+            "Void Rush": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "targetMissingHp",
+                    "pct": [
+                      15,
+                      17.5,
+                      20
+                    ]
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": 100
+                },
+                {
+                  "stat": "targetMaxHp",
+                  "pct": [
+                    15,
+                    17.5,
+                    20
+                  ]
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text: 150 (150 + 100% bonus AD + 15% of the target's max Health). Table: Percent Health Damage 15/17.5/20."
+            }
+          }
+        }
+      }
     },
     "Rell": {
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
@@ -1227,7 +1655,37 @@
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
     },
     "Volibear": {
-      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference.",
+      "abilities": {
+        "4": {
+          "_wasDamage": [],
+          "damage": [
+            {
+              "name": "Stormbringer landing",
+              "type": "physical",
+              "base": [
+                300,
+                500,
+                700
+              ],
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": 100
+                },
+                {
+                  "stat": "bonusAd",
+                  "pct": 210
+                }
+              ],
+              "hits": 1,
+              "when": "per cast"
+            }
+          ],
+          "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+          "_evidence": "Text: enemies directly underneath take 300 (300 + 100% AP + 210% bonus AD) physical damage. Table base 300/500/700; no ratio row: constant."
+        }
+      }
     },
     "Warwick": {
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
@@ -1236,7 +1694,49 @@
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
     },
     "Yone": {
-      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference.",
+      "abilities": {
+        "1": {
+          "components": {
+            "Mortal Steel": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "ad",
+                    "pct": 175
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "ad",
+                  "pct": 100
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text: 30 + 100% AD. Table has no ratio row: constant."
+            },
+            "Mortal Steel (Empowered)": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "ad",
+                    "pct": 175
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "ad",
+                  "pct": 100
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Same tooltip as the unempowered cast (the empowered cast adds the dash and knock-up)."
+            }
+          }
+        }
+      }
     },
     "Yuumi": {
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
@@ -1246,6 +1746,68 @@
     },
     "Ziggs": {
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Aurelion Sol": {
+      "reason": "Values from the Wild Rift client's ability table and tooltip (2026-12-07): the game is the reference.",
+      "abilities": {
+        "4": {
+          "components": {
+            "The Skies Descend Main": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "ap",
+                    "pct": 65
+                  }
+                ]
+              },
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": 82
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text: The Skies Descend 188 + 82% AP (table second base row 188/313/438). Falling Star keeps 65%."
+            }
+          }
+        }
+      }
+    },
+    "Kayn (Rhaast)": {
+      "reason": "Values from the Wild Rift client's ability table and tooltip (2026-12-07): the game is the reference.",
+      "abilities": {
+        "4": {
+          "components": {
+            "Umbral Trespass (Rhaast)": {
+              "_was": {
+                "ratios": [
+                  {
+                    "stat": "targetMaxHp",
+                    "pct": 36
+                  }
+                ],
+                "crossRatios": null
+              },
+              "ratios": [
+                {
+                  "stat": "targetMaxHp",
+                  "pct": 15
+                }
+              ],
+              "crossRatios": [
+                {
+                  "target": "targetMaxHp",
+                  "stat": "bonusAd",
+                  "pctPerStat": 0.13
+                }
+              ],
+              "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
+              "_evidence": "Text (Darkin Slayer): 15% max Health (15% + 0.13% per bonus AD). The old 36% was an assumed total at one bonus AD value; the 0.13% was marked unmodeled."
+            }
+          }
+        }
+      }
     }
   },
   "_revertNote": "Twisted Fate (asEfficiency 0.8) and Kennen (0.7) corrections were applied on 2026-07-29 and REVERTED the same day on owner meta-judgment: with the raised values the model built Nashor's Tooth as an effective core item on both (slot 2 in consecutive Twisted Fate runs), and neither champion builds it as a staple in the live meta. Their every-N-hit passives are real, but the extraction's 0.2 produces the builds that match reality. If this comes up again, re-litigate with N-run evidence against real meta builds, not from ability text alone."

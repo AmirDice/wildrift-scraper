@@ -17,9 +17,9 @@ def test_priority_numeric_terms_are_structured():
     assert _component("Sett", "2", "Haymaker Center")["gritScale"]["perAd"] == 0.00275
     assert _component("Gwen", "P", "Thousand Cuts on-hit")["crossRatios"]
     assert _component("Ambessa", "P", "Drakehound's Step Empowered Attack")["baseAdd"] == 2.5
-    assert _component("Lucian", "1", "Piercing Light")["ratios"][0]["pct"] == [
-        65, 85, 105, 125
-    ]
+    # Patch 7.3 made Piercing Light a flat 100% bonus AD (was 65-125% by rank),
+    # 7.3f raised it to 120%; the game tooltip reads 75 + 120% bonus AD.
+    assert _component("Lucian", "1", "Piercing Light")["ratios"] == [{"stat": "bonusAd", "pct": 120}]
 
 
 def test_priority_stateful_mechanics_are_present():

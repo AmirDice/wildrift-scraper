@@ -460,7 +460,9 @@ export function buildCacheKey(request: BuildRequestKey): string {
   // 7.2e shield, Muramana 1200 mana, Statikk/Luden's target counts.
   // v95: ability cooldowns, damage bases and ratios from the game client's
   // own ability tables (100 cooldowns, 18 bases, 4 ratios, 2 bonus-AD fixes).
-  return `build:v95:${crypto.createHash("sha256").update(shape).digest("hex").slice(0, 32)}`;
+  // v96: 22 ability ratio/base fixes from the game's tooltips (Volibear R
+  // landing damage, Akshan R bullets, Rek'Sai, Lucian, Yone, Lee Sin, Kayn...).
+  return `build:v96:${crypto.createHash("sha256").update(shape).digest("hex").slice(0, 32)}`;
 }
 
 export async function readCachedBuild(key: string): Promise<Record<string, unknown> | null> {
