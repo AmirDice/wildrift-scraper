@@ -120,6 +120,1763 @@
           ]
         }
       }
+    },
+    "Akali": {
+      "abilities": {
+        "3": {
+          "_was": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "cooldowns": [
+            15.0,
+            13.0,
+            11.0,
+            9.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Alistar": {
+      "abilities": {
+        "1": {
+          "_was": [
+            14,
+            12,
+            10,
+            9
+          ],
+          "cooldowns": [
+            13.5,
+            12.0,
+            10.5,
+            9.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "2": {
+          "_was": [
+            14,
+            12,
+            11,
+            9
+          ],
+          "cooldowns": [
+            13.5,
+            12.0,
+            10.5,
+            9.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "3": {
+          "_was": [
+            12,
+            11,
+            11,
+            10
+          ],
+          "cooldowns": [
+            11.5,
+            11.0,
+            10.5,
+            10.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Ambessa": {
+      "abilities": {
+        "3": {
+          "_was": [
+            11,
+            10,
+            9,
+            8
+          ],
+          "cooldowns": [
+            12.0,
+            11.0,
+            10.0,
+            9.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Aurelion Sol": {
+      "abilities": {
+        "2": {
+          "_was": [
+            17,
+            16,
+            15,
+            14
+          ],
+          "cooldowns": [
+            18.0,
+            17.0,
+            16.0,
+            15.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "4": {
+          "_was": [
+            80,
+            75,
+            70
+          ],
+          "cooldowns": [
+            85.0,
+            80.0,
+            75.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Aurora": {
+      "abilities": {
+        "1": {
+          "_was": [
+            8,
+            7,
+            7,
+            6
+          ],
+          "cooldowns": [
+            8.0,
+            7.5,
+            7.0,
+            6.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Bard": {
+      "abilities": {
+        "2": {
+          "_was": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "cooldowns": [
+            15.0,
+            14.5,
+            14.0,
+            13.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "3": {
+          "_was": [
+            19,
+            17,
+            16,
+            14
+          ],
+          "cooldowns": [
+            19.0,
+            17.5,
+            16.0,
+            14.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Brand": {
+      "abilities": {
+        "1": {
+          "_was": [
+            7,
+            7,
+            6,
+            6
+          ],
+          "cooldowns": [
+            7.5,
+            7.0,
+            6.5,
+            6.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "2": {
+          "_was": [
+            10,
+            9,
+            9,
+            8
+          ],
+          "cooldowns": [
+            9.5,
+            9.0,
+            8.5,
+            8.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Darius": {
+      "abilities": {
+        "1": {
+          "_was": [
+            9,
+            8,
+            6,
+            5
+          ],
+          "cooldowns": [
+            9.5,
+            8.0,
+            6.5,
+            5.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Diana": {
+      "abilities": {
+        "2": {
+          "_was": [
+            13,
+            12,
+            10,
+            9
+          ],
+          "cooldowns": [
+            13.0,
+            11.5,
+            10.0,
+            8.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Dr. Mundo": {
+      "abilities": {
+        "3": {
+          "_was": [
+            8,
+            7,
+            7,
+            6
+          ],
+          "cooldowns": [
+            8.0,
+            7.5,
+            7.0,
+            6.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Ekko": {
+      "abilities": {
+        "1": {
+          "_was": [
+            8,
+            7,
+            7,
+            6
+          ],
+          "cooldowns": [
+            8.0,
+            7.5,
+            7.0,
+            6.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "3": {
+          "_was": [
+            9,
+            8,
+            8,
+            7
+          ],
+          "cooldowns": [
+            9.5,
+            8.5,
+            7.5,
+            6.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Ezreal": {
+      "abilities": {
+        "3": {
+          "_was": [
+            24,
+            21,
+            17,
+            14
+          ],
+          "cooldowns": [
+            24.0,
+            20.5,
+            17.0,
+            13.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Fiddlesticks": {
+      "abilities": {
+        "1": {
+          "_was": [
+            13,
+            13,
+            12,
+            12
+          ],
+          "cooldowns": [
+            13.5,
+            13.0,
+            12.5,
+            12.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Fizz": {
+      "abilities": {
+        "1": {
+          "_was": [
+            8,
+            7,
+            7,
+            6
+          ],
+          "cooldowns": [
+            8.0,
+            7.5,
+            7.0,
+            6.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "2": {
+          "_was": [
+            10,
+            9,
+            9,
+            8
+          ],
+          "cooldowns": [
+            10.0,
+            9.5,
+            9.0,
+            8.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Galio": {
+      "abilities": {
+        "1": {
+          "_was": [
+            11,
+            10,
+            8,
+            7
+          ],
+          "cooldowns": [
+            11.5,
+            10.0,
+            8.5,
+            7.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Garen": {
+      "abilities": {
+        "1": {
+          "_was": [
+            9,
+            8,
+            8,
+            7
+          ],
+          "cooldowns": [
+            9.0,
+            8.5,
+            8.0,
+            7.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Gwen": {
+      "abilities": {
+        "1": {
+          "_was": [
+            6,
+            5,
+            4,
+            3
+          ],
+          "cooldowns": [
+            6.5,
+            5.5,
+            4.5,
+            3.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "3": {
+          "_was": [
+            13,
+            12,
+            10,
+            9
+          ],
+          "cooldowns": [
+            13.5,
+            12.0,
+            10.5,
+            9.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Hecarim": {
+      "abilities": {
+        "1": {
+          "_was": [
+            5,
+            4,
+            4,
+            3
+          ],
+          "cooldowns": [
+            4.5,
+            4.0,
+            3.5,
+            3.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Heimerdinger": {
+      "abilities": {
+        "2": {
+          "_was": [
+            9,
+            8,
+            7,
+            6
+          ],
+          "cooldowns": [
+            10.0,
+            9.0,
+            8.0,
+            7.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "4": {
+          "_was": [
+            75,
+            66,
+            56
+          ],
+          "cooldowns": [
+            80.0,
+            70.0,
+            60.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Janna": {
+      "abilities": {
+        "2": {
+          "_was": [
+            9,
+            8,
+            8,
+            7
+          ],
+          "cooldowns": [
+            9.0,
+            8.5,
+            8.0,
+            7.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Jarvan IV": {
+      "abilities": {
+        "3": {
+          "_was": [
+            11,
+            11,
+            10,
+            9
+          ],
+          "cooldowns": [
+            11.0,
+            10.5,
+            10.0,
+            9.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Jax": {
+      "abilities": {
+        "1": {
+          "_was": [
+            8,
+            7,
+            7,
+            6
+          ],
+          "cooldowns": [
+            7.5,
+            7.0,
+            6.5,
+            6.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "3": {
+          "_was": [
+            12,
+            11,
+            9,
+            8
+          ],
+          "cooldowns": [
+            12.5,
+            11.0,
+            9.5,
+            8.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Jhin": {
+      "abilities": {
+        "1": {
+          "_was": [
+            7,
+            6,
+            6,
+            5
+          ],
+          "cooldowns": [
+            6.5,
+            6.0,
+            5.5,
+            5.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Kalista": {
+      "abilities": {
+        "1": {
+          "_was": [
+            8,
+            7,
+            7,
+            6
+          ],
+          "cooldowns": [
+            8.0,
+            7.5,
+            7.0,
+            6.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Kassadin": {
+      "abilities": {
+        "4": {
+          "_was": [
+            5,
+            4,
+            2
+          ],
+          "cooldowns": [
+            5.0,
+            3.5,
+            2.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Kayle": {
+      "abilities": {
+        "3": {
+          "_was": [
+            8,
+            7,
+            7,
+            6
+          ],
+          "cooldowns": [
+            8.0,
+            7.5,
+            7.0,
+            6.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Kennen": {
+      "abilities": {
+        "3": {
+          "_was": [
+            8,
+            7,
+            6,
+            6
+          ],
+          "cooldowns": [
+            7.5,
+            7.0,
+            6.5,
+            6.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Kha'Zix": {
+      "abilities": {
+        "1": {
+          "_was": [
+            5,
+            4,
+            4,
+            3
+          ],
+          "cooldowns": [
+            5.0,
+            4.5,
+            4.0,
+            3.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Kog'Maw": {
+      "abilities": {
+        "4": {
+          "_was": [
+            2,
+            1,
+            1
+          ],
+          "cooldowns": [
+            2.0,
+            1.5,
+            1.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Lee Sin": {
+      "abilities": {
+        "2": {
+          "_was": [
+            15,
+            14,
+            14,
+            13
+          ],
+          "cooldowns": [
+            15.0,
+            14.5,
+            14.0,
+            13.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Lillia": {
+      "abilities": {
+        "1": {
+          "_was": [
+            6,
+            5,
+            5,
+            4
+          ],
+          "cooldowns": [
+            5.5,
+            5.0,
+            4.5,
+            4.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Lissandra": {
+      "abilities": {
+        "2": {
+          "_was": [
+            10,
+            9,
+            8,
+            7
+          ],
+          "cooldowns": [
+            11.0,
+            10.0,
+            9.0,
+            8.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "3": {
+          "_was": [
+            19,
+            16,
+            13,
+            10
+          ],
+          "cooldowns": [
+            20.0,
+            17.0,
+            14.0,
+            11.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "4": {
+          "_was": [
+            75,
+            66,
+            57
+          ],
+          "cooldowns": [
+            80.0,
+            70.0,
+            60.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Lucian": {
+      "abilities": {
+        "1": {
+          "_was": [
+            9,
+            8,
+            6,
+            5
+          ],
+          "cooldowns": [
+            9.5,
+            8.0,
+            6.5,
+            5.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "2": {
+          "_was": [
+            13,
+            11,
+            10,
+            8
+          ],
+          "cooldowns": [
+            13.0,
+            11.5,
+            10.0,
+            8.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "3": {
+          "_was": [
+            21,
+            18,
+            16,
+            13
+          ],
+          "cooldowns": [
+            20.5,
+            18.0,
+            15.5,
+            13.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Lux": {
+      "abilities": {
+        "3": {
+          "_was": [
+            10,
+            9,
+            9,
+            8
+          ],
+          "cooldowns": [
+            9.5,
+            9.0,
+            8.5,
+            8.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Malphite": {
+      "abilities": {
+        "4": {
+          "_was": [
+            75,
+            70,
+            65
+          ],
+          "cooldowns": [
+            85.0,
+            80.0,
+            75.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Mel": {
+      "abilities": {
+        "3": {
+          "_was": [
+            12,
+            11,
+            11,
+            10
+          ],
+          "cooldowns": [
+            11.5,
+            11.0,
+            10.5,
+            10.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Milio": {
+      "abilities": {
+        "2": {
+          "_was": [
+            22,
+            20,
+            19,
+            17
+          ],
+          "cooldowns": [
+            24.0,
+            22.0,
+            20.0,
+            18.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Miss Fortune": {
+      "abilities": {
+        "3": {
+          "_was": [
+            15,
+            13,
+            11,
+            10
+          ],
+          "cooldowns": [
+            14.5,
+            13.0,
+            11.5,
+            10.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Nautilus": {
+      "abilities": {
+        "3": {
+          "_was": [
+            7,
+            6,
+            6,
+            5
+          ],
+          "cooldowns": [
+            6.5,
+            6.0,
+            5.5,
+            5.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Norra": {
+      "abilities": {
+        "1": {
+          "_was": [
+            7,
+            6,
+            5,
+            4
+          ],
+          "cooldowns": [
+            7.5,
+            6.5,
+            5.5,
+            4.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "3": {
+          "_was": [
+            12,
+            10,
+            9,
+            7
+          ],
+          "cooldowns": [
+            12.0,
+            10.5,
+            9.0,
+            7.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "4": {
+          "_was": [
+            105,
+            95,
+            95
+          ],
+          "cooldowns": [
+            105.0,
+            95.0,
+            85.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Orianna": {
+      "abilities": {
+        "1": {
+          "_was": [
+            7,
+            6,
+            4,
+            3
+          ],
+          "cooldowns": [
+            7.5,
+            6.0,
+            4.5,
+            3.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Ornn": {
+      "abilities": {
+        "1": {
+          "_was": [
+            9,
+            9,
+            8,
+            8
+          ],
+          "cooldowns": [
+            9.0,
+            8.5,
+            8.0,
+            7.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "2": {
+          "_was": [
+            12,
+            11,
+            11,
+            10
+          ],
+          "cooldowns": [
+            11.5,
+            11.0,
+            10.5,
+            10.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Pantheon": {
+      "abilities": {
+        "1": {
+          "_was": [
+            9,
+            8,
+            8,
+            7
+          ],
+          "cooldowns": [
+            8.5,
+            8.0,
+            7.5,
+            7.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Poppy": {
+      "abilities": {
+        "2": {
+          "_was": [
+            19,
+            16,
+            14,
+            11
+          ],
+          "cooldowns": [
+            19.0,
+            16.5,
+            14.0,
+            11.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Pyke": {
+      "abilities": {
+        "2": {
+          "_was": [
+            11,
+            10,
+            10,
+            9
+          ],
+          "cooldowns": [
+            10.5,
+            10.0,
+            9.5,
+            9.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "3": {
+          "_was": [
+            11,
+            11,
+            10,
+            10
+          ],
+          "cooldowns": [
+            11.0,
+            10.5,
+            10.0,
+            9.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Rammus": {
+      "abilities": {
+        "3": {
+          "_was": [
+            14,
+            13,
+            13,
+            12
+          ],
+          "cooldowns": [
+            13.5,
+            13.0,
+            12.5,
+            12.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Rek'Sai": {
+      "abilities": {
+        "1": {
+          "_was": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "cooldowns": [
+            4.0,
+            3.5,
+            3.0,
+            2.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Renekton": {
+      "abilities": {
+        "3": {
+          "_was": [
+            14,
+            13,
+            11,
+            10
+          ],
+          "cooldowns": [
+            14.5,
+            13.0,
+            11.5,
+            10.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Rengar": {
+      "abilities": {
+        "1": {
+          "_was": [
+            6,
+            5,
+            4,
+            4
+          ],
+          "cooldowns": [
+            5.5,
+            5.0,
+            4.5,
+            4.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Riven": {
+      "abilities": {
+        "2": {
+          "_was": [
+            9,
+            8,
+            8,
+            7
+          ],
+          "cooldowns": [
+            8.5,
+            8.0,
+            7.5,
+            7.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Ryze": {
+      "abilities": {
+        "3": {
+          "_was": [
+            3,
+            3,
+            3,
+            2
+          ],
+          "cooldowns": [
+            3.3,
+            3.0,
+            2.8,
+            2.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Samira": {
+      "abilities": {
+        "1": {
+          "_was": [
+            7,
+            5,
+            4,
+            2
+          ],
+          "cooldowns": [
+            6.5,
+            5.0,
+            3.5,
+            2.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Sett": {
+      "abilities": {
+        "1": {
+          "_was": [
+            10,
+            8,
+            7,
+            5
+          ],
+          "cooldowns": [
+            9.5,
+            8.0,
+            6.5,
+            5.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "2": {
+          "_was": [
+            16,
+            15,
+            13,
+            12
+          ],
+          "cooldowns": [
+            16.0,
+            14.5,
+            13.0,
+            11.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "3": {
+          "_was": [
+            13,
+            12,
+            10,
+            9
+          ],
+          "cooldowns": [
+            13.0,
+            11.5,
+            10.0,
+            8.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Sivir": {
+      "abilities": {
+        "1": {
+          "_was": [
+            10,
+            9,
+            9,
+            8
+          ],
+          "cooldowns": [
+            9.5,
+            9.0,
+            8.5,
+            8.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Skarner": {
+      "abilities": {
+        "1": {
+          "_was": [
+            7,
+            5,
+            4,
+            3
+          ],
+          "cooldowns": [
+            6.8,
+            5.5,
+            4.3,
+            3.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Smolder": {
+      "abilities": {
+        "1": {
+          "_was": [
+            5,
+            5,
+            4,
+            4
+          ],
+          "cooldowns": [
+            5.5,
+            5.0,
+            4.5,
+            4.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Syndra": {
+      "abilities": {
+        "1": {
+          "_was": [
+            7,
+            7,
+            6,
+            5
+          ],
+          "cooldowns": [
+            7.0,
+            6.5,
+            6.0,
+            5.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Taliyah": {
+      "abilities": {
+        "2": {
+          "_was": [
+            13,
+            11,
+            9,
+            7
+          ],
+          "cooldowns": [
+            14.0,
+            12.0,
+            10.0,
+            8.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "4": {
+          "_was": [
+            94,
+            85,
+            75
+          ],
+          "cooldowns": [
+            100.0,
+            90.0,
+            80.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Talon": {
+      "abilities": {
+        "1": {
+          "_was": [
+            7,
+            6,
+            6,
+            5
+          ],
+          "cooldowns": [
+            7.0,
+            6.5,
+            6.0,
+            5.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "2": {
+          "_was": [
+            8,
+            7,
+            7,
+            6
+          ],
+          "cooldowns": [
+            8.0,
+            7.5,
+            7.0,
+            6.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Twisted Fate": {
+      "abilities": {
+        "2": {
+          "_was": [
+            7,
+            7,
+            6,
+            5
+          ],
+          "cooldowns": [
+            7.0,
+            6.5,
+            6.0,
+            5.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Urgot": {
+      "abilities": {
+        "1": {
+          "_was": [
+            10,
+            9,
+            9,
+            8
+          ],
+          "cooldowns": [
+            9.5,
+            9.0,
+            8.5,
+            8.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "2": {
+          "_was": [
+            12,
+            8,
+            4,
+            1
+          ],
+          "cooldowns": [
+            12.0,
+            8.0,
+            4.0,
+            0.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "3": {
+          "_was": [
+            15,
+            14,
+            13,
+            12
+          ],
+          "cooldowns": [
+            14.0,
+            13.0,
+            12.0,
+            11.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Veigar": {
+      "abilities": {
+        "1": {
+          "_was": [
+            6,
+            5,
+            5,
+            4
+          ],
+          "cooldowns": [
+            5.5,
+            5.0,
+            4.5,
+            4.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Viego": {
+      "abilities": {
+        "1": {
+          "_was": [
+            5,
+            4,
+            4,
+            3
+          ],
+          "cooldowns": [
+            4.5,
+            4.0,
+            3.5,
+            3.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Vladimir": {
+      "abilities": {
+        "1": {
+          "_was": [
+            9,
+            8,
+            6,
+            5
+          ],
+          "cooldowns": [
+            9.0,
+            7.5,
+            6.0,
+            4.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "3": {
+          "_was": [
+            13,
+            10,
+            8,
+            7
+          ],
+          "cooldowns": [
+            12.5,
+            10.0,
+            7.5,
+            5.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Wukong": {
+      "abilities": {
+        "1": {
+          "_was": [
+            11,
+            9,
+            8,
+            6
+          ],
+          "cooldowns": [
+            10.5,
+            9.0,
+            7.5,
+            6.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "2": {
+          "_was": [
+            14,
+            13,
+            13,
+            12
+          ],
+          "cooldowns": [
+            14.0,
+            13.5,
+            13.0,
+            12.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Xin Zhao": {
+      "abilities": {
+        "2": {
+          "_was": [
+            11,
+            9,
+            8,
+            6
+          ],
+          "cooldowns": [
+            11.0,
+            9.5,
+            8.0,
+            6.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Zed": {
+      "abilities": {
+        "3": {
+          "_was": [
+            5,
+            4,
+            4,
+            3
+          ],
+          "cooldowns": [
+            5.0,
+            4.5,
+            4.0,
+            3.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Zeri": {
+      "abilities": {
+        "1": {
+          "_was": [
+            7,
+            6,
+            4,
+            3
+          ],
+          "cooldowns": [
+            7.5,
+            6.0,
+            4.5,
+            3.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        },
+        "3": {
+          "_was": [
+            22,
+            19,
+            17,
+            14
+          ],
+          "cooldowns": [
+            22.0,
+            19.5,
+            17.0,
+            14.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Ziggs": {
+      "abilities": {
+        "1": {
+          "_was": [
+            5,
+            5,
+            4,
+            4
+          ],
+          "cooldowns": [
+            5.5,
+            5.0,
+            4.5,
+            4.0
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Zilean": {
+      "abilities": {
+        "2": {
+          "_was": [
+            14,
+            12,
+            11,
+            10
+          ],
+          "cooldowns": [
+            14.5,
+            13.5,
+            12.5,
+            11.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Zoe": {
+      "abilities": {
+        "1": {
+          "_was": [
+            8,
+            7,
+            7,
+            6
+          ],
+          "cooldowns": [
+            8.0,
+            7.5,
+            7.0,
+            6.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
+    },
+    "Zyra": {
+      "abilities": {
+        "1": {
+          "_was": [
+            8,
+            7,
+            7,
+            6
+          ],
+          "cooldowns": [
+            8.0,
+            7.5,
+            7.0,
+            6.5
+          ],
+          "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+        }
+      }
     }
   }
 }

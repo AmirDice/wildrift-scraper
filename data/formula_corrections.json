@@ -1,525 +1,1252 @@
 {
- "_note": "Curated corrections to the `knowledge` and `mechanics` blocks of ability_formulas.json. Those blocks are LLM-estimated during extraction, and a re-extraction would regenerate the same errors, so corrections live here and are folded in by every loader (web/advisor/profiles.py, web/fight_engine.py, scripts/export_engine_data.py). Only add an entry when the extracted value is factually WRONG and the evidence can be stated; every entry needs a reason.",
- "_schema": {
-  "knowledge": "keys merged over the champion's knowledge block (resource, asEfficiency, abilitiesCanCrit, ...)",
-  "removeMechanics": "list of mechanic kinds to delete from the champion's mechanics list",
-  "reason": "why the extraction is wrong here. Required.",
- "abilities": "per-slot overrides folded into the extracted ability. Supported: damage (REPLACES the slot's damage list wholesale), empowerLimit (how many following attacks one cast empowers -- read by both engines ahead of the prose heuristic), steroids (replace the slot's steroid list), and component fields such as ratios, crossRatios, baseAdd, hits, when, recastIndex, empowerLimit, and mortalWill. Requires reason quoting the source text.",
- "mechanicUpdates": "fields merged into an existing mechanic by kind; useful for rank/level-scaled passive values without replacing the whole mechanic",
- "resolvedUnmodeled": "exact tooltip notes that are now represented by structured formula fields and should no longer count as unresolved coverage gaps",
-  "addMechanics": "reviewed mechanics to append when extraction omitted them; duplicate kinds are ignored"
- },
- "champions": {
-  "Garen": {
-   "knowledge": {
-    "resource": "none"
-   },
-   "reason": "Extraction says resource=mana; Garen has no resource. Base stats carry mana=null and no ability lists a cost. The error was masked by a correct noResource mechanic, but anything reading the resource field directly sees the wrong answer."
+  "_note": "Curated corrections to the `knowledge` and `mechanics` blocks of ability_formulas.json. Those blocks are LLM-estimated during extraction, and a re-extraction would regenerate the same errors, so corrections live here and are folded in by every loader (web/advisor/profiles.py, web/fight_engine.py, scripts/export_engine_data.py). Only add an entry when the extracted value is factually WRONG and the evidence can be stated; every entry needs a reason.",
+  "_schema": {
+    "knowledge": "keys merged over the champion's knowledge block (resource, asEfficiency, abilitiesCanCrit, ...)",
+    "removeMechanics": "list of mechanic kinds to delete from the champion's mechanics list",
+    "reason": "why the extraction is wrong here. Required.",
+    "abilities": "per-slot overrides folded into the extracted ability. Supported: damage (REPLACES the slot's damage list wholesale), empowerLimit (how many following attacks one cast empowers -- read by both engines ahead of the prose heuristic), steroids (replace the slot's steroid list), and component fields such as ratios, crossRatios, baseAdd, hits, when, recastIndex, empowerLimit, and mortalWill. Requires reason quoting the source text.",
+    "mechanicUpdates": "fields merged into an existing mechanic by kind; useful for rank/level-scaled passive values without replacing the whole mechanic",
+    "resolvedUnmodeled": "exact tooltip notes that are now represented by structured formula fields and should no longer count as unresolved coverage gaps",
+    "addMechanics": "reviewed mechanics to append when extraction omitted them; duplicate kinds are ignored"
   },
-  "Mordekaiser": {
-   "knowledge": {
-    "resource": "none",
-    "asEfficiency": 0.3
-   },
-   "reason": "Extraction says resource=mana; Mordekaiser is manaless (base mana=null, no costs). Unlike Garen he has NO noResource mechanic either, so nothing told the model mana stats are dead on him. 7.2d drift: asEfficiency 0.3 -> 0.2. The 7.2d re-extraction moved this value without the patch touching the champion's attack pattern (asEfficiency 0.3 -> asEfficiency 0.3 -> 0.2); the pre-patch value is what the current builds were judged on. Re-litigate with evidence rather than letting an unrelated patch re-tune it."
-  },
-  "Graves": {
-   "knowledge": {
-    "resource": "mana"
-   },
-   "removeMechanics": [
-    "noResource"
-   ],
-   "reason": "Extraction says resource=none plus a noResource mechanic, and the prompt told the model Graves 'has NO mana'. He has 390 base mana and pays per cast (Q 65/70/75/80) -- wildriftfire and wr-meta agree. The reload/magazine mechanic likely got conflated with resourcelessness. RANK TIERS EXTRACTED AS SEPARATE RATIOS. A tooltip's '110 / 130 / 150 / 170% AD' is one ratio that scales with ability rank, and 63 components across the roster store it correctly as a single entry with a rank-list pct. These two were written as FOUR separate same-stat ratios instead, and the engine sums every ratio in the list, so the ability was charged 110+130+150+170 = 560% AD at every rank. On Graves that made End of the Line roughly three times its real damage and dominated his whole profile: an engine enumeration of his best damage build came back as a zero-attack-speed ability-haste build, because Q was worth more than his shotgun. Graves' PASSIVE is deliberately left alone: [72, 24, 24, 24] really is four bullets and really does add up. SHOTGUN CRIT PELLETS. The passive fires 4 bullets normally for 72% AD then 24% for each additional, and 6 on a critical strike with each bullet's damage increased by 50%. The 7.3 note 'Shotgun Critical Strike Damage rate: 1.3 -> 1.5' is that same 50%, stated as a rate; the scraped tooltip says 30%, which is the PRE-7.3 number and is still wrong on the site. So the crit line is 72x1.5 = 108 for the first bullet and 24x1.5 = 36 for each of the other five, 288% AD in total. Extraction had 130 + 30x5 = 280%, which matches neither the old rate (249.6%) nor the new one. Confirmed against the client by the owner 2026-09-25.",
-   "abilities": {
-    "1": {
-     "components": {
-      "Detonation": {
-       "ratios": [
-        {
-         "stat": "ad",
-         "pct": [
-          110,
-          130,
-          150,
-          170
-         ]
-        }
-       ]
-      }
-     }
-    },
-    "P": {
-     "components": {
-      "Passive Auto (critical)": {
-       "ratios": [
-        {
-         "stat": "ad",
-         "pct": 108
-        },
-        {
-         "stat": "ad",
-         "pct": 36
-        },
-        {
-         "stat": "ad",
-         "pct": 36
-        },
-        {
-         "stat": "ad",
-         "pct": 36
-        },
-        {
-         "stat": "ad",
-         "pct": 36
-        },
-        {
-         "stat": "ad",
-         "pct": 36
-        }
-       ]
-      }
-     }
-    }
-   },
-   "resolvedUnmodeled": {
-    "4": ["Enemies damaged by the initial impact do not take damage from the explosive cone."],
-    "P": ["7.3: Shotgun Critical Strike Damage rate: 1.3 → 1.5"]
-   }
-  },
-  "Sett": {
-   "abilities": {
-    "1": {
-     "components": {
-      "Knuckle Down": {
-       "crossRatios": [
-        {"target": "targetMaxHp", "stat": "ad", "pctPerStat": [0.01, 0.015, 0.02, 0.025]}
-       ]
-      }
-     }
-    },
-    "2": {
-     "components": {
-      "Haymaker Center": {
-       "gritScale": {"expectedGritPctMaxHp": 0.25, "base": 0.25, "perAd": 0.00275}
-      }
-     }
-    }
-   },
-   "resolvedUnmodeled": {
-    "1": ["Additional percent max health damage scales with AD per rank (0.01%/0.015%/0.02%/0.025% per AD)."]
-   },
-   "reason": "Sett's Knuckle Down adds a rank-scaled percentage of target max health for every point of AD. Haymaker also carries an expected half-cap Grit charge for deterministic build comparison; exact incoming-damage timing remains disclosed."
-  },
-  "Pantheon": {
-   "abilities": {
-    "1": {"tapCooldownRefundPct": 0.6},
-    "2": {
-     "components": {
-      "Shield Vault (Mortal Will empowered attack)": {"hits": 3, "mortalWill": true}
-     }
-    }
-   },
-   "resolvedUnmodeled": {
-    "1": ["Refunds 60% Cooldown on tap cast"],
-    "2": ["Empowered attack strikes 3 times"]
-   },
-   "reason": "Mortal Will Shield Vault is a three-hit empowered attack. The alternate component existed but was never selected or given its three strikes, so the high-value empowered path was absent from burst comparisons. The combo evaluator now selects it when Grand Starfall readies Mortal Will."
-  },
-  "Malphite": {
-   "abilities": {
-    "2": {
-     "steroids": [
-      {"stat": "armor", "flat": [8], "pct": [25, 30, 35, 40], "note": "plus 25% / 30% / 35% / 40% Armor; passive and active armor bonus"}
-     ],
-     "components": {
-      "Thunderclap empowered first attack": {"empowerLimit": 1}
-     }
-    }
-   },
-   "resolvedUnmodeled": {
-    "2": ["Passive armor percent increase of 25% / 30% / 35% / 40% Armor scales with ability rank", "Active lasts 6 seconds; only the first attack after activation is empowered for the extra bonus damage", "Cone attacks strike enemies in a cone, not single-target"]
-   },
-   "reason": "Thunderclap's passive armor is a multiplicative rank-scaled bonus, and its active extra damage is only on the first attack. Both were previously applied as an always-on flat/always-per-auto effect, biasing armor and attack-speed builds."
-  },
-  "Rammus": {
-   "abilities": {
-    "2": {
-     "steroids": [
-      {"stat": "armor", "flat": 30, "pct": [30, 40, 50, 60], "durationS": 6, "note": "Defensive Ball Curl grants 30 flat Armor plus 30% / 40% / 50% / 60% Armor for 6 seconds."},
-      {"stat": "mr", "flat": 10, "pct": [35, 40, 45, 50], "durationS": 6, "note": "Defensive Ball Curl grants 10 flat Magic Resist plus 35% / 40% / 45% / 50% Magic Resist for 6 seconds."}
-     ]
-    }
-   },
-   "reason": "Defensive Ball Curl's extracted flat Armor/MR values retained the percentage bonuses only in prose. Keep the percentage scaling explicit so armor-scaling damage and survivability both use the real rank-4 values. Reflection and the monster-only multiplier remain disclosed as unmodeled mechanics."
-  },
-  "Gwen": {
-   "knowledge": {
-    "asEfficiency": 0.6
-   },
-   "abilities": {
-    "1": {"stackGated": true},
-    "P": {
-     "components": {
-      "Thousand Cuts on-hit": {
-       "crossRatios": [
-        {"target": "targetMaxHp", "stat": "ap", "pctPerStat": 0.005}
-       ]
-      }
-     }
-    },
-    "4": {
-     "recastChain": true,
-     "components": {
-      "Needlework first cast": {"recastIndex": 0},
-      "Needlework second cast": {"recastIndex": 1},
-      "Needlework third cast": {"recastIndex": 2}
-     }
-    }
-   },
-   "resolvedUnmodeled": {
-    "P": ["Additional +0.005% AP of target's max health on-hit"],
-    "4": ["Needlework can be recast 2 additional times; each component is one recast (use one '4' action for the full 3-cast chain)"]
-   },
-   "reason": "Gwen's Thousand Cuts adds 0.005% target max health per AP, and Needlework's three formula components are three recasts of one cast. The short-combo path now assigns one component per recast while the sustained path retains the complete three-cast chain."
-  },
-  "Ambessa": {
-   "abilities": {
-    "1": {
-     "statefulCombo": true,
-     "components": {
-      "Cunning Sweep": {"comboState": "initial", "crossRatios": [{"target": "targetMaxHp", "stat": "bonusAd", "pctPerStat": 0.02}]},
-      "Cunning Sweep Edge": {"crossRatios": [{"target": "targetMaxHp", "stat": "bonusAd", "pctPerStat": 0.04}]},
-      "Sundering Slam First Enemy": {"crossRatios": [{"target": "targetMaxHp", "stat": "bonusAd", "pctPerStat": 0.04}]},
-      "Sundering Slam Other Targets": {"crossRatios": [{"target": "targetMaxHp", "stat": "bonusAd", "pctPerStat": 0.02}]}
-     }
-    },
-    "P": {
-     "components": {
-      "Drakehound's Step Empowered Attack": {"baseAdd": 2.5}
-     }
-    }
-   },
-   "resolvedUnmodeled": {
-    "1": ["Cunning Sweep transforms into Sundering Slam for 3.5s after hitting; max health damage also scales with +0.02% bonus AD (regular/other) and +0.04% (edge/first)"],
-    "P": ["Empowered attack also gains +2.5 flat damage and increased range; triggers after Feint; stacks up to 3; restores 50 Energy (increases at level 1/6/11)"]
-   },
-   "reason": "Ambessa's Q max-health damage has an additional bonus-AD multiplier in both stances, and Drakehound's Step adds a flat 2.5 damage to each empowered attack. These are build-relevant numeric terms; stance selection and energy timing remain disclosed separately."
-  },
-  "Aatrox": {
-   "abilities": {
-    "1": {"recastChain": true, "recastMultiplier": [1, 1.25, 1.5625], "preferredAlt": "The Darkin Blade (Sweetspot)"}
-   },
-   "resolvedUnmodeled": {
-    "1": ["Can be recast 2 more times; each subsequent cast deals 25% more damage (multiplicative)."]
-   },
-   "reason": "The Darkin Blade recasts multiply damage by 1.25 on each successive cast. The combo path now applies the 1x/1.25x/1.5625x sequence instead of treating all three actions as identical casts."
-  },
-  "Hecarim": {
-   "abilities": {
-    "1": {"nextCastMultiplier": 1.2}
-   },
-   "reason": "A full-charge Rampage empowers the next Rampage for 120% damage. The rotation applies this to repeated Q casts after the first within the 8-second window; the charge timing remains conservative."
-  },
-  "Lucian": {
-   "abilities": {
-    "1": {
-     "components": {
-      "Piercing Light": {"ratios": [{"stat": "ad", "pct": [65, 85, 105, 125]}]}
-     }
-    }
-   },
-   "mechanicUpdates": {
-    "doubleShot": {"secondShotPctByLevel": [[1, 35], [6, 50], [11, 65]]}
-   },
-   "resolvedUnmodeled": {
-    "1": ["AD ratio scales with rank: 65%/85%/105%/125%."]
-   },
-   "reason": "Lucian's Piercing Light ratio is rank-scaled, not a permanent 65%. Lightslinger also grows from 35% to 50% to 65% AD at levels 1/6/11; the mechanic update keeps the double-shot uptime model while using the correct level tier."
-  },
-  "Nilah": {
-   "knowledge": {
-    "asEfficiency": 0.9
-   },
-   "reason": "Was 0.2. She is a melee Marksman with a basic-attack-carry pattern whose attacks cleave; her damage is attacks per second. 0.9 matches Kai'Sa's tier."
-  },
-  "Camille": {
-   "abilities": {
-    "1": {
-     "damage": [
-      {
-       "name": "Precision Protocol (per empowered attack, physical part)",
-       "type": "physical",
-       "base": 0,
-       "ratios": [
-        {
-         "stat": "ad",
-         "pct": [
-          104,
-          112,
-          120,
-          128
-         ]
-        }
-       ],
-       "hits": 1,
-       "when": "per auto"
+  "champions": {
+    "Garen": {
+      "knowledge": {
+        "resource": "none"
       },
-      {
-       "name": "Precision Protocol (per empowered attack, true part)",
-       "type": "true",
-       "base": 0,
-       "ratios": [
-        {
-         "stat": "ad",
-         "pct": [
-          26,
-          28,
-          30,
-          32
-         ]
-        }
-       ],
-       "hits": 1,
-       "when": "per auto"
-      }
-     ],
-     "empowerLimit": 2
-    }
-   },
-   "reason": "The scraped Q text carries only the FIRST empowered attack; the recast sentence is missing, so extraction modelled one physical hit and flagged nothing unmodeled. Tencent's hero data (10055): '第一次攻击的1.6秒后，精准礼仪会自动强化下一次普通攻击，将伤害的40%转化为真实伤害' -- one cast empowers TWO attacks, the second converting 40% of its damage to true. ENCODING: the engines charge every per-auto component on every empowered attack (empowerLimit x casts), so the two unequal hits are stored as their PER-ATTACK AVERAGE -- hit1 130-160% AD physical plus hit2 60/40 phys/true averages to 104-128% physical + 26-32% true per empowered attack, exact in total with empowerLimit 2. Writing the hits separately double-counted (each comp rode both empowered attacks). Owner-approved 2026-08-20."
-  },
-  "Twisted Fate": {
-   "knowledge": {
-    "asEfficiency": 0.2,
-    "abilitiesCanCrit": false
-   },
-   "reason": "7.2d drift: asEfficiency 0.2 -> 0.6 and abilitiesCanCrit false -> true. The 7.2d re-extraction moved this value without the patch touching the champion's attack pattern (asEfficiency 0.2 -> asEfficiency 0.2 -> 0.6 and abilitiesCanCrit false -> true); the pre-patch value is what the current builds were judged on. Re-litigate with evidence rather than letting an unrelated patch re-tune it."
-  },
-  "Fiora": {
-   "knowledge": {
-    "asEfficiency": 0.6,
-    "abilitiesCanCrit": false
-   },
-   "reason": "7.2d drift: asEfficiency 0.6 -> 0.7 and abilitiesCanCrit false -> true. The 7.2d re-extraction moved this value without the patch touching the champion's attack pattern (asEfficiency 0.6 -> asEfficiency 0.6 -> 0.7 and abilitiesCanCrit false -> true); the pre-patch value is what the current builds were judged on. Re-litigate with evidence rather than letting an unrelated patch re-tune it."
-  },
-  "Renekton": {
-   "knowledge": {
-    "asEfficiency": 0.3,
-    "abilitiesCanCrit": false
-   },
-   "reason": "7.2d drift: asEfficiency 0.3 -> 0.4 and abilitiesCanCrit false -> true. The 7.2d re-extraction moved this value without the patch touching the champion's attack pattern (asEfficiency 0.3 -> asEfficiency 0.3 -> 0.4 and abilitiesCanCrit false -> true); the pre-patch value is what the current builds were judged on. Re-litigate with evidence rather than letting an unrelated patch re-tune it."
-  },
-  "Caitlyn": {
-   "knowledge": {
-    "asEfficiency": 0.8
-   },
-   "reason": "7.2d drift: asEfficiency 0.8 -> 1.0. The 7.2d re-extraction moved this value without the patch touching the champion's attack pattern (asEfficiency 0.8 -> asEfficiency 0.8 -> 1.0); the pre-patch value is what the current builds were judged on. Re-litigate with evidence rather than letting an unrelated patch re-tune it. Patch 7.3 moved this champion's damage onto CRIT scaling and the extraction kept only the printed ratio, so crit items were priced at their stat line alone. Across the roster 45 abilities carry crit scaling in `unmodeled` with only Miss Fortune's Love Tap actually modelled, and 14 of those notes were written by 7.3 itself. That is a large part of why the engine ranked on-hit above crit for exactly these champions. P:Headshot -- 7.3: Headshot bonus damage is (60-100%) x AD + Critical Rate x 100% + (Critical Damage - 2) x Critical Rate x 100% x AD. Extraction kept only the 60% AD ratio, so the champion whose whole identity is crit gained nothing from crit items beyond the item's own stat line.",
-   "abilities": {
-    "P": {
-     "components": {
-      "Headshot": {
-       "critAdBonus": {
-        "perCritRate": 1.0,
-        "perCritRatePerCritDamage": 1.0
-       }
-      }
-     }
-    }
-   }
-  },
-  "Miss Fortune": {
-   "addMechanics": [
-    {
-     "kind": "everyNHit",
-     "evidence": "Love Tap triggers at 3 stacks on the same champion or epic monster",
-     "n": 3
-    }
-   ],
-   "abilities": {
-    "P": {
-     "damage": [
-      {
-       "name": "Love Tap (third attack)",
-       "type": "physical",
-       "base": 15,
-       "ratios": [
-        {
-         "stat": "bonusAd",
-         "pct": 40
-        }
-       ],
-       "hits": 1,
-       "when": "per auto",
-       "critScale": {
-        "base": 0.6,
-        "perCrit": 0.4
-       }
-      }
-     ]
+      "reason": "Extraction says resource=mana; Garen has no resource. Base stats carry mana=null and no ability lists a cost. The error was masked by a correct noResource mechanic, but anything reading the resource field directly sees the wrong answer."
     },
-    "1": {
-     "components": {
-      "Double Up - Ricochet": {
-       "critScale": {
-        "base": 1.2,
-        "perCritDamage": 0.6
-       }
-      }
-     }
+    "Mordekaiser": {
+      "knowledge": {
+        "resource": "none",
+        "asEfficiency": 0.3
+      },
+      "reason": "Extraction says resource=mana; Mordekaiser is manaless (base mana=null, no costs). Unlike Garen he has NO noResource mechanic either, so nothing told the model mana stats are dead on him. 7.2d drift: asEfficiency 0.3 -> 0.2. The 7.2d re-extraction moved this value without the patch touching the champion's attack pattern (asEfficiency 0.3 -> asEfficiency 0.3 -> 0.2); the pre-patch value is what the current builds were judged on. Re-litigate with evidence rather than letting an unrelated patch re-tune it."
     },
-    "4": {
-     "components": {
-      "Bullet Time": {
-       "critScale": {
-        "base": 1.3,
-        "perCritDamage": 0.3
-       }
-      }
-     }
-    }
-   },
-   "reason": "Patch 7.3 Love Tap is stated as (15 + 40% bonus AD) x (0.6 + Critical Rate x 0.4) physical damage at 3 stacks. Extraction left the passive empty, which made every Miss Fortune build omit its defining crit-dependent proc. Patch 7.3 moved this champion's damage onto CRIT scaling and the extraction kept only the printed ratio, so crit items were priced at their stat line alone. Across the roster 45 abilities carry crit scaling in `unmodeled` with only Miss Fortune's Love Tap actually modelled, and 14 of those notes were written by 7.3 itself. That is a large part of why the engine ranked on-hit above crit for exactly these champions. 1:Double Up - Ricochet -- 7.3: second-hit damage ratio 120% -> 60% x current Critical Damage. At the 2.0 base that is the old 120%, so this only adds the part that grows with crit damage. 4:Bullet Time -- 7.3: critical ratio 130% -> 130% + (Critical Damage - 2) x 0.3."
-  },
-  "Jax": {
-   "abilities": {
-    "2": {
-     "components": {
-      "Empower": {
-       "unsetAlt": true
-      }
-     }
-    }
-   },
-   "reason": "Empower is Jax's only W damage component, not an alternative representation. The extracted alt flag caused both engines to drop the entire AP-scaled empowered attack."
-  },
-  "Varus": {
-   "abilities": {
-    "2": {
-     "components": {
-      "Blight detonation (max stacks)": {
-       "ratios": [
-        {
-         "stat": "targetMaxHp",
-         "pct": [
-          3,
-          3.5,
-          4,
-          4.5
-         ]
+    "Graves": {
+      "knowledge": {
+        "resource": "mana"
+      },
+      "removeMechanics": [
+        "noResource"
+      ],
+      "reason": "Extraction says resource=none plus a noResource mechanic, and the prompt told the model Graves 'has NO mana'. He has 390 base mana and pays per cast (Q 65/70/75/80) -- wildriftfire and wr-meta agree. The reload/magazine mechanic likely got conflated with resourcelessness. RANK TIERS EXTRACTED AS SEPARATE RATIOS. A tooltip's '110 / 130 / 150 / 170% AD' is one ratio that scales with ability rank, and 63 components across the roster store it correctly as a single entry with a rank-list pct. These two were written as FOUR separate same-stat ratios instead, and the engine sums every ratio in the list, so the ability was charged 110+130+150+170 = 560% AD at every rank. On Graves that made End of the Line roughly three times its real damage and dominated his whole profile: an engine enumeration of his best damage build came back as a zero-attack-speed ability-haste build, because Q was worth more than his shotgun. Graves' PASSIVE is deliberately left alone: [72, 24, 24, 24] really is four bullets and really does add up. SHOTGUN CRIT PELLETS. The passive fires 4 bullets normally for 72% AD then 24% for each additional, and 6 on a critical strike with each bullet's damage increased by 50%. The 7.3 note 'Shotgun Critical Strike Damage rate: 1.3 -> 1.5' is that same 50%, stated as a rate; the scraped tooltip says 30%, which is the PRE-7.3 number and is still wrong on the site. So the crit line is 72x1.5 = 108 for the first bullet and 24x1.5 = 36 for each of the other five, 288% AD in total. Extraction had 130 + 30x5 = 280%, which matches neither the old rate (249.6%) nor the new one. Confirmed against the client by the owner 2026-09-25.",
+      "abilities": {
+        "1": {
+          "components": {
+            "Detonation": {
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": [
+                    110,
+                    130,
+                    150,
+                    170
+                  ]
+                }
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        },
+        "P": {
+          "components": {
+            "Passive Auto (critical)": {
+              "ratios": [
+                {
+                  "stat": "ad",
+                  "pct": 108
+                },
+                {
+                  "stat": "ad",
+                  "pct": 36
+                },
+                {
+                  "stat": "ad",
+                  "pct": 36
+                },
+                {
+                  "stat": "ad",
+                  "pct": 36
+                },
+                {
+                  "stat": "ad",
+                  "pct": 36
+                },
+                {
+                  "stat": "ad",
+                  "pct": 36
+                }
+              ]
+            }
+          }
         }
-       ],
-       "crossRatios": [
-        {
-         "target": "targetMaxHp",
-         "stat": "ap",
-         "pctPerStat": 0.012
-        }
-       ]
+      },
+      "resolvedUnmodeled": {
+        "4": [
+          "Enemies damaged by the initial impact do not take damage from the explosive cone."
+        ],
+        "P": [
+          "7.3: Shotgun Critical Strike Damage rate: 1.3 → 1.5"
+        ]
       }
-     }
-    }
-   },
-   "reason": "Each Blight stack adds 0.012 percentage points of target-max-health damage per AP. Extraction stored 0.012% AP as flat damage, erasing the multiplicative AP/max-health term and severely under-rating AP Varus."
-  },
-  "Kai'Sa": {
-   "abilities": {
-    "P": {
-     "components": {
-      "Plasma Detonation": {
-       "crossRatios": [
-        {
-         "target": "targetMissingHp",
-         "stat": "ap",
-         "pctPerStat": 0.05
-        }
-       ]
-      }
-     }
     },
-    "4": {
-     "defensive": [
-      {
-       "kind": "shield",
-       "base": [100, 125, 150],
-       "ratios": [
-        {"stat": "ad", "pct": [80, 120, 160]},
-        {"stat": "ap", "pct": 100}
-       ],
-       "note": "Patch 7.3: 100/125/150 + 80/120/160% AD + 100% AP."
-      }
-     ]
-    }
-   },
-   "reason": "Patch 7.3 Plasma Detonation deals (15 + 5% AP)% of missing health. The AP term multiplies missing health; it is not a flat AP ratio. Killer Instinct (R): patch 7.3 made the shield 100/125/150 + 80/120/160% Attack Damage + 100% Ability Power, and champions_wr.json says the same; the extraction kept the AD part only as a note (with the pre-7.3 100/150/200%), so the engine valued the shield on AP alone. Found by scripts/compare_profiles.py, confirmed against the 7.3 notes, 2026-12-06."
-  },
-  "Draven": {
-   "abilities": {
-    "1": {
-     "components": {
-      "Spinning Axe": {
-       "ratios": [{"stat": "bonusAd", "pct": [90, 100, 110, 120]}]
-      }
-     }
-    }
-   },
-   "reason": "Patch 7.3a: 'Bonus Attack Damage ratio: 80/90/100/110% -> 90/100/110/120%'. The 7.3a apply never reached Draven: champions_wr.json still read 80/90/100/110% (fixed in the same change). Pinned here so a re-extraction cannot reintroduce it. Found by scripts/compare_profiles.py, 2026-12-06."
-  },
-  "Kayle": {
-   "abilities": {
-    "3": {
-     "components": {
-      "Starfire Spellblade Active": {
-       "crossRatios": [
-        {
-         "target": "targetMissingHp",
-         "stat": "ap",
-         "pctPerStat": 0.02
+    "Sett": {
+      "abilities": {
+        "1": {
+          "components": {
+            "Knuckle Down": {
+              "crossRatios": [
+                {
+                  "target": "targetMaxHp",
+                  "stat": "ad",
+                  "pctPerStat": [
+                    0.01,
+                    0.015,
+                    0.02,
+                    0.025
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "2": {
+          "components": {
+            "Haymaker Center": {
+              "gritScale": {
+                "expectedGritPctMaxHp": 0.25,
+                "base": 0.25,
+                "perAd": 0.00275
+              }
+            }
+          }
         }
-       ]
-      }
-     }
-    }
-   },
-   "reason": "Starfire Spellblade's active adds 0.02 percentage points of target-missing-health damage per AP. This multiplicative ratio was recorded only as unmodeled prose."
-  },
-  "Jhin": {
-   "abilities": {
-    "4": {
-     "components": {
-      "Curtain Call 4th Shot": {
-       "critScale": {
-        "base": 2.0,
-        "perCritDamage": 1.0
-       }
-      }
-     }
-    }
-   },
-   "reason": "Patch 7.3 moved this champion's damage onto CRIT scaling and the extraction kept only the printed ratio, so crit items were priced at their stat line alone. Across the roster 45 abilities carry crit scaling in `unmodeled` with only Miss Fortune's Love Tap actually modelled, and 14 of those notes were written by 7.3 itself. That is a large part of why the engine ranked on-hit above crit for exactly these champions. 4:Curtain Call 4th Shot -- 7.3: fourth super shot damage ratio 200% -> current Critical Damage. The component was modelled identically to shots 1-3, so neither the old 200% nor the new crit-damage scaling was present."
-  },
-  "Urgot": {
-   "abilities": {
-    "2": {
-     "components": {
-      "Purge bolt": {
-       "ratios": [
-        {
-         "stat": "ad",
-         "pct": [
-          20,
-          27.5,
-          35,
-          42.5
-         ]
+      },
+      "resolvedUnmodeled": {
+        "1": [
+          "Additional percent max health damage scales with AD per rank (0.01%/0.015%/0.02%/0.025% per AD)."
+        ]
+      },
+      "reason": "Sett's Knuckle Down adds a rank-scaled percentage of target max health for every point of AD. Haymaker also carries an expected half-cap Grit charge for deterministic build comparison; exact incoming-damage timing remains disclosed."
+    },
+    "Pantheon": {
+      "abilities": {
+        "1": {
+          "tapCooldownRefundPct": 0.6
+        },
+        "2": {
+          "components": {
+            "Shield Vault (Mortal Will empowered attack)": {
+              "hits": 3,
+              "mortalWill": true
+            }
+          }
         }
-       ]
+      },
+      "resolvedUnmodeled": {
+        "1": [
+          "Refunds 60% Cooldown on tap cast"
+        ],
+        "2": [
+          "Empowered attack strikes 3 times"
+        ]
+      },
+      "reason": "Mortal Will Shield Vault is a three-hit empowered attack. The alternate component existed but was never selected or given its three strikes, so the high-value empowered path was absent from burst comparisons. The combo evaluator now selects it when Grand Starfall readies Mortal Will."
+    },
+    "Malphite": {
+      "abilities": {
+        "2": {
+          "steroids": [
+            {
+              "stat": "armor",
+              "flat": [
+                8
+              ],
+              "pct": [
+                25,
+                30,
+                35,
+                40
+              ],
+              "note": "plus 25% / 30% / 35% / 40% Armor; passive and active armor bonus"
+            }
+          ],
+          "components": {
+            "Thunderclap empowered first attack": {
+              "empowerLimit": 1
+            }
+          }
+        }
+      },
+      "resolvedUnmodeled": {
+        "2": [
+          "Passive armor percent increase of 25% / 30% / 35% / 40% Armor scales with ability rank",
+          "Active lasts 6 seconds; only the first attack after activation is empowered for the extra bonus damage",
+          "Cone attacks strike enemies in a cone, not single-target"
+        ]
+      },
+      "reason": "Thunderclap's passive armor is a multiplicative rank-scaled bonus, and its active extra damage is only on the first attack. Both were previously applied as an always-on flat/always-per-auto effect, biasing armor and attack-speed builds."
+    },
+    "Rammus": {
+      "abilities": {
+        "2": {
+          "steroids": [
+            {
+              "stat": "armor",
+              "flat": 30,
+              "pct": [
+                30,
+                40,
+                50,
+                60
+              ],
+              "durationS": 6,
+              "note": "Defensive Ball Curl grants 30 flat Armor plus 30% / 40% / 50% / 60% Armor for 6 seconds."
+            },
+            {
+              "stat": "mr",
+              "flat": 10,
+              "pct": [
+                35,
+                40,
+                45,
+                50
+              ],
+              "durationS": 6,
+              "note": "Defensive Ball Curl grants 10 flat Magic Resist plus 35% / 40% / 45% / 50% Magic Resist for 6 seconds."
+            }
+          ]
+        }
+      },
+      "reason": "Defensive Ball Curl's extracted flat Armor/MR values retained the percentage bonuses only in prose. Keep the percentage scaling explicit so armor-scaling damage and survivability both use the real rank-4 values. Reflection and the monster-only multiplier remain disclosed as unmodeled mechanics."
+    },
+    "Gwen": {
+      "knowledge": {
+        "asEfficiency": 0.6
+      },
+      "abilities": {
+        "1": {
+          "stackGated": true
+        },
+        "P": {
+          "components": {
+            "Thousand Cuts on-hit": {
+              "crossRatios": [
+                {
+                  "target": "targetMaxHp",
+                  "stat": "ap",
+                  "pctPerStat": 0.005
+                }
+              ]
+            }
+          }
+        },
+        "4": {
+          "recastChain": true,
+          "components": {
+            "Needlework first cast": {
+              "recastIndex": 0
+            },
+            "Needlework second cast": {
+              "recastIndex": 1
+            },
+            "Needlework third cast": {
+              "recastIndex": 2
+            }
+          }
+        }
+      },
+      "resolvedUnmodeled": {
+        "P": [
+          "Additional +0.005% AP of target's max health on-hit"
+        ],
+        "4": [
+          "Needlework can be recast 2 additional times; each component is one recast (use one '4' action for the full 3-cast chain)"
+        ]
+      },
+      "reason": "Gwen's Thousand Cuts adds 0.005% target max health per AP, and Needlework's three formula components are three recasts of one cast. The short-combo path now assigns one component per recast while the sustained path retains the complete three-cast chain."
+    },
+    "Ambessa": {
+      "abilities": {
+        "1": {
+          "statefulCombo": true,
+          "components": {
+            "Cunning Sweep": {
+              "comboState": "initial",
+              "crossRatios": [
+                {
+                  "target": "targetMaxHp",
+                  "stat": "bonusAd",
+                  "pctPerStat": 0.02
+                }
+              ]
+            },
+            "Cunning Sweep Edge": {
+              "crossRatios": [
+                {
+                  "target": "targetMaxHp",
+                  "stat": "bonusAd",
+                  "pctPerStat": 0.04
+                }
+              ]
+            },
+            "Sundering Slam First Enemy": {
+              "crossRatios": [
+                {
+                  "target": "targetMaxHp",
+                  "stat": "bonusAd",
+                  "pctPerStat": 0.04
+                }
+              ]
+            },
+            "Sundering Slam Other Targets": {
+              "crossRatios": [
+                {
+                  "target": "targetMaxHp",
+                  "stat": "bonusAd",
+                  "pctPerStat": 0.02
+                }
+              ]
+            }
+          }
+        },
+        "P": {
+          "components": {
+            "Drakehound's Step Empowered Attack": {
+              "baseAdd": 2.5
+            }
+          }
+        },
+        "3": {
+          "components": {
+            "Lacerate": {
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": [
+                    50.0,
+                    55.0,
+                    60.0,
+                    65.0
+                  ]
+                }
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "resolvedUnmodeled": {
+        "1": [
+          "Cunning Sweep transforms into Sundering Slam for 3.5s after hitting; max health damage also scales with +0.02% bonus AD (regular/other) and +0.04% (edge/first)"
+        ],
+        "P": [
+          "Empowered attack also gains +2.5 flat damage and increased range; triggers after Feint; stacks up to 3; restores 50 Energy (increases at level 1/6/11)"
+        ]
+      },
+      "reason": "Ambessa's Q max-health damage has an additional bonus-AD multiplier in both stances, and Drakehound's Step adds a flat 2.5 damage to each empowered attack. These are build-relevant numeric terms; stance selection and energy timing remain disclosed separately."
+    },
+    "Aatrox": {
+      "abilities": {
+        "1": {
+          "recastChain": true,
+          "recastMultiplier": [
+            1,
+            1.25,
+            1.5625
+          ],
+          "preferredAlt": "The Darkin Blade (Sweetspot)"
+        }
+      },
+      "resolvedUnmodeled": {
+        "1": [
+          "Can be recast 2 more times; each subsequent cast deals 25% more damage (multiplicative)."
+        ]
+      },
+      "reason": "The Darkin Blade recasts multiply damage by 1.25 on each successive cast. The combo path now applies the 1x/1.25x/1.5625x sequence instead of treating all three actions as identical casts."
+    },
+    "Hecarim": {
+      "abilities": {
+        "1": {
+          "nextCastMultiplier": 1.2
+        }
+      },
+      "reason": "A full-charge Rampage empowers the next Rampage for 120% damage. The rotation applies this to repeated Q casts after the first within the 8-second window; the charge timing remains conservative."
+    },
+    "Lucian": {
+      "abilities": {
+        "1": {
+          "components": {
+            "Piercing Light": {
+              "ratios": [
+                {
+                  "stat": "ad",
+                  "pct": [
+                    65,
+                    85,
+                    105,
+                    125
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mechanicUpdates": {
+        "doubleShot": {
+          "secondShotPctByLevel": [
+            [
+              1,
+              35
+            ],
+            [
+              6,
+              50
+            ],
+            [
+              11,
+              65
+            ]
+          ]
+        }
+      },
+      "resolvedUnmodeled": {
+        "1": [
+          "AD ratio scales with rank: 65%/85%/105%/125%."
+        ]
+      },
+      "reason": "Lucian's Piercing Light ratio is rank-scaled, not a permanent 65%. Lightslinger also grows from 35% to 50% to 65% AD at levels 1/6/11; the mechanic update keeps the double-shot uptime model while using the correct level tier."
+    },
+    "Nilah": {
+      "knowledge": {
+        "asEfficiency": 0.9
+      },
+      "reason": "Was 0.2. She is a melee Marksman with a basic-attack-carry pattern whose attacks cleave; her damage is attacks per second. 0.9 matches Kai'Sa's tier."
+    },
+    "Camille": {
+      "abilities": {
+        "1": {
+          "damage": [
+            {
+              "name": "Precision Protocol (per empowered attack, physical part)",
+              "type": "physical",
+              "base": 0,
+              "ratios": [
+                {
+                  "stat": "ad",
+                  "pct": [
+                    104,
+                    112,
+                    120,
+                    128
+                  ]
+                }
+              ],
+              "hits": 1,
+              "when": "per auto"
+            },
+            {
+              "name": "Precision Protocol (per empowered attack, true part)",
+              "type": "true",
+              "base": 0,
+              "ratios": [
+                {
+                  "stat": "ad",
+                  "pct": [
+                    26,
+                    28,
+                    30,
+                    32
+                  ]
+                }
+              ],
+              "hits": 1,
+              "when": "per auto"
+            }
+          ],
+          "empowerLimit": 2,
+          "components": {
+            "Precision Protocol (per empowered attack, physical part)": {
+              "ratios": [
+                {
+                  "stat": "ad",
+                  "pct": [
+                    130.0,
+                    140.0,
+                    150.0,
+                    160.0
+                  ]
+                }
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "The scraped Q text carries only the FIRST empowered attack; the recast sentence is missing, so extraction modelled one physical hit and flagged nothing unmodeled. Tencent's hero data (10055): '第一次攻击的1.6秒后，精准礼仪会自动强化下一次普通攻击，将伤害的40%转化为真实伤害' -- one cast empowers TWO attacks, the second converting 40% of its damage to true. ENCODING: the engines charge every per-auto component on every empowered attack (empowerLimit x casts), so the two unequal hits are stored as their PER-ATTACK AVERAGE -- hit1 130-160% AD physical plus hit2 60/40 phys/true averages to 104-128% physical + 26-32% true per empowered attack, exact in total with empowerLimit 2. Writing the hits separately double-counted (each comp rode both empowered attacks). Owner-approved 2026-08-20."
+    },
+    "Twisted Fate": {
+      "knowledge": {
+        "asEfficiency": 0.2,
+        "abilitiesCanCrit": false
+      },
+      "reason": "7.2d drift: asEfficiency 0.2 -> 0.6 and abilitiesCanCrit false -> true. The 7.2d re-extraction moved this value without the patch touching the champion's attack pattern (asEfficiency 0.2 -> asEfficiency 0.2 -> 0.6 and abilitiesCanCrit false -> true); the pre-patch value is what the current builds were judged on. Re-litigate with evidence rather than letting an unrelated patch re-tune it."
+    },
+    "Fiora": {
+      "knowledge": {
+        "asEfficiency": 0.6,
+        "abilitiesCanCrit": false
+      },
+      "reason": "7.2d drift: asEfficiency 0.6 -> 0.7 and abilitiesCanCrit false -> true. The 7.2d re-extraction moved this value without the patch touching the champion's attack pattern (asEfficiency 0.6 -> asEfficiency 0.6 -> 0.7 and abilitiesCanCrit false -> true); the pre-patch value is what the current builds were judged on. Re-litigate with evidence rather than letting an unrelated patch re-tune it."
+    },
+    "Renekton": {
+      "knowledge": {
+        "asEfficiency": 0.3,
+        "abilitiesCanCrit": false
+      },
+      "reason": "7.2d drift: asEfficiency 0.3 -> 0.4 and abilitiesCanCrit false -> true. The 7.2d re-extraction moved this value without the patch touching the champion's attack pattern (asEfficiency 0.3 -> asEfficiency 0.3 -> 0.4 and abilitiesCanCrit false -> true); the pre-patch value is what the current builds were judged on. Re-litigate with evidence rather than letting an unrelated patch re-tune it."
+    },
+    "Caitlyn": {
+      "knowledge": {
+        "asEfficiency": 0.8
+      },
+      "reason": "7.2d drift: asEfficiency 0.8 -> 1.0. The 7.2d re-extraction moved this value without the patch touching the champion's attack pattern (asEfficiency 0.8 -> asEfficiency 0.8 -> 1.0); the pre-patch value is what the current builds were judged on. Re-litigate with evidence rather than letting an unrelated patch re-tune it. Patch 7.3 moved this champion's damage onto CRIT scaling and the extraction kept only the printed ratio, so crit items were priced at their stat line alone. Across the roster 45 abilities carry crit scaling in `unmodeled` with only Miss Fortune's Love Tap actually modelled, and 14 of those notes were written by 7.3 itself. That is a large part of why the engine ranked on-hit above crit for exactly these champions. P:Headshot -- 7.3: Headshot bonus damage is (60-100%) x AD + Critical Rate x 100% + (Critical Damage - 2) x Critical Rate x 100% x AD. Extraction kept only the 60% AD ratio, so the champion whose whole identity is crit gained nothing from crit items beyond the item's own stat line.",
+      "abilities": {
+        "P": {
+          "components": {
+            "Headshot": {
+              "critAdBonus": {
+                "perCritRate": 1.0,
+                "perCritRatePerCritDamage": 1.0
+              }
+            }
+          }
+        }
       }
-     }
+    },
+    "Miss Fortune": {
+      "addMechanics": [
+        {
+          "kind": "everyNHit",
+          "evidence": "Love Tap triggers at 3 stacks on the same champion or epic monster",
+          "n": 3
+        }
+      ],
+      "abilities": {
+        "P": {
+          "damage": [
+            {
+              "name": "Love Tap (third attack)",
+              "type": "physical",
+              "base": 15,
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": 40
+                }
+              ],
+              "hits": 1,
+              "when": "per auto",
+              "critScale": {
+                "base": 0.6,
+                "perCrit": 0.4
+              }
+            }
+          ]
+        },
+        "1": {
+          "components": {
+            "Double Up - Ricochet": {
+              "critScale": {
+                "base": 1.2,
+                "perCritDamage": 0.6
+              }
+            }
+          }
+        },
+        "4": {
+          "components": {
+            "Bullet Time": {
+              "critScale": {
+                "base": 1.3,
+                "perCritDamage": 0.3
+              }
+            }
+          }
+        }
+      },
+      "reason": "Patch 7.3 Love Tap is stated as (15 + 40% bonus AD) x (0.6 + Critical Rate x 0.4) physical damage at 3 stacks. Extraction left the passive empty, which made every Miss Fortune build omit its defining crit-dependent proc. Patch 7.3 moved this champion's damage onto CRIT scaling and the extraction kept only the printed ratio, so crit items were priced at their stat line alone. Across the roster 45 abilities carry crit scaling in `unmodeled` with only Miss Fortune's Love Tap actually modelled, and 14 of those notes were written by 7.3 itself. That is a large part of why the engine ranked on-hit above crit for exactly these champions. 1:Double Up - Ricochet -- 7.3: second-hit damage ratio 120% -> 60% x current Critical Damage. At the 2.0 base that is the old 120%, so this only adds the part that grows with crit damage. 4:Bullet Time -- 7.3: critical ratio 130% -> 130% + (Critical Damage - 2) x 0.3."
+    },
+    "Jax": {
+      "abilities": {
+        "2": {
+          "components": {
+            "Empower": {
+              "unsetAlt": true
+            }
+          }
+        }
+      },
+      "reason": "Empower is Jax's only W damage component, not an alternative representation. The extracted alt flag caused both engines to drop the entire AP-scaled empowered attack."
+    },
+    "Varus": {
+      "abilities": {
+        "2": {
+          "components": {
+            "Blight detonation (max stacks)": {
+              "ratios": [
+                {
+                  "stat": "targetMaxHp",
+                  "pct": [
+                    3,
+                    3.5,
+                    4,
+                    4.5
+                  ]
+                }
+              ],
+              "crossRatios": [
+                {
+                  "target": "targetMaxHp",
+                  "stat": "ap",
+                  "pctPerStat": 0.012
+                }
+              ]
+            },
+            "Blighted Quiver on-hit": {
+              "base": [
+                15.0,
+                25.0,
+                35.0,
+                45.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        },
+        "1": {
+          "components": {
+            "Piercing Arrow (max)": {
+              "base": [
+                120.0,
+                210.0,
+                300.0,
+                390.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Each Blight stack adds 0.012 percentage points of target-max-health damage per AP. Extraction stored 0.012% AP as flat damage, erasing the multiplicative AP/max-health term and severely under-rating AP Varus."
+    },
+    "Kai'Sa": {
+      "abilities": {
+        "P": {
+          "components": {
+            "Plasma Detonation": {
+              "crossRatios": [
+                {
+                  "target": "targetMissingHp",
+                  "stat": "ap",
+                  "pctPerStat": 0.05
+                }
+              ]
+            }
+          }
+        },
+        "4": {
+          "defensive": [
+            {
+              "kind": "shield",
+              "base": [
+                100,
+                125,
+                150
+              ],
+              "ratios": [
+                {
+                  "stat": "ad",
+                  "pct": [
+                    80,
+                    120,
+                    160
+                  ]
+                },
+                {
+                  "stat": "ap",
+                  "pct": 100
+                }
+              ],
+              "note": "Patch 7.3: 100/125/150 + 80/120/160% AD + 100% AP."
+            }
+          ]
+        }
+      },
+      "reason": "Patch 7.3 Plasma Detonation deals (15 + 5% AP)% of missing health. The AP term multiplies missing health; it is not a flat AP ratio. Killer Instinct (R): patch 7.3 made the shield 100/125/150 + 80/120/160% Attack Damage + 100% Ability Power, and champions_wr.json says the same; the extraction kept the AD part only as a note (with the pre-7.3 100/150/200%), so the engine valued the shield on AP alone. Found by scripts/compare_profiles.py, confirmed against the 7.3 notes, 2026-12-06."
+    },
+    "Draven": {
+      "abilities": {
+        "1": {
+          "components": {
+            "Spinning Axe": {
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": [
+                    90,
+                    100,
+                    110,
+                    120
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "reason": "Patch 7.3a: 'Bonus Attack Damage ratio: 80/90/100/110% -> 90/100/110/120%'. The 7.3a apply never reached Draven: champions_wr.json still read 80/90/100/110% (fixed in the same change). Pinned here so a re-extraction cannot reintroduce it. Found by scripts/compare_profiles.py, 2026-12-06."
+    },
+    "Kayle": {
+      "abilities": {
+        "3": {
+          "components": {
+            "Starfire Spellblade Active": {
+              "crossRatios": [
+                {
+                  "target": "targetMissingHp",
+                  "stat": "ap",
+                  "pctPerStat": 0.02
+                }
+              ]
+            }
+          }
+        }
+      },
+      "reason": "Starfire Spellblade's active adds 0.02 percentage points of target-missing-health damage per AP. This multiplicative ratio was recorded only as unmodeled prose."
+    },
+    "Jhin": {
+      "abilities": {
+        "4": {
+          "components": {
+            "Curtain Call 4th Shot": {
+              "critScale": {
+                "base": 2.0,
+                "perCritDamage": 1.0
+              }
+            }
+          }
+        }
+      },
+      "reason": "Patch 7.3 moved this champion's damage onto CRIT scaling and the extraction kept only the printed ratio, so crit items were priced at their stat line alone. Across the roster 45 abilities carry crit scaling in `unmodeled` with only Miss Fortune's Love Tap actually modelled, and 14 of those notes were written by 7.3 itself. That is a large part of why the engine ranked on-hit above crit for exactly these champions. 4:Curtain Call 4th Shot -- 7.3: fourth super shot damage ratio 200% -> current Critical Damage. The component was modelled identically to shots 1-3, so neither the old 200% nor the new crit-damage scaling was present."
+    },
+    "Urgot": {
+      "abilities": {
+        "2": {
+          "components": {
+            "Purge bolt": {
+              "ratios": [
+                {
+                  "stat": "ad",
+                  "pct": [
+                    20,
+                    27.5,
+                    35,
+                    42.5
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "reason": "RANK TIERS EXTRACTED AS SEPARATE RATIOS. A tooltip's '110 / 130 / 150 / 170% AD' is one ratio that scales with ability rank, and 63 components across the roster store it correctly as a single entry with a rank-list pct. These two were written as FOUR separate same-stat ratios instead, and the engine sums every ratio in the list, so the ability was charged 110+130+150+170 = 560% AD at every rank. On Graves that made End of the Line roughly three times its real damage and dominated his whole profile: an engine enumeration of his best damage build came back as a zero-attack-speed ability-haste build, because Q was worth more than his shotgun. Graves' PASSIVE is deliberately left alone: [72, 24, 24, 24] really is four bullets and really does add up."
+    },
+    "Akali": {
+      "abilities": {
+        "3": {
+          "components": {
+            "Shuriken Flip - Dash": {
+              "base": [
+                60.0,
+                125.0,
+                190.0,
+                255.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        },
+        "4": {
+          "components": {
+            "Perfect Execution - Dash": {
+              "base": [
+                70.0,
+                140.0,
+                210.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Annie": {
+      "abilities": {
+        "4": {
+          "components": {
+            "Tibbers Pounce": {
+              "base": [
+                70.0,
+                100.0,
+                130.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Corki": {
+      "abilities": {
+        "1": {
+          "components": {
+            "Phosphorus Bomb": {
+              "base": [
+                60.0,
+                120.0,
+                180.0,
+                240.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        },
+        "3": {
+          "components": {
+            "Gatling Gun": {
+              "base": [
+                80.0,
+                140.0,
+                200.0,
+                260.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Hwei": {
+      "abilities": {
+        "1": {
+          "components": {
+            "Molten Fissure": {
+              "base": [
+                20.0,
+                40.0,
+                60.0,
+                80.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Kayn": {
+      "abilities": {
+        "1": {
+          "components": {
+            "Reaping Slash main": {
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": [
+                    60,
+                    65,
+                    70,
+                    75
+                  ]
+                }
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Kog'Maw": {
+      "abilities": {
+        "4": {
+          "components": {
+            "Acid Shot (low health)": {
+              "base": [
+                160.0,
+                240.0,
+                320.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Lee Sin": {
+      "abilities": {
+        "4": {
+          "components": {
+            "Dragon's Rage collision": {
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": 200
+                },
+                {
+                  "stat": "targetMaxHp",
+                  "pct": [
+                    12.0,
+                    15.0,
+                    18.0
+                  ]
+                }
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Mel": {
+      "abilities": {
+        "1": {
+          "components": {
+            "Radiant Volley total": {
+              "base": [
+                77.0,
+                112.0,
+                153.0,
+                200.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Orianna": {
+      "abilities": {
+        "2": {
+          "components": {
+            "Command: Dissonance": {
+              "base": [
+                60.0,
+                110.0,
+                160.0,
+                210.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Singed": {
+      "abilities": {
+        "2": {
+          "components": {
+            "Mega Adhesive": {
+              "base": [
+                50.0,
+                70.0,
+                90.0,
+                110.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Sivir": {
+      "abilities": {
+        "2": {
+          "components": {
+            "Ricochet Bounce": {
+              "ratios": [
+                {
+                  "stat": "ad",
+                  "pct": [
+                    30.0,
+                    35.0,
+                    40.0,
+                    45.0
+                  ]
+                }
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Syndra": {
+      "abilities": {
+        "4": {
+          "components": {
+            "Unleashed Power": {
+              "base": [
+                60.0,
+                110.0,
+                160.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Talon": {
+      "abilities": {
+        "1": {
+          "components": {
+            "Noxian Diplomacy (close)": {
+              "base": [
+                113.0,
+                150.0,
+                188.0,
+                225.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Thresh": {
+      "abilities": {
+        "4": {
+          "components": {
+            "The Box": {
+              "base": [
+                250.0,
+                400.0,
+                550.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Tristana": {
+      "abilities": {
+        "3": {
+          "components": {
+            "Explosive Charge (Active)": {
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Viktor": {
+      "abilities": {
+        "4": {
+          "components": {
+            "Chaos Storm Initial": {
+              "base": [
+                100.0,
+                175.0,
+                250.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Xin Zhao": {
+      "abilities": {
+        "3": {
+          "components": {
+            "Audacious Charge": {
+              "base": [
+                55.0,
+                90.0,
+                125.0,
+                160.0
+              ],
+              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        }
+      },
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Akshan": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Blitzcrank": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Brand": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Braum": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Cho'Gath": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Dr. Mundo": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Ekko": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Evelynn": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Ezreal": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Fiddlesticks": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Fizz": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Galio": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Gragas": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Heimerdinger": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Jinx": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Kalista": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Karma": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Kennen": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Lux": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Milio": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Nami": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Nasus": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Nautilus": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Nunu & Willump": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Rek'Sai": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Rell": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Rengar": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Riven": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Rumble": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Shen": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Sion": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Sona": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Swain": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Sylas": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Taliyah": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Teemo": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Vel'Koz": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Vex": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Vi": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Viego": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Vladimir": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Volibear": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Warwick": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Wukong": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Yone": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Yuumi": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Zeri": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Ziggs": {
+      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
     }
-   },
-   "reason": "RANK TIERS EXTRACTED AS SEPARATE RATIOS. A tooltip's '110 / 130 / 150 / 170% AD' is one ratio that scales with ability rank, and 63 components across the roster store it correctly as a single entry with a rank-list pct. These two were written as FOUR separate same-stat ratios instead, and the engine sums every ratio in the list, so the ability was charged 110+130+150+170 = 560% AD at every rank. On Graves that made End of the Line roughly three times its real damage and dominated his whole profile: an engine enumeration of his best damage build came back as a zero-attack-speed ability-haste build, because Q was worth more than his shotgun. Graves' PASSIVE is deliberately left alone: [72, 24, 24, 24] really is four bullets and really does add up."
-  }
   },
- "_revertNote": "Twisted Fate (asEfficiency 0.8) and Kennen (0.7) corrections were applied on 2026-07-29 and REVERTED the same day on owner meta-judgment: with the raised values the model built Nashor's Tooth as an effective core item on both (slot 2 in consecutive Twisted Fate runs), and neither champion builds it as a staple in the live meta. Their every-N-hit passives are real, but the extraction's 0.2 produces the builds that match reality. If this comes up again, re-litigate with N-run evidence against real meta builds, not from ability text alone."
+  "_revertNote": "Twisted Fate (asEfficiency 0.8) and Kennen (0.7) corrections were applied on 2026-07-29 and REVERTED the same day on owner meta-judgment: with the raised values the model built Nashor's Tooth as an effective core item on both (slot 2 in consecutive Twisted Fate runs), and neither champion builds it as a staple in the live meta. Their every-N-hit passives are real, but the extraction's 0.2 produces the builds that match reality. If this comes up again, re-litigate with N-run evidence against real meta builds, not from ability text alone."
 }

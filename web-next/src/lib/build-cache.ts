@@ -458,7 +458,9 @@ export function buildCacheKey(request: BuildRequestKey): string {
   // v94: items and runes as the game shows them (owner tooltip checks):
   // Lethal Tempo 6%/4.8%, Lord Dominik's 12% at 1200, BotRK 8%/6%, Eclipse
   // 7.2e shield, Muramana 1200 mana, Statikk/Luden's target counts.
-  return `build:v94:${crypto.createHash("sha256").update(shape).digest("hex").slice(0, 32)}`;
+  // v95: ability cooldowns, damage bases and ratios from the game client's
+  // own ability tables (100 cooldowns, 18 bases, 4 ratios, 2 bonus-AD fixes).
+  return `build:v95:${crypto.createHash("sha256").update(shape).digest("hex").slice(0, 32)}`;
 }
 
 export async function readCachedBuild(key: string): Promise<Record<string, unknown> | null> {

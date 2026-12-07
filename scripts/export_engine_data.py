@@ -224,6 +224,9 @@ def apply_formula_corrections(formulas: dict) -> int:
                         continue
                     if "ratios" in fix:
                         component["ratios"] = fix["ratios"]
+                    # Per-rank base from the game client's ability table (2026-12-07).
+                    if "base" in fix:
+                        component["base"] = fix["base"]
                     if "crossRatios" in fix:
                         component["crossRatios"] = fix["crossRatios"]
                     for key in ("baseAdd", "hits", "when", "recastIndex",

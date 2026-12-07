@@ -61,7 +61,7 @@ def read_cell(crop: np.ndarray, cx: int, cy: int, half_w: int, half_h: int) -> s
         return ""
     big = cv2.resize(cell, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
     big = cv2.copyMakeBorder(big, 20, 20, 20, 20, cv2.BORDER_REPLICATE)
-    text = "".join(wd.text for wd in ocr.read_words(big)).replace(" ", "").replace(",", ".")
+    text = "".join(wd.text for wd in ocr.read_words(big)).replace(" ", "").replace(",", "")
     text = text.replace("o", "0").replace("O", "0")
     if re.fullmatch(r"%\d+", text):            # mirrored read of "90%"
         text = text[1:][::-1] + "%"
@@ -80,7 +80,7 @@ def read_row(crop: np.ndarray, cols: list[int], cy: int, step: int, hh: int) -> 
     for wd in ocr.read_words(strip):
         x = (wd.x - 20) / 3 + x0
         i = min(range(len(cols)), key=lambda k: abs(cols[k] - x))
-        t = wd.text.replace(" ", "").replace(",", ".").replace("o", "0").replace("O", "0")
+        t = wd.text.replace(" ", "").replace(",", "").replace("o", "0").replace("O", "0")
         if re.fullmatch(r"%\d+", t):
             t = t[1:][::-1] + "%"
         out[i] += t

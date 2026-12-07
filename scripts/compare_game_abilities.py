@@ -116,7 +116,10 @@ def compare_row(game_label: str, values: list[float], pool) -> dict:
 def main() -> int:
     run = Path(sys.argv[1]) if len(sys.argv) > 1 else max(p for p in (ROOT / "data/captures/game_abilities").glob("20*") if p.is_dir())
     game = json.loads((run / "abilities.json").read_text(encoding="utf-8"))
-    formulas = json.loads(FORMULAS.read_text(encoding="utf-8"))
+    # The formulas as the engine sees them: raw extraction plus every
+    # correction overlay (cooldowns, formula_corrections, auto_replacement).
+    import web.fight_engine as fe
+    formulas = fe.FORMULAS
     by = {norm(k): k for k in formulas}
     report, totals = {"run": run.name, "champions": {}}, Counter()
     for folder, entry in sorted(game.items()):
