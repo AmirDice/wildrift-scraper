@@ -1,6 +1,6 @@
 {
   "source": "lolm.qq.com (official China server data)",
-  "date": "20261205",
+  "date": "20261206",
   "bracketLabels": {
     "1": "Diamond+",
     "2": "Master+",
@@ -8,7 +8,7 @@
     "4": "Legendary"
   },
   "defaultBracket": "3",
-  "nChampions": 141,
+  "nChampions": 143,
   "champions": [
     {
       "name": "Aatrox",
@@ -17,30 +17,30 @@
       "cnName": "亚托克斯",
       "byBracket": {
         "1": {
-          "winRate": 50.43,
-          "pickRate": 7.03,
-          "banRate": 9.46,
+          "winRate": 49.93,
+          "pickRate": 6.97,
+          "banRate": 9.51,
           "strength": 2,
           "position": "Baron"
         },
         "2": {
-          "winRate": 50.32,
-          "pickRate": 6.96,
-          "banRate": 8.74,
+          "winRate": 49.8,
+          "pickRate": 6.88,
+          "banRate": 8.78,
           "strength": 2,
           "position": "Baron"
         },
         "3": {
-          "winRate": 50.72,
-          "pickRate": 7.1,
-          "banRate": 7.2,
+          "winRate": 50.31,
+          "pickRate": 7.06,
+          "banRate": 7.38,
           "strength": 2,
           "position": "Baron"
         },
         "4": {
-          "winRate": 50.86,
-          "pickRate": 9.48,
-          "banRate": 7.35,
+          "winRate": 50.65,
+          "pickRate": 9.36,
+          "banRate": 7.34,
           "strength": 2,
           "position": "Baron"
         }
@@ -53,30 +53,30 @@
       "cnName": "阿狸",
       "byBracket": {
         "1": {
-          "winRate": 51.38,
-          "pickRate": 6.03,
+          "winRate": 51.23,
+          "pickRate": 5.97,
           "banRate": 0.33,
-          "strength": 3,
+          "strength": 4,
           "position": "Mid"
         },
         "2": {
-          "winRate": 51.37,
-          "pickRate": 5.93,
+          "winRate": 51.33,
+          "pickRate": 5.89,
           "banRate": 0.27,
-          "strength": 3,
+          "strength": 4,
           "position": "Mid"
         },
         "3": {
-          "winRate": 51.57,
-          "pickRate": 5.62,
+          "winRate": 51.14,
+          "pickRate": 5.67,
           "banRate": 0.21,
           "strength": 4,
           "position": "Mid"
         },
         "4": {
-          "winRate": 52.55,
-          "pickRate": 6.24,
-          "banRate": 0.16,
+          "winRate": 51.79,
+          "pickRate": 6.08,
+          "banRate": 0.17,
           "strength": 3,
           "position": "Mid"
         }
@@ -89,30 +89,30 @@
       "cnName": "阿卡丽",
       "byBracket": {
         "1": {
-          "winRate": 47.74,
-          "pickRate": 6.41,
-          "banRate": 3.24,
-          "strength": 4,
+          "winRate": 48.05,
+          "pickRate": 6.3,
+          "banRate": 3.22,
+          "strength": 3,
           "position": "Mid"
         },
         "2": {
-          "winRate": 47.66,
-          "pickRate": 6.33,
-          "banRate": 3.23,
-          "strength": 4,
+          "winRate": 48.12,
+          "pickRate": 6.22,
+          "banRate": 3.21,
+          "strength": 3,
           "position": "Mid"
         },
         "3": {
-          "winRate": 48.36,
-          "pickRate": 6.12,
+          "winRate": 47.93,
+          "pickRate": 6.14,
           "banRate": 3.18,
           "strength": 3,
           "position": "Mid"
         },
         "4": {
-          "winRate": 47.53,
-          "pickRate": 7.22,
-          "banRate": 4.78,
+          "winRate": 50.01,
+          "pickRate": 7.21,
+          "banRate": 4.88,
           "strength": 2,
           "position": "Mid"
         }
@@ -125,16 +125,16 @@
       "cnName": "阿克尚",
       "byBracket": {
         "3": {
-          "winRate": 48.73,
-          "pickRate": 1.05,
+          "winRate": 48.94,
+          "pickRate": 1.04,
           "banRate": 0.06,
           "strength": 5,
           "position": "Mid"
         },
         "4": {
-          "winRate": 51.71,
-          "pickRate": 1.43,
-          "banRate": 0.12,
+          "winRate": 50.31,
+          "pickRate": 1.5,
+          "banRate": 0.09,
           "strength": 5,
           "position": "Mid"
         }
@@ -147,30 +147,30 @@
       "cnName": "阿利斯塔",
       "byBracket": {
         "1": {
-          "winRate": 48.56,
-          "pickRate": 4.82,
-          "banRate": 0.78,
+          "winRate": 48.94,
+          "pickRate": 4.77,
+          "banRate": 0.75,
           "strength": 4,
           "position": "Support"
         },
         "2": {
-          "winRate": 48.47,
-          "pickRate": 4.72,
-          "banRate": 0.72,
+          "winRate": 49.04,
+          "pickRate": 4.69,
+          "banRate": 0.69,
           "strength": 4,
           "position": "Support"
         },
         "3": {
-          "winRate": 48.9,
-          "pickRate": 4.69,
-          "banRate": 0.64,
+          "winRate": 49.01,
+          "pickRate": 4.66,
+          "banRate": 0.61,
           "strength": 4,
           "position": "Support"
         },
         "4": {
-          "winRate": 49.23,
-          "pickRate": 4.49,
-          "banRate": 0.43,
+          "winRate": 49.72,
+          "pickRate": 4.34,
+          "banRate": 0.46,
           "strength": 5,
           "position": "Support"
         }
@@ -183,30 +183,30 @@
       "cnName": "安蓓萨",
       "byBracket": {
         "1": {
-          "winRate": 51.55,
-          "pickRate": 2.84,
-          "banRate": 1.31,
+          "winRate": 51.59,
+          "pickRate": 2.82,
+          "banRate": 1.4,
           "strength": 4,
           "position": "Baron"
         },
         "2": {
-          "winRate": 51.32,
-          "pickRate": 2.87,
-          "banRate": 1.28,
+          "winRate": 51.61,
+          "pickRate": 2.85,
+          "banRate": 1.37,
           "strength": 4,
           "position": "Baron"
         },
         "3": {
-          "winRate": 50.6,
+          "winRate": 51.49,
           "pickRate": 3.08,
-          "banRate": 1.51,
+          "banRate": 1.63,
           "strength": 4,
           "position": "Baron"
         },
         "4": {
-          "winRate": 50.82,
-          "pickRate": 4.64,
-          "banRate": 3.53,
+          "winRate": 50.66,
+          "pickRate": 4.4,
+          "banRate": 3.45,
           "strength": 3,
           "position": "Baron"
         }
@@ -219,30 +219,30 @@
       "cnName": "阿木木",
       "byBracket": {
         "1": {
-          "winRate": 56.46,
-          "pickRate": 3.09,
+          "winRate": 56.29,
+          "pickRate": 3.12,
           "banRate": 0.1,
           "strength": 5,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 56.49,
-          "pickRate": 3.15,
-          "banRate": 0.09,
+          "winRate": 56.27,
+          "pickRate": 3.18,
+          "banRate": 0.1,
           "strength": 5,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 56.7,
-          "pickRate": 3.39,
+          "winRate": 55.86,
+          "pickRate": 3.38,
           "banRate": 0.09,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 53.5,
-          "pickRate": 2.93,
-          "banRate": 0.09,
+          "winRate": 54.27,
+          "pickRate": 2.86,
+          "banRate": 0.07,
           "strength": 5,
           "position": "Jungle"
         }
@@ -255,29 +255,29 @@
       "cnName": "安妮",
       "byBracket": {
         "1": {
-          "winRate": 51.04,
-          "pickRate": 2.15,
-          "banRate": 0.19,
-          "strength": 5,
-          "position": "Mid"
-        },
-        "2": {
-          "winRate": 51.04,
-          "pickRate": 2.17,
-          "banRate": 0.17,
-          "strength": 5,
-          "position": "Mid"
-        },
-        "3": {
-          "winRate": 51.44,
-          "pickRate": 2.38,
+          "winRate": 50.82,
+          "pickRate": 2.14,
           "banRate": 0.18,
           "strength": 5,
           "position": "Mid"
         },
+        "2": {
+          "winRate": 51.01,
+          "pickRate": 2.15,
+          "banRate": 0.16,
+          "strength": 5,
+          "position": "Mid"
+        },
+        "3": {
+          "winRate": 52.24,
+          "pickRate": 2.39,
+          "banRate": 0.16,
+          "strength": 5,
+          "position": "Mid"
+        },
         "4": {
-          "winRate": 52.3,
-          "pickRate": 2.63,
+          "winRate": 53.12,
+          "pickRate": 2.79,
           "banRate": 0.18,
           "strength": 5,
           "position": "Mid"
@@ -291,29 +291,29 @@
       "cnName": "艾希",
       "byBracket": {
         "1": {
-          "winRate": 51.72,
-          "pickRate": 7.16,
+          "winRate": 51.25,
+          "pickRate": 7.22,
           "banRate": 0.18,
           "strength": 3,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 51.82,
-          "pickRate": 7.03,
-          "banRate": 0.17,
+          "winRate": 51.26,
+          "pickRate": 7.08,
+          "banRate": 0.16,
           "strength": 3,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 51.54,
-          "pickRate": 6.13,
-          "banRate": 0.12,
-          "strength": 3,
+          "winRate": 51.37,
+          "pickRate": 6.27,
+          "banRate": 0.1,
+          "strength": 4,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 50.27,
-          "pickRate": 4.29,
+          "winRate": 49.47,
+          "pickRate": 4.4,
           "banRate": 0.05,
           "strength": 4,
           "position": "Dragon"
@@ -327,30 +327,30 @@
       "cnName": "奥瑞利安·索尔",
       "byBracket": {
         "1": {
-          "winRate": 51.02,
-          "pickRate": 4.73,
-          "banRate": 2.16,
+          "winRate": 51.34,
+          "pickRate": 4.79,
+          "banRate": 2.14,
           "strength": 4,
           "position": "Mid"
         },
         "2": {
-          "winRate": 50.97,
-          "pickRate": 4.82,
-          "banRate": 2.22,
+          "winRate": 51.29,
+          "pickRate": 4.87,
+          "banRate": 2.2,
           "strength": 4,
           "position": "Mid"
         },
         "3": {
-          "winRate": 50.75,
-          "pickRate": 5.39,
-          "banRate": 2.5,
+          "winRate": 51.35,
+          "pickRate": 5.43,
+          "banRate": 2.44,
           "strength": 3,
           "position": "Mid"
         },
         "4": {
-          "winRate": 51.47,
-          "pickRate": 6.93,
-          "banRate": 2.38,
+          "winRate": 51.24,
+          "pickRate": 7.15,
+          "banRate": 2.41,
           "strength": 2,
           "position": "Mid"
         }
@@ -363,30 +363,30 @@
       "cnName": "阿萝拉",
       "byBracket": {
         "1": {
-          "winRate": 50.63,
+          "winRate": 50.08,
           "pickRate": 2.95,
-          "banRate": 4.29,
+          "banRate": 4.25,
           "strength": 5,
           "position": "Mid"
         },
         "2": {
-          "winRate": 50.58,
+          "winRate": 50.14,
           "pickRate": 3.01,
-          "banRate": 4.43,
+          "banRate": 4.39,
           "strength": 5,
           "position": "Mid"
         },
         "3": {
-          "winRate": 50.86,
-          "pickRate": 3.44,
-          "banRate": 5.16,
+          "winRate": 50.87,
+          "pickRate": 3.46,
+          "banRate": 5.17,
           "strength": 5,
           "position": "Mid"
         },
         "4": {
           "winRate": 50.71,
-          "pickRate": 4.73,
-          "banRate": 6.11,
+          "pickRate": 4.62,
+          "banRate": 5.98,
           "strength": 3,
           "position": "Mid"
         }
@@ -399,9 +399,9 @@
       "cnName": "巴德",
       "byBracket": {
         "4": {
-          "winRate": 52.18,
-          "pickRate": 1.47,
-          "banRate": 0.24,
+          "winRate": 53.65,
+          "pickRate": 1.39,
+          "banRate": 0.28,
           "strength": 5,
           "position": "Support"
         }
@@ -414,30 +414,30 @@
       "cnName": "布里茨",
       "byBracket": {
         "1": {
-          "winRate": 49.13,
-          "pickRate": 7.11,
-          "banRate": 2.78,
+          "winRate": 49.18,
+          "pickRate": 7.17,
+          "banRate": 2.76,
           "strength": 3,
           "position": "Support"
         },
         "2": {
-          "winRate": 49.06,
-          "pickRate": 7,
+          "winRate": 49.13,
+          "pickRate": 7.03,
           "banRate": 2.39,
           "strength": 3,
           "position": "Support"
         },
         "3": {
-          "winRate": 49.45,
-          "pickRate": 6.68,
-          "banRate": 1.5,
+          "winRate": 49.84,
+          "pickRate": 6.69,
+          "banRate": 1.55,
           "strength": 3,
           "position": "Support"
         },
         "4": {
           "winRate": 50.28,
-          "pickRate": 5.84,
-          "banRate": 0.83,
+          "pickRate": 5.95,
+          "banRate": 0.88,
           "strength": 4,
           "position": "Support"
         }
@@ -450,30 +450,30 @@
       "cnName": "布兰德",
       "byBracket": {
         "1": {
-          "winRate": 51.64,
-          "pickRate": 8.99,
-          "banRate": 12.25,
+          "winRate": 51.92,
+          "pickRate": 9.11,
+          "banRate": 12.28,
           "strength": 1,
           "position": "Mid"
         },
         "2": {
-          "winRate": 51.57,
-          "pickRate": 9.1,
-          "banRate": 11.88,
+          "winRate": 51.91,
+          "pickRate": 9.22,
+          "banRate": 11.94,
           "strength": 1,
           "position": "Mid"
         },
         "3": {
-          "winRate": 51.27,
-          "pickRate": 8.79,
-          "banRate": 8.9,
+          "winRate": 51.38,
+          "pickRate": 8.98,
+          "banRate": 9.01,
           "strength": 1,
           "position": "Mid"
         },
         "4": {
-          "winRate": 51.23,
-          "pickRate": 6.56,
-          "banRate": 4.14,
+          "winRate": 50.63,
+          "pickRate": 6.9,
+          "banRate": 4.3,
           "strength": 2,
           "position": "Mid"
         }
@@ -486,31 +486,31 @@
       "cnName": "布隆",
       "byBracket": {
         "1": {
-          "winRate": 53.83,
-          "pickRate": 4.88,
-          "banRate": 2.05,
+          "winRate": 53.77,
+          "pickRate": 4.91,
+          "banRate": 2.09,
           "strength": 4,
           "position": "Support"
         },
         "2": {
-          "winRate": 53.87,
-          "pickRate": 4.95,
-          "banRate": 1.98,
+          "winRate": 53.66,
+          "pickRate": 4.96,
+          "banRate": 2.02,
           "strength": 4,
           "position": "Support"
         },
         "3": {
-          "winRate": 53.63,
-          "pickRate": 4.97,
-          "banRate": 1.89,
+          "winRate": 53.67,
+          "pickRate": 4.99,
+          "banRate": 2.01,
           "strength": 4,
           "position": "Support"
         },
         "4": {
-          "winRate": 53.94,
-          "pickRate": 5.82,
-          "banRate": 1.66,
-          "strength": 4,
+          "winRate": 53.62,
+          "pickRate": 5.7,
+          "banRate": 1.81,
+          "strength": 3,
           "position": "Support"
         }
       }
@@ -522,30 +522,30 @@
       "cnName": "凯特琳",
       "byBracket": {
         "1": {
-          "winRate": 49.32,
-          "pickRate": 17.9,
-          "banRate": 4.25,
+          "winRate": 49.75,
+          "pickRate": 18.08,
+          "banRate": 4.21,
           "strength": 0,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 49.27,
-          "pickRate": 17.64,
-          "banRate": 3.96,
+          "winRate": 49.69,
+          "pickRate": 17.87,
+          "banRate": 3.92,
           "strength": 0,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 48.92,
-          "pickRate": 15.19,
-          "banRate": 2.44,
+          "winRate": 49.23,
+          "pickRate": 15.41,
+          "banRate": 2.42,
           "strength": 1,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 48.37,
-          "pickRate": 12.03,
-          "banRate": 1.78,
+          "winRate": 48.12,
+          "pickRate": 12.19,
+          "banRate": 1.88,
           "strength": 1,
           "position": "Dragon"
         }
@@ -558,30 +558,30 @@
       "cnName": "卡蜜尔",
       "byBracket": {
         "1": {
-          "winRate": 50.11,
-          "pickRate": 2.83,
+          "winRate": 49.28,
+          "pickRate": 2.81,
           "banRate": 0.17,
-          "strength": 4,
+          "strength": 5,
           "position": "Baron"
         },
         "2": {
-          "winRate": 49.9,
-          "pickRate": 2.89,
-          "banRate": 0.16,
-          "strength": 4,
+          "winRate": 49.3,
+          "pickRate": 2.86,
+          "banRate": 0.17,
+          "strength": 5,
           "position": "Baron"
         },
         "3": {
-          "winRate": 49.8,
-          "pickRate": 3.28,
+          "winRate": 48.8,
+          "pickRate": 3.24,
           "banRate": 0.17,
-          "strength": 4,
+          "strength": 5,
           "position": "Baron"
         },
         "4": {
-          "winRate": 49.89,
-          "pickRate": 4.75,
-          "banRate": 0.38,
+          "winRate": 50.46,
+          "pickRate": 4.68,
+          "banRate": 0.37,
           "strength": 3,
           "position": "Baron"
         }
@@ -594,30 +594,30 @@
       "cnName": "科加斯",
       "byBracket": {
         "1": {
-          "winRate": 51.01,
-          "pickRate": 7.61,
-          "banRate": 24.42,
+          "winRate": 50.81,
+          "pickRate": 7.69,
+          "banRate": 24.76,
           "strength": 1,
           "position": "Baron"
         },
         "2": {
-          "winRate": 50.98,
-          "pickRate": 7.55,
-          "banRate": 25.87,
+          "winRate": 50.89,
+          "pickRate": 7.63,
+          "banRate": 26.17,
           "strength": 1,
           "position": "Baron"
         },
         "3": {
-          "winRate": 51.22,
-          "pickRate": 7.19,
-          "banRate": 30.29,
+          "winRate": 51.09,
+          "pickRate": 7.25,
+          "banRate": 30.61,
           "strength": 1,
           "position": "Baron"
         },
         "4": {
-          "winRate": 50.75,
-          "pickRate": 5.81,
-          "banRate": 31.54,
+          "winRate": 50.44,
+          "pickRate": 5.57,
+          "banRate": 31.73,
           "strength": 1,
           "position": "Baron"
         }
@@ -630,30 +630,30 @@
       "cnName": "库奇",
       "byBracket": {
         "1": {
-          "winRate": 51.03,
-          "pickRate": 2.84,
-          "banRate": 0.05,
+          "winRate": 51.07,
+          "pickRate": 2.69,
+          "banRate": 0.06,
           "strength": 4,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 50.91,
-          "pickRate": 2.94,
-          "banRate": 0.05,
+          "winRate": 51.12,
+          "pickRate": 2.78,
+          "banRate": 0.06,
           "strength": 4,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 51.27,
-          "pickRate": 3.44,
+          "winRate": 51.38,
+          "pickRate": 3.26,
           "banRate": 0.04,
           "strength": 4,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 50.68,
-          "pickRate": 4.63,
-          "banRate": 0.07,
+          "winRate": 50.63,
+          "pickRate": 4.16,
+          "banRate": 0.06,
           "strength": 3,
           "position": "Dragon"
         }
@@ -666,30 +666,30 @@
       "cnName": "德莱厄斯",
       "byBracket": {
         "1": {
-          "winRate": 49.87,
-          "pickRate": 15.49,
-          "banRate": 13.93,
+          "winRate": 50.09,
+          "pickRate": 15.6,
+          "banRate": 14.02,
           "strength": 0,
           "position": "Baron"
         },
         "2": {
-          "winRate": 49.79,
-          "pickRate": 15.29,
-          "banRate": 13.62,
+          "winRate": 50.11,
+          "pickRate": 15.39,
+          "banRate": 13.72,
           "strength": 0,
           "position": "Baron"
         },
         "3": {
-          "winRate": 49.85,
-          "pickRate": 14.47,
-          "banRate": 11.91,
+          "winRate": 50.52,
+          "pickRate": 14.58,
+          "banRate": 12.06,
           "strength": 1,
           "position": "Baron"
         },
         "4": {
-          "winRate": 50.67,
-          "pickRate": 14.73,
-          "banRate": 11.72,
+          "winRate": 50.55,
+          "pickRate": 14.55,
+          "banRate": 11.78,
           "strength": 1,
           "position": "Baron"
         }
@@ -701,16 +701,23 @@
       "heroId": "10013",
       "cnName": "黛安娜",
       "byBracket": {
+        "2": {
+          "winRate": 49.43,
+          "pickRate": 1,
+          "banRate": 0.1,
+          "strength": 5,
+          "position": "Jungle"
+        },
         "3": {
-          "winRate": 49.35,
-          "pickRate": 1.03,
+          "winRate": 48.54,
+          "pickRate": 1.09,
           "banRate": 0.06,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 48.46,
-          "pickRate": 1.59,
+          "winRate": 48.86,
+          "pickRate": 1.67,
           "banRate": 0.1,
           "strength": 5,
           "position": "Jungle"
@@ -724,30 +731,30 @@
       "cnName": "蒙多医生",
       "byBracket": {
         "1": {
-          "winRate": 50.51,
-          "pickRate": 6.05,
-          "banRate": 2.35,
+          "winRate": 49.92,
+          "pickRate": 6.04,
+          "banRate": 2.32,
           "strength": 2,
           "position": "Baron"
         },
         "2": {
-          "winRate": 50.46,
-          "pickRate": 6.03,
-          "banRate": 2.15,
+          "winRate": 49.94,
+          "pickRate": 6.01,
+          "banRate": 2.12,
           "strength": 2,
           "position": "Baron"
         },
         "3": {
-          "winRate": 49.78,
-          "pickRate": 5.41,
-          "banRate": 1.36,
+          "winRate": 49.33,
+          "pickRate": 5.45,
+          "banRate": 1.3,
           "strength": 2,
           "position": "Baron"
         },
         "4": {
-          "winRate": 48.82,
-          "pickRate": 4.28,
-          "banRate": 0.6,
+          "winRate": 50.28,
+          "pickRate": 4.37,
+          "banRate": 0.65,
           "strength": 2,
           "position": "Baron"
         }
@@ -760,30 +767,30 @@
       "cnName": "德莱文",
       "byBracket": {
         "1": {
-          "winRate": 47.56,
-          "pickRate": 5.97,
-          "banRate": 3.8,
+          "winRate": 47.89,
+          "pickRate": 6.06,
+          "banRate": 3.73,
           "strength": 3,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 47.73,
-          "pickRate": 5.66,
-          "banRate": 2.91,
+          "winRate": 48.03,
+          "pickRate": 5.76,
+          "banRate": 2.85,
           "strength": 3,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 48.03,
-          "pickRate": 5.31,
-          "banRate": 0.97,
+          "winRate": 48.87,
+          "pickRate": 5.44,
+          "banRate": 0.99,
           "strength": 3,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 49.62,
-          "pickRate": 5.81,
-          "banRate": 0.79,
+          "winRate": 49.93,
+          "pickRate": 6.11,
+          "banRate": 0.88,
           "strength": 3,
           "position": "Dragon"
         }
@@ -796,30 +803,30 @@
       "cnName": "艾克",
       "byBracket": {
         "1": {
-          "winRate": 52.56,
-          "pickRate": 2.75,
-          "banRate": 0.87,
+          "winRate": 52.35,
+          "pickRate": 2.74,
+          "banRate": 0.86,
           "strength": 4,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 52.51,
-          "pickRate": 2.79,
-          "banRate": 0.89,
+          "winRate": 52.41,
+          "pickRate": 2.78,
+          "banRate": 0.88,
           "strength": 4,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 52.22,
+          "winRate": 51.58,
           "pickRate": 3.06,
-          "banRate": 1.07,
+          "banRate": 1.05,
           "strength": 4,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 51.44,
-          "pickRate": 4.2,
-          "banRate": 1.4,
+          "winRate": 51.63,
+          "pickRate": 4.09,
+          "banRate": 1.42,
           "strength": 3,
           "position": "Jungle"
         }
@@ -832,30 +839,30 @@
       "cnName": "伊芙琳",
       "byBracket": {
         "1": {
-          "winRate": 49.27,
-          "pickRate": 1.9,
-          "banRate": 0.98,
+          "winRate": 49.47,
+          "pickRate": 1.88,
+          "banRate": 0.97,
           "strength": 5,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 49.49,
-          "pickRate": 1.9,
-          "banRate": 0.98,
+          "winRate": 49.36,
+          "pickRate": 1.88,
+          "banRate": 0.96,
           "strength": 5,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 49.37,
-          "pickRate": 1.92,
-          "banRate": 1.02,
+          "winRate": 50.09,
+          "pickRate": 1.94,
+          "banRate": 1.03,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 49.92,
-          "pickRate": 2.49,
-          "banRate": 1.03,
+          "winRate": 48.99,
+          "pickRate": 2.38,
+          "banRate": 1.13,
           "strength": 5,
           "position": "Jungle"
         }
@@ -868,30 +875,30 @@
       "cnName": "伊泽瑞尔",
       "byBracket": {
         "1": {
-          "winRate": 51.12,
-          "pickRate": 15.04,
+          "winRate": 51.52,
+          "pickRate": 15.19,
           "banRate": 1.07,
           "strength": 1,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 51.11,
-          "pickRate": 15.26,
+          "winRate": 51.53,
+          "pickRate": 15.43,
           "banRate": 1.04,
           "strength": 1,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 51.33,
-          "pickRate": 16.2,
-          "banRate": 0.99,
+          "winRate": 51.67,
+          "pickRate": 16.47,
+          "banRate": 0.98,
           "strength": 0,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 51.61,
-          "pickRate": 20.45,
-          "banRate": 2.28,
+          "winRate": 51.07,
+          "pickRate": 20.16,
+          "banRate": 2.38,
           "strength": 1,
           "position": "Dragon"
         }
@@ -904,30 +911,30 @@
       "cnName": "费德提克",
       "byBracket": {
         "1": {
-          "winRate": 52.23,
-          "pickRate": 1.38,
-          "banRate": 0.61,
+          "winRate": 51.9,
+          "pickRate": 1.42,
+          "banRate": 0.59,
           "strength": 5,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 52.47,
-          "pickRate": 1.43,
-          "banRate": 0.63,
+          "winRate": 52.03,
+          "pickRate": 1.46,
+          "banRate": 0.62,
           "strength": 5,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 53.03,
-          "pickRate": 1.69,
-          "banRate": 0.77,
+          "winRate": 51.64,
+          "pickRate": 1.68,
+          "banRate": 0.71,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 52.54,
-          "pickRate": 2.15,
-          "banRate": 0.94,
+          "winRate": 54.79,
+          "pickRate": 2.13,
+          "banRate": 0.9,
           "strength": 5,
           "position": "Jungle"
         }
@@ -940,30 +947,30 @@
       "cnName": "菲奥娜",
       "byBracket": {
         "1": {
-          "winRate": 49.56,
-          "pickRate": 3.28,
-          "banRate": 0.71,
-          "strength": 5,
+          "winRate": 50.27,
+          "pickRate": 3.32,
+          "banRate": 0.73,
+          "strength": 4,
           "position": "Baron"
         },
         "2": {
-          "winRate": 49.55,
-          "pickRate": 3.31,
-          "banRate": 0.67,
-          "strength": 5,
+          "winRate": 50.4,
+          "pickRate": 3.35,
+          "banRate": 0.7,
+          "strength": 4,
           "position": "Baron"
         },
         "3": {
-          "winRate": 49.13,
-          "pickRate": 3.64,
-          "banRate": 0.7,
-          "strength": 5,
+          "winRate": 50.57,
+          "pickRate": 3.66,
+          "banRate": 0.75,
+          "strength": 4,
           "position": "Baron"
         },
         "4": {
-          "winRate": 51.47,
-          "pickRate": 4.84,
-          "banRate": 1.27,
+          "winRate": 50.99,
+          "pickRate": 4.65,
+          "banRate": 1.18,
           "strength": 4,
           "position": "Baron"
         }
@@ -976,30 +983,30 @@
       "cnName": "菲兹",
       "byBracket": {
         "1": {
-          "winRate": 48.69,
-          "pickRate": 1.88,
-          "banRate": 3.08,
+          "winRate": 47.38,
+          "pickRate": 1.9,
+          "banRate": 3.13,
           "strength": 5,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 48.6,
-          "pickRate": 1.89,
-          "banRate": 2.57,
+          "winRate": 47.28,
+          "pickRate": 1.9,
+          "banRate": 2.62,
           "strength": 5,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 48,
-          "pickRate": 1.83,
-          "banRate": 1.51,
+          "winRate": 47.1,
+          "pickRate": 1.86,
+          "banRate": 1.56,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 45.8,
-          "pickRate": 1.9,
-          "banRate": 0.79,
+          "winRate": 45.31,
+          "pickRate": 1.87,
+          "banRate": 0.72,
           "strength": 5,
           "position": "Jungle"
         }
@@ -1012,30 +1019,30 @@
       "cnName": "加里奥",
       "byBracket": {
         "1": {
-          "winRate": 52.52,
-          "pickRate": 10.55,
-          "banRate": 4.98,
+          "winRate": 51.85,
+          "pickRate": 10.52,
+          "banRate": 5.09,
           "strength": 1,
           "position": "Mid"
         },
         "2": {
-          "winRate": 52.41,
-          "pickRate": 10.59,
-          "banRate": 4.9,
+          "winRate": 51.64,
+          "pickRate": 10.55,
+          "banRate": 5.02,
           "strength": 1,
           "position": "Mid"
         },
         "3": {
-          "winRate": 52.01,
-          "pickRate": 10.55,
-          "banRate": 4.85,
+          "winRate": 51.48,
+          "pickRate": 10.57,
+          "banRate": 5.1,
           "strength": 1,
           "position": "Mid"
         },
         "4": {
-          "winRate": 50.81,
-          "pickRate": 10.57,
-          "banRate": 5.68,
+          "winRate": 50.9,
+          "pickRate": 10.4,
+          "banRate": 6.05,
           "strength": 1,
           "position": "Mid"
         }
@@ -1048,30 +1055,30 @@
       "cnName": "盖伦",
       "byBracket": {
         "1": {
-          "winRate": 51.25,
-          "pickRate": 13.48,
-          "banRate": 2.85,
+          "winRate": 51.31,
+          "pickRate": 13.8,
+          "banRate": 2.93,
           "strength": 1,
           "position": "Baron"
         },
         "2": {
-          "winRate": 51.27,
-          "pickRate": 13.71,
-          "banRate": 2.81,
+          "winRate": 51.2,
+          "pickRate": 14.02,
+          "banRate": 2.87,
           "strength": 1,
           "position": "Baron"
         },
         "3": {
-          "winRate": 50.83,
-          "pickRate": 14.17,
-          "banRate": 2.52,
+          "winRate": 51.06,
+          "pickRate": 14.55,
+          "banRate": 2.62,
           "strength": 1,
           "position": "Baron"
         },
         "4": {
-          "winRate": 50.05,
-          "pickRate": 12.59,
-          "banRate": 1.69,
+          "winRate": 50.92,
+          "pickRate": 13.37,
+          "banRate": 1.79,
           "strength": 1,
           "position": "Baron"
         }
@@ -1084,31 +1091,46 @@
       "cnName": "纳尔",
       "byBracket": {
         "1": {
-          "winRate": 50.75,
-          "pickRate": 4.1,
-          "banRate": 0.85,
+          "winRate": 50.86,
+          "pickRate": 4.11,
+          "banRate": 0.81,
           "strength": 4,
           "position": "Baron"
         },
         "2": {
-          "winRate": 50.64,
-          "pickRate": 4.17,
-          "banRate": 0.85,
+          "winRate": 50.88,
+          "pickRate": 4.21,
+          "banRate": 0.81,
           "strength": 4,
           "position": "Baron"
         },
         "3": {
-          "winRate": 50.46,
-          "pickRate": 4.17,
-          "banRate": 0.77,
+          "winRate": 50.5,
+          "pickRate": 4.2,
+          "banRate": 0.72,
           "strength": 4,
           "position": "Baron"
         },
         "4": {
-          "winRate": 50.41,
-          "pickRate": 3.61,
-          "banRate": 0.63,
+          "winRate": 50.22,
+          "pickRate": 3.71,
+          "banRate": 0.59,
           "strength": 4,
+          "position": "Baron"
+        }
+      }
+    },
+    {
+      "name": "Gragas",
+      "slug": "gragas",
+      "heroId": "10089",
+      "cnName": "古拉加斯",
+      "byBracket": {
+        "4": {
+          "winRate": 53.91,
+          "pickRate": 1.09,
+          "banRate": 0.04,
+          "strength": 5,
           "position": "Baron"
         }
       }
@@ -1120,31 +1142,31 @@
       "cnName": "格雷福斯",
       "byBracket": {
         "1": {
-          "winRate": 49.53,
-          "pickRate": 7.43,
-          "banRate": 0.87,
+          "winRate": 48.85,
+          "pickRate": 7.55,
+          "banRate": 0.84,
           "strength": 2,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 49.16,
-          "pickRate": 7.31,
-          "banRate": 0.8,
+          "winRate": 48.6,
+          "pickRate": 7.42,
+          "banRate": 0.77,
           "strength": 3,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 48.6,
-          "pickRate": 6.44,
-          "banRate": 0.51,
+          "winRate": 48.5,
+          "pickRate": 6.56,
+          "banRate": 0.48,
           "strength": 3,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 46.11,
-          "pickRate": 5.43,
-          "banRate": 0.34,
-          "strength": 4,
+          "winRate": 46.78,
+          "pickRate": 5.54,
+          "banRate": 0.36,
+          "strength": 3,
           "position": "Jungle"
         }
       }
@@ -1156,30 +1178,30 @@
       "cnName": "格温",
       "byBracket": {
         "1": {
-          "winRate": 50.34,
-          "pickRate": 4.05,
-          "banRate": 5.02,
+          "winRate": 50.52,
+          "pickRate": 3.98,
+          "banRate": 4.99,
           "strength": 3,
           "position": "Baron"
         },
         "2": {
-          "winRate": 50.43,
-          "pickRate": 4.06,
-          "banRate": 5.18,
+          "winRate": 50.58,
+          "pickRate": 4,
+          "banRate": 5.14,
           "strength": 3,
           "position": "Baron"
         },
         "3": {
-          "winRate": 50.78,
-          "pickRate": 4.05,
-          "banRate": 6.33,
+          "winRate": 50.19,
+          "pickRate": 3.99,
+          "banRate": 6.25,
           "strength": 3,
           "position": "Baron"
         },
         "4": {
-          "winRate": 49.68,
+          "winRate": 50.53,
           "pickRate": 4.56,
-          "banRate": 6.72,
+          "banRate": 6.78,
           "strength": 3,
           "position": "Baron"
         }
@@ -1192,30 +1214,30 @@
       "cnName": "赫卡里姆",
       "byBracket": {
         "1": {
-          "winRate": 47.92,
-          "pickRate": 1.97,
-          "banRate": 0.98,
+          "winRate": 47.36,
+          "pickRate": 1.94,
+          "banRate": 0.99,
           "strength": 5,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 48.2,
-          "pickRate": 1.98,
+          "winRate": 47.62,
+          "pickRate": 1.93,
           "banRate": 1.01,
           "strength": 5,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 48.63,
-          "pickRate": 2.18,
-          "banRate": 1.33,
+          "winRate": 48.78,
+          "pickRate": 2.17,
+          "banRate": 1.37,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 54.48,
-          "pickRate": 3.36,
-          "banRate": 2.59,
+          "winRate": 54.14,
+          "pickRate": 3.3,
+          "banRate": 2.53,
           "strength": 3,
           "position": "Jungle"
         }
@@ -1228,30 +1250,30 @@
       "cnName": "黑默丁格",
       "byBracket": {
         "1": {
-          "winRate": 49.69,
-          "pickRate": 1.54,
-          "banRate": 1.89,
+          "winRate": 49.22,
+          "pickRate": 1.57,
+          "banRate": 1.88,
           "strength": 5,
           "position": "Mid"
         },
         "2": {
-          "winRate": 49.58,
-          "pickRate": 1.51,
-          "banRate": 1.76,
+          "winRate": 49.28,
+          "pickRate": 1.55,
+          "banRate": 1.74,
           "strength": 5,
           "position": "Mid"
         },
         "3": {
-          "winRate": 49.77,
-          "pickRate": 1.37,
-          "banRate": 1.05,
+          "winRate": 49.9,
+          "pickRate": 1.41,
+          "banRate": 1.06,
           "strength": 5,
           "position": "Mid"
         },
         "4": {
-          "winRate": 49.59,
-          "pickRate": 1.17,
-          "banRate": 0.39,
+          "winRate": 51.77,
+          "pickRate": 1.26,
+          "banRate": 0.42,
           "strength": 5,
           "position": "Mid"
         }
@@ -1264,30 +1286,30 @@
       "cnName": "彗",
       "byBracket": {
         "1": {
-          "winRate": 52.35,
-          "pickRate": 4.66,
-          "banRate": 20.82,
+          "winRate": 52.93,
+          "pickRate": 4.63,
+          "banRate": 20.51,
           "strength": 2,
           "position": "Mid"
         },
         "2": {
-          "winRate": 52.45,
-          "pickRate": 4.61,
-          "banRate": 21.58,
+          "winRate": 53.1,
+          "pickRate": 4.56,
+          "banRate": 21.22,
           "strength": 2,
           "position": "Mid"
         },
         "3": {
-          "winRate": 52.46,
-          "pickRate": 4.69,
-          "banRate": 24.39,
+          "winRate": 52.66,
+          "pickRate": 4.59,
+          "banRate": 23.84,
           "strength": 1,
           "position": "Mid"
         },
         "4": {
-          "winRate": 53.84,
-          "pickRate": 6.62,
-          "banRate": 32.53,
+          "winRate": 54.39,
+          "pickRate": 6.57,
+          "banRate": 32.03,
           "strength": 1,
           "position": "Mid"
         }
@@ -1300,30 +1322,30 @@
       "cnName": "艾瑞莉娅",
       "byBracket": {
         "1": {
-          "winRate": 47.34,
-          "pickRate": 1.68,
-          "banRate": 0.93,
+          "winRate": 47.5,
+          "pickRate": 1.62,
+          "banRate": 0.94,
           "strength": 5,
           "position": "Baron"
         },
         "2": {
-          "winRate": 47.31,
-          "pickRate": 1.64,
-          "banRate": 0.85,
+          "winRate": 47.21,
+          "pickRate": 1.58,
+          "banRate": 0.86,
           "strength": 5,
           "position": "Baron"
         },
         "3": {
-          "winRate": 47.67,
-          "pickRate": 1.61,
-          "banRate": 0.66,
+          "winRate": 47.43,
+          "pickRate": 1.58,
+          "banRate": 0.7,
           "strength": 5,
           "position": "Baron"
         },
         "4": {
-          "winRate": 48.5,
-          "pickRate": 2.12,
-          "banRate": 0.84,
+          "winRate": 48.08,
+          "pickRate": 2.07,
+          "banRate": 0.76,
           "strength": 5,
           "position": "Baron"
         }
@@ -1336,30 +1358,30 @@
       "cnName": "迦娜",
       "byBracket": {
         "1": {
-          "winRate": 51.26,
-          "pickRate": 1.79,
-          "banRate": 0.18,
+          "winRate": 50.7,
+          "pickRate": 1.8,
+          "banRate": 0.19,
           "strength": 5,
           "position": "Support"
         },
         "2": {
-          "winRate": 51.17,
+          "winRate": 50.74,
           "pickRate": 1.85,
-          "banRate": 0.17,
-          "strength": 5,
-          "position": "Support"
-        },
-        "3": {
-          "winRate": 51.13,
-          "pickRate": 2.42,
           "banRate": 0.18,
           "strength": 5,
           "position": "Support"
         },
+        "3": {
+          "winRate": 50.41,
+          "pickRate": 2.36,
+          "banRate": 0.21,
+          "strength": 5,
+          "position": "Support"
+        },
         "4": {
-          "winRate": 50.02,
-          "pickRate": 3.85,
-          "banRate": 0.33,
+          "winRate": 50.18,
+          "pickRate": 4.1,
+          "banRate": 0.3,
           "strength": 5,
           "position": "Support"
         }
@@ -1372,31 +1394,31 @@
       "cnName": "嘉文四世",
       "byBracket": {
         "1": {
-          "winRate": 53,
-          "pickRate": 6.94,
-          "banRate": 0.54,
-          "strength": 3,
+          "winRate": 53.19,
+          "pickRate": 7.04,
+          "banRate": 0.55,
+          "strength": 2,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 53.06,
-          "pickRate": 7.06,
-          "banRate": 0.52,
+          "winRate": 53.31,
+          "pickRate": 7.15,
+          "banRate": 0.53,
           "strength": 2,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 52.79,
-          "pickRate": 7.4,
-          "banRate": 0.49,
+          "winRate": 53.37,
+          "pickRate": 7.42,
+          "banRate": 0.5,
           "strength": 2,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 50.9,
-          "pickRate": 6.71,
-          "banRate": 0.52,
-          "strength": 3,
+          "winRate": 50.68,
+          "pickRate": 6.63,
+          "banRate": 0.48,
+          "strength": 2,
           "position": "Jungle"
         }
       }
@@ -1408,30 +1430,30 @@
       "cnName": "贾克斯",
       "byBracket": {
         "1": {
-          "winRate": 50.84,
-          "pickRate": 4.64,
+          "winRate": 50.5,
+          "pickRate": 4.62,
           "banRate": 0.65,
           "strength": 4,
           "position": "Baron"
         },
         "2": {
-          "winRate": 50.62,
-          "pickRate": 4.6,
-          "banRate": 0.56,
+          "winRate": 50.28,
+          "pickRate": 4.57,
+          "banRate": 0.57,
           "strength": 4,
           "position": "Baron"
         },
         "3": {
-          "winRate": 50.89,
-          "pickRate": 4.65,
-          "banRate": 0.44,
+          "winRate": 50.03,
+          "pickRate": 4.64,
+          "banRate": 0.43,
           "strength": 3,
           "position": "Baron"
         },
         "4": {
-          "winRate": 50.39,
-          "pickRate": 4.77,
-          "banRate": 0.53,
+          "winRate": 49.82,
+          "pickRate": 4.81,
+          "banRate": 0.55,
           "strength": 4,
           "position": "Baron"
         }
@@ -1444,30 +1466,30 @@
       "cnName": "杰斯",
       "byBracket": {
         "1": {
-          "winRate": 49.06,
-          "pickRate": 3.5,
-          "banRate": 3.36,
+          "winRate": 48.55,
+          "pickRate": 3.48,
+          "banRate": 3.38,
           "strength": 5,
           "position": "Baron"
         },
         "2": {
-          "winRate": 49.09,
-          "pickRate": 3.57,
-          "banRate": 3.53,
+          "winRate": 48.72,
+          "pickRate": 3.54,
+          "banRate": 3.56,
           "strength": 5,
           "position": "Baron"
         },
         "3": {
-          "winRate": 49.77,
-          "pickRate": 4.05,
-          "banRate": 4.97,
+          "winRate": 48.98,
+          "pickRate": 3.99,
+          "banRate": 4.99,
           "strength": 4,
           "position": "Baron"
         },
         "4": {
-          "winRate": 49.37,
-          "pickRate": 5.39,
-          "banRate": 11.89,
+          "winRate": 49.6,
+          "pickRate": 5.16,
+          "banRate": 10.99,
           "strength": 3,
           "position": "Baron"
         }
@@ -1480,29 +1502,29 @@
       "cnName": "烬",
       "byBracket": {
         "1": {
-          "winRate": 50.75,
-          "pickRate": 13.46,
-          "banRate": 0.68,
+          "winRate": 50.58,
+          "pickRate": 13.52,
+          "banRate": 0.69,
           "strength": 1,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 50.75,
-          "pickRate": 13.75,
-          "banRate": 0.63,
+          "winRate": 50.56,
+          "pickRate": 13.8,
+          "banRate": 0.65,
           "strength": 1,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 50.71,
+          "winRate": 50.44,
           "pickRate": 14.41,
-          "banRate": 0.44,
+          "banRate": 0.47,
           "strength": 1,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 49.61,
-          "pickRate": 14.34,
+          "winRate": 49.9,
+          "pickRate": 14.57,
           "banRate": 0.45,
           "strength": 1,
           "position": "Dragon"
@@ -1516,30 +1538,30 @@
       "cnName": "金克丝",
       "byBracket": {
         "1": {
-          "winRate": 49.54,
-          "pickRate": 11.56,
-          "banRate": 0.55,
+          "winRate": 49.6,
+          "pickRate": 11.57,
+          "banRate": 0.58,
           "strength": 2,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 49.63,
-          "pickRate": 11.79,
-          "banRate": 0.5,
+          "winRate": 49.56,
+          "pickRate": 11.78,
+          "banRate": 0.53,
           "strength": 2,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 49.43,
-          "pickRate": 12.56,
-          "banRate": 0.43,
+          "winRate": 49.26,
+          "pickRate": 12.48,
+          "banRate": 0.47,
           "strength": 1,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 49.46,
-          "pickRate": 10.85,
-          "banRate": 0.27,
+          "winRate": 49.66,
+          "pickRate": 10.67,
+          "banRate": 0.33,
           "strength": 2,
           "position": "Dragon"
         }
@@ -1552,30 +1574,30 @@
       "cnName": "奎桑提",
       "byBracket": {
         "1": {
-          "winRate": 51.54,
-          "pickRate": 8,
-          "banRate": 21.22,
+          "winRate": 51.77,
+          "pickRate": 7.95,
+          "banRate": 21.2,
           "strength": 1,
           "position": "Baron"
         },
         "2": {
-          "winRate": 51.39,
-          "pickRate": 8.09,
-          "banRate": 21.26,
+          "winRate": 51.81,
+          "pickRate": 8.06,
+          "banRate": 21.24,
           "strength": 1,
           "position": "Baron"
         },
         "3": {
-          "winRate": 51.37,
-          "pickRate": 8.63,
-          "banRate": 21.15,
+          "winRate": 51.63,
+          "pickRate": 8.65,
+          "banRate": 21.34,
           "strength": 1,
           "position": "Baron"
         },
         "4": {
-          "winRate": 53.03,
-          "pickRate": 10.4,
-          "banRate": 23.55,
+          "winRate": 52.4,
+          "pickRate": 10.14,
+          "banRate": 23.41,
           "strength": 1,
           "position": "Baron"
         }
@@ -1588,30 +1610,30 @@
       "cnName": "卡莎",
       "byBracket": {
         "1": {
-          "winRate": 49.55,
-          "pickRate": 17.2,
-          "banRate": 1.39,
-          "strength": 0,
-          "position": "Dragon"
-        },
-        "2": {
-          "winRate": 49.51,
-          "pickRate": 17.44,
+          "winRate": 49.54,
+          "pickRate": 17.07,
           "banRate": 1.43,
           "strength": 0,
           "position": "Dragon"
         },
+        "2": {
+          "winRate": 49.41,
+          "pickRate": 17.3,
+          "banRate": 1.47,
+          "strength": 0,
+          "position": "Dragon"
+        },
         "3": {
-          "winRate": 49.52,
-          "pickRate": 19.12,
-          "banRate": 1.83,
+          "winRate": 49.51,
+          "pickRate": 18.84,
+          "banRate": 1.86,
           "strength": 0,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 50.09,
-          "pickRate": 23.57,
-          "banRate": 2.9,
+          "winRate": 50.55,
+          "pickRate": 23,
+          "banRate": 2.96,
           "strength": 0,
           "position": "Dragon"
         }
@@ -1624,31 +1646,31 @@
       "cnName": "卡莉丝塔",
       "byBracket": {
         "1": {
-          "winRate": 48.89,
-          "pickRate": 5.34,
-          "banRate": 13.61,
+          "winRate": 49.01,
+          "pickRate": 5.25,
+          "banRate": 13.34,
           "strength": 2,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 48.71,
-          "pickRate": 5.05,
-          "banRate": 12.98,
+          "winRate": 48.93,
+          "pickRate": 4.96,
+          "banRate": 12.71,
           "strength": 2,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 48.49,
-          "pickRate": 4.18,
-          "banRate": 7.9,
+          "winRate": 48.45,
+          "pickRate": 4.14,
+          "banRate": 7.74,
           "strength": 3,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 47.25,
-          "pickRate": 3.26,
-          "banRate": 4.43,
-          "strength": 3,
+          "winRate": 47.03,
+          "pickRate": 3.16,
+          "banRate": 4.2,
+          "strength": 4,
           "position": "Dragon"
         }
       }
@@ -1660,30 +1682,30 @@
       "cnName": "卡尔玛",
       "byBracket": {
         "1": {
-          "winRate": 50.75,
-          "pickRate": 4.5,
-          "banRate": 0.58,
+          "winRate": 50.8,
+          "pickRate": 4.52,
+          "banRate": 0.56,
           "strength": 4,
           "position": "Support"
         },
         "2": {
-          "winRate": 50.69,
-          "pickRate": 4.64,
-          "banRate": 0.57,
+          "winRate": 50.76,
+          "pickRate": 4.65,
+          "banRate": 0.55,
           "strength": 4,
           "position": "Support"
         },
         "3": {
-          "winRate": 50.84,
-          "pickRate": 5.27,
-          "banRate": 0.51,
+          "winRate": 50.35,
+          "pickRate": 5.34,
+          "banRate": 0.49,
           "strength": 4,
           "position": "Support"
         },
         "4": {
-          "winRate": 50.95,
-          "pickRate": 7.71,
-          "banRate": 0.61,
+          "winRate": 50.46,
+          "pickRate": 7.9,
+          "banRate": 0.67,
           "strength": 2,
           "position": "Support"
         }
@@ -1696,30 +1718,30 @@
       "cnName": "卡萨丁",
       "byBracket": {
         "1": {
-          "winRate": 51.54,
+          "winRate": 51.05,
           "pickRate": 1.54,
           "banRate": 0.44,
           "strength": 5,
           "position": "Mid"
         },
         "2": {
-          "winRate": 51.28,
+          "winRate": 51.03,
           "pickRate": 1.57,
           "banRate": 0.46,
           "strength": 5,
           "position": "Mid"
         },
         "3": {
-          "winRate": 50.83,
-          "pickRate": 1.83,
-          "banRate": 0.67,
+          "winRate": 52.26,
+          "pickRate": 1.84,
+          "banRate": 0.68,
           "strength": 5,
           "position": "Mid"
         },
         "4": {
-          "winRate": 52.65,
-          "pickRate": 3.11,
-          "banRate": 2.31,
+          "winRate": 53,
+          "pickRate": 3.08,
+          "banRate": 2.05,
           "strength": 4,
           "position": "Mid"
         }
@@ -1732,29 +1754,29 @@
       "cnName": "卡特琳娜",
       "byBracket": {
         "1": {
-          "winRate": 47.51,
-          "pickRate": 1.27,
-          "banRate": 0.48,
+          "winRate": 47.53,
+          "pickRate": 1.3,
+          "banRate": 0.47,
           "strength": 5,
           "position": "Mid"
         },
         "2": {
-          "winRate": 47.13,
-          "pickRate": 1.27,
-          "banRate": 0.43,
+          "winRate": 47.4,
+          "pickRate": 1.29,
+          "banRate": 0.41,
           "strength": 5,
           "position": "Mid"
         },
         "3": {
-          "winRate": 47.81,
-          "pickRate": 1.45,
-          "banRate": 0.35,
+          "winRate": 47.31,
+          "pickRate": 1.42,
+          "banRate": 0.36,
           "strength": 5,
           "position": "Mid"
         },
         "4": {
-          "winRate": 49.95,
-          "pickRate": 1.87,
+          "winRate": 48.83,
+          "pickRate": 1.89,
           "banRate": 0.29,
           "strength": 5,
           "position": "Mid"
@@ -1768,30 +1790,30 @@
       "cnName": "凯尔",
       "byBracket": {
         "1": {
-          "winRate": 49.23,
-          "pickRate": 1.95,
-          "banRate": 0.24,
+          "winRate": 49.11,
+          "pickRate": 1.94,
+          "banRate": 0.25,
           "strength": 5,
           "position": "Baron"
         },
         "2": {
-          "winRate": 49.15,
+          "winRate": 49,
           "pickRate": 1.87,
-          "banRate": 0.2,
+          "banRate": 0.21,
           "strength": 5,
           "position": "Baron"
         },
         "3": {
-          "winRate": 48.13,
-          "pickRate": 1.53,
-          "banRate": 0.09,
+          "winRate": 49.49,
+          "pickRate": 1.56,
+          "banRate": 0.1,
           "strength": 5,
           "position": "Baron"
         },
         "4": {
-          "winRate": 49.82,
-          "pickRate": 1.56,
-          "banRate": 0.1,
+          "winRate": 49.1,
+          "pickRate": 1.65,
+          "banRate": 0.06,
           "strength": 5,
           "position": "Baron"
         }
@@ -1804,30 +1826,30 @@
       "cnName": "凯隐",
       "byBracket": {
         "1": {
-          "winRate": 52.27,
-          "pickRate": 5.33,
-          "banRate": 2,
+          "winRate": 52.21,
+          "pickRate": 5.24,
+          "banRate": 2.04,
           "strength": 3,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 52.06,
-          "pickRate": 5.36,
-          "banRate": 2.11,
+          "winRate": 51.94,
+          "pickRate": 5.28,
+          "banRate": 2.15,
           "strength": 3,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 51.43,
-          "pickRate": 5.72,
-          "banRate": 2.81,
-          "strength": 3,
+          "winRate": 51.46,
+          "pickRate": 5.66,
+          "banRate": 2.82,
+          "strength": 2,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 50.28,
-          "pickRate": 6.34,
-          "banRate": 3.35,
+          "winRate": 50.93,
+          "pickRate": 6.36,
+          "banRate": 3.31,
           "strength": 2,
           "position": "Jungle"
         }
@@ -1840,30 +1862,30 @@
       "cnName": "凯南",
       "byBracket": {
         "1": {
-          "winRate": 50.39,
+          "winRate": 50.5,
           "pickRate": 1.44,
           "banRate": 0.88,
           "strength": 5,
           "position": "Mid"
         },
         "2": {
-          "winRate": 50.36,
+          "winRate": 50.85,
           "pickRate": 1.45,
           "banRate": 0.86,
           "strength": 5,
           "position": "Mid"
         },
         "3": {
-          "winRate": 50.92,
-          "pickRate": 1.6,
+          "winRate": 51.15,
+          "pickRate": 1.63,
           "banRate": 0.92,
           "strength": 5,
           "position": "Mid"
         },
         "4": {
-          "winRate": 51.38,
-          "pickRate": 2.11,
-          "banRate": 0.96,
+          "winRate": 51.92,
+          "pickRate": 2.12,
+          "banRate": 0.86,
           "strength": 5,
           "position": "Mid"
         }
@@ -1876,30 +1898,30 @@
       "cnName": "卡兹克",
       "byBracket": {
         "1": {
-          "winRate": 49.95,
-          "pickRate": 4.78,
-          "banRate": 0.36,
+          "winRate": 49.82,
+          "pickRate": 4.86,
+          "banRate": 0.37,
           "strength": 4,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 50.01,
-          "pickRate": 4.56,
-          "banRate": 0.31,
+          "winRate": 49.9,
+          "pickRate": 4.65,
+          "banRate": 0.33,
           "strength": 4,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 49.94,
-          "pickRate": 4.16,
-          "banRate": 0.21,
+          "winRate": 50.34,
+          "pickRate": 4.21,
+          "banRate": 0.24,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 49.96,
-          "pickRate": 4.54,
-          "banRate": 0.23,
+          "winRate": 49.61,
+          "pickRate": 4.51,
+          "banRate": 0.19,
           "strength": 5,
           "position": "Jungle"
         }
@@ -1912,30 +1934,30 @@
       "cnName": "千珏",
       "byBracket": {
         "1": {
-          "winRate": 50.1,
+          "winRate": 50.7,
           "pickRate": 1.95,
           "banRate": 0.32,
           "strength": 5,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 50.3,
-          "pickRate": 1.94,
-          "banRate": 0.32,
+          "winRate": 50.67,
+          "pickRate": 1.92,
+          "banRate": 0.31,
           "strength": 5,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 51.29,
-          "pickRate": 1.79,
-          "banRate": 0.33,
+          "winRate": 50.24,
+          "pickRate": 1.82,
+          "banRate": 0.35,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 52.28,
-          "pickRate": 2.55,
-          "banRate": 0.57,
+          "winRate": 51.04,
+          "pickRate": 2.41,
+          "banRate": 0.53,
           "strength": 5,
           "position": "Jungle"
         }
@@ -1948,30 +1970,30 @@
       "cnName": "克格莫",
       "byBracket": {
         "1": {
-          "winRate": 52.18,
+          "winRate": 51.88,
           "pickRate": 2.15,
-          "banRate": 0.16,
+          "banRate": 0.18,
           "strength": 4,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 52.24,
-          "pickRate": 2.17,
-          "banRate": 0.15,
+          "winRate": 52.03,
+          "pickRate": 2.18,
+          "banRate": 0.17,
           "strength": 4,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 51.59,
-          "pickRate": 2.24,
-          "banRate": 0.13,
-          "strength": 4,
+          "winRate": 52.07,
+          "pickRate": 2.31,
+          "banRate": 0.12,
+          "strength": 3,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 50.21,
-          "pickRate": 1.81,
-          "banRate": 0.08,
+          "winRate": 51.92,
+          "pickRate": 1.98,
+          "banRate": 0.1,
           "strength": 4,
           "position": "Dragon"
         }
@@ -1984,30 +2006,30 @@
       "cnName": "李青",
       "byBracket": {
         "1": {
-          "winRate": 49.33,
-          "pickRate": 14.44,
-          "banRate": 12.07,
-          "strength": 1,
-          "position": "Jungle"
-        },
-        "2": {
           "winRate": 49.26,
-          "pickRate": 14.51,
+          "pickRate": 14.55,
           "banRate": 12.1,
           "strength": 1,
           "position": "Jungle"
         },
+        "2": {
+          "winRate": 49.23,
+          "pickRate": 14.6,
+          "banRate": 12.16,
+          "strength": 1,
+          "position": "Jungle"
+        },
         "3": {
-          "winRate": 49.57,
-          "pickRate": 15.5,
-          "banRate": 13.84,
+          "winRate": 49.62,
+          "pickRate": 15.58,
+          "banRate": 13.94,
           "strength": 1,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 50.95,
-          "pickRate": 15.7,
-          "banRate": 29.2,
+          "winRate": 50.54,
+          "pickRate": 15.14,
+          "banRate": 28.7,
           "strength": 0,
           "position": "Jungle"
         }
@@ -2020,30 +2042,30 @@
       "cnName": "蕾欧娜",
       "byBracket": {
         "1": {
-          "winRate": 51.63,
-          "pickRate": 10.64,
-          "banRate": 8.27,
+          "winRate": 51.49,
+          "pickRate": 10.75,
+          "banRate": 8.44,
           "strength": 2,
           "position": "Support"
         },
         "2": {
           "winRate": 51.6,
-          "pickRate": 10.61,
-          "banRate": 8.13,
+          "pickRate": 10.74,
+          "banRate": 8.25,
           "strength": 2,
           "position": "Support"
         },
         "3": {
-          "winRate": 51.52,
-          "pickRate": 9.77,
-          "banRate": 6.69,
+          "winRate": 51.44,
+          "pickRate": 9.9,
+          "banRate": 6.81,
           "strength": 2,
           "position": "Support"
         },
         "4": {
-          "winRate": 49.88,
-          "pickRate": 6.86,
-          "banRate": 2.63,
+          "winRate": 50.88,
+          "pickRate": 6.97,
+          "banRate": 2.75,
           "strength": 3,
           "position": "Support"
         }
@@ -2056,31 +2078,31 @@
       "cnName": "莉莉娅",
       "byBracket": {
         "1": {
-          "winRate": 52.88,
-          "pickRate": 2.17,
-          "banRate": 0.75,
+          "winRate": 52.14,
+          "pickRate": 2.18,
+          "banRate": 0.76,
           "strength": 3,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 52.83,
-          "pickRate": 2.2,
-          "banRate": 0.75,
+          "winRate": 51.94,
+          "pickRate": 2.22,
+          "banRate": 0.76,
           "strength": 3,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 52.73,
+          "winRate": 51.39,
           "pickRate": 2.4,
-          "banRate": 0.75,
-          "strength": 3,
+          "banRate": 0.8,
+          "strength": 4,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 52.47,
-          "pickRate": 3.19,
-          "banRate": 0.81,
-          "strength": 3,
+          "winRate": 51.42,
+          "pickRate": 3.03,
+          "banRate": 0.75,
+          "strength": 4,
           "position": "Jungle"
         }
       }
@@ -2092,30 +2114,30 @@
       "cnName": "丽桑卓",
       "byBracket": {
         "1": {
-          "winRate": 51.47,
-          "pickRate": 4.08,
-          "banRate": 5.8,
+          "winRate": 51.72,
+          "pickRate": 4.05,
+          "banRate": 6,
           "strength": 4,
           "position": "Mid"
         },
         "2": {
-          "winRate": 51.33,
-          "pickRate": 4.21,
-          "banRate": 6.06,
+          "winRate": 51.68,
+          "pickRate": 4.18,
+          "banRate": 6.27,
           "strength": 4,
           "position": "Mid"
         },
         "3": {
-          "winRate": 51.16,
-          "pickRate": 4.84,
-          "banRate": 8.06,
+          "winRate": 51.64,
+          "pickRate": 4.89,
+          "banRate": 8.37,
           "strength": 4,
           "position": "Mid"
         },
         "4": {
-          "winRate": 51.35,
-          "pickRate": 5.5,
-          "banRate": 10.72,
+          "winRate": 52.34,
+          "pickRate": 5.12,
+          "banRate": 10.7,
           "strength": 3,
           "position": "Mid"
         }
@@ -2128,29 +2150,29 @@
       "cnName": "卢锡安",
       "byBracket": {
         "1": {
-          "winRate": 48.93,
-          "pickRate": 4.12,
-          "banRate": 0.09,
+          "winRate": 48.74,
+          "pickRate": 4.1,
+          "banRate": 0.08,
           "strength": 4,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 48.89,
-          "pickRate": 4,
-          "banRate": 0.07,
+          "winRate": 48.74,
+          "pickRate": 3.99,
+          "banRate": 0.06,
           "strength": 4,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 49.46,
-          "pickRate": 4.13,
-          "banRate": 0.05,
+          "winRate": 49.06,
+          "pickRate": 4.14,
+          "banRate": 0.04,
           "strength": 4,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 48.55,
-          "pickRate": 4.48,
+          "winRate": 48.48,
+          "pickRate": 4.59,
           "banRate": 0.03,
           "strength": 3,
           "position": "Dragon"
@@ -2164,30 +2186,30 @@
       "cnName": "璐璐",
       "byBracket": {
         "1": {
-          "winRate": 47.71,
-          "pickRate": 7.63,
-          "banRate": 8.88,
+          "winRate": 47.23,
+          "pickRate": 7.59,
+          "banRate": 8.84,
           "strength": 5,
           "position": "Support"
         },
         "2": {
-          "winRate": 47.75,
-          "pickRate": 7.72,
-          "banRate": 9.21,
+          "winRate": 47.25,
+          "pickRate": 7.69,
+          "banRate": 9.19,
           "strength": 5,
           "position": "Support"
         },
         "3": {
-          "winRate": 47.89,
-          "pickRate": 9.95,
-          "banRate": 12.49,
+          "winRate": 47.53,
+          "pickRate": 9.88,
+          "banRate": 12.48,
           "strength": 3,
           "position": "Support"
         },
         "4": {
-          "winRate": 47.94,
-          "pickRate": 8.21,
-          "banRate": 10.2,
+          "winRate": 48.46,
+          "pickRate": 7.9,
+          "banRate": 10.48,
           "strength": 4,
           "position": "Support"
         }
@@ -2200,30 +2222,30 @@
       "cnName": "拉克丝",
       "byBracket": {
         "1": {
-          "winRate": 48.84,
-          "pickRate": 5.15,
-          "banRate": 17.67,
+          "winRate": 48.63,
+          "pickRate": 5.2,
+          "banRate": 17.89,
           "strength": 3,
           "position": "Mid"
         },
         "2": {
-          "winRate": 48.91,
-          "pickRate": 5.13,
-          "banRate": 16.79,
+          "winRate": 48.49,
+          "pickRate": 5.18,
+          "banRate": 16.99,
           "strength": 3,
           "position": "Mid"
         },
         "3": {
-          "winRate": 48.38,
-          "pickRate": 5.01,
-          "banRate": 10.91,
+          "winRate": 47.97,
+          "pickRate": 5.05,
+          "banRate": 11,
           "strength": 4,
           "position": "Mid"
         },
         "4": {
-          "winRate": 46.19,
-          "pickRate": 2.76,
-          "banRate": 4.99,
+          "winRate": 45.75,
+          "pickRate": 2.69,
+          "banRate": 4.98,
           "strength": 5,
           "position": "Mid"
         }
@@ -2236,30 +2258,30 @@
       "cnName": "墨菲特",
       "byBracket": {
         "1": {
-          "winRate": 51.55,
-          "pickRate": 5.27,
-          "banRate": 33.3,
+          "winRate": 51.76,
+          "pickRate": 5.37,
+          "banRate": 33.19,
           "strength": 2,
           "position": "Baron"
         },
         "2": {
-          "winRate": 51.48,
-          "pickRate": 5.49,
-          "banRate": 33.33,
+          "winRate": 51.74,
+          "pickRate": 5.59,
+          "banRate": 33.25,
           "strength": 2,
           "position": "Baron"
         },
         "3": {
-          "winRate": 51.35,
-          "pickRate": 6.13,
-          "banRate": 34.21,
+          "winRate": 51.91,
+          "pickRate": 6.24,
+          "banRate": 34.06,
           "strength": 2,
           "position": "Baron"
         },
         "4": {
-          "winRate": 50.17,
-          "pickRate": 6.13,
-          "banRate": 28.04,
+          "winRate": 50.46,
+          "pickRate": 6.12,
+          "banRate": 27.8,
           "strength": 2,
           "position": "Baron"
         }
@@ -2272,30 +2294,30 @@
       "cnName": "茂凯",
       "byBracket": {
         "1": {
-          "winRate": 49.98,
-          "pickRate": 4.81,
-          "banRate": 0.69,
+          "winRate": 50.51,
+          "pickRate": 4.75,
+          "banRate": 0.7,
           "strength": 3,
           "position": "Support"
         },
         "2": {
-          "winRate": 50.01,
-          "pickRate": 5.01,
-          "banRate": 0.65,
+          "winRate": 50.4,
+          "pickRate": 4.93,
+          "banRate": 0.66,
           "strength": 3,
           "position": "Support"
         },
         "3": {
-          "winRate": 49.99,
-          "pickRate": 5.5,
+          "winRate": 50.53,
+          "pickRate": 5.42,
           "banRate": 0.58,
           "strength": 3,
           "position": "Support"
         },
         "4": {
-          "winRate": 50.87,
-          "pickRate": 5.84,
-          "banRate": 0.46,
+          "winRate": 51.31,
+          "pickRate": 5.81,
+          "banRate": 0.5,
           "strength": 2,
           "position": "Support"
         }
@@ -2308,30 +2330,30 @@
       "cnName": "易",
       "byBracket": {
         "1": {
-          "winRate": 46.54,
-          "pickRate": 9.05,
-          "banRate": 44.32,
+          "winRate": 46.28,
+          "pickRate": 9.18,
+          "banRate": 44.2,
           "strength": 1,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 46.12,
-          "pickRate": 8.73,
-          "banRate": 44.04,
+          "winRate": 45.93,
+          "pickRate": 8.84,
+          "banRate": 43.92,
           "strength": 1,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 45.46,
-          "pickRate": 7.48,
-          "banRate": 36.57,
+          "winRate": 45.15,
+          "pickRate": 7.64,
+          "banRate": 36.27,
           "strength": 1,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 43.66,
-          "pickRate": 6.53,
-          "banRate": 24.69,
+          "winRate": 44.42,
+          "pickRate": 6.71,
+          "banRate": 25.04,
           "strength": 1,
           "position": "Jungle"
         }
@@ -2344,29 +2366,29 @@
       "cnName": "梅尔",
       "byBracket": {
         "1": {
-          "winRate": 46.73,
-          "pickRate": 6.62,
-          "banRate": 19.43,
-          "strength": 3,
+          "winRate": 46.45,
+          "pickRate": 6.69,
+          "banRate": 19.29,
+          "strength": 2,
           "position": "Mid"
         },
         "2": {
-          "winRate": 46.57,
-          "pickRate": 6.69,
-          "banRate": 19.46,
+          "winRate": 46.37,
+          "pickRate": 6.74,
+          "banRate": 19.3,
           "strength": 2,
           "position": "Mid"
         },
         "3": {
-          "winRate": 46.25,
-          "pickRate": 6.66,
-          "banRate": 16.61,
+          "winRate": 45.61,
+          "pickRate": 6.62,
+          "banRate": 16.46,
           "strength": 2,
           "position": "Mid"
         },
         "4": {
-          "winRate": 45.59,
-          "pickRate": 5.07,
+          "winRate": 45.92,
+          "pickRate": 5.26,
           "banRate": 10.58,
           "strength": 3,
           "position": "Mid"
@@ -2380,30 +2402,30 @@
       "cnName": "米利欧",
       "byBracket": {
         "1": {
-          "winRate": 48.96,
+          "winRate": 49.4,
           "pickRate": 2.29,
-          "banRate": 2.74,
+          "banRate": 2.78,
           "strength": 5,
           "position": "Support"
         },
         "2": {
-          "winRate": 48.72,
+          "winRate": 49.34,
           "pickRate": 2.42,
-          "banRate": 2.92,
+          "banRate": 2.98,
           "strength": 5,
           "position": "Support"
         },
         "3": {
-          "winRate": 48.91,
+          "winRate": 49.18,
           "pickRate": 3.75,
-          "banRate": 4.64,
+          "banRate": 4.66,
           "strength": 5,
           "position": "Support"
         },
         "4": {
-          "winRate": 47.08,
-          "pickRate": 3.09,
-          "banRate": 3.57,
+          "winRate": 48.15,
+          "pickRate": 3.13,
+          "banRate": 3.4,
           "strength": 5,
           "position": "Support"
         }
@@ -2416,30 +2438,30 @@
       "cnName": "厄运小姐",
       "byBracket": {
         "1": {
-          "winRate": 49.85,
-          "pickRate": 13.79,
-          "banRate": 1.87,
+          "winRate": 49.61,
+          "pickRate": 13.99,
+          "banRate": 1.84,
           "strength": 1,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 49.85,
-          "pickRate": 13.66,
-          "banRate": 1.81,
+          "winRate": 49.61,
+          "pickRate": 13.85,
+          "banRate": 1.79,
           "strength": 1,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 49.77,
-          "pickRate": 11.51,
-          "banRate": 1.1,
+          "winRate": 49.6,
+          "pickRate": 11.62,
+          "banRate": 1.11,
           "strength": 2,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 48.67,
-          "pickRate": 6.61,
-          "banRate": 0.44,
+          "winRate": 49.32,
+          "pickRate": 7.07,
+          "banRate": 0.51,
           "strength": 3,
           "position": "Dragon"
         }
@@ -2452,30 +2474,30 @@
       "cnName": "莫德凯撒",
       "byBracket": {
         "1": {
-          "winRate": 52,
-          "pickRate": 10.34,
-          "banRate": 34.63,
+          "winRate": 51.7,
+          "pickRate": 10.46,
+          "banRate": 35.12,
           "strength": 0,
           "position": "Baron"
         },
         "2": {
-          "winRate": 51.98,
-          "pickRate": 10.19,
-          "banRate": 35.07,
+          "winRate": 51.67,
+          "pickRate": 10.31,
+          "banRate": 35.59,
           "strength": 0,
           "position": "Baron"
         },
         "3": {
-          "winRate": 51.93,
-          "pickRate": 9.6,
-          "banRate": 36.15,
+          "winRate": 51.49,
+          "pickRate": 9.7,
+          "banRate": 36.75,
           "strength": 0,
           "position": "Baron"
         },
         "4": {
-          "winRate": 51.23,
-          "pickRate": 10.16,
-          "banRate": 30.96,
+          "winRate": 50.82,
+          "pickRate": 10.37,
+          "banRate": 32.02,
           "strength": 0,
           "position": "Baron"
         }
@@ -2488,30 +2510,30 @@
       "cnName": "莫甘娜",
       "byBracket": {
         "1": {
-          "winRate": 52.57,
-          "pickRate": 4.89,
-          "banRate": 39.26,
+          "winRate": 52.32,
+          "pickRate": 4.94,
+          "banRate": 39.52,
           "strength": 0,
           "position": "Mid"
         },
         "2": {
-          "winRate": 52.54,
-          "pickRate": 5.02,
-          "banRate": 40.03,
+          "winRate": 52.41,
+          "pickRate": 5.08,
+          "banRate": 40.34,
           "strength": 0,
           "position": "Mid"
         },
         "3": {
-          "winRate": 52.32,
-          "pickRate": 5.02,
-          "banRate": 42.84,
+          "winRate": 52.6,
+          "pickRate": 4.98,
+          "banRate": 43.39,
           "strength": 0,
           "position": "Mid"
         },
         "4": {
-          "winRate": 48.43,
-          "pickRate": 3.58,
-          "banRate": 44.05,
+          "winRate": 49.34,
+          "pickRate": 3.52,
+          "banRate": 44.47,
           "strength": 1,
           "position": "Mid"
         }
@@ -2524,29 +2546,29 @@
       "cnName": "娜美",
       "byBracket": {
         "1": {
-          "winRate": 50.68,
+          "winRate": 50.15,
           "pickRate": 4.15,
-          "banRate": 0.14,
+          "banRate": 0.13,
           "strength": 5,
           "position": "Support"
         },
         "2": {
-          "winRate": 50.59,
-          "pickRate": 4.26,
+          "winRate": 50.12,
+          "pickRate": 4.29,
           "banRate": 0.12,
           "strength": 5,
           "position": "Support"
         },
         "3": {
-          "winRate": 50.48,
-          "pickRate": 5.42,
+          "winRate": 50.02,
+          "pickRate": 5.4,
           "banRate": 0.11,
           "strength": 5,
           "position": "Support"
         },
         "4": {
-          "winRate": 50.84,
-          "pickRate": 6.43,
+          "winRate": 50.76,
+          "pickRate": 6.42,
           "banRate": 0.1,
           "strength": 5,
           "position": "Support"
@@ -2560,30 +2582,30 @@
       "cnName": "内瑟斯",
       "byBracket": {
         "1": {
-          "winRate": 47.02,
-          "pickRate": 6.3,
-          "banRate": 2.59,
+          "winRate": 47.16,
+          "pickRate": 6.35,
+          "banRate": 2.56,
           "strength": 3,
           "position": "Baron"
         },
         "2": {
-          "winRate": 47.21,
-          "pickRate": 6.18,
-          "banRate": 2.6,
+          "winRate": 47.19,
+          "pickRate": 6.22,
+          "banRate": 2.56,
           "strength": 3,
           "position": "Baron"
         },
         "3": {
           "winRate": 47.66,
-          "pickRate": 5.59,
-          "banRate": 2.4,
+          "pickRate": 5.6,
+          "banRate": 2.41,
           "strength": 3,
           "position": "Baron"
         },
         "4": {
-          "winRate": 47.51,
-          "pickRate": 4.3,
-          "banRate": 2.11,
+          "winRate": 47.23,
+          "pickRate": 4.41,
+          "banRate": 2.05,
           "strength": 4,
           "position": "Baron"
         }
@@ -2596,30 +2618,30 @@
       "cnName": "诺提勒斯",
       "byBracket": {
         "1": {
-          "winRate": 49.28,
-          "pickRate": 14.52,
-          "banRate": 6.17,
+          "winRate": 49.26,
+          "pickRate": 14.59,
+          "banRate": 6.11,
           "strength": 1,
           "position": "Support"
         },
         "2": {
-          "winRate": 49.18,
-          "pickRate": 14.42,
-          "banRate": 5.95,
+          "winRate": 49.13,
+          "pickRate": 14.49,
+          "banRate": 5.89,
           "strength": 1,
           "position": "Support"
         },
         "3": {
-          "winRate": 49.09,
-          "pickRate": 13.42,
-          "banRate": 5.07,
+          "winRate": 49.35,
+          "pickRate": 13.49,
+          "banRate": 5.04,
           "strength": 1,
           "position": "Support"
         },
         "4": {
-          "winRate": 49.1,
-          "pickRate": 11.78,
-          "banRate": 3.36,
+          "winRate": 48.48,
+          "pickRate": 11.76,
+          "banRate": 3.44,
           "strength": 1,
           "position": "Support"
         }
@@ -2632,30 +2654,30 @@
       "cnName": "奈德丽",
       "byBracket": {
         "1": {
-          "winRate": 51.34,
-          "pickRate": 2.13,
+          "winRate": 50.23,
+          "pickRate": 2.12,
           "banRate": 2.56,
           "strength": 5,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 51.5,
-          "pickRate": 2.13,
+          "winRate": 50.19,
+          "pickRate": 2.11,
           "banRate": 2.65,
           "strength": 5,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 52.73,
-          "pickRate": 2.27,
-          "banRate": 3.64,
+          "winRate": 51.19,
+          "pickRate": 2.22,
+          "banRate": 3.71,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 55.32,
-          "pickRate": 3.41,
-          "banRate": 10.16,
+          "winRate": 56.18,
+          "pickRate": 3.15,
+          "banRate": 9.62,
           "strength": 3,
           "position": "Jungle"
         }
@@ -2668,32 +2690,54 @@
       "cnName": "魔腾",
       "byBracket": {
         "1": {
-          "winRate": 52.86,
-          "pickRate": 6.34,
-          "banRate": 57.78,
+          "winRate": 52.72,
+          "pickRate": 6.41,
+          "banRate": 58.1,
           "strength": 0,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 52.83,
-          "pickRate": 6.27,
-          "banRate": 61.61,
+          "winRate": 52.64,
+          "pickRate": 6.32,
+          "banRate": 61.84,
           "strength": 0,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 52.24,
-          "pickRate": 5.31,
-          "banRate": 76.54,
+          "winRate": 52.48,
+          "pickRate": 5.34,
+          "banRate": 76.61,
           "strength": 0,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 53.22,
-          "pickRate": 4.01,
-          "banRate": 80.78,
+          "winRate": 53.65,
+          "pickRate": 4.07,
+          "banRate": 80.67,
           "strength": 0,
           "position": "Jungle"
+        }
+      }
+    },
+    {
+      "name": "Norra",
+      "slug": "norra",
+      "heroId": "10166",
+      "cnName": "诺拉",
+      "byBracket": {
+        "1": {
+          "winRate": 50.38,
+          "pickRate": 1.03,
+          "banRate": 5.29,
+          "strength": 5,
+          "position": "Mid"
+        },
+        "2": {
+          "winRate": 50.33,
+          "pickRate": 1.02,
+          "banRate": 5.24,
+          "strength": 5,
+          "position": "Mid"
         }
       }
     },
@@ -2704,30 +2748,30 @@
       "cnName": "努努和威朗普",
       "byBracket": {
         "1": {
-          "winRate": 54.24,
-          "pickRate": 1.56,
-          "banRate": 0.65,
+          "winRate": 54.51,
+          "pickRate": 1.58,
+          "banRate": 0.66,
           "strength": 5,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 54.26,
-          "pickRate": 1.59,
-          "banRate": 0.71,
+          "winRate": 54.46,
+          "pickRate": 1.61,
+          "banRate": 0.72,
           "strength": 5,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 54.81,
-          "pickRate": 1.83,
+          "winRate": 54.65,
+          "pickRate": 1.82,
           "banRate": 1.25,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 56.27,
-          "pickRate": 2.38,
-          "banRate": 2.74,
+          "winRate": 57.45,
+          "pickRate": 2.41,
+          "banRate": 2.6,
           "strength": 5,
           "position": "Jungle"
         }
@@ -2740,30 +2784,30 @@
       "cnName": "奥拉夫",
       "byBracket": {
         "1": {
-          "winRate": 51.71,
-          "pickRate": 1.1,
-          "banRate": 1.75,
+          "winRate": 51.04,
+          "pickRate": 1.13,
+          "banRate": 1.7,
           "strength": 5,
           "position": "Baron"
         },
         "2": {
-          "winRate": 51.88,
-          "pickRate": 1.11,
-          "banRate": 1.72,
+          "winRate": 51.11,
+          "pickRate": 1.15,
+          "banRate": 1.66,
           "strength": 5,
           "position": "Baron"
         },
         "3": {
-          "winRate": 52.03,
-          "pickRate": 1.19,
-          "banRate": 1.88,
+          "winRate": 50.63,
+          "pickRate": 1.24,
+          "banRate": 1.8,
           "strength": 5,
           "position": "Baron"
         },
         "4": {
-          "winRate": 53.32,
-          "pickRate": 1.63,
-          "banRate": 1.95,
+          "winRate": 49.57,
+          "pickRate": 1.49,
+          "banRate": 1.9,
           "strength": 5,
           "position": "Baron"
         }
@@ -2776,30 +2820,30 @@
       "cnName": "奥莉安娜",
       "byBracket": {
         "1": {
-          "winRate": 52.22,
-          "pickRate": 6.01,
-          "banRate": 0.73,
+          "winRate": 52.16,
+          "pickRate": 5.97,
+          "banRate": 0.75,
           "strength": 3,
           "position": "Mid"
         },
         "2": {
-          "winRate": 52.18,
-          "pickRate": 6.1,
+          "winRate": 51.98,
+          "pickRate": 6.05,
           "banRate": 0.73,
           "strength": 3,
           "position": "Mid"
         },
         "3": {
-          "winRate": 52.23,
-          "pickRate": 6.2,
-          "banRate": 0.7,
+          "winRate": 51.95,
+          "pickRate": 6.22,
+          "banRate": 0.69,
           "strength": 3,
           "position": "Mid"
         },
         "4": {
-          "winRate": 51.6,
-          "pickRate": 7.69,
-          "banRate": 0.97,
+          "winRate": 51.61,
+          "pickRate": 7.45,
+          "banRate": 0.94,
           "strength": 2,
           "position": "Mid"
         }
@@ -2812,30 +2856,30 @@
       "cnName": "奥恩",
       "byBracket": {
         "1": {
-          "winRate": 50.27,
-          "pickRate": 1.68,
+          "winRate": 50.78,
+          "pickRate": 1.71,
           "banRate": 0.24,
           "strength": 5,
           "position": "Baron"
         },
         "2": {
-          "winRate": 50.36,
-          "pickRate": 1.73,
+          "winRate": 50.63,
+          "pickRate": 1.76,
           "banRate": 0.21,
           "strength": 5,
           "position": "Baron"
         },
         "3": {
-          "winRate": 50.13,
-          "pickRate": 1.9,
+          "winRate": 50.27,
+          "pickRate": 1.92,
           "banRate": 0.15,
           "strength": 5,
           "position": "Baron"
         },
         "4": {
-          "winRate": 51.51,
-          "pickRate": 2.1,
-          "banRate": 0.13,
+          "winRate": 51.13,
+          "pickRate": 2.02,
+          "banRate": 0.16,
           "strength": 5,
           "position": "Baron"
         }
@@ -2848,30 +2892,30 @@
       "cnName": "潘森",
       "byBracket": {
         "1": {
-          "winRate": 51.31,
-          "pickRate": 6.43,
-          "banRate": 4.31,
-          "strength": 2,
+          "winRate": 50.78,
+          "pickRate": 6.47,
+          "banRate": 4.22,
+          "strength": 3,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 51.28,
-          "pickRate": 6.52,
-          "banRate": 4.3,
+          "winRate": 50.73,
+          "pickRate": 6.57,
+          "banRate": 4.2,
           "strength": 2,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 51.58,
-          "pickRate": 6.38,
-          "banRate": 3.91,
+          "winRate": 50.81,
+          "pickRate": 6.49,
+          "banRate": 3.86,
           "strength": 3,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 49.92,
-          "pickRate": 6.6,
-          "banRate": 2.96,
+          "winRate": 49.69,
+          "pickRate": 6.78,
+          "banRate": 3.09,
           "strength": 2,
           "position": "Jungle"
         }
@@ -2884,30 +2928,30 @@
       "cnName": "波比",
       "byBracket": {
         "1": {
-          "winRate": 49.45,
-          "pickRate": 1.37,
-          "banRate": 0.25,
+          "winRate": 50.02,
+          "pickRate": 1.39,
+          "banRate": 0.26,
           "strength": 5,
           "position": "Baron"
         },
         "2": {
-          "winRate": 49.24,
-          "pickRate": 1.43,
-          "banRate": 0.25,
+          "winRate": 50.17,
+          "pickRate": 1.45,
+          "banRate": 0.26,
           "strength": 5,
           "position": "Baron"
         },
         "3": {
-          "winRate": 48.82,
-          "pickRate": 1.64,
-          "banRate": 0.24,
+          "winRate": 49.96,
+          "pickRate": 1.66,
+          "banRate": 0.27,
           "strength": 5,
           "position": "Baron"
         },
         "4": {
-          "winRate": 50.19,
-          "pickRate": 1.73,
-          "banRate": 0.26,
+          "winRate": 48.48,
+          "pickRate": 1.77,
+          "banRate": 0.2,
           "strength": 5,
           "position": "Baron"
         }
@@ -2920,30 +2964,30 @@
       "cnName": "派克",
       "byBracket": {
         "1": {
-          "winRate": 49.64,
-          "pickRate": 3.85,
-          "banRate": 3.02,
+          "winRate": 49.33,
+          "pickRate": 3.83,
+          "banRate": 3.03,
           "strength": 4,
           "position": "Support"
         },
         "2": {
-          "winRate": 49.74,
-          "pickRate": 3.72,
-          "banRate": 2.81,
+          "winRate": 49.57,
+          "pickRate": 3.71,
+          "banRate": 2.83,
           "strength": 4,
           "position": "Support"
         },
         "3": {
-          "winRate": 50.67,
-          "pickRate": 3.59,
-          "banRate": 2.08,
+          "winRate": 50.25,
+          "pickRate": 3.64,
+          "banRate": 2.12,
           "strength": 5,
           "position": "Support"
         },
         "4": {
-          "winRate": 50.26,
-          "pickRate": 4.74,
-          "banRate": 2.3,
+          "winRate": 49.34,
+          "pickRate": 4.71,
+          "banRate": 2.29,
           "strength": 4,
           "position": "Support"
         }
@@ -2956,30 +3000,30 @@
       "cnName": "洛",
       "byBracket": {
         "1": {
-          "winRate": 49.69,
-          "pickRate": 3.48,
-          "banRate": 0.47,
+          "winRate": 49.61,
+          "pickRate": 3.47,
+          "banRate": 0.49,
           "strength": 5,
           "position": "Support"
         },
         "2": {
-          "winRate": 49.74,
-          "pickRate": 3.49,
-          "banRate": 0.43,
+          "winRate": 49.56,
+          "pickRate": 3.47,
+          "banRate": 0.45,
           "strength": 5,
           "position": "Support"
         },
         "3": {
-          "winRate": 50.37,
-          "pickRate": 3.62,
-          "banRate": 0.37,
+          "winRate": 49.87,
+          "pickRate": 3.69,
+          "banRate": 0.39,
           "strength": 5,
           "position": "Support"
         },
         "4": {
-          "winRate": 51.77,
-          "pickRate": 5.66,
-          "banRate": 0.53,
+          "winRate": 52.21,
+          "pickRate": 5.41,
+          "banRate": 0.52,
           "strength": 4,
           "position": "Support"
         }
@@ -2992,30 +3036,30 @@
       "cnName": "拉莫斯",
       "byBracket": {
         "1": {
-          "winRate": 56.15,
-          "pickRate": 3.79,
-          "banRate": 5.39,
+          "winRate": 55.56,
+          "pickRate": 3.86,
+          "banRate": 5.3,
           "strength": 4,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 56.11,
-          "pickRate": 3.93,
-          "banRate": 5.66,
+          "winRate": 55.58,
+          "pickRate": 4.01,
+          "banRate": 5.57,
           "strength": 4,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 56.3,
-          "pickRate": 4.57,
-          "banRate": 7.84,
+          "winRate": 55.35,
+          "pickRate": 4.62,
+          "banRate": 7.74,
           "strength": 3,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 53.27,
-          "pickRate": 4.52,
-          "banRate": 9.75,
+          "winRate": 54.58,
+          "pickRate": 4.25,
+          "banRate": 9.64,
           "strength": 4,
           "position": "Jungle"
         }
@@ -3028,30 +3072,30 @@
       "cnName": "雷克塞",
       "byBracket": {
         "1": {
-          "winRate": 37.32,
-          "pickRate": 8.23,
-          "banRate": 12.94,
+          "winRate": 38.41,
+          "pickRate": 6.99,
+          "banRate": 11.16,
           "strength": 3,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 37.32,
-          "pickRate": 7.97,
-          "banRate": 13.63,
+          "winRate": 38.4,
+          "pickRate": 6.82,
+          "banRate": 11.72,
           "strength": 3,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 37.31,
-          "pickRate": 9.01,
-          "banRate": 17,
-          "strength": 2,
+          "winRate": 38.46,
+          "pickRate": 7.56,
+          "banRate": 14.27,
+          "strength": 3,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 37.48,
-          "pickRate": 3,
-          "banRate": 13.67,
+          "winRate": 40.74,
+          "pickRate": 3.41,
+          "banRate": 12.08,
           "strength": 5,
           "position": "Jungle"
         }
@@ -3064,30 +3108,30 @@
       "cnName": "芮尔",
       "byBracket": {
         "1": {
-          "winRate": 51.87,
-          "pickRate": 3.25,
+          "winRate": 51.65,
+          "pickRate": 3.2,
           "banRate": 1.55,
           "strength": 4,
           "position": "Support"
         },
         "2": {
-          "winRate": 51.84,
-          "pickRate": 3.27,
-          "banRate": 1.52,
+          "winRate": 51.58,
+          "pickRate": 3.24,
+          "banRate": 1.51,
           "strength": 4,
           "position": "Support"
         },
         "3": {
-          "winRate": 50.98,
-          "pickRate": 3.15,
+          "winRate": 50.61,
+          "pickRate": 3.13,
           "banRate": 1.29,
           "strength": 4,
           "position": "Support"
         },
         "4": {
-          "winRate": 52.32,
-          "pickRate": 3.34,
-          "banRate": 0.82,
+          "winRate": 52.37,
+          "pickRate": 3.48,
+          "banRate": 0.76,
           "strength": 4,
           "position": "Support"
         }
@@ -3100,30 +3144,30 @@
       "cnName": "雷克顿",
       "byBracket": {
         "1": {
-          "winRate": 49.47,
-          "pickRate": 4.76,
+          "winRate": 49.7,
+          "pickRate": 4.63,
           "banRate": 0.51,
           "strength": 3,
           "position": "Baron"
         },
         "2": {
-          "winRate": 49.39,
-          "pickRate": 4.74,
+          "winRate": 49.72,
+          "pickRate": 4.59,
           "banRate": 0.43,
           "strength": 3,
           "position": "Baron"
         },
         "3": {
-          "winRate": 49.08,
-          "pickRate": 4.78,
+          "winRate": 49.54,
+          "pickRate": 4.57,
           "banRate": 0.28,
           "strength": 3,
           "position": "Baron"
         },
         "4": {
-          "winRate": 48.69,
-          "pickRate": 5.07,
-          "banRate": 0.48,
+          "winRate": 49.08,
+          "pickRate": 5.04,
+          "banRate": 0.39,
           "strength": 4,
           "position": "Baron"
         }
@@ -3136,30 +3180,30 @@
       "cnName": "雷恩加尔",
       "byBracket": {
         "1": {
-          "winRate": 49.09,
-          "pickRate": 1.82,
-          "banRate": 1.55,
+          "winRate": 48.56,
+          "pickRate": 1.84,
+          "banRate": 1.57,
           "strength": 5,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 48.98,
-          "pickRate": 1.82,
-          "banRate": 1.51,
+          "winRate": 48.47,
+          "pickRate": 1.83,
+          "banRate": 1.52,
           "strength": 5,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 49.1,
-          "pickRate": 1.89,
-          "banRate": 1.55,
+          "winRate": 47.98,
+          "pickRate": 1.91,
+          "banRate": 1.58,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 53.69,
-          "pickRate": 2.56,
-          "banRate": 2.33,
+          "winRate": 51.36,
+          "pickRate": 2.78,
+          "banRate": 2.23,
           "strength": 5,
           "position": "Jungle"
         }
@@ -3172,30 +3216,30 @@
       "cnName": "锐雯",
       "byBracket": {
         "1": {
-          "winRate": 47.53,
+          "winRate": 47.16,
           "pickRate": 1.08,
-          "banRate": 0.35,
+          "banRate": 0.36,
           "strength": 5,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 47.55,
+          "winRate": 47.01,
           "pickRate": 1.07,
           "banRate": 0.28,
           "strength": 5,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 47.64,
-          "pickRate": 1.21,
-          "banRate": 0.22,
+          "winRate": 47.5,
+          "pickRate": 1.22,
+          "banRate": 0.23,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 47.82,
+          "winRate": 51.02,
           "pickRate": 1.87,
-          "banRate": 0.44,
+          "banRate": 0.48,
           "strength": 5,
           "position": "Jungle"
         }
@@ -3208,29 +3252,29 @@
       "cnName": "兰博",
       "byBracket": {
         "1": {
-          "winRate": 49.46,
-          "pickRate": 1.85,
-          "banRate": 0.41,
+          "winRate": 49.72,
+          "pickRate": 1.84,
+          "banRate": 0.4,
           "strength": 5,
           "position": "Baron"
         },
         "2": {
-          "winRate": 49.56,
-          "pickRate": 1.88,
-          "banRate": 0.39,
+          "winRate": 49.77,
+          "pickRate": 1.87,
+          "banRate": 0.38,
           "strength": 5,
           "position": "Baron"
         },
         "3": {
-          "winRate": 48.77,
-          "pickRate": 1.91,
-          "banRate": 0.3,
+          "winRate": 49.46,
+          "pickRate": 1.83,
+          "banRate": 0.34,
           "strength": 5,
           "position": "Baron"
         },
         "4": {
-          "winRate": 50.26,
-          "pickRate": 1.84,
+          "winRate": 49.15,
+          "pickRate": 1.8,
           "banRate": 0.2,
           "strength": 5,
           "position": "Baron"
@@ -3244,30 +3288,30 @@
       "cnName": "瑞兹",
       "byBracket": {
         "1": {
-          "winRate": 48.46,
-          "pickRate": 2.43,
-          "banRate": 1.16,
+          "winRate": 49.13,
+          "pickRate": 2.52,
+          "banRate": 1.17,
           "strength": 5,
           "position": "Mid"
         },
         "2": {
-          "winRate": 48.26,
-          "pickRate": 2.39,
-          "banRate": 1.07,
+          "winRate": 48.93,
+          "pickRate": 2.5,
+          "banRate": 1.09,
           "strength": 5,
           "position": "Mid"
         },
         "3": {
-          "winRate": 48.56,
-          "pickRate": 2.3,
-          "banRate": 0.77,
+          "winRate": 48.66,
+          "pickRate": 2.39,
+          "banRate": 0.79,
           "strength": 5,
           "position": "Mid"
         },
         "4": {
-          "winRate": 48.19,
-          "pickRate": 2.75,
-          "banRate": 0.79,
+          "winRate": 49.21,
+          "pickRate": 2.69,
+          "banRate": 0.81,
           "strength": 5,
           "position": "Mid"
         }
@@ -3280,30 +3324,30 @@
       "cnName": "莎弥拉",
       "byBracket": {
         "1": {
-          "winRate": 50.76,
-          "pickRate": 8.12,
-          "banRate": 6.96,
+          "winRate": 50.55,
+          "pickRate": 8.11,
+          "banRate": 7.02,
           "strength": 2,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 50.67,
-          "pickRate": 8.02,
-          "banRate": 6.74,
+          "winRate": 50.42,
+          "pickRate": 8,
+          "banRate": 6.76,
           "strength": 2,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 51.1,
-          "pickRate": 8.1,
-          "banRate": 5.62,
+          "winRate": 50.51,
+          "pickRate": 8.28,
+          "banRate": 5.58,
           "strength": 2,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 51.58,
-          "pickRate": 10.52,
-          "banRate": 4.61,
+          "winRate": 50.39,
+          "pickRate": 10.55,
+          "banRate": 4.7,
           "strength": 1,
           "position": "Dragon"
         }
@@ -3316,30 +3360,30 @@
       "cnName": "赛娜",
       "byBracket": {
         "1": {
-          "winRate": 50.05,
-          "pickRate": 5.75,
-          "banRate": 2.83,
-          "strength": 3,
+          "winRate": 50.48,
+          "pickRate": 5.62,
+          "banRate": 2.79,
+          "strength": 2,
           "position": "Support"
         },
         "2": {
-          "winRate": 50.13,
-          "pickRate": 5.62,
-          "banRate": 2.83,
-          "strength": 3,
+          "winRate": 50.6,
+          "pickRate": 5.5,
+          "banRate": 2.76,
+          "strength": 2,
           "position": "Support"
         },
         "3": {
-          "winRate": 50.33,
-          "pickRate": 4.76,
-          "banRate": 2.44,
+          "winRate": 50.99,
+          "pickRate": 4.71,
+          "banRate": 2.32,
           "strength": 3,
           "position": "Support"
         },
         "4": {
-          "winRate": 51.28,
-          "pickRate": 5.89,
-          "banRate": 2.42,
+          "winRate": 50.89,
+          "pickRate": 6.12,
+          "banRate": 2.24,
           "strength": 2,
           "position": "Support"
         }
@@ -3352,29 +3396,29 @@
       "cnName": "萨勒芬妮",
       "byBracket": {
         "1": {
-          "winRate": 49.23,
-          "pickRate": 8.09,
-          "banRate": 1.78,
+          "winRate": 49.52,
+          "pickRate": 7.98,
+          "banRate": 1.79,
           "strength": 3,
           "position": "Support"
         },
         "2": {
-          "winRate": 49.36,
-          "pickRate": 7.8,
+          "winRate": 49.44,
+          "pickRate": 7.69,
           "banRate": 1.4,
-          "strength": 3,
+          "strength": 4,
           "position": "Support"
         },
         "3": {
-          "winRate": 48.81,
-          "pickRate": 7.14,
-          "banRate": 0.64,
+          "winRate": 49.22,
+          "pickRate": 7.08,
+          "banRate": 0.59,
           "strength": 4,
           "position": "Support"
         },
         "4": {
-          "winRate": 49.39,
-          "pickRate": 7.58,
+          "winRate": 49.81,
+          "pickRate": 7.42,
           "banRate": 0.48,
           "strength": 3,
           "position": "Support"
@@ -3388,30 +3432,30 @@
       "cnName": "瑟提",
       "byBracket": {
         "1": {
-          "winRate": 50.62,
+          "winRate": 50.25,
           "pickRate": 7.61,
-          "banRate": 1.43,
+          "banRate": 1.39,
           "strength": 2,
           "position": "Baron"
         },
         "2": {
-          "winRate": 50.57,
+          "winRate": 50.07,
           "pickRate": 7.6,
-          "banRate": 1.33,
+          "banRate": 1.31,
           "strength": 2,
           "position": "Baron"
         },
         "3": {
-          "winRate": 50.14,
-          "pickRate": 7.97,
-          "banRate": 1.05,
+          "winRate": 49.73,
+          "pickRate": 8.02,
+          "banRate": 1.07,
           "strength": 2,
           "position": "Baron"
         },
         "4": {
-          "winRate": 49.17,
-          "pickRate": 9.41,
-          "banRate": 0.84,
+          "winRate": 49.82,
+          "pickRate": 9.16,
+          "banRate": 0.88,
           "strength": 2,
           "position": "Baron"
         }
@@ -3424,31 +3468,31 @@
       "cnName": "慎",
       "byBracket": {
         "1": {
-          "winRate": 54.45,
+          "winRate": 53.86,
           "pickRate": 2.24,
-          "banRate": 0.69,
+          "banRate": 0.72,
           "strength": 4,
           "position": "Baron"
         },
         "2": {
-          "winRate": 54.62,
-          "pickRate": 2.31,
-          "banRate": 0.7,
+          "winRate": 53.81,
+          "pickRate": 2.3,
+          "banRate": 0.74,
           "strength": 4,
           "position": "Baron"
         },
         "3": {
-          "winRate": 54.46,
-          "pickRate": 2.63,
-          "banRate": 0.88,
+          "winRate": 53.03,
+          "pickRate": 2.62,
+          "banRate": 0.95,
           "strength": 4,
           "position": "Baron"
         },
         "4": {
-          "winRate": 51.15,
-          "pickRate": 2.25,
-          "banRate": 0.9,
-          "strength": 5,
+          "winRate": 53.55,
+          "pickRate": 2.11,
+          "banRate": 0.98,
+          "strength": 4,
           "position": "Baron"
         }
       }
@@ -3460,30 +3504,30 @@
       "cnName": "希瓦娜",
       "byBracket": {
         "1": {
-          "winRate": 53.93,
-          "pickRate": 7.07,
-          "banRate": 1.69,
-          "strength": 1,
+          "winRate": 53.48,
+          "pickRate": 7.26,
+          "banRate": 1.7,
+          "strength": 2,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 54.01,
-          "pickRate": 7.07,
+          "winRate": 53.51,
+          "pickRate": 7.26,
           "banRate": 1.67,
           "strength": 1,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 53.71,
-          "pickRate": 6.77,
-          "banRate": 1.47,
+          "winRate": 53.06,
+          "pickRate": 7.01,
+          "banRate": 1.48,
           "strength": 2,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 51.79,
-          "pickRate": 7.06,
-          "banRate": 1.17,
+          "winRate": 52.24,
+          "pickRate": 7.19,
+          "banRate": 1.28,
           "strength": 2,
           "position": "Jungle"
         }
@@ -3496,9 +3540,9 @@
       "cnName": "辛吉德",
       "byBracket": {
         "4": {
-          "winRate": 52.27,
-          "pickRate": 1.71,
-          "banRate": 0.7,
+          "winRate": 53.09,
+          "pickRate": 1.5,
+          "banRate": 0.6,
           "strength": 5,
           "position": "Baron"
         }
@@ -3511,30 +3555,30 @@
       "cnName": "赛恩",
       "byBracket": {
         "1": {
-          "winRate": 49.37,
-          "pickRate": 2.27,
+          "winRate": 49.76,
+          "pickRate": 2.24,
           "banRate": 0.3,
           "strength": 3,
           "position": "Baron"
         },
         "2": {
-          "winRate": 49.31,
-          "pickRate": 2.33,
+          "winRate": 49.77,
+          "pickRate": 2.29,
           "banRate": 0.29,
           "strength": 3,
           "position": "Baron"
         },
         "3": {
-          "winRate": 49.63,
+          "winRate": 49.95,
           "pickRate": 2.66,
-          "banRate": 0.25,
+          "banRate": 0.23,
           "strength": 3,
           "position": "Baron"
         },
         "4": {
-          "winRate": 48.07,
-          "pickRate": 3.06,
-          "banRate": 0.14,
+          "winRate": 49.71,
+          "pickRate": 3.02,
+          "banRate": 0.17,
           "strength": 2,
           "position": "Baron"
         }
@@ -3547,30 +3591,30 @@
       "cnName": "希维尔",
       "byBracket": {
         "1": {
-          "winRate": 52.17,
-          "pickRate": 6.88,
-          "banRate": 0.21,
+          "winRate": 51.81,
+          "pickRate": 7.05,
+          "banRate": 0.22,
           "strength": 2,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 52.19,
-          "pickRate": 7.05,
-          "banRate": 0.2,
+          "winRate": 51.73,
+          "pickRate": 7.24,
+          "banRate": 0.21,
           "strength": 2,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 52.33,
-          "pickRate": 8.02,
-          "banRate": 0.19,
+          "winRate": 51.3,
+          "pickRate": 8.03,
+          "banRate": 0.22,
           "strength": 2,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 51.29,
-          "pickRate": 8.79,
-          "banRate": 0.22,
+          "winRate": 50.82,
+          "pickRate": 8.98,
+          "banRate": 0.21,
           "strength": 2,
           "position": "Dragon"
         }
@@ -3583,30 +3627,30 @@
       "cnName": "斯卡纳",
       "byBracket": {
         "1": {
-          "winRate": 55.77,
-          "pickRate": 1.99,
-          "banRate": 0.76,
+          "winRate": 54.9,
+          "pickRate": 1.97,
+          "banRate": 0.77,
           "strength": 4,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 55.78,
-          "pickRate": 2.02,
-          "banRate": 0.75,
+          "winRate": 55.11,
+          "pickRate": 2,
+          "banRate": 0.76,
           "strength": 4,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 55.63,
-          "pickRate": 2.19,
-          "banRate": 0.66,
-          "strength": 4,
-          "position": "Jungle"
+          "winRate": 48.7,
+          "pickRate": 1.01,
+          "banRate": 0.69,
+          "strength": 5,
+          "position": "Baron"
         },
         "4": {
-          "winRate": 51.1,
-          "pickRate": 1.31,
-          "banRate": 0.67,
+          "winRate": 50.2,
+          "pickRate": 1.37,
+          "banRate": 0.78,
           "strength": 5,
           "position": "Baron"
         }
@@ -3619,30 +3663,30 @@
       "cnName": "斯莫德",
       "byBracket": {
         "1": {
-          "winRate": 52.46,
-          "pickRate": 9.49,
-          "banRate": 6.81,
+          "winRate": 52.37,
+          "pickRate": 9.12,
+          "banRate": 6.82,
           "strength": 1,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 52.35,
-          "pickRate": 9.86,
-          "banRate": 6.89,
+          "winRate": 52.33,
+          "pickRate": 9.45,
+          "banRate": 6.93,
           "strength": 1,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 52.49,
-          "pickRate": 12.01,
-          "banRate": 8.81,
+          "winRate": 52.35,
+          "pickRate": 11.55,
+          "banRate": 8.85,
           "strength": 1,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 52.28,
-          "pickRate": 15.8,
-          "banRate": 17.97,
+          "winRate": 52.17,
+          "pickRate": 15.54,
+          "banRate": 17.87,
           "strength": 0,
           "position": "Dragon"
         }
@@ -3655,30 +3699,30 @@
       "cnName": "娑娜",
       "byBracket": {
         "1": {
-          "winRate": 52.15,
-          "pickRate": 3.19,
-          "banRate": 0.29,
-          "strength": 5,
-          "position": "Support"
-        },
-        "2": {
-          "winRate": 52.2,
-          "pickRate": 3.29,
+          "winRate": 51.58,
+          "pickRate": 3.23,
           "banRate": 0.26,
           "strength": 5,
           "position": "Support"
         },
+        "2": {
+          "winRate": 51.71,
+          "pickRate": 3.31,
+          "banRate": 0.24,
+          "strength": 5,
+          "position": "Support"
+        },
         "3": {
-          "winRate": 52.77,
-          "pickRate": 4.4,
-          "banRate": 0.32,
+          "winRate": 52.11,
+          "pickRate": 4.5,
+          "banRate": 0.28,
           "strength": 5,
           "position": "Support"
         },
         "4": {
-          "winRate": 53.91,
-          "pickRate": 8.09,
-          "banRate": 0.94,
+          "winRate": 54.46,
+          "pickRate": 7.86,
+          "banRate": 0.84,
           "strength": 3,
           "position": "Support"
         }
@@ -3691,30 +3735,30 @@
       "cnName": "索拉卡",
       "byBracket": {
         "1": {
-          "winRate": 50.73,
-          "pickRate": 4.39,
-          "banRate": 1.81,
+          "winRate": 51.42,
+          "pickRate": 4.41,
+          "banRate": 1.84,
           "strength": 5,
           "position": "Support"
         },
         "2": {
-          "winRate": 50.74,
-          "pickRate": 4.46,
-          "banRate": 1.75,
+          "winRate": 51.3,
+          "pickRate": 4.48,
+          "banRate": 1.79,
           "strength": 5,
           "position": "Support"
         },
         "3": {
-          "winRate": 51.03,
-          "pickRate": 5.11,
-          "banRate": 1.57,
+          "winRate": 50.94,
+          "pickRate": 5.08,
+          "banRate": 1.59,
           "strength": 5,
           "position": "Support"
         },
         "4": {
-          "winRate": 50.96,
-          "pickRate": 4.86,
-          "banRate": 0.9,
+          "winRate": 49.7,
+          "pickRate": 4.77,
+          "banRate": 0.85,
           "strength": 5,
           "position": "Support"
         }
@@ -3727,30 +3771,30 @@
       "cnName": "斯维因",
       "byBracket": {
         "1": {
-          "winRate": 50.93,
-          "pickRate": 2.23,
-          "banRate": 3.85,
+          "winRate": 51.77,
+          "pickRate": 2.22,
+          "banRate": 3.89,
           "strength": 4,
           "position": "Mid"
         },
         "2": {
-          "winRate": 51.23,
+          "winRate": 51.91,
           "pickRate": 2.26,
-          "banRate": 3.18,
+          "banRate": 3.2,
           "strength": 4,
           "position": "Mid"
         },
         "3": {
-          "winRate": 51.36,
-          "pickRate": 2.44,
-          "banRate": 1.65,
-          "strength": 3,
+          "winRate": 51.72,
+          "pickRate": 2.43,
+          "banRate": 1.68,
+          "strength": 4,
           "position": "Mid"
         },
         "4": {
-          "winRate": 51.76,
-          "pickRate": 3.12,
-          "banRate": 1.22,
+          "winRate": 51.29,
+          "pickRate": 3.08,
+          "banRate": 1.27,
           "strength": 4,
           "position": "Mid"
         }
@@ -3763,30 +3807,30 @@
       "cnName": "塞拉斯",
       "byBracket": {
         "1": {
-          "winRate": 46.95,
-          "pickRate": 7.13,
-          "banRate": 63.83,
+          "winRate": 47.14,
+          "pickRate": 6.97,
+          "banRate": 63.5,
           "strength": 0,
           "position": "Mid"
         },
         "2": {
-          "winRate": 46.72,
-          "pickRate": 6.74,
-          "banRate": 64.29,
+          "winRate": 46.93,
+          "pickRate": 6.6,
+          "banRate": 63.98,
           "strength": 0,
           "position": "Mid"
         },
         "3": {
-          "winRate": 46.71,
-          "pickRate": 6.1,
-          "banRate": 64.95,
+          "winRate": 47.24,
+          "pickRate": 5.98,
+          "banRate": 64.64,
           "strength": 0,
           "position": "Mid"
         },
         "4": {
-          "winRate": 46.62,
-          "pickRate": 4.46,
-          "banRate": 70.47,
+          "winRate": 46.92,
+          "pickRate": 4.39,
+          "banRate": 70.22,
           "strength": 0,
           "position": "Mid"
         }
@@ -3799,30 +3843,30 @@
       "cnName": "辛德拉",
       "byBracket": {
         "1": {
-          "winRate": 51.35,
-          "pickRate": 7.33,
-          "banRate": 18.31,
+          "winRate": 50.94,
+          "pickRate": 7.28,
+          "banRate": 18.51,
           "strength": 2,
           "position": "Mid"
         },
         "2": {
-          "winRate": 51.1,
-          "pickRate": 7.47,
-          "banRate": 19.22,
+          "winRate": 50.87,
+          "pickRate": 7.42,
+          "banRate": 19.44,
           "strength": 1,
           "position": "Mid"
         },
         "3": {
-          "winRate": 50.93,
-          "pickRate": 7.74,
-          "banRate": 26.54,
+          "winRate": 50.62,
+          "pickRate": 7.72,
+          "banRate": 26.91,
           "strength": 1,
           "position": "Mid"
         },
         "4": {
-          "winRate": 52.66,
-          "pickRate": 8.3,
-          "banRate": 45.55,
+          "winRate": 51.47,
+          "pickRate": 8.17,
+          "banRate": 44.63,
           "strength": 0,
           "position": "Mid"
         }
@@ -3835,30 +3879,30 @@
       "cnName": "塔莉垭",
       "byBracket": {
         "1": {
-          "winRate": 50.86,
-          "pickRate": 2.63,
+          "winRate": 50.88,
+          "pickRate": 2.64,
           "banRate": 1.03,
           "strength": 5,
           "position": "Mid"
         },
         "2": {
-          "winRate": 50.93,
-          "pickRate": 2.68,
-          "banRate": 1.05,
+          "winRate": 50.86,
+          "pickRate": 2.69,
+          "banRate": 1.04,
           "strength": 5,
           "position": "Mid"
         },
         "3": {
-          "winRate": 51.79,
-          "pickRate": 2.82,
-          "banRate": 0.97,
+          "winRate": 50.7,
+          "pickRate": 2.8,
+          "banRate": 1,
           "strength": 5,
           "position": "Mid"
         },
         "4": {
-          "winRate": 52.51,
-          "pickRate": 2.93,
-          "banRate": 1,
+          "winRate": 49.65,
+          "pickRate": 2.89,
+          "banRate": 1.01,
           "strength": 5,
           "position": "Mid"
         }
@@ -3871,31 +3915,31 @@
       "cnName": "泰隆",
       "byBracket": {
         "1": {
-          "winRate": 50.23,
-          "pickRate": 2.11,
-          "banRate": 0.99,
+          "winRate": 50.63,
+          "pickRate": 2.15,
+          "banRate": 1,
           "strength": 5,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 50.19,
-          "pickRate": 2.14,
+          "winRate": 50.63,
+          "pickRate": 2.19,
           "banRate": 1.04,
           "strength": 5,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 50.76,
-          "pickRate": 2.56,
-          "banRate": 1.67,
+          "winRate": 50.21,
+          "pickRate": 2.69,
+          "banRate": 1.66,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 53.35,
-          "pickRate": 4.84,
-          "banRate": 5.87,
-          "strength": 2,
+          "winRate": 52.91,
+          "pickRate": 4.76,
+          "banRate": 5.78,
+          "strength": 3,
           "position": "Jungle"
         }
       }
@@ -3907,30 +3951,30 @@
       "cnName": "提莫",
       "byBracket": {
         "1": {
-          "winRate": 52.81,
-          "pickRate": 5.17,
-          "banRate": 24.38,
+          "winRate": 52.58,
+          "pickRate": 5.14,
+          "banRate": 24.71,
           "strength": 2,
           "position": "Baron"
         },
         "2": {
-          "winRate": 52.96,
-          "pickRate": 5.21,
-          "banRate": 23.79,
+          "winRate": 52.46,
+          "pickRate": 5.16,
+          "banRate": 24.14,
           "strength": 2,
           "position": "Baron"
         },
         "3": {
-          "winRate": 52.67,
-          "pickRate": 5.08,
-          "banRate": 18.71,
+          "winRate": 52.28,
+          "pickRate": 4.99,
+          "banRate": 19.12,
           "strength": 2,
           "position": "Baron"
         },
         "4": {
-          "winRate": 49.55,
-          "pickRate": 4.03,
-          "banRate": 10.45,
+          "winRate": 50.5,
+          "pickRate": 4.21,
+          "banRate": 10.53,
           "strength": 3,
           "position": "Baron"
         }
@@ -3943,30 +3987,30 @@
       "cnName": "锤石",
       "byBracket": {
         "1": {
-          "winRate": 51.36,
-          "pickRate": 15.53,
-          "banRate": 17.04,
+          "winRate": 51.6,
+          "pickRate": 15.64,
+          "banRate": 17.24,
           "strength": 0,
           "position": "Support"
         },
         "2": {
-          "winRate": 51.27,
-          "pickRate": 15.7,
-          "banRate": 16.97,
+          "winRate": 51.43,
+          "pickRate": 15.79,
+          "banRate": 17.15,
           "strength": 0,
           "position": "Support"
         },
         "3": {
-          "winRate": 51.31,
-          "pickRate": 16.06,
-          "banRate": 17.62,
+          "winRate": 51.22,
+          "pickRate": 16.15,
+          "banRate": 17.91,
           "strength": 0,
           "position": "Support"
         },
         "4": {
-          "winRate": 51.69,
-          "pickRate": 16.62,
-          "banRate": 17.34,
+          "winRate": 51.73,
+          "pickRate": 16.74,
+          "banRate": 17.5,
           "strength": 0,
           "position": "Support"
         }
@@ -3979,31 +4023,31 @@
       "cnName": "崔丝塔娜",
       "byBracket": {
         "1": {
-          "winRate": 48.04,
-          "pickRate": 8.03,
+          "winRate": 48.31,
+          "pickRate": 8.14,
           "banRate": 0.29,
           "strength": 3,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 48.07,
-          "pickRate": 7.99,
+          "winRate": 48.44,
+          "pickRate": 8.1,
           "banRate": 0.27,
           "strength": 3,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 47.97,
-          "pickRate": 7.29,
-          "banRate": 0.18,
+          "winRate": 48.09,
+          "pickRate": 7.38,
+          "banRate": 0.17,
           "strength": 3,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 47.62,
-          "pickRate": 5.19,
-          "banRate": 0.1,
-          "strength": 4,
+          "winRate": 46.92,
+          "pickRate": 5.32,
+          "banRate": 0.09,
+          "strength": 3,
           "position": "Dragon"
         }
       }
@@ -4015,30 +4059,30 @@
       "cnName": "泰达米尔",
       "byBracket": {
         "1": {
-          "winRate": 46.35,
-          "pickRate": 1.83,
-          "banRate": 20.74,
+          "winRate": 45.97,
+          "pickRate": 1.89,
+          "banRate": 20.47,
           "strength": 4,
           "position": "Baron"
         },
         "2": {
-          "winRate": 46.35,
-          "pickRate": 1.75,
-          "banRate": 19.98,
+          "winRate": 46.06,
+          "pickRate": 1.81,
+          "banRate": 19.74,
           "strength": 4,
           "position": "Baron"
         },
         "3": {
-          "winRate": 46.22,
-          "pickRate": 1.52,
-          "banRate": 13.88,
+          "winRate": 46.94,
+          "pickRate": 1.56,
+          "banRate": 13.73,
           "strength": 5,
           "position": "Baron"
         },
         "4": {
-          "winRate": 45.96,
-          "pickRate": 1.52,
-          "banRate": 8.05,
+          "winRate": 44.23,
+          "pickRate": 1.69,
+          "banRate": 8.08,
           "strength": 5,
           "position": "Baron"
         }
@@ -4051,30 +4095,30 @@
       "cnName": "崔斯特",
       "byBracket": {
         "1": {
-          "winRate": 49.37,
-          "pickRate": 5.97,
-          "banRate": 0.9,
+          "winRate": 49.53,
+          "pickRate": 6.17,
+          "banRate": 0.93,
           "strength": 4,
           "position": "Mid"
         },
         "2": {
-          "winRate": 49.42,
-          "pickRate": 6.06,
-          "banRate": 0.92,
+          "winRate": 49.33,
+          "pickRate": 6.26,
+          "banRate": 0.95,
           "strength": 4,
           "position": "Mid"
         },
         "3": {
-          "winRate": 49.54,
-          "pickRate": 6.6,
-          "banRate": 1.15,
+          "winRate": 49.34,
+          "pickRate": 6.79,
+          "banRate": 1.26,
           "strength": 4,
           "position": "Mid"
         },
         "4": {
-          "winRate": 48.65,
-          "pickRate": 8.05,
-          "banRate": 2.4,
+          "winRate": 49.39,
+          "pickRate": 7.61,
+          "banRate": 2.43,
           "strength": 3,
           "position": "Mid"
         }
@@ -4087,30 +4131,30 @@
       "cnName": "图奇",
       "byBracket": {
         "1": {
-          "winRate": 50.45,
-          "pickRate": 7.36,
-          "banRate": 2.8,
+          "winRate": 50.4,
+          "pickRate": 7.35,
+          "banRate": 2.78,
           "strength": 2,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 50.4,
-          "pickRate": 7.52,
-          "banRate": 2.99,
+          "winRate": 50.34,
+          "pickRate": 7.5,
+          "banRate": 2.97,
           "strength": 2,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 50.15,
-          "pickRate": 8.46,
-          "banRate": 4.13,
+          "winRate": 50.31,
+          "pickRate": 8.35,
+          "banRate": 4.04,
           "strength": 2,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 48.97,
-          "pickRate": 7.32,
-          "banRate": 3.03,
+          "winRate": 50.25,
+          "pickRate": 7.42,
+          "banRate": 2.9,
           "strength": 2,
           "position": "Dragon"
         }
@@ -4123,30 +4167,30 @@
       "cnName": "厄加特",
       "byBracket": {
         "1": {
-          "winRate": 48.98,
-          "pickRate": 3.49,
-          "banRate": 2.06,
-          "strength": 3,
+          "winRate": 48.85,
+          "pickRate": 3.6,
+          "banRate": 2.09,
+          "strength": 4,
           "position": "Baron"
         },
         "2": {
-          "winRate": 49.01,
-          "pickRate": 3.49,
-          "banRate": 1.98,
+          "winRate": 48.8,
+          "pickRate": 3.61,
+          "banRate": 2.02,
           "strength": 3,
           "position": "Baron"
         },
         "3": {
-          "winRate": 49.2,
-          "pickRate": 3.12,
-          "banRate": 1.32,
+          "winRate": 48.64,
+          "pickRate": 3.24,
+          "banRate": 1.33,
           "strength": 4,
           "position": "Baron"
         },
         "4": {
-          "winRate": 49.05,
-          "pickRate": 2.27,
-          "banRate": 0.51,
+          "winRate": 49.03,
+          "pickRate": 2.44,
+          "banRate": 0.49,
           "strength": 5,
           "position": "Baron"
         }
@@ -4159,30 +4203,30 @@
       "cnName": "韦鲁斯",
       "byBracket": {
         "1": {
-          "winRate": 50.56,
+          "winRate": 49.6,
           "pickRate": 5.36,
           "banRate": 0.41,
           "strength": 3,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 50.46,
-          "pickRate": 5.4,
-          "banRate": 0.37,
+          "winRate": 49.48,
+          "pickRate": 5.39,
+          "banRate": 0.36,
           "strength": 3,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 49.94,
-          "pickRate": 5.48,
-          "banRate": 0.29,
+          "winRate": 49.43,
+          "pickRate": 5.42,
+          "banRate": 0.28,
           "strength": 3,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 49.42,
-          "pickRate": 5.64,
-          "banRate": 0.16,
+          "winRate": 48.88,
+          "pickRate": 5.52,
+          "banRate": 0.22,
           "strength": 3,
           "position": "Dragon"
         }
@@ -4195,30 +4239,30 @@
       "cnName": "薇恩",
       "byBracket": {
         "1": {
-          "winRate": 49.35,
-          "pickRate": 6.36,
-          "banRate": 5.63,
+          "winRate": 49.49,
+          "pickRate": 6.39,
+          "banRate": 5.53,
           "strength": 3,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 49.28,
-          "pickRate": 6.35,
-          "banRate": 5.21,
+          "winRate": 49.53,
+          "pickRate": 6.36,
+          "banRate": 5.08,
           "strength": 3,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 48.91,
-          "pickRate": 6.46,
-          "banRate": 3.99,
+          "winRate": 49.3,
+          "pickRate": 6.45,
+          "banRate": 3.95,
           "strength": 2,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 50.31,
-          "pickRate": 6.74,
-          "banRate": 3.32,
+          "winRate": 50.21,
+          "pickRate": 6.72,
+          "banRate": 3.4,
           "strength": 2,
           "position": "Dragon"
         }
@@ -4231,30 +4275,30 @@
       "cnName": "维迦",
       "byBracket": {
         "1": {
-          "winRate": 51.3,
-          "pickRate": 9.45,
-          "banRate": 14.43,
+          "winRate": 51.2,
+          "pickRate": 9.55,
+          "banRate": 14.54,
           "strength": 1,
           "position": "Mid"
         },
         "2": {
-          "winRate": 51.19,
-          "pickRate": 9.39,
-          "banRate": 13.56,
+          "winRate": 51.13,
+          "pickRate": 9.5,
+          "banRate": 13.66,
           "strength": 1,
           "position": "Mid"
         },
         "3": {
-          "winRate": 50.92,
-          "pickRate": 9,
-          "banRate": 8.82,
+          "winRate": 50.98,
+          "pickRate": 8.98,
+          "banRate": 9.09,
           "strength": 2,
           "position": "Mid"
         },
         "4": {
-          "winRate": 49.58,
-          "pickRate": 5.83,
-          "banRate": 4.42,
+          "winRate": 50.44,
+          "pickRate": 6.16,
+          "banRate": 4.72,
           "strength": 4,
           "position": "Mid"
         }
@@ -4267,29 +4311,29 @@
       "cnName": "维克兹",
       "byBracket": {
         "1": {
-          "winRate": 49.8,
-          "pickRate": 2.76,
-          "banRate": 0.68,
+          "winRate": 50.7,
+          "pickRate": 2.85,
+          "banRate": 0.69,
           "strength": 5,
           "position": "Mid"
         },
         "2": {
-          "winRate": 49.78,
-          "pickRate": 2.8,
-          "banRate": 0.68,
+          "winRate": 50.67,
+          "pickRate": 2.9,
+          "banRate": 0.69,
           "strength": 5,
           "position": "Mid"
         },
         "3": {
-          "winRate": 48.93,
-          "pickRate": 2.79,
-          "banRate": 0.52,
+          "winRate": 50.89,
+          "pickRate": 2.88,
+          "banRate": 0.53,
           "strength": 5,
           "position": "Mid"
         },
         "4": {
-          "winRate": 50.91,
-          "pickRate": 1.96,
+          "winRate": 50.26,
+          "pickRate": 1.97,
           "banRate": 0.23,
           "strength": 5,
           "position": "Mid"
@@ -4303,30 +4347,30 @@
       "cnName": "薇古丝",
       "byBracket": {
         "1": {
-          "winRate": 49.69,
-          "pickRate": 2.19,
-          "banRate": 0.65,
+          "winRate": 49.22,
+          "pickRate": 2.17,
+          "banRate": 0.66,
           "strength": 5,
           "position": "Mid"
         },
         "2": {
-          "winRate": 49.47,
-          "pickRate": 2.17,
+          "winRate": 49.3,
+          "pickRate": 2.14,
           "banRate": 0.6,
           "strength": 5,
           "position": "Mid"
         },
         "3": {
-          "winRate": 50,
-          "pickRate": 2.07,
-          "banRate": 0.4,
+          "winRate": 49.49,
+          "pickRate": 2.09,
+          "banRate": 0.39,
           "strength": 5,
           "position": "Mid"
         },
         "4": {
-          "winRate": 50.9,
-          "pickRate": 1.91,
-          "banRate": 0.3,
+          "winRate": 52.75,
+          "pickRate": 1.99,
+          "banRate": 0.32,
           "strength": 5,
           "position": "Mid"
         }
@@ -4339,30 +4383,30 @@
       "cnName": "蔚",
       "byBracket": {
         "1": {
-          "winRate": 49.84,
-          "pickRate": 4.46,
-          "banRate": 0.56,
-          "strength": 4,
-          "position": "Jungle"
-        },
-        "2": {
-          "winRate": 49.78,
-          "pickRate": 4.47,
-          "banRate": 0.56,
-          "strength": 4,
-          "position": "Jungle"
-        },
-        "3": {
-          "winRate": 49.79,
-          "pickRate": 4.36,
+          "winRate": 49.37,
+          "pickRate": 4.49,
           "banRate": 0.55,
           "strength": 4,
           "position": "Jungle"
         },
+        "2": {
+          "winRate": 49.41,
+          "pickRate": 4.48,
+          "banRate": 0.54,
+          "strength": 4,
+          "position": "Jungle"
+        },
+        "3": {
+          "winRate": 50.06,
+          "pickRate": 4.35,
+          "banRate": 0.53,
+          "strength": 4,
+          "position": "Jungle"
+        },
         "4": {
-          "winRate": 48.93,
-          "pickRate": 4.44,
-          "banRate": 0.58,
+          "winRate": 48.61,
+          "pickRate": 4.81,
+          "banRate": 0.61,
           "strength": 4,
           "position": "Jungle"
         }
@@ -4375,30 +4419,30 @@
       "cnName": "佛耶戈",
       "byBracket": {
         "1": {
-          "winRate": 47.33,
-          "pickRate": 3.8,
-          "banRate": 2.16,
+          "winRate": 47.83,
+          "pickRate": 3.7,
+          "banRate": 2.15,
           "strength": 5,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 47.26,
-          "pickRate": 3.54,
-          "banRate": 1.98,
+          "winRate": 47.69,
+          "pickRate": 3.46,
+          "banRate": 1.97,
           "strength": 5,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 46.37,
-          "pickRate": 3.06,
-          "banRate": 1.31,
+          "winRate": 47.42,
+          "pickRate": 3.02,
+          "banRate": 1.3,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 49.22,
-          "pickRate": 4.52,
-          "banRate": 1.27,
+          "winRate": 47.02,
+          "pickRate": 4.4,
+          "banRate": 1.22,
           "strength": 5,
           "position": "Jungle"
         }
@@ -4411,30 +4455,30 @@
       "cnName": "维克托",
       "byBracket": {
         "1": {
-          "winRate": 51.92,
-          "pickRate": 4.91,
+          "winRate": 52.47,
+          "pickRate": 4.92,
           "banRate": 1.1,
           "strength": 3,
           "position": "Mid"
         },
         "2": {
-          "winRate": 51.65,
+          "winRate": 52.26,
           "pickRate": 4.95,
-          "banRate": 0.99,
+          "banRate": 1,
           "strength": 3,
           "position": "Mid"
         },
         "3": {
-          "winRate": 51,
-          "pickRate": 4.78,
-          "banRate": 0.66,
+          "winRate": 51.58,
+          "pickRate": 4.77,
+          "banRate": 0.67,
           "strength": 3,
           "position": "Mid"
         },
         "4": {
-          "winRate": 48.92,
-          "pickRate": 5.19,
-          "banRate": 0.51,
+          "winRate": 49.16,
+          "pickRate": 5.08,
+          "banRate": 0.45,
           "strength": 4,
           "position": "Mid"
         }
@@ -4447,30 +4491,30 @@
       "cnName": "弗拉基米尔",
       "byBracket": {
         "1": {
-          "winRate": 52.38,
-          "pickRate": 5.2,
-          "banRate": 3.76,
-          "strength": 2,
-          "position": "Mid"
-        },
-        "2": {
-          "winRate": 52.28,
-          "pickRate": 5.31,
+          "winRate": 52.27,
+          "pickRate": 5.14,
           "banRate": 3.79,
           "strength": 2,
           "position": "Mid"
         },
+        "2": {
+          "winRate": 52.38,
+          "pickRate": 5.25,
+          "banRate": 3.84,
+          "strength": 2,
+          "position": "Mid"
+        },
         "3": {
-          "winRate": 52.13,
-          "pickRate": 6.15,
-          "banRate": 4.35,
+          "winRate": 51.92,
+          "pickRate": 6.1,
+          "banRate": 4.4,
           "strength": 2,
           "position": "Mid"
         },
         "4": {
-          "winRate": 52.08,
-          "pickRate": 8.13,
-          "banRate": 5.81,
+          "winRate": 51.39,
+          "pickRate": 8.34,
+          "banRate": 5.94,
           "strength": 1,
           "position": "Mid"
         }
@@ -4483,30 +4527,30 @@
       "cnName": "沃利贝尔",
       "byBracket": {
         "1": {
-          "winRate": 49.25,
-          "pickRate": 5.46,
-          "banRate": 5.87,
+          "winRate": 49.33,
+          "pickRate": 5.43,
+          "banRate": 5.81,
           "strength": 3,
           "position": "Baron"
         },
         "2": {
-          "winRate": 49.25,
-          "pickRate": 5.35,
-          "banRate": 5.43,
+          "winRate": 49.28,
+          "pickRate": 5.3,
+          "banRate": 5.38,
           "strength": 3,
           "position": "Baron"
         },
         "3": {
-          "winRate": 48.9,
-          "pickRate": 5.07,
-          "banRate": 3.77,
+          "winRate": 49.11,
+          "pickRate": 5.06,
+          "banRate": 3.73,
           "strength": 3,
           "position": "Baron"
         },
         "4": {
-          "winRate": 50.04,
-          "pickRate": 4.86,
-          "banRate": 2.38,
+          "winRate": 48.73,
+          "pickRate": 4.99,
+          "banRate": 2.35,
           "strength": 3,
           "position": "Baron"
         }
@@ -4519,30 +4563,30 @@
       "cnName": "沃里克",
       "byBracket": {
         "1": {
-          "winRate": 51.19,
-          "pickRate": 1.71,
-          "banRate": 0.41,
+          "winRate": 50.26,
+          "pickRate": 1.72,
+          "banRate": 0.4,
           "strength": 5,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 51,
+          "winRate": 50.16,
           "pickRate": 1.7,
-          "banRate": 0.41,
+          "banRate": 0.39,
           "strength": 5,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 52.25,
-          "pickRate": 1.71,
-          "banRate": 0.41,
+          "winRate": 50.69,
+          "pickRate": 1.72,
+          "banRate": 0.39,
           "strength": 5,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 50.5,
-          "pickRate": 2.8,
-          "banRate": 0.44,
+          "winRate": 50.97,
+          "pickRate": 2.68,
+          "banRate": 0.49,
           "strength": 5,
           "position": "Jungle"
         }
@@ -4555,30 +4599,30 @@
       "cnName": "孙悟空",
       "byBracket": {
         "1": {
-          "winRate": 51.14,
-          "pickRate": 1.5,
+          "winRate": 50.59,
+          "pickRate": 1.51,
           "banRate": 0.43,
           "strength": 5,
           "position": "Baron"
         },
         "2": {
-          "winRate": 51.1,
-          "pickRate": 1.56,
-          "banRate": 0.42,
+          "winRate": 50.47,
+          "pickRate": 1.57,
+          "banRate": 0.43,
           "strength": 5,
           "position": "Baron"
         },
         "3": {
-          "winRate": 51.4,
-          "pickRate": 1.9,
-          "banRate": 0.4,
+          "winRate": 50.67,
+          "pickRate": 1.91,
+          "banRate": 0.44,
           "strength": 5,
           "position": "Baron"
         },
         "4": {
-          "winRate": 49.47,
-          "pickRate": 2.18,
-          "banRate": 0.25,
+          "winRate": 50.8,
+          "pickRate": 2.15,
+          "banRate": 0.27,
           "strength": 5,
           "position": "Baron"
         }
@@ -4591,29 +4635,29 @@
       "cnName": "霞",
       "byBracket": {
         "1": {
-          "winRate": 50.59,
-          "pickRate": 5.4,
-          "banRate": 0.35,
-          "strength": 3,
-          "position": "Dragon"
-        },
-        "2": {
-          "winRate": 50.52,
-          "pickRate": 5.32,
-          "banRate": 0.33,
-          "strength": 3,
-          "position": "Dragon"
-        },
-        "3": {
-          "winRate": 50.44,
-          "pickRate": 5.48,
+          "winRate": 51.24,
+          "pickRate": 5.35,
           "banRate": 0.34,
           "strength": 3,
           "position": "Dragon"
         },
+        "2": {
+          "winRate": 51.29,
+          "pickRate": 5.28,
+          "banRate": 0.32,
+          "strength": 3,
+          "position": "Dragon"
+        },
+        "3": {
+          "winRate": 51.01,
+          "pickRate": 5.54,
+          "banRate": 0.31,
+          "strength": 3,
+          "position": "Dragon"
+        },
         "4": {
-          "winRate": 50.37,
-          "pickRate": 7.01,
+          "winRate": 51.09,
+          "pickRate": 6.64,
           "banRate": 0.5,
           "strength": 2,
           "position": "Dragon"
@@ -4627,31 +4671,31 @@
       "cnName": "赵信",
       "byBracket": {
         "1": {
-          "winRate": 51.02,
-          "pickRate": 8.09,
-          "banRate": 1.52,
+          "winRate": 51.14,
+          "pickRate": 8.22,
+          "banRate": 1.57,
           "strength": 2,
           "position": "Jungle"
         },
         "2": {
-          "winRate": 50.91,
-          "pickRate": 8.04,
-          "banRate": 1.47,
+          "winRate": 51.26,
+          "pickRate": 8.17,
+          "banRate": 1.52,
           "strength": 2,
           "position": "Jungle"
         },
         "3": {
-          "winRate": 51.33,
-          "pickRate": 7.69,
-          "banRate": 1.29,
+          "winRate": 51.64,
+          "pickRate": 7.75,
+          "banRate": 1.34,
           "strength": 2,
           "position": "Jungle"
         },
         "4": {
-          "winRate": 50.39,
-          "pickRate": 8.63,
-          "banRate": 1.1,
-          "strength": 1,
+          "winRate": 49.23,
+          "pickRate": 8.5,
+          "banRate": 1.15,
+          "strength": 2,
           "position": "Jungle"
         }
       }
@@ -4663,30 +4707,30 @@
       "cnName": "亚索",
       "byBracket": {
         "1": {
-          "winRate": 47.73,
-          "pickRate": 8.05,
-          "banRate": 9.56,
+          "winRate": 47.57,
+          "pickRate": 8.07,
+          "banRate": 9.49,
           "strength": 2,
           "position": "Mid"
         },
         "2": {
-          "winRate": 47.79,
-          "pickRate": 7.79,
-          "banRate": 9.02,
+          "winRate": 47.56,
+          "pickRate": 7.8,
+          "banRate": 8.95,
           "strength": 2,
           "position": "Mid"
         },
         "3": {
-          "winRate": 47.63,
+          "winRate": 47.79,
           "pickRate": 7.13,
-          "banRate": 6.98,
+          "banRate": 6.86,
           "strength": 2,
           "position": "Mid"
         },
         "4": {
-          "winRate": 47.63,
-          "pickRate": 7.6,
-          "banRate": 6.48,
+          "winRate": 47.52,
+          "pickRate": 7.95,
+          "banRate": 6.33,
           "strength": 2,
           "position": "Mid"
         }
@@ -4699,30 +4743,30 @@
       "cnName": "永恩",
       "byBracket": {
         "1": {
-          "winRate": 49.55,
-          "pickRate": 4.65,
-          "banRate": 6.11,
+          "winRate": 49.38,
+          "pickRate": 4.61,
+          "banRate": 6.04,
           "strength": 3,
           "position": "Baron"
         },
         "2": {
-          "winRate": 49.5,
-          "pickRate": 4.62,
-          "banRate": 5.83,
+          "winRate": 49.24,
+          "pickRate": 4.59,
+          "banRate": 5.77,
           "strength": 3,
           "position": "Baron"
         },
         "3": {
-          "winRate": 50.24,
-          "pickRate": 4.67,
-          "banRate": 4.79,
+          "winRate": 49.3,
+          "pickRate": 4.62,
+          "banRate": 4.68,
           "strength": 3,
           "position": "Baron"
         },
         "4": {
-          "winRate": 50.39,
-          "pickRate": 6.09,
-          "banRate": 4.78,
+          "winRate": 50.16,
+          "pickRate": 6.1,
+          "banRate": 4.89,
           "strength": 3,
           "position": "Baron"
         }
@@ -4735,30 +4779,30 @@
       "cnName": "芸阿娜",
       "byBracket": {
         "1": {
-          "winRate": 48.04,
-          "pickRate": 5.24,
-          "banRate": 3.58,
+          "winRate": 48.14,
+          "pickRate": 5.12,
+          "banRate": 3.43,
           "strength": 3,
           "position": "Dragon"
         },
         "2": {
-          "winRate": 47.78,
-          "pickRate": 4.93,
-          "banRate": 3.26,
+          "winRate": 47.97,
+          "pickRate": 4.82,
+          "banRate": 3.13,
           "strength": 3,
           "position": "Dragon"
         },
         "3": {
-          "winRate": 47.43,
-          "pickRate": 4.53,
-          "banRate": 2.62,
+          "winRate": 47.63,
+          "pickRate": 4.51,
+          "banRate": 2.45,
           "strength": 3,
           "position": "Dragon"
         },
         "4": {
-          "winRate": 48.6,
-          "pickRate": 5.16,
-          "banRate": 2.41,
+          "winRate": 48.26,
+          "pickRate": 5.39,
+          "banRate": 2.31,
           "strength": 3,
           "position": "Dragon"
         }
@@ -4771,30 +4815,30 @@
       "cnName": "悠米",
       "byBracket": {
         "1": {
-          "winRate": 47.29,
-          "pickRate": 7.38,
-          "banRate": 32.73,
+          "winRate": 47.27,
+          "pickRate": 7.22,
+          "banRate": 32.88,
           "strength": 3,
           "position": "Support"
         },
         "2": {
-          "winRate": 47.15,
-          "pickRate": 7.54,
-          "banRate": 33.23,
+          "winRate": 47.11,
+          "pickRate": 7.36,
+          "banRate": 33.45,
           "strength": 3,
           "position": "Support"
         },
         "3": {
-          "winRate": 47.32,
-          "pickRate": 9.57,
-          "banRate": 41.45,
-          "strength": 1,
+          "winRate": 47.23,
+          "pickRate": 9.33,
+          "banRate": 41.7,
+          "strength": 2,
           "position": "Support"
         },
         "4": {
-          "winRate": 45.58,
-          "pickRate": 7.35,
-          "banRate": 36.93,
+          "winRate": 44.78,
+          "pickRate": 7.25,
+          "banRate": 36.78,
           "strength": 2,
           "position": "Support"
         }
@@ -4807,29 +4851,29 @@
       "cnName": "劫",
       "byBracket": {
         "1": {
-          "winRate": 50.18,
-          "pickRate": 3.72,
-          "banRate": 2.4,
+          "winRate": 50.54,
+          "pickRate": 3.74,
+          "banRate": 2.36,
           "strength": 4,
           "position": "Mid"
         },
         "2": {
-          "winRate": 50.26,
-          "pickRate": 3.73,
-          "banRate": 2.35,
+          "winRate": 50.59,
+          "pickRate": 3.76,
+          "banRate": 2.3,
           "strength": 4,
           "position": "Mid"
         },
         "3": {
-          "winRate": 50.51,
-          "pickRate": 3.98,
-          "banRate": 2.71,
+          "winRate": 50.48,
+          "pickRate": 4.03,
+          "banRate": 2.67,
           "strength": 4,
           "position": "Mid"
         },
         "4": {
-          "winRate": 51.12,
-          "pickRate": 5.02,
+          "winRate": 50.63,
+          "pickRate": 5.26,
           "banRate": 4.7,
           "strength": 3,
           "position": "Mid"
@@ -4843,29 +4887,29 @@
       "cnName": "泽丽",
       "byBracket": {
         "1": {
-          "winRate": 49.07,
+          "winRate": 49.84,
+          "pickRate": 1.12,
+          "banRate": 0.03,
+          "strength": 4,
+          "position": "Dragon"
+        },
+        "2": {
+          "winRate": 50.12,
           "pickRate": 1.1,
           "banRate": 0.02,
           "strength": 4,
           "position": "Dragon"
         },
-        "2": {
-          "winRate": 48.95,
-          "pickRate": 1.08,
+        "3": {
+          "winRate": 50.01,
+          "pickRate": 1.19,
           "banRate": 0.02,
           "strength": 4,
           "position": "Dragon"
         },
-        "3": {
-          "winRate": 48.88,
-          "pickRate": 1.19,
-          "banRate": 0.01,
-          "strength": 4,
-          "position": "Dragon"
-        },
         "4": {
-          "winRate": 52.74,
-          "pickRate": 1.81,
+          "winRate": 51.08,
+          "pickRate": 1.89,
           "banRate": 0.01,
           "strength": 4,
           "position": "Dragon"
@@ -4879,30 +4923,30 @@
       "cnName": "吉格斯",
       "byBracket": {
         "1": {
-          "winRate": 48.54,
-          "pickRate": 6.56,
-          "banRate": 2.95,
+          "winRate": 48.59,
+          "pickRate": 6.61,
+          "banRate": 2.98,
           "strength": 3,
           "position": "Mid"
         },
         "2": {
-          "winRate": 48.68,
-          "pickRate": 6.62,
-          "banRate": 2.83,
+          "winRate": 48.69,
+          "pickRate": 6.65,
+          "banRate": 2.87,
           "strength": 3,
           "position": "Mid"
         },
         "3": {
-          "winRate": 48.62,
-          "pickRate": 6.57,
+          "winRate": 48.36,
+          "pickRate": 6.53,
           "banRate": 2.15,
           "strength": 3,
           "position": "Mid"
         },
         "4": {
-          "winRate": 46.62,
-          "pickRate": 4.74,
-          "banRate": 0.98,
+          "winRate": 47,
+          "pickRate": 4.84,
+          "banRate": 0.91,
           "strength": 5,
           "position": "Mid"
         }
@@ -4915,23 +4959,23 @@
       "cnName": "基兰",
       "byBracket": {
         "2": {
-          "winRate": 50.86,
-          "pickRate": 1.01,
-          "banRate": 0.78,
+          "winRate": 51.1,
+          "pickRate": 1.02,
+          "banRate": 0.77,
           "strength": 5,
           "position": "Support"
         },
         "3": {
-          "winRate": 51.87,
-          "pickRate": 1.15,
-          "banRate": 0.89,
+          "winRate": 52.18,
+          "pickRate": 1.19,
+          "banRate": 0.87,
           "strength": 5,
           "position": "Support"
         },
         "4": {
-          "winRate": 51.49,
-          "pickRate": 1.61,
-          "banRate": 1.1,
+          "winRate": 52.17,
+          "pickRate": 1.52,
+          "banRate": 1.11,
           "strength": 5,
           "position": "Support"
         }
@@ -4944,8 +4988,8 @@
       "cnName": "佐伊",
       "byBracket": {
         "4": {
-          "winRate": 53.84,
-          "pickRate": 1.46,
+          "winRate": 53.07,
+          "pickRate": 1.42,
           "banRate": 0.44,
           "strength": 5,
           "position": "Mid"
@@ -4959,30 +5003,30 @@
       "cnName": "婕拉",
       "byBracket": {
         "1": {
-          "winRate": 52.37,
-          "pickRate": 2.53,
-          "banRate": 35.96,
+          "winRate": 52.73,
+          "pickRate": 2.55,
+          "banRate": 36.22,
           "strength": 1,
           "position": "Mid"
         },
         "2": {
-          "winRate": 52.22,
-          "pickRate": 2.57,
-          "banRate": 35.96,
+          "winRate": 52.63,
+          "pickRate": 2.58,
+          "banRate": 36.15,
           "strength": 2,
           "position": "Mid"
         },
         "3": {
-          "winRate": 52.1,
-          "pickRate": 2.63,
-          "banRate": 29.93,
+          "winRate": 51.91,
+          "pickRate": 2.64,
+          "banRate": 30.12,
           "strength": 2,
           "position": "Mid"
         },
         "4": {
-          "winRate": 51.11,
-          "pickRate": 1.9,
-          "banRate": 16.56,
+          "winRate": 50.07,
+          "pickRate": 1.92,
+          "banRate": 17.18,
           "strength": 4,
           "position": "Mid"
         }
