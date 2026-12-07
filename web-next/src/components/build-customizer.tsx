@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { DuelPanel } from "@/components/duel-panel";
+import { BattleSimTools } from "@/components/battle-sim-tools";
 import { visibleBuildVariants, type ChampionBuilds } from "@/lib/builds";
 import {
   blockedItems,
@@ -730,6 +731,8 @@ export function BuildCustomizer({ name, data, comparisonChoices, seed }: {
                        onScaledChange={setScaled} />
       <DuelPanel name={name} itemSlugs={allSlugs} runeNames={runeNames} level={level}
                  scaled={scaled} />
+      <BattleSimTools name={name} itemSlugs={allSlugs} runeNames={runeNames} level={level}
+                      scaled={scaled} choices={[...savedChoices, ...comparisonChoices]} />
       <ChampionAbilitiesPanel
         name={name}
         itemSlugs={allSlugs}

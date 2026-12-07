@@ -197,9 +197,9 @@ export function AlbumDetail({ id }: { id: string }) {
                   <Link
                     href={`/build?champion=${build.championSlug}&tab=lab&items=${build.items.join(",")}&runes=${encodeURIComponent(build.runes.join(","))}`}
                     className="text-xs font-semibold text-accent transition hover:opacity-80"
-                    title="Load this exact loadout into the Custom Build Lab"
+                    title="Load this exact loadout into the Battle Sim"
                   >
-                    Open in Custom Lab →
+                    Open in Battle Sim →
                   </Link>
                 )}
               </div>

@@ -58,9 +58,9 @@ const TABS = [
   },
   {
     id: "customize",
-    label: "Custom Build Lab",
-    shortLabel: "Custom Lab",
-    help: "Build from scratch or load a generated build. Add or remove items and runes, inspect live stats, and compare your custom loadout before you commit to it.",
+    label: "Battle Sim",
+    shortLabel: "Battle Sim",
+    help: "Build from scratch or load a generated build, then fight with it: duel any champion, run 200 fights against another build, write your own combo, and see burst and kill thresholds.",
   },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
@@ -395,6 +395,10 @@ export function BuildStudio({ initialChampion, initialTab, initialLab, initialCo
             generator page long before a build was even asked for. */}
         {effectiveTab === "ranked" && (
           <RankedBuilds champion={rec.champion.name} slug={rec.champion.slug} />
+        )}
+        {effectiveTab === "customize" && builds && (
+          <img src="/battle-sim-banner.jpg" alt="Battle Sim" width={1584} height={672}
+               className="mb-3 h-36 w-full rounded-[1.4rem] border border-white/[0.1] object-cover object-center sm:h-44" />
         )}
         {effectiveTab === "customize" && builds && (
           <BuildCustomizer

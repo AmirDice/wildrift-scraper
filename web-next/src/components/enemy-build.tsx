@@ -955,7 +955,7 @@ function QuotaWall({ quota, signedIn, authConfigured }: {
       <p className="mt-1 text-xs leading-relaxed text-muted">
         {canUpgrade
           ? `Sign in with Google to unlock ${SIGNED_IN_DAILY_BUILDS} more, right now. Every generation is a real model call, which is what the cap is protecting.`
-          : `Your allowance resets ${hours == null ? "at midnight UTC" : `in about ${hours} hours`}. Recommended builds and the Custom Build Lab stay open in the meantime.`}
+          : `Your allowance resets ${hours == null ? "at midnight UTC" : `in about ${hours} hours`}. Recommended builds and the Battle Sim stay open in the meantime.`}
       </p>
       {canUpgrade && (
         <div className="mt-3">

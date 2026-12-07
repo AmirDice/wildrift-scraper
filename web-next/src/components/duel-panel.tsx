@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { duel, mutualDuel, championTarget, dummyTarget, type DuelResult, type DuelTarget, type MutualDuelResult } from "@/lib/engine";
-import { blockedItems, hasSimulatableKit } from "@/lib/customizer-data";
+import { blockedItems, championAbilities, hasSimulatableKit } from "@/lib/customizer-data";
 import { rosterList } from "@/lib/threat";
 import engineData from "@/data/engine.json";
 import buildsData from "@/data/builds.json";
@@ -48,6 +48,22 @@ const LADDER = ladderBuildsData as Record<string, {
 
 const abilityName = (champ: string, slot: string): string =>
   DATA.formulas?.[champ]?.abilities?.[slot]?.name ?? slot;
+
+/** The ability's icon(s): one, or one per form for free-switching kits
+ *  (Nidalee "Javelin Toss / Takedown" shows both). */
+function AbilityIcons({ champ, slot, size = 18 }: { champ: string; slot: string; size?: number }) {
+  const ability = championAbilities(champ).find((a) => a.slot === slot);
+  const icons = ability?.formIcons?.length ? ability.formIcons : ability?.icon ? [ability.icon] : [];
+  if (!icons.length) return null;
+  return (
+    <span className="inline-flex shrink-0 -space-x-1">
+      {icons.map((src) => (
+        <img key={src} src={src} alt="" width={size} height={size}
+             className="rounded-[4px] ring-1 ring-black/40" style={{ width: size, height: size }} />
+      ))}
+    </span>
+  );
+}
 
 /** Slot letters as players say them, rather than the storage keys. */
 const SLOT_LABEL: Record<string, string> = { P: "Passive", "1": "Q", "2": "W", "3": "E", "4": "R" };
@@ -759,8 +775,9 @@ function Results({ result, attacker, enemy, scaled, dummy = false, mutual = null
                     className="flex items-center gap-1 motion-safe:animate-[fadeUp_.3s_ease-out_both]"
                     style={{ animationDelay: `${i * 45}ms` }}>
                 {i > 0 && <span className="text-faint">›</span>}
-                <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${
+                <span className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-bold ${
                   step === "auto" ? "bg-white/[0.06] text-muted" : "bg-accent/15 text-accent"}`}>
+                  {step !== "auto" && <AbilityIcons champ={attacker} slot={step} size={16} />}
                   {step === "auto" ? "attack" : SLOT_LABEL[step] ?? step}
                 </span>
               </span>
@@ -777,7 +794,8 @@ function Results({ result, attacker, enemy, scaled, dummy = false, mutual = null
           {result.casts.length === 0 && <span className="text-sm text-muted">Attacks only.</span>}
           {result.casts.map((c) => (
             <span key={c.slot}
-                  className="rounded-lg border border-line bg-white/[0.04] px-2.5 py-1 text-xs">
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white/[0.04] px-2 py-1 text-xs">
+              <AbilityIcons champ={attacker} slot={c.slot} size={20} />
               <span className="font-bold text-accent">{SLOT_LABEL[c.slot] ?? c.slot}</span>{" "}
               {abilityName(attacker, c.slot)}
               <span className="ml-1.5 font-bold tabular-nums text-muted">&times;{c.casts}</span>
@@ -803,8 +821,9 @@ function Results({ result, attacker, enemy, scaled, dummy = false, mutual = null
               {mutual.them.combo.map((step, i) => (
                 <span key={i} className="flex items-center gap-1">
                   {i > 0 && <span className="text-faint">›</span>}
-                  <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${
+                  <span className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-bold ${
                     step === "auto" ? "bg-white/[0.06] text-muted" : "bg-bad/15 text-bad"}`}>
+                    {step !== "auto" && <AbilityIcons champ={enemy} slot={step} size={16} />}
                     {step === "auto" ? "attack" : SLOT_LABEL[step] ?? step}
                   </span>
                 </span>

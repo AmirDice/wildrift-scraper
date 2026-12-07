@@ -24,7 +24,7 @@ export default async function BuildPage(props: PageProps<"/build">) {
   // at the standalone Counter Builder still lands on the right tool.
   const initialTab = search.tab === "generate" ? "generate" as const
     : search.tab === "counter" ? "counter" as const
-    : search.tab === "lab" ? "customize" as const
+    : search.tab === "lab" || search.tab === "battle-sim" ? "customize" as const
     : search.tab === "ranked" ? "ranked" as const
     : undefined;
   // ?items=slug,slug&runes=Name,Name imports a saved album build into the Lab.
@@ -70,7 +70,7 @@ export default async function BuildPage(props: PageProps<"/build">) {
             <div className="grid grid-cols-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-black/15">
               {/* Each tile is the tab's own link, the same URL the studio keeps in
                   the address bar. */}
-              {[["01", "Personal", "generate"], ["02", "Counter", "counter"], ["03", "Ranked", "ranked"], ["04", "Lab", "lab"]].map(([number, label, tab], index) => (
+              {[["01", "Personal", "generate"], ["02", "Counter", "counter"], ["03", "Ranked", "ranked"], ["04", "Battle Sim", "lab"]].map(([number, label, tab], index) => (
                 <Link key={label} href={`/build?tab=${tab}${initialChampion ? `&champion=${encodeURIComponent(initialChampion)}` : ""}`}
                   className={`min-w-0 px-3 py-3 transition hover:bg-white/[0.04] sm:min-w-[6.5rem] sm:px-4 ${index ? "border-l border-white/[0.07]" : ""}`}>
                   <p className="text-[0.58rem] font-bold tracking-[0.16em] text-accent">{number}</p>

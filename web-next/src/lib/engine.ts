@@ -2109,7 +2109,10 @@ export function rotation(name: string, st: any, target: any, window: number,
     }
     return 1;
   };
-  const comboSeq: string[] = DATA.formulas[name]?.combo ?? [];
+  // Battle Sim lets the player write their own opener; st.comboOverride
+  // replaces the champion's stored combo for this rotation only. Unset
+  // everywhere else, so every other caller is unchanged.
+  const comboSeq: string[] = (st.comboOverride as string[] | undefined) ?? DATA.formulas[name]?.combo ?? [];
   /** The KIT's own on-hit components, split by type. Gwen's Thousand Cuts and
    *  Skip 'n Slash are on-hit effects the champion carries, not stats, so an
    *  item that re-applies on-hits re-applies these too. Shared so the auto and
@@ -3682,7 +3685,7 @@ export function engineRunes(): { name: string; icon: string; tree: string; type:
  * that change damage are applied here; move speed and vamp do not move a
  * damage number and would just be noise.
  */
-function applyScaling(name: string, items: string[], runes: string[],
+export function applyScaling(name: string, items: string[], runes: string[],
                       level: number, st: any): void {
   const contributions =
     scaledBuildStats(name, items, level, runes, false)?.contributions ?? [];

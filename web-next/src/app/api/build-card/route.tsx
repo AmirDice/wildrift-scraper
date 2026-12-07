@@ -761,7 +761,7 @@ export async function GET(request: Request) {
               )}
               <div style={{ display: "flex", fontSize: 15, color: "#7f8a9e", letterSpacing: "0.02em" }}>
                 {isCustom
-                  ? "Built by hand in the WRTrueMeta Custom Lab"
+                  ? "Built by hand in the WRTrueMeta Battle Sim"
                   : "Generated & optimized by WRTrueMeta Build Studio"}
               </div>
             </div>
