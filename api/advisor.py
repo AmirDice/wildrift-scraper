@@ -118,6 +118,9 @@ ADVISOR_SECRET = os.environ.get("ADVISOR_SECRET", "")
 REQUIRE_SECRET = bool(os.environ.get("VERCEL"))
 
 MAX_BODY_BYTES = 16_384
+# The website supplies patch notes, champion details, and chat history for
+# these two tasks. Regular build requests continue to use the smaller limit.
+MAX_CONTEXT_BODY_BYTES = 65_536
 
 
 def _catalog_version() -> str:
@@ -180,7 +183,8 @@ def _agent_text(value, limit: int = 500) -> str:
     """Free text for the site agent: printable, single-spaced and bounded."""
     if not isinstance(value, str):
         return ""
-    return " ".join(c for c in value if c.isprintable()).strip()[:limit]
+    printable = "".join(c if c.isprintable() else " " for c in value)
+    return " ".join(printable.split())[:limit]
 
 
 def _agent_value(value, depth: int = 0):
@@ -434,7 +438,10 @@ class handler(BaseHTTPRequestHandler):
         except ValueError:
             self._send(400, {"error": "invalid Content-Length"})
             return
-        if length > MAX_BODY_BYTES:
+        if length < 0:
+            self._send(400, {"error": "invalid Content-Length"})
+            return
+        if length > MAX_CONTEXT_BODY_BYTES:
             self._send(413, {"error": "request body too large"})
             return
 
@@ -445,6 +452,9 @@ class handler(BaseHTTPRequestHandler):
             return
         if not isinstance(body, dict):
             self._send(400, {"error": "body must be a JSON object"})
+            return
+        if length > MAX_BODY_BYTES and body.get("task") not in ("site-agent", "compare-builds"):
+            self._send(413, {"error": "request body too large"})
             return
         if body.get("task") == "compare-builds" and not ADVISOR_SECRET:
             self._send(503, {"error": "advisor is not configured"})

@@ -7,6 +7,8 @@ it is now a publicly reachable endpoint that spends money.
 from __future__ import annotations
 
 import importlib
+import io
+import json
 import pathlib
 import sys
 
@@ -29,6 +31,42 @@ def test_comparison_task_validates_and_returns_the_advisor_verdict(monkeypatch):
     status, payload = advisor_api.build_from_request({"task": "compare-builds", "prompt": "Two finished loadouts"})
     assert status == 200 and payload == {"winner": "right", "rightScore": 82}
     assert seen == ["Two finished loadouts"]
+
+
+def post_to_advisor(monkeypatch, body):
+    encoded = json.dumps(body).encode()
+    request = object.__new__(advisor_api.handler)
+    request.headers = {"Content-Length": str(len(encoded)), "x-advisor-secret": "test-key"}
+    request.rfile = io.BytesIO(encoded)
+    sent = []
+    request._send = lambda status, payload: sent.append((status, payload))
+    monkeypatch.setattr(advisor_api, "ADVISOR_SECRET", "test-key")
+    request.do_POST()
+    return sent[0]
+
+
+def test_agent_accepts_large_site_context_and_preserves_chat_words(monkeypatch):
+    def answer(question, context, history):
+        assert question == "How do I beat Darius as Garen in lane?"
+        assert history == [{"role": "user", "content": "I usually start Trinity Force."}]
+        assert len(context["items"]) == 20
+        return {"answer": "Watch for his pull."}
+
+    monkeypatch.setattr(advisor_api, "answer_site_question", answer)
+    status, payload = post_to_advisor(monkeypatch, {
+        "task": "site-agent",
+        "question": "How do I beat Darius as Garen in lane?",
+        "context": {"items": ["Game data " * 120] * 20},
+        "history": [{"role": "user", "content": "I usually start\nTrinity Force."}],
+    })
+    assert status == 200 and payload["answer"] == "Watch for his pull."
+
+
+def test_advisor_retains_request_size_limits(monkeypatch):
+    status, _ = post_to_advisor(monkeypatch, {"champion": "Garen", "extra": "a" * 17_000})
+    assert status == 413
+    status, _ = post_to_advisor(monkeypatch, {"task": "site-agent", "context": "a" * 66_000})
+    assert status == 413
 
 
 class TestRequestValidation:
