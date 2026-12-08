@@ -108,6 +108,9 @@ jobs:
       - name: Engine model checks
         run: npx tsx scripts/engine_model_check.ts
 
+      - name: Agent data checks
+        run: npx tsx --test scripts/test_agent_context.ts
+
       # The build is the only thing that exercises every page, and it has
       # caught real breakage that typechecking alone did not.
       - name: Build

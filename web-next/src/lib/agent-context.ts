@@ -3,7 +3,7 @@ import engineData from "@/data/engine.json";
 import itemsData from "@/data/items.json";
 import { CHANGELOG, WINRATE_PATCH } from "@/lib/announcement";
 import { getChampion, getChampions, pendingChampions, regionBoard, tierLabel, type Champion } from "@/lib/data";
-import { getGlobalBySlug, getGlobalChampions } from "@/lib/cn";
+import { CN_BRACKETS, CN_DEFAULT_BRACKET, CN_META, getCnChampions, getGlobalBySlug, getGlobalChampions } from "@/lib/cn";
 import { getChampionDetails } from "@/lib/champion-details";
 import { getChampionHistory } from "@/lib/champion-history";
 import { recommendedLoadout, getChampionLoadouts, type LoadoutTab } from "@/lib/cn-loadouts";
@@ -58,10 +58,10 @@ const RUNES = (engineData as unknown as { runes: Record<string, RuneRecord> }).r
 const SLOT: Record<string, string> = { "1": "Q", "2": "W", "3": "E", "4": "R", auto: "Attack" };
 const ROLES = ["Baron", "Jungle", "Mid", "Dragon", "Support"] as const;
 type Role = (typeof ROLES)[number];
-type Region = "EU" | "NA" | "CN";
 /** Regions with a top-player board. China's was retired on 2026-11-24; China
  *  questions are answered from Tencent's published brackets instead. */
 type BoardRegion = "EU" | "NA" | "SEA";
+type Region = BoardRegion | "CN";
 
 const STAT_NAME: Record<string, string> = {
   hp: "Health", armor: "Armor", mr: "Magic Resist", ad: "Attack Damage", ap: "Ability Power",
@@ -155,8 +155,18 @@ function roleFromQuestion(q: string): Role | null {
 function regionFromQuestion(q: string): Region | null {
   if (/\b(china|chinese|cn|tencent)\b/.test(q)) return "CN";
   if (/\b(eu|europe|european|euw|eune)\b/.test(q)) return "EU";
-  if (/\b(na|north america|american|americas|us)\b/.test(q)) return "NA";
+  if (/\b(na|north america|american|americas)\b|\b(in|for|from) (the )?us\b/.test(q)) return "NA";
+  if (/\b(sea|south ?east asia|south ?east asian)\b/.test(q)) return "SEA";
   return null;
+}
+
+function patchFromQuestion(question: string): string | null {
+  return /\b(\d+\.\d+[a-z]?)\b(?![.%])/i.exec(question)?.[1]?.toLowerCase() ?? null;
+}
+
+function bracketFromQuestion(q: string) {
+  const name = /\b(diamond|master|challenger|legendary)\b/.exec(q)?.[1];
+  return CN_BRACKETS.find((option) => option.label.toLowerCase().replace("+", "") === name);
 }
 
 /** Every champion the question names, longest name first so "Master Yi" is
@@ -355,24 +365,25 @@ function regionalContrasts() {
     .slice(0, 8);
 }
 
-/** The latest patch: Riot's one-line reason per changed champion, plus the
- *  site's own write-up, which also covers items and runes. */
-function latestPatch() {
+/** Riot's standard balance changes and the site's write-up for one patch. */
+function patchDetails(patch: string) {
   const champions = getChampions().flatMap((champion) => {
     const change = getChampionHistory(champion.name).changes
-      .find((entry) => entry.patch === CURRENT_PATCH && entry.kind === "balance" && !entry.modeOnly);
+      .find((entry) => entry.patch === patch && entry.kind === "balance" && !entry.modeOnly);
     return change ? [{
       name: champion.name,
       slug: champion.slug,
       summary: change.summary,
+      notesUrl: change.url,
       changes: change.changes.slice(0, 4).map((line) => `${line.ability}: ${line.text}`.replace(/\s+/g, " ").slice(0, 200)),
     }] : [];
   });
-  const writeUp = CHANGELOG.find((entry) => entry.title.includes(`Patch ${CURRENT_PATCH}`));
+  const writeUp = CHANGELOG.find((entry) => /^Patch (\d+\.\d+[a-z]?)\b/i.exec(entry.title)?.[1]?.toLowerCase() === patch);
   return {
-    patch: CURRENT_PATCH,
+    patch,
     winRatesCollectedOn: WINRATE_PATCH,
     writeUp: writeUp?.body ?? null,
+    writeUpDate: writeUp?.date ?? null,
     champions,
   };
 }
@@ -404,7 +415,7 @@ function siteContext() {
     top30Methodology: "Top 30 is the current balance between high-skill signal, regional comparability, collection time and noise. Top 50 would add more coverage but materially increase scrape time and include a broader, less concentrated player sample.",
     chinaLoadouts: "Champion pages also carry China's Legendary-rank Classic Ranked loadout panel: the item cores, rune pages, boots, spells and matchups the whole Legendary population plays, each with its win rate and pick rate. That is a different population from the Top 30 boards.",
     tierListByRole: Object.fromEntries(ROLES.map((role) => [role, globalRanking(role).slice(0, 6)])),
-    latestPatch: latestPatch(),
+    latestPatch: patchDetails(CURRENT_PATCH),
     beginnerRecommendations: beginnerRecommendations(),
     regionalContrasts: regionalContrasts(),
     tierListData: [
@@ -602,15 +613,26 @@ function latestChange(context: NonNullable<AgentPageContext["champion"]>, patch?
   // substance. Printing summary alone produced "7.3:" with nothing after it.
   // A patch named in the question wins: "did 7.3a help Nocturne" is about
   // 7.3a even though his latest change is 7.3b.
-  const change = context.recentChanges.find((entry) =>
-    (entry.summary || entry.changes.length) && (!patch || entry.patch === patch));
+  const changes = patch
+    ? getChampionHistory(context.name).changes.filter((entry) => entry.patch === patch && !entry.modeOnly)
+    : context.recentChanges;
+  const change = changes.find((entry) => entry.summary || entry.changes.length);
   if (!change) return null;
   const lines = change.changes.map((line) => `${line.ability}: ${line.text}`.replace(/\s+/g, " "));
   return { change, lines };
 }
 
+function noChampionPatch(name: string, patch: string, href: string): AgentAnswer {
+  return {
+    source: "data",
+    answer: `I don’t have a recorded standard-mode change for ${name} in patch ${patch}.`,
+    actions: [action("Open patch history", href)],
+  };
+}
+
 function deterministicChampionAnswer(question: string, context: NonNullable<AgentPageContext["champion"]>): AgentAnswer | null {
   const q = normalizeQuestion(question);
+  const namedPatch = patchFromQuestion(question);
   const reasoning = needsReasoning(q);
   const href = `/champions/${context.slug}`;
   const name = context.name;
@@ -666,21 +688,8 @@ function deterministicChampionAnswer(question: string, context: NonNullable<Agen
   // the change, and quoting them as its effect would be inventing a result.
   if (/\b(help|helped|hurt|hurts|effect|impact|work|worked|stronger|weaker|better|worse|good now|bad now)\b/.test(q)
     && /\b(patch|buff|buffs|buffed|nerf|nerfs|nerfed|change|changes|changed|update|rework|\d+ \d+[a-z]?)\b/.test(q)) {
-    const namedPatch = q.match(/\b(\d+ \d+[a-z]?)\b/)?.[1]?.replace(" ", ".") ?? null;
     const latest = latestChange(context, namedPatch);
-    if (!latest) {
-      // Asked about a patch that did not touch this champion: say so, and
-      // name the change that did, rather than handing it to the model.
-      const last = latestChange(context);
-      if (!namedPatch || !last) return null;
-      return {
-        source: "data",
-        answer: `${name} was not changed in patch ${namedPatch}. ${name}'s most recent change was in patch ${last.change.patch}${last.change.summary ? `: ${last.change.summary}` : "."}`,
-        evidence: last.lines.slice(0, 3),
-        actions: [action("Open patch history", href)],
-        followUps: [`Did patch ${last.change.patch} help ${name}?`],
-      };
-    }
+    if (!latest) return namedPatch ? noChampionPatch(name, namedPatch, href) : null;
     const { change, lines } = latest;
     // Only a window that holds games on the patch measures it. A window that
     // names the patch but ends the day before it went live is drift.
@@ -735,14 +744,14 @@ function deterministicChampionAnswer(question: string, context: NonNullable<Agen
   }
 
   if (/\b(patch|patches|changed|change|changes|buff|buffed|buffs|nerf|nerfed|nerfs|update|updated|rework)\b/.test(q)) {
-    const latest = latestChange(context);
-    if (!latest) return null;
+    const latest = latestChange(context, namedPatch);
+    if (!latest) return namedPatch ? noChampionPatch(name, namedPatch, href) : null;
     const { change, lines } = latest;
     const live = change.patch === CURRENT_PATCH;
     return {
       source: "data",
       answer: [
-        `${name} was last changed in patch ${change.patch}${live ? ", the current patch" : ""}.`,
+        `${name} was ${namedPatch ? "changed" : "last changed"} in patch ${change.patch}${live ? ", the current patch" : ""}.`,
         change.summary,
         lines.length ? lines.join("\n") : "",
         live && WINRATE_PATCH !== CURRENT_PATCH
@@ -850,28 +859,30 @@ function deterministicChampionAnswer(question: string, context: NonNullable<Agen
 /** Which tier-list view a question is about. */
 function tierView(q: string) {
   const region = regionFromQuestion(q);
-  // China has no top-player board any more, so a China question without a
-  // bracket reads Tencent's Challenger bracket, the tier list's default.
-  const bracket = /\b(diamond|master|challenger|legendary)\b/.exec(q)?.[1]
-    ?? (region === "CN" ? "challenger" : null);
-  const tencent = region === "CN" && Boolean(bracket);
-  // Tencent's brackets have no role tiers: tierRole equals tier there.
-  const role = tencent ? null : roleFromQuestion(q);
+  const requestedBracket = bracketFromQuestion(q);
+  const bracket = region === "CN"
+    ? requestedBracket ?? CN_BRACKETS.find((option) => option.key === CN_DEFAULT_BRACKET)!
+    : null;
+  const tencent = bracket !== null;
+  const role = roleFromQuestion(q);
   const scope = tencent
-    ? `China's ${{ diamond: "Diamond+", master: "Master+", challenger: "Challenger", legendary: "Legendary" }[bracket!]} bracket`
+    ? `China's ${bracket.label} bracket`
     : region
-      ? `${region}'s top 30 board`
+      ? `${region}'s top-player board`
       : "the Global list";
-  return { region, role, tencent, scope: role ? `${scope}, among ${role} champions` : scope };
+  const href = region ? `/tier-list?region=${region}${bracket ? `&bracket=${bracket.key}` : ""}` : "/tier-list";
+  return { region, role, bracket, requestedBracket, tencent, scope, href };
 }
 
 /** The champions a view ranks, best first, each with the tier it shows there. */
 function tierPool(view: ReturnType<typeof tierView>) {
-  const source = view.region && view.region !== "CN" && !view.tencent ? regionBoard(view.region).champions : getGlobalChampions();
+  const source = view.bracket
+    ? getCnChampions(view.bracket.key, { includeFallback: false })
+    : view.region && view.region !== "CN" ? regionBoard(view.region).champions : getGlobalChampions();
   return source
-    .filter((c) => !c.statsPending && Number.isFinite(c.wr))
+    .filter((c) => (view.tencent || !c.statsPending) && Number.isFinite(c.wr))
     .filter((c) => !view.role || c.role === view.role)
-    .map((c) => ({ name: c.name, slug: c.slug, wr: c.wr, tier: view.role ? c.tierRole : c.tier }))
+    .map((c) => ({ name: c.name, slug: c.slug, role: c.role, wr: c.wr, tier: view.role ? c.tierRole : c.tier }))
     .sort((a, b) => b.wr - a.wr);
 }
 
@@ -910,7 +921,7 @@ function tierBandAnswer(q: string, tier: string): AgentAnswer {
       source: "data",
       answer: `In ${view.scope}, ${rule} Those are every player's games at that rank, not the top 30, which is why they sit close to 50%.`,
       evidence: [rule],
-      actions: [action("Open tier list", "/tier-list"), action("Read methodology", "/methodology")],
+      actions: [action("Open tier list", view.href), action("Read methodology", "/methodology")],
     };
   }
   const pool = tierPool(view);
@@ -921,9 +932,9 @@ function tierBandAnswer(q: string, tier: string): AgentAnswer {
     : `No champion is in ${label} in this view right now.`;
   return {
     source: "data",
-    answer: `On ${view.scope}: ${rule}\n\n${range}`,
+    answer: `On ${view.scope}${view.role ? `, among ${view.role} champions` : ""}: ${rule}\n\n${range}`,
     evidence: [rule, ...members.slice(0, 3).map((c) => `${c.name}: ${pct(c.wr)}`)],
-    actions: [action("Open tier list", "/tier-list"), action("Read methodology", "/methodology")],
+    actions: [action("Open tier list", view.href), action("Read methodology", "/methodology")],
     followUps: members.slice(0, 2).map((c) => `Why is ${c.name} ${label} tier${view.region ? ` in ${view.region}` : ""}?`),
   };
 }
@@ -950,24 +961,42 @@ function championTierAnswer(q: string, champion: Champion): AgentAnswer | null {
   }
   return {
     source: "data",
-    answer: `${champion.name} is ${label} tier on ${view.scope}: ${pct(entry.wr)}, ranked ${index + 1} of ${pool.length}, ${above}.\n\n${rule}${gap}`,
+    answer: `${champion.name} is ${label} tier on ${view.scope}${view.role ? `, among ${view.role} champions` : ""}: ${pct(entry.wr)}, ranked ${index + 1} of ${pool.length}, ${above}.\n\n${rule}${gap}`,
     evidence: [`${champion.name}: ${pct(entry.wr)}, rank ${index + 1} of ${pool.length}`, rule],
-    actions: [action(`Open ${champion.name}`, `/champions/${champion.slug}`), action("Open tier list", "/tier-list")],
+    actions: [action(`Open ${champion.name}`, `/champions/${champion.slug}`), action("Open tier list", view.href)],
     followUps: [`Who counters ${champion.name}?`, `Did patch ${CURRENT_PATCH} help ${champion.name}?`],
   };
 }
 
-function rankingAnswer(champions: Champion[]): AgentAnswer {
+function unavailableRanking(question: string, q: string, view: ReturnType<typeof tierView>): string | null {
+  const patch = patchFromQuestion(question);
+  if (patch && patch !== CURRENT_PATCH) return `I don’t have a tier-list snapshot for patch ${patch}.`;
+  if (!view.region && /\b(korea|kr|japan|jp|brazil|br|latin america|latam|oceania|oce|india|middle east|mena)\b/.test(q)) {
+    return "I don’t have a tier-list board for that region. The available boards are EU, NA, SEA, China, and Global.";
+  }
+  if (!view.tencent && view.requestedBracket) return "Rank-bracket rankings are available on the China tier list.";
+  if (view.tencent && /\btop 30\b/.test(q)) {
+    return "WRTrueMeta no longer collects a China top-30 board. Tencent’s ranked brackets are available.";
+  }
+  return null;
+}
+
+function rankingAnswer(champions: Champion[], question: string, q: string): AgentAnswer {
+  const view = tierView(q);
+  const boardAction = action("Open tier list", view.href);
+  const unavailable = unavailableRanking(question, q, view);
+  if (unavailable) return { source: "data", answer: unavailable, actions: [boardAction] };
+  const pool = new Map(tierPool(view).map((entry) => [entry.slug, entry]));
   const rows = champions.map((champion) => {
-    const global = getGlobalBySlug(champion.slug);
-    return { name: champion.name, slug: champion.slug, tier: global ? tierLabel(global.tier) : null, wr: global?.wr ?? null, rank: global ? tierRank(global.tier) : 9 };
+    const entry = pool.get(champion.slug);
+    return { name: champion.name, slug: champion.slug, tier: entry ? tierLabel(entry.tier) : null, wr: entry?.wr ?? null, rank: entry ? tierRank(entry.tier) : 9 };
   }).sort((a, b) => a.rank - b.rank || (b.wr ?? 0) - (a.wr ?? 0));
   const lines = rows.map((row, index) => `${index + 1}. ${row.name}: ${row.tier ? `${row.tier} tier, ${pct(row.wr!)}` : "no published result"}`);
   return {
     source: "data",
-    answer: `On the Global tier list, best first:\n${lines.join("\n")}\n\nThat is how their top players are doing. Which one suits you still depends on role and what you enjoy.`,
+    answer: `On ${view.scope}, best first:\n${lines.join("\n")}`,
     evidence: lines,
-    actions: rows.slice(0, 2).map((row) => action(`Open ${row.name}`, `/champions/${row.slug}`)),
+    actions: [boardAction, ...rows.slice(0, 2).map((row) => action(`Open ${row.name}`, `/champions/${row.slug}`))],
     followUps: rows.slice(0, 2).map((row) => `Who counters ${row.name}?`),
   };
 }
@@ -1093,24 +1122,35 @@ export function resolveAgentAnswer(question: string, context: AgentPageContext):
     };
   }
 
-  // The latest patch, site-wide.
+  // Site-wide patch lookup. Explicit patch IDs use the corresponding history.
   if (!named.length && !reasoning && /\b(patch|patch notes|new patch|latest patch|what changed|whats new|buffed|buffs|nerfed|nerfs|who got (buffed|nerfed))\b/.test(q)
     && !/\b(best|strongest|highest|op|broken|meta|tier list)\b/.test(q)) {
-    const patch = context.site.latestPatch;
-    if (!patch.writeUp && !patch.champions.length) return null;
-    const names = patch.champions.map((entry) => entry.name).join(", ");
+    const requested = patchFromQuestion(question);
+    const historical = requested !== null && requested !== CURRENT_PATCH;
+    const patch = historical ? patchDetails(requested) : context.site.latestPatch;
+    const updates = action("Browse site updates", "/updates");
+    if (!patch.writeUp && !patch.champions.length) {
+      return {
+        source: "data",
+        answer: `I don’t have recorded balance notes for patch ${patch.patch}.`,
+        actions: [updates],
+      };
+    }
+    const changes = patch.champions.map((entry) =>
+      `${entry.name}: ${entry.summary || entry.changes[0] || "Balance change"}`);
+    const notes = patch.champions.find((entry) =>
+      entry.notesUrl?.startsWith("https://wildrift.leagueoflegends.com/"))?.notesUrl;
     return {
       source: "data",
       answer: [
-        `Patch ${patch.patch} is live.`,
-        patch.writeUp ?? (names ? `Champions changed: ${names}.` : ""),
-        patch.winRatesCollectedOn !== patch.patch
-          ? `The win rates on the site were collected on ${patch.winRatesCollectedOn}, so they do not show this patch's effect yet.`
-          : "",
+        historical ? `Balance changes in patch ${patch.patch}.` : `Patch ${patch.patch} is live.`,
+        patch.writeUp
+          ? `From the ${patch.writeUpDate} site update. ${patch.writeUp}`
+          : changes.slice(0, 8).join("\n"),
       ].filter(Boolean).join("\n\n"),
-      evidence: patch.champions.slice(0, 4).map((entry) => `${entry.name}: ${entry.summary.slice(0, 160)}`),
-      actions: [action("What changed", "/updates"), action("Balance report", "/changes-report")],
-      followUps: patch.champions.slice(0, 2).map((entry) => `What changed for ${entry.name}?`),
+      evidence: changes.slice(0, 4),
+      actions: notes ? [action("Read Riot’s patch notes", notes), updates] : [updates],
+      followUps: patch.champions.slice(0, 2).map((entry) => `What changed for ${entry.name} in patch ${patch.patch}?`),
     };
   }
 
@@ -1157,7 +1197,7 @@ export function resolveAgentAnswer(question: string, context: AgentPageContext):
 
   // Several champions: rank them, unless the question wants a judgment.
   if (named.length >= 2 && !reasoning && /\b(rank|ranking|tier|tiers|win rate|winrate|stronger|strongest|compare|best|which)\b/.test(q)) {
-    return rankingAnswer(named);
+    return rankingAnswer(named, question, q);
   }
 
   if (/newbie|beginner|new player|just starting|easy champions?|who should i (play|learn|main)|easy .*(champion|champ|to learn)/.test(q)) {
@@ -1177,14 +1217,31 @@ export function resolveAgentAnswer(question: string, context: AgentPageContext):
   // synergy question ("best support for Jinx"), which the model answers.
   if (!named.length && !reasoning && /\b(best|strongest|top|highest win ?rate|highest wr|op|broken|meta|god tier|tier 1|most overpowered)\b/.test(q)
     && !/\bplayers?\b/.test(q)) {
-    const ranking = globalRanking(role).slice(0, 5);
-    if (!ranking.length) return null;
-    const lines = ranking.map((entry, index) => `${index + 1}. ${entry.name}${role ? "" : ` (${entry.role})`}: ${entry.tier} tier, ${pct(entry.winRate)}`);
+    const view = tierView(q);
+    const unavailable = unavailableRanking(question, q, view);
+
+    const ranking = unavailable ? [] : tierPool(view)
+      .sort((a, b) => tierRank(a.tier) - tierRank(b.tier) || b.wr - a.wr)
+      .slice(0, 5);
+    const boardAction = action("Open tier list", view.href);
+    if (!ranking.length) {
+      return {
+        source: "data",
+        answer: unavailable || `I don’t have published results for ${view.scope}${role ? `, among ${role} champions` : ""}.`,
+        actions: [boardAction],
+      };
+    }
+    const dates = view.tencent
+      ? (CN_META.date ? [`China data: ${CN_META.date}`] : [])
+      : context.site.regions.filter((entry) => (!view.region || entry.region === view.region) && entry.collectedOn)
+        .map((entry) => `${entry.region} collected ${entry.collectedOn}`);
+    const lines = ranking.map((entry, index) => `${index + 1}. ${entry.name}${role ? "" : ` (${entry.role})`}: ${tierLabel(entry.tier)} tier, ${pct(entry.wr)}`);
+    const lane = role === "Dragon" ? "Dragon lane (ADC)" : role;
     return {
       source: "data",
-      answer: `${role ? `The strongest ${role === "Dragon" ? "Dragon lane (ADC)" : role} champions` : "The strongest champions"} on the Global tier list right now:\n${lines.join("\n")}\n\nRanked by tier, then by how their top players are winning across EU, NA and China. ${context.site.dataVsWinRates}`,
-      evidence: lines,
-      actions: [action("Open tier list", "/tier-list"), ...ranking.slice(0, 1).map((entry) => action(`Open ${entry.name}`, `/champions/${entry.slug}`))],
+      answer: `The strongest ${lane ? `${lane} ` : ""}champions on ${view.scope}:\n${lines.join("\n")}${dates.length ? `\n\n${dates.join(" · ")}` : ""}`,
+      evidence: [...dates, ...lines],
+      actions: [boardAction, action(`Open ${ranking[0].name}`, `/champions/${ranking[0].slug}`)],
       followUps: ranking.slice(0, 2).map((entry) => `What runes do top players use on ${entry.name}?`),
     };
   }

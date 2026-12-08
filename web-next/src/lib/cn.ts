@@ -89,12 +89,15 @@ const BRACKET_FALLBACK: Record<CnBracketKey, CnBracketKey[]> = {
   "4": ["4", "3", "2", "1"],
 };
 
-export function getCnChampions(bracket: CnBracketKey = CN_DEFAULT_BRACKET): CnChampion[] {
+export function getCnChampions(
+  bracket: CnBracketKey = CN_DEFAULT_BRACKET,
+  { includeFallback = true } = {},
+): CnChampion[] {
   const out: CnChampion[] = [];
   for (const c of CN.champions) {
-    const e = BRACKET_FALLBACK[bracket]
-      .map((key) => c.byBracket[key])
-      .find(Boolean);
+    const e = includeFallback
+      ? BRACKET_FALLBACK[bracket].map((key) => c.byBracket[key]).find(Boolean)
+      : c.byBracket[bracket];
     const eu = getChampion(c.slug);
     const newcomer = getNewChampion(c.slug);
     if (!e || (!eu && !newcomer)) continue;
