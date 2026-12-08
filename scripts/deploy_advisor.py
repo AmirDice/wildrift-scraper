@@ -227,12 +227,9 @@ def main() -> None:
     code = deploy(stage)
     if code == 0:
         print(
-            "\nDeployed. Two secrets still have to be set BY HAND (they are not\n"
-            "handled by this script). The advisor defaults to gemini-3.8-flash,\n"
-            "which is what production serves, so the key it needs is Gemini's;\n"
-            "set DEEPSEEK_API_KEY instead only if you also set ADVISOR_MODEL to\n"
-            "a DeepSeek model:\n"
-            f"  npx vercel env add GEMINI_API_KEY production --cwd {stage}\n"
+            "\nDeployed. Website AI uses Gemini 3.5 Flash Lite and the free Gemini key.\n"
+            "If these settings are missing, add them to the production advisor:\n"
+            f"  npx vercel env add GEMINI_FREE_API_KEY production --cwd {stage}\n"
             f"  npx vercel env add ADVISOR_SECRET production --cwd {stage}\n"
             "then redeploy, and set the same ADVISOR_SECRET plus ADVISOR_URL on\n"
             "the site project.")

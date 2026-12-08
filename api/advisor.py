@@ -37,6 +37,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from web.build_advisor import ITEMS, advise_runes, advise_best_of, start_usage, why_not  # noqa: E402
+from web.build_comparison import MAX_PROMPT_CHARS, judge_build_comparison  # noqa: E402
 from web.site_agent import answer_site_question  # noqa: E402
 from web import observability  # noqa: E402
 
@@ -202,6 +203,18 @@ def _agent_value(value, depth: int = 0):
 
 def build_from_request(body: dict) -> tuple[int, dict]:
     """Validate the request and run the advisor. Returns (status, payload)."""
+    if body.get("task") == "compare-builds":
+        prompt = body.get("prompt")
+        if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > MAX_PROMPT_CHARS:
+            return 400, {"error": "a valid build comparison prompt is required"}
+        try:
+            return 200, judge_build_comparison(prompt)
+        except SystemExit as exc:
+            return 500, {"error": str(exc)}
+        except Exception:  # noqa: BLE001
+            _report("compare_builds")
+            return 502, {"error": "Build comparison is temporarily unavailable. Please try again later."}
+
     if body.get("task") == "site-agent":
         question = _agent_text(body.get("question"))
         if not question:
@@ -378,6 +391,8 @@ def _trace_shape(body: dict) -> tuple[str, list[str], dict]:
     function does not have anyway."""
     if body.get("task") == "site-agent":
         return "site_agent", ["site_agent"], {}
+    if body.get("task") == "compare-builds":
+        return "compare_builds", ["compare_builds"], {}
     if isinstance(body.get("whyNot"), dict):
         why = body["whyNot"]
         return "why_not", ["why_not"], {"champion": _clean(why.get("champion")),
@@ -430,6 +445,9 @@ class handler(BaseHTTPRequestHandler):
             return
         if not isinstance(body, dict):
             self._send(400, {"error": "body must be a JSON object"})
+            return
+        if body.get("task") == "compare-builds" and not ADVISOR_SECRET:
+            self._send(503, {"error": "advisor is not configured"})
             return
 
         # Token tally for this request, returned beside the answer so the site

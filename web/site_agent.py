@@ -7,21 +7,11 @@ snapshot instead of being allowed to browse or invent site facts.
 from __future__ import annotations
 
 import json
-import os
 import sys
 
-from web.build_advisor import _gemini_call
+from web.build_advisor import MODEL, website_completion
 from web import observability
 
-
-# The build model, not the budget one. Anonymous visitors get ONE model answer
-# a day, so what each answer is worth matters far more than what it costs, and
-# on the same fourteen questions (2026-10-15) gemini-3.8-flash read the context
-# correctly where 3.5-flash-lite slipped: it quoted each side's pick rate in a
-# head-to-head instead of swapping them, and answered "best ADC for Senna" as
-# an ADC question. It is 2-3s slower (6-12s against 4-9s). Production can still
-# override this independently from the Build Studio model.
-MODEL = os.environ.get("AGENT_MODEL", "gemini-3.8-flash")
 
 SYSTEM = """You are WRTrueMeta Agent, a concise Wild Rift analyst embedded in WRTrueMeta.
 
@@ -89,7 +79,7 @@ def answer_site_question(question: str, context: dict, history: list[dict] | Non
         + json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     )
     with observability.stage("site_agent"):
-        raw = _gemini_call(prompt, model=MODEL, system=SYSTEM, thinking_level="low")
+        raw = website_completion(prompt, system=SYSTEM, thinking_level="low")
     if not isinstance(raw, dict):
         raise RuntimeError("agent returned a non-object response")
     answer = str(raw.get("answer") or "").strip()[:2_400]

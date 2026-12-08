@@ -53,7 +53,7 @@ from web.advisor import validate as validate_mod
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
-# Build-generation policy. Every playstyle and mode uses the free project.
+# Website AI policy. Chat, builds, and comparisons use the same free project.
 MODEL = "gemini-3.5-flash-lite"
 KEY_NAME = "GEMINI_FREE_API_KEY"
 
@@ -64,7 +64,7 @@ def _gemini_key() -> str:
             or _api_key("GOOGLE_API_KEY"))
 
 
-def _require_build_key() -> str:
+def _require_free_gemini_key() -> str:
     key = _api_key(KEY_NAME)
     if not key:
         raise SystemExit(advisor_env.missing_key_message(KEY_NAME))
@@ -555,6 +555,11 @@ def _gemini_call(prompt: str, model: str = "", system: str = "",
 
 def _call(key: str, prompt: str, thinking_level: str = "medium") -> dict:
     return _gemini_call(prompt, model=MODEL, thinking_level=thinking_level, api_key=key)
+
+
+def website_completion(prompt: str, *, system: str, thinking_level: str) -> dict:
+    return _gemini_call(prompt, model=MODEL, system=system,
+                        thinking_level=thinking_level, api_key=_require_free_gemini_key())
 
 
 # --------------------------------------------------------------------------
@@ -3527,7 +3532,7 @@ def advise(champion: str, role: str, enemies: list[str],
     # identity lint stands down for it, as it always did for the hybrid roster.
     damage_style = damage_style if damage_style in DAMAGE_STYLES else "auto"
     # Validate the request before checking the provider configuration.
-    key = _require_build_key()
+    key = _require_free_gemini_key()
     if champion == "Kayn":
         champion_form = champion_form if champion_form in KAYN_FORMS else "shadow-assassin"
     else:
@@ -4689,7 +4694,7 @@ def why_not(champion: str, items: list[str], boots: str,
         return {"error": f"unknown item {candidate!r}"}
     if candidate in (items or []) or candidate == boots:
         return {"error": f"{cand.get('name', candidate)} is already in this build"}
-    key = _require_build_key()
+    key = _require_free_gemini_key()
 
     build_names = [ITEMS.get(i, {}).get("name", i) for i in (items or [])]
     boots_name = ITEMS.get(boots, {}).get("name", boots) if boots else "none"
@@ -4915,7 +4920,7 @@ def advise_runes(champion: str, role: str, enemies: list[str],
     enemies = [e for e in (enemies or []) if e]
     enemies_known = bool(enemies)
     allies = [a for a in (allies or []) if a]
-    key = _require_build_key()
+    key = _require_free_gemini_key()
 
     combat = (champion_record.get("combat") or {})
     abilities_text = " ".join((a.get("text") or "")

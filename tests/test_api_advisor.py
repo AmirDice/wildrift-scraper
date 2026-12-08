@@ -17,6 +17,20 @@ sys.path.insert(0, str(ROOT))
 advisor_api = importlib.import_module("api.advisor")
 
 
+def test_comparison_task_validates_and_returns_the_advisor_verdict(monkeypatch):
+    seen = []
+
+    def judge(prompt):
+        seen.append(prompt)
+        return {"winner": "right", "rightScore": 82}
+
+    monkeypatch.setattr(advisor_api, "judge_build_comparison", judge)
+    assert advisor_api.build_from_request({"task": "compare-builds"})[0] == 400
+    status, payload = advisor_api.build_from_request({"task": "compare-builds", "prompt": "Two finished loadouts"})
+    assert status == 200 and payload == {"winner": "right", "rightScore": 82}
+    assert seen == ["Two finished loadouts"]
+
+
 class TestRequestValidation:
     def test_a_missing_champion_is_rejected_before_any_model_call(self):
         status, payload = advisor_api.build_from_request({})

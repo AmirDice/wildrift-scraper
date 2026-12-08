@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { runAdvisorTask } from "@/lib/advisor-task";
+import { takeUsage } from "@/lib/model-usage";
 import championDetailsData from "@/data/champion_details.json";
 import engineData from "@/data/engine.json";
 import itemData from "@/data/items.json";
@@ -6,8 +8,8 @@ import itemData from "@/data/items.json";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const DEEPSEEK_URL = "https://api.deepseek.com/chat/completions";
-const MODEL = "deepseek-v4-flash";
+export const maxDuration = 245;
+
 const TIMEOUT_MS = 240_000;
 
 type StatValue = { value?: number; percent?: boolean } | number;
@@ -95,8 +97,6 @@ function championBlock(name: string): string {
 }
 
 async function judge(body: Required<Pick<Body, "champion" | "goal" | "left" | "right">>) {
-  const apiKey = process.env.DEEPSEEK_API_KEY;
-  if (!apiKey) throw new Error("comparison service is not configured");
   const prompt = [
     championBlock(body.champion),
     `JUDGING GOAL: ${GOALS[body.goal] ?? GOALS.overall}`,
@@ -105,31 +105,13 @@ async function judge(body: Required<Pick<Body, "champion" | "goal" | "left" | "r
     "Judge these exact completed loadouts. Account for kit and rune synergy, purchase order, gold cost, practical 15-20 minute timing, cap waste, and conditional/passive value. Higher raw stats alone do not decide the winner. Pick a tie only when the builds are genuinely within two points. Return ONLY JSON: "
       + '{"winner":"left|right|tie","leftScore":0-100,"rightScore":0-100,"confidence":0-100,"reason":"2-3 sentence verdict","decidingFactors":["2-4 concise factors"],"tradeoff":"what the losing build does better"}',
   ].join("\n\n");
-  const system = "You are a Challenger Wild Rift coach judging two exact builds. Use champion game knowledge for play patterns, but treat the supplied champion, item, rune, price, and passive data as the only current-patch facts. Average games last roughly 15-20 minutes and fights are short. Do not substitute items or runes and do not imply a fight simulation.";
-  const response = await fetch(DEEPSEEK_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({
-      model: MODEL,
-      messages: [{ role: "system", content: system }, { role: "user", content: prompt }],
-      response_format: { type: "json_object" },
-      thinking: { type: "enabled" },
-      reasoning_effort: "high",
-      temperature: 0,
-      max_tokens: 384_000,
-      stream: false,
-    }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (!response.ok) throw new Error(`comparison service returned ${response.status}`);
-  const payload = await response.json() as {
-    choices?: { finish_reason?: string; message?: { content?: string } }[];
-  };
-  const choice = payload.choices?.[0];
-  if (choice?.finish_reason === "length") throw new Error("comparison response was incomplete");
-  const result = JSON.parse(choice?.message?.content ?? "{}") as Record<string, unknown>;
-  if (!["left", "right", "tie"].includes(String(result.winner))) throw new Error("comparison returned an invalid winner");
-  return result;
+  const result = await runAdvisorTask({ task: "compare-builds", prompt }, "web.build_comparison", TIMEOUT_MS);
+  if (!result.ok) throw new Error("comparison service is temporarily unavailable");
+  takeUsage(result.data);
+  if (!["left", "right", "tie"].includes(String(result.data.winner))) {
+    throw new Error("comparison returned an invalid winner");
+  }
+  return result.data;
 }
 
 export async function POST(request: Request) {

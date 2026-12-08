@@ -5,6 +5,8 @@ import pytest
 
 from web import build_advisor as advisor
 from web.advisor import env as advisor_env
+from web.build_comparison import judge_build_comparison
+from web.site_agent import answer_site_question
 
 
 BUILD_CALL = advisor._call
@@ -78,3 +80,29 @@ def test_gemini_sdk_receives_flash_lite_and_the_explicit_free_key(monkeypatch):
     monkeypatch.setattr(advisor.observability, "generation", lambda **kwargs: nullcontext())
     monkeypatch.setattr(genai, "Client", client)
     assert BUILD_CALL("free-key", "prompt", thinking_level="high") == {"ok": True}
+
+
+@pytest.mark.parametrize(("generate", "level", "expected"), [
+    (lambda: answer_site_question("How should I play?", {}), "low",
+     {"answer": "Test answer", "evidence": [], "followUps": [], "model": "gemini-3.5-flash-lite"}),
+    (lambda: judge_build_comparison("Compare these builds"), "medium", {"winner": "left"}),
+])
+def test_agent_and_comparison_use_flash_lite_and_only_the_free_key(monkeypatch, generate, level, expected):
+    monkeypatch.setattr(advisor_env, "_from_file", lambda name: "")
+    monkeypatch.setenv("GEMINI_API_KEY", "paid-key")
+    monkeypatch.setenv("GOOGLE_API_KEY", "fallback-key")
+    monkeypatch.setenv("AGENT_MODEL", "gemini-other-model")
+    monkeypatch.delenv("GEMINI_FREE_API_KEY", raising=False)
+
+    def fake_completion(prompt, *, model, system, thinking_level, api_key):
+        assert model == "gemini-3.5-flash-lite"
+        assert api_key == "free-key"
+        assert thinking_level == level
+        assert "Wild Rift" in system
+        return {"answer": "Test answer"} if level == "low" else {"winner": "left"}
+
+    monkeypatch.setattr(advisor, "_gemini_call", fake_completion)
+    with pytest.raises(SystemExit, match="GEMINI_FREE_API_KEY is not set"):
+        generate()
+    monkeypatch.setenv("GEMINI_FREE_API_KEY", "free-key")
+    assert generate() == expected
