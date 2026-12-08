@@ -464,7 +464,8 @@ export function buildCacheKey(request: BuildRequestKey): string {
   // landing damage, Akshan R bullets, Rek'Sai, Lucian, Yone, Lee Sin, Kayn...).
   // v97: mechanics from the game's tooltips: Mordekaiser Q isolation and level
   // damage, Ryze Q bonus mana, Swain R recast, Rek'Sai's burrowed engage.
-  return `build:v97:${crypto.createHash("sha256").update(shape).digest("hex").slice(0, 32)}`;
+  // v98: generate builds exclusively with Flash Lite and the free Gemini key.
+  return `build:v98:${crypto.createHash("sha256").update(shape).digest("hex").slice(0, 32)}`;
 }
 
 export async function readCachedBuild(key: string): Promise<Record<string, unknown> | null> {

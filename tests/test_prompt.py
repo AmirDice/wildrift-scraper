@@ -34,20 +34,15 @@ def build_prompt(champion="Hecarim", role="Jungle", enemies=(), **kwargs) -> str
 @pytest.fixture(scope="module")
 def hecarim_unknown(monkeypatch_module=None):
     import os
-    # The capture intercepts advisor._call before any network use, but advise()
-    # checks for the DEFAULT model's key first -- which is Gemini now. Locally
-    # _ensure_gemini_key() finds the real key in web-next/.env.local; CI has
-    # neither, so without this the prompt comes back empty.
-    os.environ.setdefault("GEMINI_API_KEY", "test-key-not-used")
-    os.environ.setdefault("DEEPSEEK_API_KEY", "test-key-not-used")
+    # Prompt capture runs after the advisor checks for the free Gemini key.
+    os.environ.setdefault("GEMINI_FREE_API_KEY", "test-key-not-used")
     return build_prompt()
 
 
 @pytest.fixture(scope="module")
 def hecarim_known():
     import os
-    os.environ.setdefault("GEMINI_API_KEY", "test-key-not-used")
-    os.environ.setdefault("DEEPSEEK_API_KEY", "test-key-not-used")
+    os.environ.setdefault("GEMINI_FREE_API_KEY", "test-key-not-used")
     return build_prompt(enemies=["Ashe", "Master Yi", "Malphite"], mode="counter")
 
 
@@ -58,7 +53,7 @@ class TestStdoutContract:
 
     def test_diagnostics_go_to_stderr_not_stdout(self):
         import os
-        os.environ.setdefault("DEEPSEEK_API_KEY", "test-key-not-used")
+        os.environ.setdefault("GEMINI_FREE_API_KEY", "test-key-not-used")
         buffer = io.StringIO()
         with redirect_stdout(buffer):
             build_prompt()

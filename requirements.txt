@@ -7,10 +7,7 @@
 # nothing else, verified by walking the import graph.
 requests>=2.31.0
 
-# The build advisor speaks to Gemini when ADVISOR_MODEL names one, which is the
-# production default now. Left out when this file was first slimmed -- the
-# provider did not exist yet -- so the deployed function would have raised
-# ModuleNotFoundError on its first Gemini generation.
+# Build Studio and the site agent use the Gemini SDK.
 google-genai>=1.0.0
 
 # Error tracking for the deployed function (api/advisor.py). Small, pure

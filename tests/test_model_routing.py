@@ -1,70 +1,80 @@
-"""Escalation routing: explicit playstyles leave the cheap model.
+"""Build Studio uses the free Gemini project for every generation path."""
+from types import SimpleNamespace
 
-gemini-3.5-flash-lite ignores explicit playstyle requests that contradict its
-prior about a champion -- a Rhaast BURST request produced the drain-bruiser
-build four runs out of four, with the model calling the choice deliberate,
-while gemini-3.6-flash honoured the identical prompt. Routing is the fix the
-prompt could not be: standard/adaptive stays cheap, explicit playstyles
-escalate to ADVISOR_MODEL_PREMIUM when it is configured.
-"""
-import importlib.util
-from pathlib import Path
+import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
+from web import build_advisor as advisor
+from web.advisor import env as advisor_env
 
 
-def _advisor(monkeypatch, base: str, premium: str):
-    monkeypatch.setenv("ADVISOR_MODEL", base)
-    if premium:
-        monkeypatch.setenv("ADVISOR_MODEL_PREMIUM", premium)
+BUILD_CALL = advisor._call
+
+
+class ModelCallCaptured(BaseException):
+    """Stop when the build is about to send its first model request."""
+
+
+@pytest.mark.parametrize("kind", ["beginner", "advanced", "enemy_team", "runes", "why_not"])
+def test_build_routes_require_and_pass_the_free_key(monkeypatch, kind):
+    monkeypatch.setattr(advisor_env, "_from_file", lambda name: "")
+    monkeypatch.setenv("GEMINI_API_KEY", "paid-key")
+    monkeypatch.setenv("GOOGLE_API_KEY", "fallback-key")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "other-provider-key")
+    monkeypatch.delenv("GEMINI_FREE_API_KEY", raising=False)
+    monkeypatch.setattr(advisor, "_call", BUILD_CALL)
+
+    def capture(prompt, *, model, thinking_level, api_key):
+        assert api_key == "free-key"
+        assert model == "gemini-3.5-flash-lite"
+        raise ModelCallCaptured
+
+    monkeypatch.setattr(advisor, "_gemini_call", capture)
+    if kind == "beginner":
+        def generate():
+            return advisor.advise("Annie", "Mid", [])
+    elif kind == "advanced":
+        def generate():
+            playstyle = next(style for style in advisor.available_playstyles("Kayn")
+                             if style != "standard")
+            return advisor.advise("Kayn", "Jungle", [], playstyle=playstyle,
+                                  champion_form="rhaast", unrestricted_mode=True)
+    elif kind == "enemy_team":
+        def generate():
+            return advisor.advise("Annie", "Mid", ["Fizz"], mode="counter", playstyle="adaptive")
+    elif kind == "runes":
+        def generate():
+            return advisor.advise_runes("Annie", "Mid", ["Fizz"], mode="counter")
     else:
-        monkeypatch.delenv("ADVISOR_MODEL_PREMIUM", raising=False)
-    spec = importlib.util.spec_from_file_location("adv_routing", ROOT / "web" / "build_advisor.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+        def generate():
+            return advisor.why_not("Annie", [], "", [], "thornmail")
+
+    with pytest.raises(SystemExit, match="GEMINI_FREE_API_KEY is not set"):
+        generate()
+    monkeypatch.setenv("GEMINI_FREE_API_KEY", "free-key")
+    with pytest.raises(ModelCallCaptured):
+        generate()
 
 
-class TestModelRouting:
-    def test_explicit_playstyles_escalate(self, monkeypatch):
-        adv = _advisor(monkeypatch, "gemini-3.5-flash-lite", "gemini-3.6-flash")
-        for style in ("burst", "oneshot", "tanky", "vamp", "damage"):
-            assert adv.model_for_request(style) == "gemini-3.6-flash", style
+def test_gemini_sdk_receives_flash_lite_and_the_explicit_free_key(monkeypatch):
+    from contextlib import nullcontext
 
-    def test_standard_and_adaptive_stay_cheap(self, monkeypatch):
-        adv = _advisor(monkeypatch, "gemini-3.5-flash-lite", "gemini-3.6-flash")
-        for style in ("standard", "adaptive"):
-            assert adv.model_for_request(style) == "gemini-3.5-flash-lite", style
+    from google import genai
 
-    def test_unset_premium_means_no_escalation(self, monkeypatch):
-        adv = _advisor(monkeypatch, "gemini-3.5-flash-lite", "")
-        assert adv.model_for_request("burst") == "gemini-3.5-flash-lite"
+    def unexpected_fallback():
+        pytest.fail("build generation looked up a fallback credential")
 
-    def test_complex_champions_escalate_even_on_standard(self, monkeypatch):
-        """Malphite's measured failure was a STANDARD build: the lite went AP
-        past an AUTHORITATIVE tank identity three runs out of three. Playstyle
-        routing alone would never have caught it."""
-        adv = _advisor(monkeypatch, "gemini-3.5-flash-lite", "gemini-3.6-flash")
-        for champ in ("Malphite", "Kayn", "Master Yi", "Garen", "Nunu & Willump"):
-            assert adv.model_for_request("standard", champ) == "gemini-3.6-flash", champ
+    def generate_content(*, model, contents, config):
+        assert model == "gemini-3.5-flash-lite"
+        assert contents == "prompt"
+        assert config.temperature == 0
+        assert config.thinking_config.thinking_level == "HIGH"
+        return SimpleNamespace(text='{"ok": true}')
 
-    def test_simple_champions_stay_cheap_on_standard(self, monkeypatch):
-        adv = _advisor(monkeypatch, "gemini-3.5-flash-lite", "gemini-3.6-flash")
-        for champ in ("Jinx", "Annie", "Nami", "Zed"):
-            assert adv.model_for_request("standard", champ) == "gemini-3.5-flash-lite", champ
+    def client(*, api_key):
+        assert api_key == "free-key"
+        return SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
 
-    def test_complex_set_is_derived_not_hand_picked(self, monkeypatch):
-        """The set must follow the data: forms, curated identities, derived
-        tanks. If someone deletes the derivation this catches the regression."""
-        adv = _advisor(monkeypatch, "gemini-3.5-flash-lite", "gemini-3.6-flash")
-        assert "Kayn" in adv.COMPLEX_CHAMPIONS            # transform forms
-        assert "Fiora" in adv.COMPLEX_CHAMPIONS           # curated identity
-        assert "Malphite" in adv.COMPLEX_CHAMPIONS        # derived tank
-        assert "Jinx" not in adv.COMPLEX_CHAMPIONS
-        assert 20 <= len(adv.COMPLEX_CHAMPIONS) <= 50, len(adv.COMPLEX_CHAMPIONS)
-
-    def test_never_escalates_across_providers(self, monkeypatch):
-        """Mixing providers per-request would change auth and the response
-        contract mid-pipeline; a DeepSeek base ignores a Gemini premium."""
-        adv = _advisor(monkeypatch, "deepseek-v4-flash", "gemini-3.6-flash")
-        assert adv.model_for_request("burst") == "deepseek-v4-flash"
+    monkeypatch.setattr(advisor, "_gemini_key", unexpected_fallback)
+    monkeypatch.setattr(advisor.observability, "generation", lambda **kwargs: nullcontext())
+    monkeypatch.setattr(genai, "Client", client)
+    assert BUILD_CALL("free-key", "prompt", thinking_level="high") == {"ok": True}

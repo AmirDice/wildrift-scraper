@@ -11,7 +11,7 @@ to the LLM when the scores are close.
       -> DERIVE how this champion fights          web/advisor/profiles.py
       -> FILTER only impossible items away        web/advisor/itemmeta.py
       -> ASSEMBLE one prompt from our data        web/advisor/prompt.py
-      -> the model (gemini-3.5-flash-lite by default), JSON only
+      -> the model (gemini-3.5-flash-lite), JSON only
       -> VALIDATE legality and completeness       web/advisor/validate.py
       -> REPAIR the broken section alone          web/advisor/repair.py
 
@@ -42,8 +42,6 @@ import time
 from collections import Counter
 from pathlib import Path
 
-import requests
-
 from web.advisor import env as advisor_env
 from web.advisor import (crit_policy, itemmeta, profiles, repair, runemeta,
                          summoners, supportitem)
@@ -55,76 +53,24 @@ from web.advisor import validate as validate_mod
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
-DEEPSEEK_URL = "https://api.deepseek.com/chat/completions"
-
-# Which model authors the build. Set ADVISOR_MODEL to switch; a name starting
-# with "gemini" routes to the Gemini API, anything else to DeepSeek.
-#
-# Gemini won a five-champion, fifty-build comparison judged on the builds
-# themselves: better picks on four of five champions, ~17% faster, and a third
-# of the repair rounds. It has been what production serves since then, set as a
-# Vercel environment variable on the advisor project.
-#
-# The DEFAULT here stayed DeepSeek for a while after that, and the gap between
-# the two cost real work: anything not started by the dev server -- a script, a
-# benchmark, a timing run -- silently used a model the site does not serve. A
-# latency investigation measured DeepSeek at 272-293s per build, four times
-# Gemini's, and reported it as a production incident before anyone noticed that
-# production was never on DeepSeek. So the default is now what production runs.
-# 2026-11-01: the owner moved studio builds to gemini-3.5-flash-lite in code,
-# but production kept ADVISOR_MODEL=gemini-3.8-flash in the advisor project.
-# 2026-11-28: Gemini 4 Hydrogen, in code and in ADVISOR_MODEL: 2x faster than
-# 3.8 Flash, no repair rounds in a 6+6 comparison.
-# 2026-12-06: back to 3.5 Flash Lite, on the FREE key (GEMINI_FREE_API_KEY):
-# the paid credit ran out on 12-05 and nobody pays yet; Flash Lite's free tier
-# is 500 requests a day. Known cost: it ignores playstyle requests that
-# contradict its prior (see PREMIUM_MODEL below). Hydrogen comes back for
-# paying users with the plan. ADVISOR_MODEL must say the same, or it wins.
-DEFAULT_MODEL = "gemini-3.5-flash-lite"
-MODEL = os.environ.get("ADVISOR_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
-IS_GEMINI = MODEL.lower().startswith("gemini")
-# The key the ACTIVE model needs. Checking DEEPSEEK_API_KEY on a Gemini run
-# refuses a request the model could have served, and the reverse hands the
-# DeepSeek endpoint an empty Authorization header.
-KEY_NAME = "GEMINI_API_KEY" if IS_GEMINI else "DEEPSEEK_API_KEY"
+# Build-generation policy. Every playstyle and mode uses the free project.
+MODEL = "gemini-3.5-flash-lite"
+KEY_NAME = "GEMINI_FREE_API_KEY"
 
 
 def _gemini_key() -> str:
-    """The Gemini key to call with: the free-tier key first, the paid one second.
-
-    GEMINI_FREE_API_KEY is a key on a project with no billing, so Google serves
-    it under the free-tier limits (Flash Lite: 500 requests a day) and it cannot
-    run up a bill. The paid GEMINI_API_KEY stays as the fallback for a machine
-    that only has that one."""
+    """Resolve the Gemini credential for callers outside build generation."""
     return (_api_key("GEMINI_FREE_API_KEY") or _api_key("GEMINI_API_KEY")
             or _api_key("GOOGLE_API_KEY"))
 
 
-def _active_key() -> str:
-    """The key the active model needs, for the presence checks before a call."""
-    return _gemini_key() if IS_GEMINI else _api_key(KEY_NAME)
+def _require_build_key() -> str:
+    key = _api_key(KEY_NAME)
+    if not key:
+        raise SystemExit(advisor_env.missing_key_message(KEY_NAME))
+    return key
 
 
-# Escalation model for requests the cheap model measurably cannot serve.
-# gemini-3.5-flash-lite matches flash on standard builds at a fraction of the
-# price, but it IGNORES explicit playstyle requests when they contradict its
-# prior about the champion: a Rhaast BURST request produced the drain-bruiser
-# build four runs out of four with the model calling it deliberate ("Built
-# strictly around Rhaast's drain-bruiser identity"), while gemini-3.6-flash
-# honoured the same prompt (Eclipse opener, Electrocute page). Same failure
-# family as the measured Malphite tank-identity and Yordle Trap misses.
-# Standard/adaptive requests -- the bulk of traffic -- stay on ADVISOR_MODEL;
-# explicit playstyles escalate. Unset means no escalation (everything on
-# ADVISOR_MODEL), so this is inert unless configured.
-PREMIUM_MODEL = os.environ.get("ADVISOR_MODEL_PREMIUM", "").strip()
-# Counter builds (the draft page and the overlay, both full builds and the
-# runes-first pass) run on the FASTEST model: they are generated during a
-# draft, against a timer. Owner's call, 2026-10-26. Studio builds stay on
-# ADVISOR_MODEL. Known cost of the lite model, measured before (see above):
-# it can override explicit playstyles and tank identities. Counter requests
-# are adaptive, so the playstyle half rarely applies. Set
-# ADVISOR_MODEL_COUNTER to an empty string to put counter back on ADVISOR_MODEL.
-COUNTER_MODEL = os.environ.get("ADVISOR_MODEL_COUNTER", "gemini-3.5-flash-lite").strip()
 # How hard the model thinks, per half of a counter build (owner's call,
 # 2026-10-26). The rune page has the deadline -- it is entered in champion
 # select -- and LOW thinking brought the pass from 6.5-10 s to 2.4-4 s on
@@ -142,61 +88,6 @@ COUNTER_ITEMS_THINKING = os.environ.get("ADVISOR_COUNTER_THINKING", "medium").st
 STUDIO_THINKING = os.environ.get("ADVISOR_STUDIO_THINKING", "low").strip() or "low"
 
 
-def _complex_champions() -> frozenset[str]:
-    """Champions the cheap model gets wrong even on STANDARD requests.
-
-    Three groups, each tied to evidence rather than taste:
-      - transform forms (Kayn): the form block and the base record disagree,
-        and the lite resolved that disagreement against a live request;
-      - champions with a curated build identity in combat_profiles.json: the
-        derivation got them wrong, which is the definition of a confusing kit;
-      - every champion whose derived build path is "tank": the lite built Rod
-        of Ages / Riftmaker / Rabadon's Malphite three STANDARD runs out of
-        three, straight past an identity block marked AUTHORITATIVE.
-
-    Derived at import from the same data everything else reads, so a new
-    curated override or a re-derived tank automatically joins the set.
-    """
-    out = {n for n, c in CHAMPS.items() if c.get("forms")}
-    for name, entry in ((_load("combat_profiles.json", {}) or {}).get("champions") or {}).items():
-        if any(k in entry for k in ("buildIdentity", "buildIdentityProfile", "alternativePath")):
-            out.add(name)
-    for name in CHAMPS:
-        try:
-            if profiles.build_identity_profile(name).get("primaryBuildPath") == "tank":
-                out.add(name)
-        except Exception:  # noqa: BLE001 -- a broken profile must not kill import
-            continue
-    # Champions whose scraped class or damage type had to be corrected by hand.
-    # Needing an override IS the evidence that the kit is confusing, and it is
-    # the same reasoning as the curated-identity group above. Garen reached
-    # this set as a "tank" until he was reclassified a bruiser, which would
-    # otherwise have silently dropped him to the cheap model; the five
-    # assassin-bruisers whose class and shopping list disagree join him.
-    out |= set((_load("champion_meta_overrides.json", {}) or {}).get("champions", {}))
-    return frozenset(out)
-
-
-# Assigned after the champion data loads below; the function body reads CHAMPS
-# and the profiles module at call time, not at definition time.
-COMPLEX_CHAMPIONS: frozenset[str] = frozenset()
-
-
-def model_for_request(playstyle: str, champion: str = "", mode: str = "studio") -> str:
-    """Which model authors this build. Escalation applies only within the
-    Gemini family: mixing providers per-request would change auth and the
-    response contract mid-pipeline. Two triggers, both measured failures of
-    the cheap model: an explicit playstyle it ignores, or a champion whose
-    identity it overrides even on standard requests. Counter mode has its
-    own model, chosen for speed."""
-    if mode == "counter" and COUNTER_MODEL and IS_GEMINI and COUNTER_MODEL.lower().startswith("gemini"):
-        return COUNTER_MODEL
-    if not (PREMIUM_MODEL and IS_GEMINI and PREMIUM_MODEL.lower().startswith("gemini")):
-        return MODEL
-    if playstyle not in ("standard", "adaptive") or champion in COMPLEX_CHAMPIONS:
-        return PREMIUM_MODEL
-    return MODEL
-THINKING = {"type": "enabled"}
 # Caps COMPLETION tokens, which include the model's reasoning, not just the
 # JSON. Measured on a full studio generation: 4,401 completion tokens, of which
 # 2,719 were reasoning, for 5,478 characters of build. This was 384,000, which
@@ -224,7 +115,6 @@ def _norm(text: str) -> str:
 # Key loading lives in web/advisor/env.py so both generators share one
 # implementation. They did not, briefly, and the curated one failed on its first
 # real run for exactly that reason.
-ENV_FILE = advisor_env.ENV_FILE
 _api_key = advisor_env.api_key
 
 
@@ -268,7 +158,6 @@ for _rec in (_ROSTER.values() if isinstance(_ROSTER, dict) else _ROSTER):
         CHAMPS[_name].setdefault("class", _rec.get("class", ""))
         CHAMPS[_name].setdefault("role", _rec.get("role", ""))
 
-COMPLEX_CHAMPIONS = _complex_champions()
 
 PLAYSTYLE_CONFIG = json.loads(PLAYSTYLE_CONFIG_PATH.read_text(encoding="utf-8"))
 PLAYSTYLES_BY_CLASS: dict[str, list[str]] = PLAYSTYLE_CONFIG["byClass"]
@@ -528,65 +417,6 @@ def _meta_block(name: str) -> str:
 
 
 
-def _stream_call(key: str, body: dict, on_progress) -> dict:
-    """One streamed completion, reporting how much has arrived as it arrives.
-
-    The build cannot be shown before it is finished -- it still has to be
-    validated and possibly repaired, and rendering a draft that then changes
-    would be worse than waiting. What streaming buys is an HONEST progress
-    signal during the ~50s wait, in place of a bar that eases toward 92% on a
-    timer and stalls there.
-
-    So the content is accumulated exactly as the non-streaming path would, and
-    only the byte count is reported outward.
-    """
-    body = {**body, "stream": True}
-    chunks: list[str] = []
-    received = 0
-    reasoned = 0
-    last_report = 0.0
-    r = requests.post(DEEPSEEK_URL, json=body,
-                      headers={"Authorization": f"Bearer {key}"},
-                      timeout=300, stream=True)
-    if not r.ok:
-        raise RuntimeError(f"deepseek {r.status_code}: {r.text[:500]}")
-    finish_reason = None
-    for line in r.iter_lines(decode_unicode=True):
-        if not line or not line.startswith("data:"):
-            continue
-        data = line[5:].strip()
-        if data == "[DONE]":
-            break
-        try:
-            event = json.loads(data)
-        except json.JSONDecodeError:
-            continue
-        choice = (event.get("choices") or [{}])[0]
-        finish_reason = choice.get("finish_reason") or finish_reason
-        delta = choice.get("delta") or {}
-        piece = delta.get("content") or ""
-        # Thinking mode emits nothing on `content` until it has finished
-        # reasoning -- measured at ~50s of silence on a 66s generation, which is
-        # most of the wait. The reasoning deltas arrive throughout, so they are
-        # what makes a progress bar move honestly rather than on a timer.
-        thought = delta.get("reasoning_content") or ""
-        if piece:
-            chunks.append(piece)
-            received += len(piece)
-        if piece or thought:
-            reasoned += len(thought)
-            # Throttled: one event per 400ms is plenty to animate a bar, and
-            # every event is a chunk written down two more hops.
-            now = time.time()
-            if now - last_report > 0.4:
-                last_report = now
-                on_progress({"stage": "writing" if piece else "thinking",
-                             "chars": received, "reasoning": reasoned})
-    if finish_reason == "length":
-        raise RuntimeError("deepseek output reached max_tokens; refusing truncated JSON")
-    return json.loads("".join(chunks))
-
-
 # --------------------------------------------------------------------------
 # token accounting: what one request actually costs
 # --------------------------------------------------------------------------
@@ -661,25 +491,18 @@ def _staged(name: str, fn):
 
 
 def _gemini_call(prompt: str, model: str = "", system: str = "",
-                 thinking_level: str = "medium") -> dict:
-    """The same contract as the DeepSeek path: prompt in, parsed build out.
+                 thinking_level: str = "medium", *,
+                 api_key: str | None = None) -> dict:
+    """Ask Gemini for JSON, using a caller-supplied key when provided."""
+    if api_key is None:
+        api_key = _gemini_key()
+    if not api_key:
+        raise SystemExit(advisor_env.missing_key_message("GEMINI_API_KEY"))
 
-    Kept deliberately thin. Everything that decides the build -- the prompt, the
-    validator, the repair loop -- is shared, so switching providers changes the
-    author and nothing else, which is what made the comparison meaningful.
-    """
     from google import genai
     from google.genai import types
 
-    # Read through advisor_env, not straight off os.environ. The Gemini path
-    # used to look only at the process environment while the DeepSeek path had
-    # the web-next/.env.local fallback, so a script that worked on DeepSeek
-    # failed on Gemini with the key sitting in the repo -- and every measurement
-    # script grew its own bootstrap to paper over it.
-    api_key = _gemini_key()
-    if not api_key:
-        raise SystemExit(advisor_env.missing_key_message("GEMINI_API_KEY")
-                         + f" (the build model is {MODEL!r})")
+    model = model or MODEL
     client = genai.Client(api_key=api_key)
     level = str(thinking_level or "medium").lower()
     if level not in {"low", "medium", "high"}:
@@ -705,10 +528,10 @@ def _gemini_call(prompt: str, model: str = "", system: str = "",
             # A JSON parse failure is inside the block on purpose: Google
             # billed it, and it is exactly the failure worth seeing.
             with observability.generation(
-                    model=model or MODEL, prompt=prompt, system=system or prompt_mod.SYSTEM,
+                    model=model, prompt=prompt, system=system or prompt_mod.SYSTEM,
                     thinking_level=level, attempt=attempt, temperature=0) as gen:
-                r = client.models.generate_content(model=model or MODEL, contents=prompt, config=config)
-                _record_usage(model or MODEL, r, level)
+                r = client.models.generate_content(model=model, contents=prompt, config=config)
+                _record_usage(model, r, level)
                 observability.record(gen, r)
                 return json.loads(r.text)
         except Exception as exc:                       # noqa: BLE001
@@ -730,40 +553,8 @@ def _gemini_call(prompt: str, model: str = "", system: str = "",
     raise RuntimeError(f"gemini failed after 4 attempts: {str(last)[:300]}")
 
 
-def _call(key: str, prompt: str, on_progress=None, model: str = "",
-          thinking_level: str = "medium") -> dict:
-    if IS_GEMINI:
-        return _gemini_call(prompt, model=model,
-                            thinking_level=thinking_level)
-    body = {"model": MODEL,
-            "messages": [{"role": "system", "content": prompt_mod.SYSTEM},
-                         {"role": "user", "content": prompt}],
-            "response_format": {"type": "json_object"},
-            "thinking": THINKING, "reasoning_effort": "high",
-            "temperature": 0,
-            "max_tokens": MAX_OUTPUT_TOKENS, "stream": False}
-    for attempt in range(4):
-        try:
-            if on_progress:
-                return _stream_call(key, body, on_progress)
-            r = requests.post(DEEPSEEK_URL, json=body,
-                              headers={"Authorization": f"Bearer {key}"}, timeout=240)
-        except requests.RequestException:
-            if attempt < 3:
-                time.sleep(3 * (attempt + 1))
-                continue
-            raise
-        if r.status_code in (429, 500, 502, 503, 504) and attempt < 3:
-            time.sleep(3 * (attempt + 1))
-            continue
-        if not r.ok:
-            raise RuntimeError(f"deepseek {r.status_code}: {r.text}")
-        payload = r.json()
-        choice = payload["choices"][0]
-        if choice.get("finish_reason") == "length":
-            raise RuntimeError("deepseek output reached max_tokens; refusing truncated JSON")
-        return json.loads(choice["message"]["content"])
-    raise RuntimeError("retries exhausted")
+def _call(key: str, prompt: str, thinking_level: str = "medium") -> dict:
+    return _gemini_call(prompt, model=MODEL, thinking_level=thinking_level, api_key=key)
 
 
 # --------------------------------------------------------------------------
@@ -3735,19 +3526,8 @@ def advise(champion: str, role: str, enemies: list[str],
     # (AP Riven) is the player's explicit choice; the prompt says so and the
     # identity lint stands down for it, as it always did for the hybrid roster.
     damage_style = damage_style if damage_style in DAMAGE_STYLES else "auto"
-    # The key is checked AFTER the request is validated. A malformed request is
-    # malformed whether or not this deployment can reach the model, and checking
-    # in the other order made the answer depend on the environment: the same bad
-    # playstyle reported "not a supported preset" on a machine with a key and
-    # "DEEPSEEK_API_KEY is not set" on one without. CI, which has no key, is the
-    # one that caught it.
-    #
-    # It checks the key the ACTIVE model needs, not DeepSeek's. Those were the
-    # same thing while DeepSeek was the default and are not now.
-    key = _active_key()
-    if not key:
-        raise SystemExit(advisor_env.missing_key_message(KEY_NAME)
-                         + f" (ADVISOR_MODEL is {MODEL!r})")
+    # Validate the request before checking the provider configuration.
+    key = _require_build_key()
     if champion == "Kayn":
         champion_form = champion_form if champion_form in KAYN_FORMS else "shadow-assassin"
     else:
@@ -4038,38 +3818,10 @@ def advise(champion: str, role: str, enemies: list[str],
     champion_class = champion_record.get("class", "")
     emit({"stage": "model", "chars": 0})
 
-    request_model = model_for_request(playstyle, champion, mode)
-    if request_model != MODEL:
-        if mode == "counter" and request_model == COUNTER_MODEL:
-            print(f"[advisor] counter build on {request_model}", file=sys.stderr)
-        else:
-            why = (f"champion {champion!r} is in the complex set"
-                   if playstyle in ("standard", "adaptive")
-                   else f"playstyle {playstyle!r} is an explicit request")
-            print(f"[advisor] escalated to {request_model}: {why} "
-                  f"the base model measurably gets wrong", file=sys.stderr)
-
     def call(text: str, thinking_level: str = "") -> dict:
-        # Counter builds think harder by default (COUNTER_ITEMS_THINKING); an
-        # explicit level (the tournament judge's) still wins.
         if not thinking_level:
             thinking_level = COUNTER_ITEMS_THINKING if mode == "counter" else STUDIO_THINKING
-        # Pass each keyword only when it deviates from the default, so the
-        # signature every existing caller and test stub sees is unchanged --
-        # stubs monkeypatch _call as (key, text). The chosen model covers the
-        # repair rounds too: a build authored by the premium model must not be
-        # repaired by the one that caused the escalation.
-        kwargs = {}
-        if on_progress:
-            kwargs["on_progress"] = on_progress
-        if request_model != MODEL:
-            kwargs["model"] = request_model
-        # Keep the default call signature unchanged for tests and ordinary
-        # authoring, but let the final tournament judge spend more reasoning
-        # on close engine-versus-model trade-offs.
-        if thinking_level != "medium":
-            kwargs["thinking_level"] = thinking_level
-        return _call(key, text, **kwargs)
+        return _call(key, text, thinking_level=thinking_level)
 
     tournament_meta = None
     tournament_skipped: dict | None = None
@@ -4658,9 +4410,6 @@ def advise(champion: str, role: str, enemies: list[str],
             # selection -- so there is nothing worth preserving.
             print(f"[advisor] full regeneration; unrepairable sections: {blocking}",
                   file=sys.stderr)
-            # Through call(), not _call(): the bare call ran on ADVISOR_MODEL, so
-            # a counter build drafted on Flash-Lite was regenerated on 3.8 Flash,
-            # 67-74s in production on 2026-10-27 and most of the wait.
             res = _staged("regenerate", call)(prompt + "\n\nYour previous answer had ERRORS. Fix them and "
                        "return the corrected JSON only:\n- " + "\n- ".join(report.flat()))
             report = _check(res)
@@ -4940,9 +4689,7 @@ def why_not(champion: str, items: list[str], boots: str,
         return {"error": f"unknown item {candidate!r}"}
     if candidate in (items or []) or candidate == boots:
         return {"error": f"{cand.get('name', candidate)} is already in this build"}
-    key = _active_key()
-    if not key:
-        raise SystemExit(advisor_env.missing_key_message(KEY_NAME))
+    key = _require_build_key()
 
     build_names = [ITEMS.get(i, {}).get("name", i) for i in (items or [])]
     boots_name = ITEMS.get(boots, {}).get("name", boots) if boots else "none"
@@ -5168,7 +4915,7 @@ def advise_runes(champion: str, role: str, enemies: list[str],
     enemies = [e for e in (enemies or []) if e]
     enemies_known = bool(enemies)
     allies = [a for a in (allies or []) if a]
-    key = _api_key()
+    key = _require_build_key()
 
     combat = (champion_record.get("combat") or {})
     abilities_text = " ".join((a.get("text") or "")
@@ -5204,17 +4951,9 @@ def advise_runes(champion: str, role: str, enemies: list[str],
     ] if x)
 
     emit({"stage": "model", "chars": 0})
-    request_model = model_for_request(playstyle, champion, mode)
 
     def call(text: str, thinking_level: str = RUNES_THINKING) -> dict:
-        kwargs = {}
-        if on_progress:
-            kwargs["on_progress"] = on_progress
-        if request_model != MODEL:
-            kwargs["model"] = request_model
-        if thinking_level != "medium":
-            kwargs["thinking_level"] = thinking_level
-        return _call(key, text, **kwargs)
+        return _call(key, text, thinking_level=thinking_level)
 
     res = _staged("runes", call)(prompt)
     emit({"stage": "validating"})
