@@ -112,12 +112,13 @@ export const ANNOUNCEMENT = {
   // build generator. Points at her champion page.
   // -v18: Build Studio v6 (numbers checked in the game, linkable tabs) and
   // browser alerts. Points at /build.
-  key: "wtm-announce-studio-v6-2026-12-v18",
+  // -v19: the Build Studio generators are back online.
+  key: "wtm-announce-studio-live-2026-12-v19",
   href: "/build",
-  lead: "Build Studio v6",
-  short: "The numbers behind every build are now checked in the game: base stats, items and runes match what Wild Rift shows. Every tab has its own link, and you can turn on alerts for the updates you care about.",
+  lead: "Build Studio is back live",
+  short: "Personal Build Generator, Build vs Enemy Team, and Ranked Builds are available. Battle Simulator is coming soon.",
   cta: "Open Build Studio",
-  badges: ["New"],
+  badges: [],
   /** Pages the banner points at, so it does not appear on top of itself. */
   hideOn: ["/build"],
 } as const;
