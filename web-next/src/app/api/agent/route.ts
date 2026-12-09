@@ -3,11 +3,9 @@ import { cookies } from "next/headers";
 import { NextResponse, after } from "next/server";
 import { ACCESS_COOKIE, readAccessCookie } from "@/lib/access";
 import {
-  ANON_DAILY_AGENT_QUESTIONS,
   SIGNED_IN_DAILY_AGENT_QUESTIONS,
-  consumeAgentQuota,
   peekAgentQuota,
-  refundAgentQuota,
+  withAgentQuota,
 } from "@/lib/agent-quota";
 import { buildAgentContext, championSlugFromQuestion, resolveAgentAnswer } from "@/lib/agent-context";
 import { runAdvisorTask } from "@/lib/advisor-task";
@@ -23,7 +21,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 90;
 
-const TIMEOUT_MS = Math.max(10_000, Number(process.env.AGENT_TIMEOUT_MS ?? 60_000) || 60_000);
+// Leave time to return the quota reservation before Vercel stops the handler.
+const TIMEOUT_MS = Math.min(80_000, Math.max(10_000, Number(process.env.AGENT_TIMEOUT_MS) || 60_000));
 const AGENT_CACHE_TTL_SECONDS = 12 * 60 * 60;
 const PUBLIC_ERROR = "The WRTrueMeta agent is temporarily unavailable. Please try again later.";
 
@@ -143,43 +142,46 @@ export async function POST(request: Request) {
   }
 
   const { user, ip, unlimited } = await identity(request);
-  const allowance = await consumeAgentQuota(user, ip, unlimited);
-  if (!allowance.ok) {
+  const history = cleanHistory(body.history);
+  const attempt = await withAgentQuota(user, ip, unlimited, async () => {
+    const result = await runAdvisorTask({ task: "site-agent", question, context, history }, "web.site_agent", TIMEOUT_MS);
+    if (!result.ok) return null;
+    const usage = takeUsage(result.data);
+    after(() => recordModelUsage("agent", usage));
+    const answer = cleanText(result.data.answer, 2_400);
+    return answer ? { answer, data: result.data } : null;
+  });
+  if (attempt.kind === "limited") {
     after(() => trackEvent("agent_limit_reached"));
-    const hours = Math.max(1, Math.ceil((allowance.quota.resetAt - Date.now()) / 3_600_000));
+    const hours = Math.max(1, Math.ceil((attempt.quota.resetAt - Date.now()) / 3_600_000));
     return NextResponse.json({
-      error: allowance.quota.canUnlockBySigningIn
+      error: attempt.quota.canUnlockBySigningIn
         ? `Your free AI question is used. Sign in for ${SIGNED_IN_DAILY_AGENT_QUESTIONS} per day, or try again in ~${hours}h. Site-data questions remain unlimited.`
-        : `Daily AI question limit reached (${allowance.quota.limit}/day). It resets in ~${hours}h. Site-data questions remain unlimited.`,
-      quota: allowance.quota,
+        : `Daily AI question limit reached (${attempt.quota.limit}/day). It resets in ~${hours}h. Site-data questions remain unlimited.`,
+      quota: attempt.quota,
     }, { status: 429, headers: { "Cache-Control": "private, no-store, max-age=0" } });
   }
 
-  const history = cleanHistory(body.history);
-  const result = await runAdvisorTask({ task: "site-agent", question, context, history }, "web.site_agent", TIMEOUT_MS);
-  if (!result.ok) {
-    const quota = result.refundable
-      ? await refundAgentQuota(user, ip, unlimited)
-      : allowance.quota;
-    return NextResponse.json({ error: PUBLIC_ERROR, quota }, { status: 502 });
+  if (attempt.kind === "failed") {
+    return NextResponse.json({ error: PUBLIC_ERROR, quota: attempt.quota }, {
+      status: 502,
+      headers: { "Cache-Control": "private, no-store, max-age=0" },
+    });
   }
 
-  const usage = takeUsage(result.data);
-  after(() => recordModelUsage("agent", usage));
-  const answer = cleanText(result.data.answer, 2_400);
-  if (!answer) return NextResponse.json({ error: PUBLIC_ERROR, quota: allowance.quota }, { status: 502 });
+  const { answer, data } = attempt.answer;
   after(() => trackEvent("agent_model_answered"));
   const response = {
     answer,
     source: "model",
-    evidence: Array.isArray(result.data.evidence)
-      ? result.data.evidence.map((entry) => cleanText(entry, 240)).filter(Boolean).slice(0, 4)
+    evidence: Array.isArray(data.evidence)
+      ? data.evidence.map((entry) => cleanText(entry, 240)).filter(Boolean).slice(0, 4)
       : [],
-    followUps: Array.isArray(result.data.followUps)
-      ? result.data.followUps.map((entry) => cleanText(entry, 160)).filter(Boolean).slice(0, 3)
+    followUps: Array.isArray(data.followUps)
+      ? data.followUps.map((entry) => cleanText(entry, 160)).filter(Boolean).slice(0, 3)
       : [],
     actions: modelActions(context),
-    quota: allowance.quota,
+    quota: attempt.quota,
   };
   const cacheEntry: CachedAgentAnswer = {
     answer,

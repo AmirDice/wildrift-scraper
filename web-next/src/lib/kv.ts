@@ -116,6 +116,44 @@ export async function kvIncr(key: string, by = 1, ttlSeconds?: number): Promise<
   }
 }
 
+const ADJUST_BOUNDED_COUNTER = `
+local key = KEYS[1]
+local used = tonumber(redis.call("GET", key)) or 0
+local by = tonumber(ARGV[1])
+local limit = tonumber(ARGV[2])
+if (by < 0 and used <= 0) or (by > 0 and limit >= 0 and used >= limit) then
+  return {0, used}
+end
+used = redis.call("INCRBY", key, by)
+if redis.call("TTL", key) == -1 then
+  redis.call("EXPIRE", key, tonumber(ARGV[3]))
+end
+return {1, used}
+`;
+
+/** Adjust a daily counter atomically, retaining its original expiry. */
+export async function kvAdjustBoundedCounter(
+  key: string, by: 1 | -1, ttlSeconds: number, limit?: number,
+): Promise<{ changed: boolean; used: number }> {
+  if (redis) {
+    // Keep reservations and refunds in the same store even if Redis errors.
+    const [changed, used] = await redis.eval<[number, number, number], [number, number]>(
+      ADJUST_BOUNDED_COUNTER, [key], [by, limit ?? -1, ttlSeconds],
+    );
+    return { changed: Number(changed) === 1, used: Number(used) };
+  }
+  const used = Number(memoryRead(key) ?? 0);
+  if (by < 0 ? used <= 0 : limit !== undefined && used >= limit) {
+    return { changed: false, used };
+  }
+  const next = used + by;
+  memory.set(key, {
+    value: String(next),
+    expiresAt: memory.get(key)?.expiresAt ?? Date.now() + ttlSeconds * 1000,
+  });
+  return { changed: true, used: next };
+}
+
 /** Reads many counters at once; missing keys come back as 0. */
 export async function kvGetNumbers(keys: string[]): Promise<number[]> {
   if (keys.length === 0) return [];

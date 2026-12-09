@@ -11,7 +11,7 @@ const ADVISOR_SECRET = process.env.ADVISOR_SECRET || "";
 type AdvisorTaskModule = "web.site_agent" | "web.build_comparison";
 type AdvisorTaskResult =
   | { ok: true; data: Record<string, unknown> }
-  | { ok: false; refundable?: boolean };
+  | { ok: false };
 
 function advisorResult(data: unknown): AdvisorTaskResult {
   return data && typeof data === "object" && !Array.isArray(data)
@@ -60,7 +60,7 @@ async function callRemote(payload: object, timeoutMs: number): Promise<AdvisorTa
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
-    if (!response.ok) return { ok: false, refundable: response.status === 404 };
+    if (!response.ok) return { ok: false };
     return advisorResult(await response.json());
   } catch {
     return { ok: false };
@@ -72,7 +72,6 @@ async function callRemote(payload: object, timeoutMs: number): Promise<AdvisorTa
 function callLocal(payload: object, localModule: AdvisorTaskModule, timeoutMs: number): Promise<AdvisorTaskResult> {
   return new Promise((resolve) => {
     let child: ReturnType<typeof spawn>;
-    let started = false;
     let settled = false;
     let stdout = "";
     const finish = (result: AdvisorTaskResult) => {
@@ -91,11 +90,10 @@ function callLocal(payload: object, localModule: AdvisorTaskModule, timeoutMs: n
         env: { ...process.env, PYTHONUTF8: "1" },
       });
     } catch {
-      finish({ ok: false, refundable: true });
+      finish({ ok: false });
       return;
     }
-    child.once("spawn", () => { started = true; });
-    child.once("error", () => finish({ ok: false, refundable: !started }));
+    child.once("error", () => finish({ ok: false }));
     child.stdout?.on("data", (chunk) => { stdout += String(chunk); });
     child.on("close", (code) => {
       if (code !== 0) return finish({ ok: false });

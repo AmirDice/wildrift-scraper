@@ -109,7 +109,7 @@ jobs:
         run: npx tsx scripts/engine_model_check.ts
 
       - name: Agent and advisor route checks
-        run: npx tsx --test scripts/test_agent_context.ts scripts/test_build_comparison.ts
+        run: npx tsx --test scripts/test_agent_context.ts scripts/test_agent_quota.ts scripts/test_build_comparison.ts
 
       # The build is the only thing that exercises every page, and it has
       # caught real breakage that typechecking alone did not.
