@@ -1,7 +1,57 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { DUEL_OPENINGS, duelSummary } = require("../src/lib/duel-summary.ts");
-const { mutualDuel, resolveStats } = require("../src/lib/engine.ts");
+const { championTarget, duel, dummyTarget, mutualDuel, resolveStats, rotationDetail } =
+  require("../src/lib/engine.ts");
+const { simulateFights } = require("../src/lib/battle-sim.ts");
+
+test("the damage split includes health-threshold amplification in both rotation paths", () => {
+  const target = dummyTarget(1000, 40, 35);
+  const stats = resolveStats("Lux", 15, ["infinity-orb"], ["Cut Down"]);
+  const withoutThreshold = { ...stats, targetThresholdAmps: [] };
+  for (const window of [3, 8]) {
+    const result = rotationDetail("Lux", stats, target, window, 15);
+    const baseline = rotationDetail("Lux", withoutThreshold, target, window, 15);
+    assert.ok(result.damage > baseline.damage);
+    const { physical, magic, true: trueDamage } = result.byType;
+    assert.ok(Math.abs(result.damage - physical - magic - trueDamage) < 1e-6);
+  }
+});
+
+test("the scripted opener never reports more landed attacks than possible attacks", () => {
+  const stats = resolveStats("Annie", 1, [], []);
+  const result = rotationDetail("Annie", stats, dummyTarget(1000), 2, 1);
+  assert.ok(result.autos > 0);
+  assert.ok(result.autos <= result.autosIdeal);
+});
+
+test("a fully locked duel records zero actions and damage", () => {
+  const target = { ...dummyTarget(1000), stasisSec: 2 };
+  const result = duel("Annie", [], [], target, 15, 1);
+  assert.equal(result.ttk, null);
+  assert.equal(result.damage, 0);
+  assert.equal(result.autos, 0);
+  assert.equal(result.autosIdeal, 0);
+  assert.deepEqual(result.casts, []);
+});
+
+test("repeated fights use the same anti-attack gear as the expected duel", () => {
+  const build = { label: "On-hit", items: ["blade-of-the-ruined-king", "wits-end"], runes: ["Lethal Tempo"] };
+  const target = championTarget("Malphite", 15, ["frozen-heart", "plated-steelcaps"], []);
+  assert.ok(target.basicAttackDr > 0 && target.asSlow > 0);
+  const result = simulateFights("Master Yi", build, target);
+  const unprotected = simulateFights("Master Yi", build, { ...target, basicAttackDr: 0, asSlow: 0 });
+  assert.equal(result.expectedTtk, null);
+  assert.equal(result.killRate, 0);
+  assert.equal(unprotected.killRate, 1);
+});
+
+test("repeated fights use the full precision of the lockdown clock", () => {
+  const target = { ...dummyTarget(1), stasisSec: 0.249 };
+  const result = simulateFights("Annie", { label: "No items", items: [], runes: [] }, target, 15, false, 4, 0.25);
+  assert.equal(result.expectedTtk, 0.25);
+  assert.deepEqual(result.runTimes, [0.25, 0.25, 0.25, 0.25]);
+});
 
 const fight = (verdict, yourClock, theirClock) =>
   Object.freeze({ verdict, yourClock, theirClock });

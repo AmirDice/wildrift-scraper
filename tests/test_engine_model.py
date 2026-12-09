@@ -55,6 +55,22 @@ def test_engine_model_behaviour():
     assert "checks passed" in result.stdout, output
 
 
+def test_duel_damage_breakdown_and_action_counts_match_the_rotation():
+    target = fe.dummy_target(1000, 40, 35)
+    stats = fe.resolve_stats("Lux", 15, ["infinity-orb"], ["Cut Down"])
+    for window in (3, 8):
+        detail = fe.rotation("Lux", stats, target, window, 15)
+        baseline = fe.rotation("Lux", dict(stats, targetThresholdAmps=[]), target, window, 15)
+        assert detail["total"] > baseline["total"]
+        assert detail["total"] == pytest.approx(sum(detail["byType"].values()))
+        assert detail["nAutos"] <= detail["nAutosIdeal"]
+
+    locked = fe.duel("Annie", [], [], dict(target, stasisSec=2), 15, 1)
+    assert locked["ttk"] is None
+    assert locked["damage"] == locked["autos"] == locked["autosIdeal"] == 0
+    assert locked["casts"] == []
+
+
 # ---------------------------------------------------------------------------
 # SPELLBLADE CHARGING
 #

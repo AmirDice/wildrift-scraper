@@ -1904,8 +1904,11 @@ export function rotation(name: string, st: any, target: any, window: number,
       ? cap : Math.min(cap, Math.max(0, secondaryTargets));
     return compDmg(comp, rank, slot, true) * secondaryReachTotal(targets);
   };
-  const thresholdAmpDamage = (totalNow: number): number => {
+  const thresholdAmpDamage = (totalNow: number, abilityByType: Record<string, number>): number => {
     let added = 0;
+    const rotationByType = { ...byType };
+    const abilityTotal = abilityByType.physical + abilityByType.magic + abilityByType.true;
+    const rotationTotal = byType.physical + byType.magic + byType.true;
     for (const entry of st.targetThresholdAmps ?? []) {
       const threshold = Number(entry.belowHpPct) || 0;
       const above = Number(entry.aboveHpPct) || 0;
@@ -1920,7 +1923,16 @@ export function rotation(name: string, st: any, target: any, window: number,
       } else continue;
       if (entry.abilityOnly) eligible = Math.min(eligible,
         Math.max(0, totalNow - autoDmg));
-      added += eligible * (Number(entry.pct) || 0);
+      const bonus = eligible * (Number(entry.pct) || 0);
+      if (!bonus) continue;
+      // The rotation has no per-hit damage mix for the health slice. Allocate
+      // the bonus using the measured mix of abilities or of all damage.
+      const useAbilityMix = entry.abilityOnly && abilityTotal > 0;
+      const mix = useAbilityMix ? abilityByType : rotationByType;
+      const mixTotal = useAbilityMix ? abilityTotal : rotationTotal;
+      for (const type of ["physical", "magic", "true"])
+        addT(type, bonus * mix[type] / mixTotal);
+      added += bonus;
     }
     return added;
   };
@@ -2452,6 +2464,7 @@ export function rotation(name: string, st: any, target: any, window: number,
       if (chargesSpellblade(f[slot])) castsTotal++;
     }
     total += ultGroundDamage();
+    const abilityByType = st.targetThresholdAmps?.length ? { ...byType } : undefined;
     let nAutos = Math.max(nAutosSeq, Math.floor(window * st.as * 0.5));
     if (st.ultAttackAsPct && castLog["4"]?.casts) {
       const uptime = Math.min(1, (Number(st.ultAttackWindowS) || window)
@@ -2541,7 +2554,7 @@ export function rotation(name: string, st: any, target: any, window: number,
     total += ultBonus;
     addT("magic", ultBonus);
   }
-    total += thresholdAmpDamage(total);
+    if (abilityByType) total += thresholdAmpDamage(total, abilityByType);
     const reflected = reactiveReflectionDamage();
     if (reflected) { total += reflected; addT("magic", reflected); }
     const amp = wholeRotationAmp();
@@ -2553,7 +2566,9 @@ export function rotation(name: string, st: any, target: any, window: number,
       + secondaryDotCleave(nAutos) + _burstSecondary) * amp;
     ROT_ABILITY_AOE_DMG = abilityAoeDmg * amp;
     ROT_BY_SLOT = { ...bySlot };
-    ROT_NAUTOS_IDEAL = Math.max(1, Math.floor(window * st.as));
+    // The scripted opener can fit resets and attacks before the first full
+    // attack interval. Count them in the maximum as well as in landed attacks.
+    ROT_NAUTOS_IDEAL = Math.max(nAutos, 1, Math.floor(window * st.as));
     ROT_PROC_HEALING *= amp;
     ROT_PROC_MAX_HEALTH_GAIN *= amp;
     return total * amp;
@@ -2638,6 +2653,7 @@ export function rotation(name: string, st: any, target: any, window: number,
     }
   }
   total += ultGroundDamage();
+  const abilityByType = st.targetThresholdAmps?.length ? { ...byType } : undefined;
   let nAutos = hwei ? hwei.autos : Math.max(1, Math.floor(window * st.as * autoUptime(name, window, st)));
   if (st.ultAttackAsPct && castLog["4"]?.casts) {
     const uptime = Math.min(1, (Number(st.ultAttackWindowS) || window)
@@ -2722,7 +2738,7 @@ export function rotation(name: string, st: any, target: any, window: number,
     total += ultBonus;
     addT("magic", ultBonus);
   }
-  total += thresholdAmpDamage(total);
+  if (abilityByType) total += thresholdAmpDamage(total, abilityByType);
   const reflected = reactiveReflectionDamage();
   if (reflected) { total += reflected; addT("magic", reflected); }
   const amp = wholeRotationAmp();
@@ -2734,7 +2750,7 @@ export function rotation(name: string, st: any, target: any, window: number,
     + secondaryDotCleave(nAutos) + _burstSecondary) * amp;
   ROT_ABILITY_AOE_DMG = abilityAoeDmg * amp;
   ROT_BY_SLOT = { ...bySlot };
-  ROT_NAUTOS_IDEAL = Math.max(1, Math.floor(window * st.as));
+  ROT_NAUTOS_IDEAL = Math.max(nAutos, 1, Math.floor(window * st.as));
   ROT_PROC_HEALING *= amp;
   ROT_PROC_MAX_HEALTH_GAIN *= amp;
   return total * amp;
@@ -3928,6 +3944,21 @@ export function dummyTarget(hp: number, armor = 0, mr = 0): DuelTarget {
   return { label: "Practice dummy", hp, armor, mr, bonusHp: 0 };
 }
 
+export function statsAgainstTarget(st: any, target: Pick<DuelTarget, "basicAttackDr" | "asSlow">) {
+  if (!target.basicAttackDr && !target.asSlow) return st;
+  return {
+    ...st,
+    autoDamageMult: 1 - (target.basicAttackDr ?? 0),
+    externalAsMult: 1 - (target.asSlow ?? 0),
+  };
+}
+
+export function targetLockdown(st: any, target: Pick<DuelTarget, "ccDepth" | "ccSeconds" | "stasisSec">): number {
+  const ccLeft = Math.max(0, (target.ccDepth ?? 0) - (st.ccRemoval ?? 0));
+  return ccLeft * (target.ccSeconds ?? 1.5) * (1 - (st.tenacity ?? 0))
+    + (target.stasisSec ?? 0);
+}
+
 /**
  * Fight a target with a build and report what it took.
  *
@@ -3951,11 +3982,7 @@ export function duel(name: string, items: string[], runes: string[],
 
   // What the target's own build does to MY output. Both default to no change,
   // so a target built before these fields existed fights exactly as before.
-  const foe = (target.basicAttackDr || target.asSlow)
-    ? { ...st,
-        autoDamageMult: 1 - (target.basicAttackDr ?? 0),
-        externalAsMult: 1 - (target.asSlow ?? 0) }
-    : st;
+  const foe = statsAgainstTarget(st, target);
 
   // Health that has to be removed BEFORE their sustain is counted: the bar
   // itself, less any execute, plus shielding my build cannot strip.
@@ -3979,9 +4006,7 @@ export function duel(name: string, items: string[], runes: string[],
   // added on top, because an untargetable enemy is dead time for the same
   // reason. Hard CC only -- slows are deliberately excluded, matching
   // web/advisor/hardcc.py, because a slow is not what tenacity is for.
-  const ccLeft = Math.max(0, (target.ccDepth ?? 0) - (st.ccRemoval ?? 0));
-  const lockdown = ccLeft * (target.ccSeconds ?? 1.5) * (1 - (st.tenacity ?? 0))
-    + (target.stasisSec ?? 0);
+  const lockdown = targetLockdown(st, target);
 
   let ttk: number | null = null;
   // 0.25s steps match ttkOf, so this agrees with the number shown elsewhere.
@@ -4010,9 +4035,13 @@ export function duel(name: string, items: string[], runes: string[],
   }
 
   const window = ttk ?? cap;
-  const acting = Math.max(0.25, window - lockdown);
+  const acting = window - lockdown;
   const need = fixedNeed + healRate * window;
-  const detail = rotationDetail(name, foe, target, acting, level);
+  const detail = acting > 0 ? rotationDetail(name, foe, target, acting, level) : {
+    damage: 0, autos: 0, autosIdeal: 0,
+    casts: {} as RotationDetail["casts"],
+    byType: { physical: 0, magic: 0, true: 0 },
+  };
   const casts = Object.entries(detail.casts)
     .map(([slot, v]) => ({ slot, name: v.name, casts: v.casts }))
     .filter((c) => c.casts > 0)
@@ -4037,7 +4066,7 @@ export function duel(name: string, items: string[], runes: string[],
     overkill: Math.max(0, Math.round(detail.damage - need)),
     // Damage per second of WALL CLOCK, not per second of acting: a fight you
     // spent half of stunned really did take that long.
-    dps: Math.round(detail.damage / window),
+    dps: window > 0 ? Math.round(detail.damage / window) : 0,
     lockdown: Math.round(lockdown * 100) / 100,
   };
 }

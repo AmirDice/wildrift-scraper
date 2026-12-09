@@ -10,7 +10,9 @@
  * curve between the two. A build with no crit chance has no spread, and the
  * result says so rather than inventing one.
  */
-import { applyScaling, duel, resolveStats, rotationDetail, type DuelTarget } from "@/lib/engine";
+import {
+  applyScaling, duel, resolveStats, rotationDetail, statsAgainstTarget, targetLockdown, type DuelTarget,
+} from "@/lib/engine";
 
 const STEP = 0.25;
 /** Seconds per action in the scripted opener; matches the engine's combo budget. */
@@ -64,7 +66,8 @@ export function simulateFights(name: string, build: FightBuild, target: DuelTarg
   const st = statsFor(name, build, level, scaled);
   const base = duel(name, build.items, build.runes, target, level, cap, scaled);
   if (!st || !base) return null;
-  const lockdown = base.lockdown ?? 0;
+  const lockdown = targetLockdown(st, target);
+  const foe = statsAgainstTarget(st, target);
   const need = needOf(st, target);
   const healRate = (target.sustainPerSec ?? 0) * (1 - (st.grievousWounds ?? 0));
   const crit = Math.max(0, Math.min(1, Number(st.crit) || 0));
@@ -75,8 +78,8 @@ export function simulateFights(name: string, build: FightBuild, target: DuelTarg
   for (let t = STEP; t <= cap + 1e-9; t += STEP) {
     const acting = Math.max(0, t - lockdown);
     if (acting <= 0) { ticks.push({ t, d0: 0, d1: 0, n: 0 }); continue; }
-    const lo = rotationDetail(name, { ...st, crit: 0 }, target, acting, level);
-    const hi = crit > 0 ? rotationDetail(name, { ...st, crit: 1 }, target, acting, level) : lo;
+    const lo = rotationDetail(name, { ...foe, crit: 0 }, target, acting, level);
+    const hi = crit > 0 ? rotationDetail(name, { ...foe, crit: 1 }, target, acting, level) : lo;
     ticks.push({ t, d0: lo.damage, d1: hi.damage, n: lo.autos });
   }
   // 0% or 100% crit: every fight is the same, so there is nothing to sample.

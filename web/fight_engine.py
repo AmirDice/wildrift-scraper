@@ -3367,9 +3367,13 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             added += dmg
         return added
 
-    def threshold_amp_damage(total_now: float) -> float:
+    def threshold_amp_damage(total_now: float, ability_by_type: dict) -> float:
         """Damage earned only during the target's stated low-health slice."""
         added = 0.0
+        rotation_by_type = dict(by_type)
+        damage_types = ("physical", "magic", "true")
+        ability_total = sum(ability_by_type[dtype] for dtype in damage_types)
+        rotation_total = sum(by_type[dtype] for dtype in damage_types)
         for entry in st.get("targetThresholdAmps", []):
             threshold = float(entry.get("belowHpPct", 0) or 0)
             above = float(entry.get("aboveHpPct", 0) or 0)
@@ -3392,6 +3396,12 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             if bonus:
                 parts.append((f"{entry.get('source', 'threshold amp')} ({label})",
                               bonus))
+                # Attribute the bonus by damage mix, as in engine.ts.
+                use_ability_mix = entry.get("abilityOnly") and ability_total > 0
+                mix = ability_by_type if use_ability_mix else rotation_by_type
+                mix_total = ability_total if use_ability_mix else rotation_total
+                for dtype in damage_types:
+                    add_t(dtype, bonus * mix[dtype] / mix_total)
                 added += bonus
         return added
 
@@ -3701,6 +3711,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             if charges_spellblade(f[slot]):
                 casts_total += 1
         total += ult_ground_damage()
+        ability_by_type = dict(by_type) if st.get("targetThresholdAmps") else None
         n_autos = max(n_autos_seq, int(window * st["as"] * 0.5))
         if st.get("ultAttackAsPct") and cast_log.get("4", {}).get("casts"):
             uptime = min(1.0, (st.get("ultAttackWindowS") or window)
@@ -3841,7 +3852,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             add_t("magic", d)
             total += d
         total += kit_amps(total)
-        total += threshold_amp_damage(total)
+        if ability_by_type is not None:
+            total += threshold_amp_damage(total, ability_by_type)
         reflected = reactive_reflection_damage()
         if reflected:
             parts.append(("reactive reflection", reflected))
@@ -3849,6 +3861,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             total += reflected
         amp = whole_rotation_amp()
         return {"total": total * amp, "parts": parts, "nAutos": n_autos,
+                "nAutosIdeal": max(n_autos, 1, int(window * st["as"])), "castLog": cast_log,
                 "spellbladeProcs": (min(casts_total, n_autos,
                                          1 + int(window / SPELLBLADE_CD))
                                      if (st["spellbladeBaseAdPct"]
@@ -3953,6 +3966,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         total += d
 
     total += ult_ground_damage()
+    ability_by_type = dict(by_type) if st.get("targetThresholdAmps") else None
 
     # autos
     n_autos = hwei["autos"] if hwei else max(1, int(window * st["as"] * _auto_uptime(name, window, st)))
@@ -4091,7 +4105,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         add_t("magic", d)
         total += d
     total += kit_amps(total)
-    total += threshold_amp_damage(total)
+    if ability_by_type is not None:
+        total += threshold_amp_damage(total, ability_by_type)
     reflected = reactive_reflection_damage()
     if reflected:
         parts.append(("reactive reflection", reflected))
@@ -4100,7 +4115,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
 
     amp = whole_rotation_amp()
     total *= amp
-    n_autos_ideal = max(1, int(window * st["as"]))  # no uptime discount
+    n_autos_ideal = max(n_autos, 1, int(window * st["as"]))  # no uptime discount
     return {"total": total, "parts": parts, "nAutos": n_autos,
             "spellbladeProcs": (min(casts_total, n_autos,
                                      1 + int(window / SPELLBLADE_CD))
@@ -5646,9 +5661,12 @@ def duel(name: str, items: list[str], runes: list[str], target: dict,
             t += 0.25
 
     window = ttk if ttk is not None else cap
-    acting = max(0.25, window - lockdown)
+    acting = window - lockdown
     need = fixed_need + heal_rate * window
-    detail = rotation(name, foe, target, acting, level)
+    detail = rotation(name, foe, target, acting, level) if acting > 0 else {
+        "total": 0.0, "nAutos": 0, "nAutosIdeal": 0, "castLog": {},
+        "byType": {"physical": 0.0, "magic": 0.0, "true": 0.0},
+    }
     casts = sorted(
         ({"slot": slot, "name": v["name"], "casts": v["casts"]}
          for slot, v in (detail.get("castLog") or {}).items() if v.get("casts", 0) > 0),
@@ -5663,15 +5681,14 @@ def duel(name: str, items: list[str], runes: list[str], target: dict,
         "ttkNoCc": ttk_no_cc,
         "damage": _js_round(detail["total"]),
         "autos": detail["nAutos"],
-        # The short-window combo path does not report an ideal count.
-        "autosIdeal": detail.get("nAutosIdeal", detail["nAutos"]),
+        "autosIdeal": detail["nAutosIdeal"],
         "casts": casts,
         "byType": {k: _js_round(v) for k, v in detail["byType"].items()},
         # Damage past the kill: high overkill means the last cast was wasted.
         "overkill": max(0, _js_round(detail["total"] - need)),
         # Damage per second of WALL CLOCK, not per second of acting: a fight you
         # spent half of stunned really did take that long.
-        "dps": _js_round(detail["total"] / window),
+        "dps": _js_round(detail["total"] / window) if window > 0 else 0,
         "lockdown": _js_round(lockdown * 100) / 100,
     }
 
