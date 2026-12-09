@@ -1,12 +1,30 @@
 import type { MutualDuelResult } from "./engine";
 
-/** Use the shared fight clock, including the late engager's delay. The
- * projection on each side still reports that side's own active duration. */
-export function duelSummary(fight: MutualDuelResult, headStart: number) {
-  const yourClock =
-    fight.you.ttk == null ? null : fight.you.ttk + Math.max(0, -headStart);
-  const theirClock =
-    fight.them.ttk == null ? null : fight.them.ttk + Math.max(0, headStart);
+const HEAD_START_SECONDS = 0.5;
+
+export const DUEL_OPENINGS = {
+  you: {
+    label: "You first",
+    headStart: HEAD_START_SECONDS,
+    description: `You start ${HEAD_START_SECONDS}s before your opponent.`,
+  },
+  same: {
+    label: "Same time",
+    headStart: 0,
+    description: "Both champions start together.",
+  },
+  them: {
+    label: "They first",
+    headStart: -HEAD_START_SECONDS,
+    description: `Your opponent starts ${HEAD_START_SECONDS}s before you.`,
+  },
+} as const;
+
+export type DuelOpening = keyof typeof DUEL_OPENINGS;
+
+/** Present the engine's clocks without reapplying the opening delay. */
+export function duelSummary(fight: Pick<MutualDuelResult, "verdict" | "yourClock" | "theirClock">) {
+  const { yourClock, theirClock } = fight;
   const duration =
     fight.verdict === "you"
       ? yourClock

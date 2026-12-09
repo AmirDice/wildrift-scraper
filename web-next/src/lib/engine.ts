@@ -4047,6 +4047,10 @@ export interface MutualDuelResult {
   you: DuelResult;
   /** Their rotation against you, same calculator pointed the other way. */
   them: DuelResult;
+  /** Shared test window and kill clocks, measured from the first engage. */
+  cap: number;
+  yourClock: number | null;
+  theirClock: number | null;
   /**
    * "you" or "them": that side's kill lands first. "trade": both kills land
    * inside the same quarter-second tick, so the fight is decided by whoever
@@ -4094,10 +4098,13 @@ export function mutualDuel(
   const them = duel(bName, bItems, bRunes, targetA, level, cap, scaled);
   if (!you || !them) return null;
 
-  // Kill CLOCKS, not kill times: the side that engaged late has its whole
-  // rotation shifted, so its kill lands later on the shared clock.
-  const yourClock = you.ttk == null ? null : you.ttk + Math.max(0, -headStart);
-  const theirClock = them.ttk == null ? null : them.ttk + Math.max(0, headStart);
+  // Keep the full side projections, but only count kills inside the shared window.
+  const yourStart = Math.max(0, -headStart);
+  const theirStart = Math.max(0, headStart);
+  const yourFinish = you.ttk == null ? null : you.ttk + yourStart;
+  const theirFinish = them.ttk == null ? null : them.ttk + theirStart;
+  const yourClock = yourFinish != null && yourFinish <= cap ? yourFinish : null;
+  const theirClock = theirFinish != null && theirFinish <= cap ? theirFinish : null;
 
   let verdict: MutualDuelResult["verdict"];
   let margin: number | null = null;
@@ -4114,7 +4121,7 @@ export function mutualDuel(
   let survivorHp: number | null = null;
   if (verdict === "you" || verdict === "them") {
     const winClock = (verdict === "you" ? yourClock : theirClock) as number;
-    const loserDelay = verdict === "you" ? Math.max(0, headStart) : Math.max(0, -headStart);
+    const loserDelay = verdict === "you" ? theirStart : yourStart;
     const fought = winClock - loserDelay;
     const winnerTarget = verdict === "you" ? targetA : targetB;
     let dealt = 0;
@@ -4127,5 +4134,5 @@ export function mutualDuel(
     survivorHp = Math.max(0, Math.round(((winnerTarget.hp - dealt) / winnerTarget.hp) * 1000) / 1000);
   }
 
-  return { you, them, verdict, margin, survivorHp };
+  return { you, them, cap, yourClock, theirClock, verdict, margin, survivorHp };
 }

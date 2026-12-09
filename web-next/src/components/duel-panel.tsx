@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "./battle-studio.module.css";
-import { duelSummary } from "@/lib/duel-summary";
+import { DUEL_OPENINGS, duelSummary, type DuelOpening } from "@/lib/duel-summary";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   duel,
@@ -222,10 +222,6 @@ function lockReason(name: string): string | null {
 
 type Phase = "idle" | "fighting" | "done";
 type Mode = "champion" | "dummy";
-/** Who opens the fight. The engager's rotation starts this much earlier. */
-type Engage = "same" | "you" | "them";
-const ENGAGE_HEAD_START = 0.5;
-
 export function DuelPanel({
   name,
   itemSlugs,
@@ -247,7 +243,8 @@ export function DuelPanel({
   const [mode, setMode] = useState<Mode>("champion");
   const [enemy, setEnemy] = useState("Garen");
   const [dummyHp, setDummyHp] = useState(4000);
-  const [engage, setEngage] = useState<Engage>("same");
+  const [engage, setEngage] = useState<DuelOpening>("same");
+  const opening = DUEL_OPENINGS[engage];
   const [hweiChoices, setHweiChoices] = useState<Record<string, string>>({
     "1": "QQ",
     "2": "WE",
@@ -367,12 +364,6 @@ export function DuelPanel({
   const enemyLocked = mode === "champion" ? lockReason(enemy) : null;
   const mutual = useMemo(() => {
     if (mode !== "champion" || enemyLocked || !itemSlugs.length) return null;
-    const head =
-      engage === "you"
-        ? ENGAGE_HEAD_START
-        : engage === "them"
-          ? -ENGAGE_HEAD_START
-          : 0;
     return mutualDuel(
       name,
       itemSlugs,
@@ -383,7 +374,7 @@ export function DuelPanel({
       level,
       20,
       scaled,
-      head,
+      opening.headStart,
       hweiChoices,
     );
   }, [
@@ -395,7 +386,7 @@ export function DuelPanel({
     enemy,
     level,
     scaled,
-    engage,
+    opening.headStart,
     enemyItems,
     enemyRunes,
     hweiChoices,
@@ -467,12 +458,6 @@ export function DuelPanel({
         </p>
       </section>
     );
-  const headStart =
-    engage === "you"
-      ? ENGAGE_HEAD_START
-      : engage === "them"
-        ? -ENGAGE_HEAD_START
-        : 0;
   return (
     <div className={styles.duel} data-tour="lab-duel">
       <section className={styles.panel} aria-label="Duel setup">
@@ -622,27 +607,19 @@ export function DuelPanel({
                   role="group"
                   aria-label="Who engages"
                 >
-                  {(
-                    [
-                      ["you", "You first"],
-                      ["same", "Same time"],
-                      ["them", "They first"],
-                    ] as const
-                  ).map(([id, label]) => (
+                  {(["you", "same", "them"] as const).map((id) => (
                     <button
                       key={id}
                       type="button"
                       aria-pressed={engage === id}
                       onClick={() => setEngage(id)}
                     >
-                      {label}
+                      {DUEL_OPENINGS[id].label}
                     </button>
                   ))}
                 </div>
                 <p className={styles.sub + " mt-2"}>
-                  {engage === "same"
-                    ? "Both rotations start together."
-                    : "The first champion gets a 0.5-second head start."}
+                  {opening.description}
                 </p>
               </div>
             )}
@@ -750,12 +727,10 @@ export function DuelPanel({
         >
           <p className={styles.eyebrow}>Duel outcome</p>
           {shownMutual ? (
-            <Outcome
-              fight={shownMutual}
-              you={name}
-              them={enemy}
-              headStart={headStart}
-            />
+            <>
+              <p className={styles.sub}>{opening.description}</p>
+              <Outcome fight={shownMutual} you={name} them={enemy} />
+            </>
           ) : (
             <>
               <p className={styles.winner}>
@@ -944,16 +919,16 @@ function Outcome({
   fight,
   you,
   them,
-  headStart,
 }: {
   fight: MutualDuelResult;
   you: string;
   them: string;
-  headStart: number;
 }) {
-  const { duration } = duelSummary(fight, headStart);
-  const winner = fight.verdict === "you" ? you : them;
-  const loser = fight.verdict === "you" ? them : you;
+  const { duration } = duelSummary(fight);
+  const yourName = you === them ? `Your ${you}` : you;
+  const theirName = you === them ? `Enemy ${them}` : them;
+  const winner = fight.verdict === "you" ? yourName : theirName;
+  const loser = fight.verdict === "you" ? theirName : yourName;
   const hp =
     fight.survivorHp == null ? null : Math.round(fight.survivorHp * 100);
   if (fight.verdict === "stalemate")
@@ -961,18 +936,19 @@ function Outcome({
       <>
         <p className={styles.winner}>Neither champion dies</p>
         <p className={styles.time}>
-          20s<small>test window</small>
+          {fight.cap}s<small>test window</small>
         </p>
       </>
     );
   if (fight.verdict === "trade")
     return (
       <>
-        <p className={styles.winner}>Too close to call</p>
+        <p className={styles.winner}>{fight.margin === 0 ? "Tie" : "Too close to call"}</p>
         <p className={styles.time}>{duration?.toFixed(2)}s</p>
         <p className={styles.sub}>
-          Both kill clocks land within 0.25 seconds. The model cannot resolve a
-          winner at that precision.
+          {fight.margin === 0
+            ? "Both projected kills land on the same tick."
+            : "The projected kills land within 0.25 seconds of each other."}
         </p>
       </>
     );
@@ -980,7 +956,7 @@ function Outcome({
     <>
       <p className={styles.winner}>{winner} wins</p>
       <p className={styles.time}>
-        {duration?.toFixed(2)}s<small>until {loser} dies</small>
+        {duration?.toFixed(2)}s<small>fight duration</small>
       </p>
       <div className={styles.health}>
         <div className={styles.row}>
@@ -989,7 +965,7 @@ function Outcome({
         </div>
         <div className={styles.track} />
       </div>
-      {hp != null && (
+      {hp != null && hp > 0 && (
         <div className={styles.health}>
           <div className={styles.row}>
             <span>{winner}</span>

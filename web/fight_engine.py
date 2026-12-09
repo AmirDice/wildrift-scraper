@@ -5697,10 +5697,13 @@ def mutual_duel(a_name: str, a_items: list[str], a_runes: list[str],
     if not you or not them:
         return None
 
-    # Kill CLOCKS, not kill times: the side that engaged late has its whole
-    # rotation shifted, so its kill lands later on the shared clock.
-    your_clock = None if you["ttk"] is None else you["ttk"] + max(0.0, -head_start)
-    their_clock = None if them["ttk"] is None else them["ttk"] + max(0.0, head_start)
+    # Keep the full side projections, but only count kills inside the shared window.
+    your_start = max(0.0, -head_start)
+    their_start = max(0.0, head_start)
+    your_finish = None if you["ttk"] is None else you["ttk"] + your_start
+    their_finish = None if them["ttk"] is None else them["ttk"] + their_start
+    your_clock = your_finish if your_finish is not None and your_finish <= cap else None
+    their_clock = their_finish if their_finish is not None and their_finish <= cap else None
 
     margin = None
     if your_clock is None and their_clock is None:
@@ -5718,7 +5721,7 @@ def mutual_duel(a_name: str, a_items: list[str], a_runes: list[str],
     survivor_hp = None
     if verdict in ("you", "them"):
         win_clock = your_clock if verdict == "you" else their_clock
-        loser_delay = max(0.0, head_start) if verdict == "you" else max(0.0, -head_start)
+        loser_delay = their_start if verdict == "you" else your_start
         fought = win_clock - loser_delay
         winner_target = target_a if verdict == "you" else target_b
         dealt = 0.0
@@ -5730,7 +5733,8 @@ def mutual_duel(a_name: str, a_items: list[str], a_runes: list[str],
         survivor_hp = max(0.0, _js_round(
             (winner_target["hp"] - dealt) / winner_target["hp"] * 1000) / 1000)
 
-    return {"you": you, "them": them, "verdict": verdict,
+    return {"you": you, "them": them, "cap": cap, "yourClock": your_clock, "theirClock": their_clock,
+            "verdict": verdict,
             "margin": margin, "survivorHp": survivor_hp}
 
 

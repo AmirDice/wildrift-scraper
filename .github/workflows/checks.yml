@@ -108,6 +108,9 @@ jobs:
       - name: Engine model checks
         run: npx tsx scripts/engine_model_check.ts
 
+      - name: Duel timing checks
+        run: npx tsx --test scripts/test_duel_summary.cjs
+
       - name: Agent and advisor route checks
         run: npx tsx --test scripts/test_agent_context.ts scripts/test_agent_quota.ts scripts/test_build_comparison.ts
 
