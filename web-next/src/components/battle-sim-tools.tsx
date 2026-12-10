@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { championTarget, dummyTarget, type DuelTarget } from "@/lib/engine";
+import { dummyTarget, stationaryChampionTarget, type DuelTarget } from "@/lib/engine";
 import { championAbilities } from "@/lib/customizer-data";
 import { rosterList } from "@/lib/threat";
 import engineData from "@/data/engine.json";
@@ -177,7 +177,7 @@ export function BattleSimTools({
     () =>
       mode === "dummy"
         ? dummyTarget(dummy.hp, dummy.armor, dummy.mr)
-        : championTarget(enemy, enemyLevel, []),
+        : stationaryChampionTarget(enemy, enemyLevel),
     [mode, dummy, enemy, enemyLevel],
   );
   const mine = useMemo<FightBuild>(
@@ -248,7 +248,7 @@ export function BattleSimTools({
     <div className="space-y-3">
       <Section
         title="Stationary target"
-        sub="This target never attacks back. Choose a dummy or a champion’s base defenses, without items. This setup is separate from Champion duel."
+        sub="Use a practice dummy or a champion’s base health, armor, and magic resist. The target stays still and casts no abilities."
       >
         <div className="flex flex-wrap gap-1.5">
           {(["dummy", "champion"] as const).map((m) => (

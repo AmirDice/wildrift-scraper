@@ -19,8 +19,8 @@ import {
 } from "@/lib/customizer-data";
 import { rosterList } from "@/lib/threat";
 import engineData from "@/data/engine.json";
-import buildsData from "@/data/builds.json";
 import ladderBuildsData from "@/data/ladder_builds.json";
+import { getBuildsFor, visibleBuildVariants, type Build } from "@/lib/builds";
 import { itemMatches } from "@/lib/item-search";
 
 /* eslint-disable @next/next/no-img-element */
@@ -39,26 +39,6 @@ const DATA = engineData as {
     }
   >;
 };
-
-/** Every champion's own recommended build, so the opponent is a real loadout.
- *  A full tank build on Ekko is not a matchup anyone has ever played. */
-const BUILDS = buildsData as Record<
-  string,
-  {
-    builds?: Record<
-      string,
-      {
-        coreBuild?: { slug: string }[];
-        boots?: { slug?: string } | null;
-        runes?: {
-          keystone?: { name?: string } | null;
-          treeMinors?: { name?: string }[];
-          flexMinor?: { name?: string } | null;
-        };
-      }
-    >;
-  }
->;
 
 /** What each champion's top-50 ladder players most commonly equip, trimmed by
  *  scripts/export_ladder_builds.py. The most honest "standard" opponent there
@@ -129,28 +109,14 @@ const SLOT_LABEL: Record<string, string> = {
  * has bought nothing is at least a real, explainable scenario, whereas dressing
  * Ekko as a tank invents a matchup and then reports a confident number about it.
  */
-function enemyVariants(name: string): string[] {
-  return Object.keys(BUILDS[name]?.builds ?? {});
-}
-
-function variantBuild(name: string, variant?: string): string[] {
-  const variants = BUILDS[name]?.builds ?? {};
-  const chosen =
-    (variant && variants[variant]) ??
-    variants["standard"] ??
-    Object.values(variants)[0];
+function presetItems(chosen?: Build): string[] {
   if (!chosen) return [];
   const items = (chosen.coreBuild ?? []).map((i) => i.slug).filter(Boolean);
   const boots = chosen.boots?.slug;
   return boots ? [...items, boots] : items;
 }
 
-function variantRunes(name: string, variant?: string): string[] {
-  const variants = BUILDS[name]?.builds ?? {};
-  const chosen =
-    (variant && variants[variant]) ||
-    variants["standard"] ||
-    Object.values(variants)[0];
+function presetRunes(chosen?: Build): string[] {
   if (!chosen?.runes) return [];
   const r = chosen.runes;
   return [
@@ -285,22 +251,17 @@ export function DuelPanel({
     [roster],
   );
 
-  const variants = useMemo(() => enemyVariants(enemy), [enemy]);
+  const presets = getBuildsFor(enemy);
+  const variants = presets ? visibleBuildVariants(presets) : [];
+  const defaultVariant = variants.includes("standard") ? "standard" : variants[0];
   const hasLadder = Boolean(LADDER[enemy]);
-  // An unavailable source falls back rather than erroring: no ladder record ->
-  // the standard recommended build; a variant the new enemy lacks -> ladder.
+  const requestedVariant = variants.find((variant) => enemySource === `variant:${variant}`);
   const activeSource =
-    enemySource === "ladder"
-      ? hasLadder
-        ? "ladder"
-        : `variant:${variants.includes("standard") ? "standard" : (variants[0] ?? "standard")}`
-      : enemySource === "custom"
-        ? "custom"
-        : variants.includes(enemySource.replace("variant:", ""))
-          ? enemySource
-          : hasLadder
-            ? "ladder"
-            : `variant:${variants[0] ?? "standard"}`;
+    enemySource === "custom" || requestedVariant
+      ? enemySource
+      : hasLadder ? "ladder" : defaultVariant ? `variant:${defaultVariant}` : "custom";
+  const defaultPreset = defaultVariant ? presets?.builds[defaultVariant] : undefined;
+  const selectedPreset = requestedVariant ? presets?.builds[requestedVariant] : defaultPreset;
 
   // Switching enemies reseeds the custom loadout from the new enemy's ladder
   // standard: a hand-picked Jinx loadout on Amumu is nobody's intention.
@@ -308,10 +269,10 @@ export function DuelPanel({
   if (customFor !== enemy) {
     setCustomFor(enemy);
     setCustomItems(
-      ladderBuild(enemy).length ? ladderBuild(enemy) : variantBuild(enemy),
+      ladderBuild(enemy).length ? ladderBuild(enemy) : presetItems(defaultPreset),
     );
     setCustomRunes(
-      ladderRunes(enemy).length ? ladderRunes(enemy) : variantRunes(enemy),
+      ladderRunes(enemy).length ? ladderRunes(enemy) : presetRunes(defaultPreset),
     );
   }
 
@@ -321,8 +282,8 @@ export function DuelPanel({
         ? ladderBuild(enemy)
         : activeSource === "custom"
           ? customItems
-          : variantBuild(enemy, activeSource.replace("variant:", "")),
-    [activeSource, enemy, customItems],
+          : presetItems(selectedPreset),
+    [activeSource, enemy, customItems, selectedPreset],
   );
   const enemyRunes = useMemo(
     () =>
@@ -330,8 +291,8 @@ export function DuelPanel({
         ? ladderRunes(enemy)
         : activeSource === "custom"
           ? customRunes
-          : variantRunes(enemy, activeSource.replace("variant:", "")),
-    [activeSource, enemy, customRunes],
+          : presetRunes(selectedPreset),
+    [activeSource, enemy, customRunes, selectedPreset],
   );
 
   const target: DuelTarget | null = useMemo(

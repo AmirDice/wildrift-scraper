@@ -24,6 +24,7 @@
  */
 import {
   championTarget, duel, kitSustain, resolveStats, rotation, rotationDetail,
+  stationaryChampionTarget,
   supportValue, timeRampAverage, attackRampAverage,
   effectiveShieldForDamageMix,
 } from "../src/lib/engine";
@@ -365,6 +366,26 @@ const CARRY = ["essence-reaver", "infinity-edge", "bloodthirster"];
   const trial = simulateFights("Norra", build, { ...DUMMY, hp: 1200 }, 15, false, 5);
   ok("Norra's no-crit trials match the deterministic kill time",
      trial != null && trial.median != null && trial.median === trial.expectedTtk);
+}
+
+{
+  const fizz = championTarget("Fizz", 15, []);
+  const stationaryFizz = stationaryChampionTarget("Fizz", 15);
+  const build = { label: "Garen", items: ["trinity-force"], runes: ["Conqueror"] };
+  const duelResult = fizz && duel("Garen", build.items, build.runes, fizz);
+  const sample = stationaryFizz && simulateFights("Garen", build, stationaryFizz, 15, false, 5);
+  ok("stationary Fizz retains the same health and resistances",
+     fizz != null && stationaryFizz != null && stationaryFizz.hp === fizz.hp
+     && stationaryFizz.armor === fizz.armor && stationaryFizz.mr === fizz.mr);
+  ok("stationary Fizz compares at the no-crowd-control kill time",
+     sample?.expectedTtk != null && sample.expectedTtk === duelResult?.ttkNoCc
+     && duelResult?.ttk != null && sample.expectedTtk < duelResult.ttk);
+
+  const hwei = championTarget("Hwei", 15, [], [], { "1": "QQ", "2": "WW", "3": "EQ" });
+  const mundo = championTarget("Dr. Mundo", 15, []);
+  ok("stationary champions use base defenses without casts or combat healing",
+     (hwei?.shield ?? 0) > 0 && !stationaryChampionTarget("Hwei", 15)?.shield
+     && (mundo?.sustainPerSec ?? 0) > 0 && !stationaryChampionTarget("Dr. Mundo", 15)?.sustainPerSec);
 }
 
 console.log(`engine model: ${checks - failures}/${checks} checks passed`);

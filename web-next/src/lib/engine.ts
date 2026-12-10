@@ -4083,6 +4083,16 @@ export function dummyTarget(hp: number, armor = 0, mr = 0): DuelTarget {
   return { label: "Practice dummy", hp, armor, mr, bonusHp: 0 };
 }
 
+/** A stationary dummy with the defenses of an unequipped champion. */
+export function stationaryChampionTarget(name: string, level: number): DuelTarget | null {
+  const stats = resolveStats(name, level, [], []);
+  if (!stats) return null;
+  return {
+    ...dummyTarget(Math.round(stats.hp), Math.round(stats.armor), Math.round(stats.mr)),
+    label: name,
+  };
+}
+
 export function statsAgainstTarget(st: any, target: Pick<DuelTarget, "basicAttackDr" | "asSlow">) {
   if (!target.basicAttackDr && !target.asSlow) return st;
   return {
