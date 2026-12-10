@@ -59,6 +59,7 @@ def test_passive_slots_are_never_derived():
 
 
 @pytest.mark.parametrize("champion,slot,component", [
+    ("Annie", "4", "Tibbers Basic Attack"),
     ("Jax", "4", "Grandmaster-at-Arms Passive"),
     ("Blitzcrank", "4", "Static Field Passive"),
     ("Thresh", "3", "Flay Passive"),

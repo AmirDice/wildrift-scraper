@@ -1,6 +1,16 @@
 {
   "_note": "Hand-verified component targeting that WINS over scripts/derive_ability_aoe.py. Use this whenever a single ability splits into components with different target counts, or when the tooltip text lies. Everything here is component-keyed: champion -> slot -> component name, exactly as the component is named in data/ability_formulas.json.",
   "champions": {
+    "Annie": {
+      "4": {
+        "Tibbers Basic Attack": {
+          "primaryPct": 100,
+          "secondaryPct": 0,
+          "maxSecondaryTargets": 0,
+          "_why": "Tibbers attacks a single target. The summon and pounce retain their area damage."
+        }
+      }
+    },
     "Gragas": {
       "2": {
         "Drunken Rage Empowered Attack": {

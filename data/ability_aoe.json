@@ -94,15 +94,15 @@
           "secondaryPct": 100,
           "maxSecondaryTargets": 2
         },
-        "Tibbers Basic Attack": {
-          "primaryPct": 100,
-          "secondaryPct": 0,
-          "maxSecondaryTargets": 0
-        },
         "Tibbers Pounce": {
           "primaryPct": 100,
           "secondaryPct": 100,
           "maxSecondaryTargets": 2
+        },
+        "Tibbers Basic Attack": {
+          "primaryPct": 100,
+          "secondaryPct": 0,
+          "maxSecondaryTargets": 0
         }
       }
     },

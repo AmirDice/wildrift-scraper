@@ -104,7 +104,7 @@ def test_frontline_item_gaps_use_their_real_damage_and_scaling_channels():
     assert sterak["bonusAd"] == bare["bonusAd"] + 0.50 * bare["baseAd"]
 
     bloodmail = fe.resolve_stats("Darius", 15, ["overlords-bloodmail"], [])
-    assert bloodmail["bonusAd"] == 32 + 30 + 0.025 * 450
+    assert bloodmail["bonusAd"] - bare["bonusAd"] == 30 + 0.025 * 450
     assert 0 < bloodmail["damageAmp"] < 0.09
 
     stride = fe.resolve_stats("Darius", 15, ["stridebreaker"], [])
