@@ -288,6 +288,22 @@ def _apply_recovered_conditions(formulas: dict) -> int:
     return applied
 
 
+def build_engine_formulas(combos: dict) -> dict:
+    """Build the browser's formulas from the scraped kit and authored overlays."""
+    formulas = _load("ability_formulas.json")
+    if "Kayn" in formulas:
+        formulas.setdefault("Kayn (Shadow Assassin)", formulas["Kayn"])
+    _apply_recovered_conditions(formulas)
+    apply_cooldown_corrections(formulas)
+    apply_auto_replacement(formulas)
+    apply_formula_corrections(formulas)
+    # Authored combos survive a new extraction of the ability tooltips.
+    for name, entry in combos.items():
+        if name in formulas and entry.get("combo"):
+            formulas[name]["combo"] = entry["combo"]
+    return formulas
+
+
 def main() -> None:
     champs_all = _load("champions_wr.json")
     # Transform forms ship as champions of their own so the browser engine can
@@ -324,34 +340,8 @@ def main() -> None:
             }
         if override.get("statRules"):
             champion["statRules"] = override["statRules"]
-    formulas = _load("ability_formulas.json")
-    if "Kayn" in formulas:
-        formulas.setdefault("Kayn (Shadow Assassin)", formulas["Kayn"])
-    # Combos come from champion_combos.json, not from the extraction.
-    #
-    # ability_formulas.json carries a `combo` field, but it is the one thing in
-    # that file not grounded in the tooltip text, and the prompt that produced it
-    # asked for the "standard all-in burst sequence" -- a different question from
-    # the one the damage calculator needs. Asked instead for the HIGHEST DAMAGE
-    # combo, the same model moved Xin Zhao from a W-opener to an E-opener, which
-    # is what his kit actually wants.
-    #
-    # The overlay also survives re-extraction, so a human correction pinned there
-    # is not silently overwritten the next time formulas are rebuilt.
-    _apply_recovered_conditions(formulas)
-    fixed = apply_cooldown_corrections(formulas)
-    _auto = apply_auto_replacement(formulas)
-    print(f"applied {_auto} auto-replacement flags")
-    if fixed:
-        print(f"applied {fixed} owner-verified cooldown corrections")
-    fixed = apply_formula_corrections(formulas)
-    if fixed:
-        print(f"applied {fixed} formula knowledge/mechanics corrections")
     combos_file = _load("champion_combos.json") or {}
-    combos = combos_file.get("champions") or {}
-    for name, entry in combos.items():
-        if name in formulas and entry.get("combo"):
-            formulas[name]["combo"] = entry["combo"]
+    formulas = build_engine_formulas(combos_file.get("champions") or {})
     items = _load("items.json")
     item_fx = _load("item_engine.json")
     for slug, fx in _load("item_engine_overrides.json").items():

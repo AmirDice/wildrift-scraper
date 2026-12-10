@@ -142,11 +142,11 @@
               "reason": "Takedown heal and MS keep fight momentum"
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity stacking prevents being kited in teamfights"
+              "reason": "Builds ability haste from takedowns and clearing units."
             },
             {
               "name": "Last Stand",
@@ -309,11 +309,11 @@
               "reason": "Deal more damage when low while healing up."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity reduces CC to keep attacking and healing."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -467,11 +467,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Additional tenacity to survive chain CC"
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         }
       },
@@ -609,11 +609,11 @@
               "reason": "Deal more damage when low while healing up."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity reduces CC to keep attacking and healing."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -630,7 +630,6 @@
     "class": "Bruiser",
     "role": "Baron",
     "warnings": [
-      "standard: dropped situational rune Legend: Tenacity -- it is already on the main rune page, so swapping it in means nothing",
       "damage: dropped situational mercurys-treads -- replaces 'gluttonous-greaves' which is not in the core build",
       "tanky: every situational swap lands on item 4-5, too late to matter in a 15-20 minute game",
       "offmeta: dropped situational mercurys-treads -- replaces 'gluttonous-greaves' which is not in the core build"
@@ -1209,11 +1208,11 @@
               "reason": "More damage when low HP."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity to stick to targets."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -1646,11 +1645,11 @@
               "reason": "Bonus damage when low HP, common in bruiser fights."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity and slow resist to stick to targets."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -1803,9 +1802,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Coup de Grace",
             "replacesType": "rune",
@@ -2472,11 +2471,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Ingenious Hunter",
-            "slug": "ingenious-hunter",
-            "tree": "Domination",
-            "icon": "https://www.wildriftfire.com/images/runes/ingenious-hunter.png",
-            "reason": "Item haste reduces Gargoyle/Sunfire active cooldowns"
+            "name": "Transcendence",
+            "slug": "transcendence",
+            "icon": "https://www.wildriftfire.com/images/runes/transcendence.png",
+            "tree": "Sorcery",
+            "reason": "Ability haste helps bring basic abilities back sooner."
           }
         }
       },
@@ -2872,9 +2871,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Sudden Impact",
             "replacesType": "rune",
@@ -3032,9 +3031,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Absolute Focus",
             "replacesType": "rune",
@@ -3226,11 +3225,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Extra tenacity and slow resist."
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         }
       },
@@ -3315,9 +3314,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Coup de Grace",
             "replacesType": "rune",
@@ -3508,13 +3507,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Ingenious Hunter",
+            "replaces": "Overgrowth",
             "replacesType": "rune",
-            "replacesLabel": "Ingenious Hunter"
+            "replacesLabel": "Overgrowth"
           }
         ],
         "summoners": [
@@ -3561,11 +3560,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Ingenious Hunter",
-            "slug": "ingenious-hunter",
-            "tree": "Domination",
-            "icon": "https://www.wildriftfire.com/images/runes/ingenious-hunter.png",
-            "reason": "Item haste lowers Sunfire/Abyssal cooldowns."
+            "name": "Transcendence",
+            "slug": "transcendence",
+            "icon": "https://www.wildriftfire.com/images/runes/transcendence.png",
+            "tree": "Sorcery",
+            "reason": "Ability haste helps bring basic abilities back sooner."
           }
         }
       },
@@ -3720,11 +3719,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Tenacity and slow resist to shrug off CC."
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         }
       },
@@ -4632,13 +4631,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Manaflow Band",
+            "replaces": "Overgrowth",
             "replacesType": "rune",
-            "replacesLabel": "Manaflow Band"
+            "replacesLabel": "Overgrowth"
           }
         ],
         "summoners": [
@@ -4998,13 +4997,13 @@
             "replacesLabel": "Bone Plating"
           },
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Bone Plating",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Bone Plating"
           }
         ],
         "summoners": [
@@ -5773,11 +5772,11 @@
               "reason": "8% bonus damage vs <40% HP targets synergizes with E’s execution threshold."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity and slow resist keep him mobile during extended close‑range trades."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -6319,9 +6318,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Coup de Grace",
             "replacesType": "rune",
@@ -9290,11 +9289,11 @@
             "reason": "AD, crit, and sustain for durable teamfighting."
           },
           {
-            "slug": "magnetic-blaster",
-            "name": "Magnetic Blaster",
-            "cost": 3000,
-            "icon": "/items/magnetic-blaster.webp",
-            "reason": "Energized AoE, crit, and move speed for waveclear."
+            "slug": "rapid-firecannon",
+            "name": "Rapid Firecannon",
+            "cost": 2650,
+            "icon": "/items/rapid-firecannon.png",
+            "reason": "Energized range extends her safe poke and siege reach."
           },
           {
             "slug": "guardian-angel",
@@ -9328,7 +9327,7 @@
             "cost": 3000,
             "icon": "/items/maw-of-malmortius.webp",
             "when": "vs AP",
-            "replaces": "magnetic-blaster",
+            "replaces": "rapid-firecannon",
             "atPosition": 4
           },
           {
@@ -9581,11 +9580,11 @@
             "reason": "Execute and flat penetration, plus crit."
           },
           {
-            "slug": "magnetic-blaster",
-            "name": "Magnetic Blaster",
-            "cost": 3000,
-            "icon": "/items/magnetic-blaster.webp",
-            "reason": "Energized burst, crit, and attack speed."
+            "slug": "rapid-firecannon",
+            "name": "Rapid Firecannon",
+            "cost": 2650,
+            "icon": "/items/rapid-firecannon.png",
+            "reason": "Extra range helps Caitlyn land the first crit safely."
           },
           {
             "slug": "bloodthirster",
@@ -9619,7 +9618,7 @@
             "cost": 3000,
             "icon": "/items/maw-of-malmortius.webp",
             "when": "vs AP",
-            "replaces": "magnetic-blaster",
+            "replaces": "rapid-firecannon",
             "atPosition": 4
           },
           {
@@ -10275,11 +10274,11 @@
               "reason": "Execute damage helps finish squishies."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity to reduce CC during dives."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -10936,11 +10935,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Tenacity stacks with boots and Amaranth's."
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         }
       },
@@ -11325,13 +11324,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Overgrowth",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Overgrowth"
           }
         ],
         "summoners": [
@@ -11522,13 +11521,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Gathering Storm",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Gathering Storm"
           }
         ],
         "summoners": [
@@ -11682,13 +11681,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Gathering Storm",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Gathering Storm"
           }
         ],
         "summoners": [
@@ -11851,13 +11850,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Gathering Storm",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Gathering Storm"
           }
         ],
         "summoners": [
@@ -12020,13 +12019,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Sudden Impact",
+            "replaces": "Absolute Focus",
             "replacesType": "rune",
-            "replacesLabel": "Sudden Impact"
+            "replacesLabel": "Absolute Focus"
           }
         ],
         "summoners": [
@@ -12180,13 +12179,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Gathering Storm",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Gathering Storm"
           }
         ],
         "summoners": [
@@ -12384,11 +12383,11 @@
               "reason": "Amplifies damage vs low‑health targets"
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity to negotiate front-line CC"
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -12410,8 +12409,7 @@
       "crit: every situational swap lands on item 4-5, too late to matter in a 15-20 minute game",
       "burst: every situational swap lands on item 4-5, too late to matter in a 15-20 minute game",
       "antitank: every situational swap lands on item 4-5, too late to matter in a 15-20 minute game",
-      "offmeta: every situational swap lands on item 4-5, too late to matter in a 15-20 minute game",
-      "offmeta: dropped situational rune Legend: Tenacity -- it is already on the main rune page, so swapping it in means nothing"
+      "offmeta: every situational swap lands on item 4-5, too late to matter in a 15-20 minute game"
     ]
   },
   "Darius": {
@@ -12564,11 +12562,11 @@
               "reason": "Darius thrives at low HP; bonus damage."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity and slow resist vital for immobile bruiser."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -12715,11 +12713,11 @@
               "reason": "Bonus damage in low-HP all-ins."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity critical to avoid kiting."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -12856,11 +12854,11 @@
               "reason": "Damage increases when low; durable enough to survive."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Reduces CC, essential for immobile juggernaut."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -13161,11 +13159,11 @@
               "reason": "Bonus damage to low‑HP targets amplifies finishing power."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity and slow resist help Diana stay on targets through CC."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -13581,13 +13579,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Triumph",
+            "replaces": "Overgrowth",
             "replacesType": "rune",
-            "replacesLabel": "Triumph"
+            "replacesLabel": "Overgrowth"
           }
         ],
         "summoners": [
@@ -13775,11 +13773,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Tenacity and slow resist"
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         }
       },
@@ -13917,11 +13915,11 @@
               "reason": "Low-HP damage amp"
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity and slow resist"
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -13978,11 +13976,11 @@
             "reason": "MR reduction aura scales with bonus HP, increases magic damage"
           },
           {
-            "slug": "searing-crown",
-            "name": "Searing Crown",
-            "cost": 2700,
-            "icon": "/items/searing-crown.webp",
-            "reason": "%HP magic burn, deals additional persistent damage"
+            "slug": "sunfire-aegis",
+            "name": "Sunfire Aegis",
+            "cost": 2900,
+            "icon": "/items/sunfire-aegis.webp",
+            "reason": "Bonus health scales Immolate while Mundo stays close."
           }
         ],
         "boots": {
@@ -14060,8 +14058,7 @@
     "class": "Tank",
     "role": "Baron",
     "warnings": [
-      "tanky: every situational swap lands on item 4-5, too late to matter in a 15-20 minute game",
-      "damage: dropped situational rune Legend: Tenacity -- it is already on the main rune page, so swapping it in means nothing"
+      "tanky: every situational swap lands on item 4-5, too late to matter in a 15-20 minute game"
     ]
   },
   "Draven": {
@@ -15064,9 +15061,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Transcendence",
             "replacesType": "rune",
@@ -15206,9 +15203,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Absolute Focus",
             "replacesType": "rune",
@@ -15364,17 +15361,7 @@
           "reason": "Armor and basic attack reduction, fitting the tank role."
         },
         "bootsUpgradeAfter": 2,
-        "situationalRunes": [
-          {
-            "name": "Unshakeable",
-            "slug": "unshakeable",
-            "icon": "https://www.wildriftfire.com/images/runes/unshakeable.png",
-            "when": "vs CC",
-            "replaces": "Legend: Tenacity",
-            "replacesType": "rune",
-            "replacesLabel": "Legend: Tenacity"
-          }
-        ],
+        "situationalRunes": [],
         "summoners": [
           {
             "name": "Flash",
@@ -15419,11 +15406,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Tenacity and slow resist to stay on targets and avoid kiting."
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         }
       }
@@ -16142,13 +16129,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Transcendence",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Transcendence"
           }
         ],
         "summoners": [
@@ -17062,9 +17049,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Axiom Arcanist",
             "replacesType": "rune",
@@ -17424,7 +17411,7 @@
         }
       },
       "offmeta": {
-        "summary": "Tank Fiddlesticks – a novelty build using base damage and CC, relying on Sunfire, Searing Crown and Abyssal Mask to pressure fights.",
+        "summary": "Tank Fiddlesticks uses Sunfire Aegis, Riftmaker, and Abyssal Mask to stay close and pressure extended fights.",
         "label": "Experimental",
         "trustTier": "experimental",
         "buildScore": {
@@ -17447,11 +17434,11 @@
             "reason": "Immolate damage and HP/armor for jungle clear and skirmishing."
           },
           {
-            "slug": "searing-crown",
-            "name": "Searing Crown",
-            "cost": 2700,
-            "icon": "/items/searing-crown.webp",
-            "reason": "Max‑HP burn on attacks/abilities amplifies his AoE."
+            "slug": "riftmaker",
+            "name": "Riftmaker",
+            "cost": 3100,
+            "icon": "/items/riftmaker.webp",
+            "reason": "Bonus health and sustained damage complement Drain and Crowstorm."
           },
           {
             "slug": "abyssal-mask",
@@ -18427,9 +18414,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Coup de Grace",
             "replacesType": "rune",
@@ -18743,13 +18730,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Eyeball Collector",
+            "replaces": "Overgrowth",
             "replacesType": "rune",
-            "replacesLabel": "Eyeball Collector"
+            "replacesLabel": "Overgrowth"
           }
         ],
         "summoners": [
@@ -19377,11 +19364,11 @@
               "reason": "Extra damage against low-HP targets, synergy with R."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity prevents CC lock during dives."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -19526,11 +19513,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Extra tenacity to avoid CC."
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         }
       },
@@ -19659,11 +19646,11 @@
               "reason": "Execute synergy with R."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity for uninterrupted damage."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -19923,13 +19910,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Gathering Storm",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Gathering Storm"
           },
           {
             "name": "Second Wind",
@@ -20268,11 +20255,11 @@
               "reason": "More damage when low, fits frontliner pattern"
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity and slow resist"
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -21012,11 +20999,11 @@
               "reason": "More damage when low, synergizes with tankiness."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity and slow resist."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -21058,7 +21045,7 @@
     ],
     "builds": {
       "standard": {
-        "summary": "All-around crit/lethality hybrid: Duskblade into Magnetic Blaster for early burst and clear, Infinity Edge for crit spike, Bloodthirster and GA for sustained dueling.",
+        "summary": "Duskblade and Stormrazor give Graves burst and mobility in short trades. Infinity Edge and Bloodthirster strengthen his crits and sustain.",
         "label": "Standard",
         "trustTier": "trusted",
         "buildScore": {
@@ -21081,11 +21068,11 @@
             "reason": "Early burst, flat pen, and slow secure ganks"
           },
           {
-            "slug": "magnetic-blaster",
-            "name": "Magnetic Blaster",
+            "slug": "stormrazor",
+            "name": "Stormrazor",
             "cost": 3000,
-            "icon": "/items/magnetic-blaster.webp",
-            "reason": "Crit, AS, energized damage for clear and skirmish"
+            "icon": "/items/stormrazor.png",
+            "reason": "Energized burst and movement speed support short trades."
           },
           {
             "slug": "infinity-edge",
@@ -22082,13 +22069,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Sudden Impact",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Sudden Impact"
           }
         ],
         "summoners": [
@@ -22524,13 +22511,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Sudden Impact",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Sudden Impact"
           }
         ],
         "summoners": [
@@ -22750,11 +22737,11 @@
               "reason": "Increases damage as he drops low, synergy with W healing."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity and slow resist for a diver."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -22874,9 +22861,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Sudden Impact",
             "replacesType": "rune",
@@ -23067,11 +23054,11 @@
               "reason": "Damage when low, high survivability allows him to stay low."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Crucial tenacity for a frontliner."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -23963,13 +23950,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Bloodline",
+            "replaces": "Sudden Impact",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Bloodline"
+            "replacesLabel": "Sudden Impact"
           }
         ],
         "summoners": [
@@ -24642,7 +24629,7 @@
         }
       },
       "utility": {
-        "summary": "Maximized heal/shield/CC uptime with Harmonic Echo burst heal and Ingenious Hunter for more frequent Redemption uses.",
+        "summary": "Harmonic Echo adds burst healing, and Revitalize strengthens Janna’s heals and shields.",
         "label": "Utility",
         "trustTier": "trusted",
         "buildScore": {
@@ -24654,7 +24641,7 @@
           "utility": 95.0,
           "earlyPower": 80.0,
           "confidence": 85.0,
-          "reason": "Dedicated healing/shielding build with Harmonic Echo burst and Ingenious Hunter; highest team sustain but fragile."
+          "reason": "A healing and shielding build that trades durability for team sustain."
         },
         "coreBuild": [
           {
@@ -24792,11 +24779,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Ingenious Hunter",
-            "slug": "ingenious-hunter",
-            "tree": "Domination",
-            "icon": "https://www.wildriftfire.com/images/runes/ingenious-hunter.png",
-            "reason": "Reduces Redemption cooldown for more frequent large heals."
+            "name": "Revitalize",
+            "slug": "revitalize",
+            "icon": "https://www.wildriftfire.com/images/runes/revitalize.png",
+            "tree": "Resolve",
+            "reason": "Strengthens Janna’s heals and shields."
           }
         }
       },
@@ -25543,13 +25530,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Triumph",
+            "replaces": "Overgrowth",
             "replacesType": "rune",
-            "replacesLabel": "Triumph"
+            "replacesLabel": "Overgrowth"
           }
         ],
         "summoners": [
@@ -25877,13 +25864,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Bone Plating",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Bone Plating"
           }
         ],
         "summoners": [
@@ -26037,13 +26024,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Bone Plating",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Bone Plating"
           }
         ],
         "summoners": [
@@ -26197,13 +26184,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Bone Plating",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Bone Plating"
           }
         ],
         "summoners": [
@@ -26509,13 +26496,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Bloodline",
+            "replaces": "Sudden Impact",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Bloodline"
+            "replacesLabel": "Sudden Impact"
           }
         ],
         "summoners": [
@@ -26862,11 +26849,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Tenacity to reduce CC duration"
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         }
       },
@@ -27020,7 +27007,7 @@
     ],
     "builds": {
       "standard": {
-        "summary": "High-crit generalist build with Essence Reaver spellblade, Magnetic Blaster energized AoE, and comprehensive AD + armor penetration, maximizing Jhin's burst and kiting.",
+        "summary": "Essence Reaver and Stormrazor strengthen short trades. Infinity Edge, armor penetration, and Bloodthirster support later fights.",
         "label": "Standard",
         "trustTier": "trusted",
         "buildScore": {
@@ -27032,7 +27019,7 @@
           "utility": 10.0,
           "earlyPower": 65.0,
           "confidence": 85.0,
-          "reason": "Consistent crits, strong kiting via Magnetic Blaster and passive, late-game monster, but reliant on 3+ items."
+          "reason": "Strong crits and movement after Energized attacks help Jhin reposition. The build scales with completed items."
         },
         "coreBuild": [
           {
@@ -27050,11 +27037,11 @@
             "reason": "Massive crit damage amplification, doubles down on crit scailing"
           },
           {
-            "slug": "magnetic-blaster",
-            "name": "Magnetic Blaster",
+            "slug": "stormrazor",
+            "name": "Stormrazor",
             "cost": 3000,
-            "icon": "/items/magnetic-blaster.webp",
-            "reason": "Energized AoE crit, move speed, fits kiting pattern"
+            "icon": "/items/stormrazor.png",
+            "reason": "Attack damage, crit, and an Energized burst of movement speed."
           },
           {
             "slug": "lord-dominiks-regard",
@@ -27339,7 +27326,7 @@
         }
       },
       "crit": {
-        "summary": "Maximum crit chance (125%) with Collector → IE → Magnetic Blaster → Phantom Dancer → Bloodthirster, exploiting Limit Break for 220% crit damage. Fleet Footwork and Berserker’s Greaves convert AS to AD.",
+        "summary": "The Collector and Infinity Edge build toward heavy crit damage. Rapid Firecannon gives Jhin extra reach for his opening shot.",
         "label": "Crit",
         "trustTier": "trusted",
         "buildScore": {
@@ -27369,11 +27356,11 @@
             "reason": "Core crit amplifier; Limit Break scales excess crit."
           },
           {
-            "slug": "magnetic-blaster",
-            "name": "Magnetic Blaster",
-            "cost": 3000,
-            "icon": "/items/magnetic-blaster.webp",
-            "reason": "Energized range and MS with crit."
+            "slug": "rapid-firecannon",
+            "name": "Rapid Firecannon",
+            "cost": 2650,
+            "icon": "/items/rapid-firecannon.png",
+            "reason": "Energized range helps Jhin land his first shot from safety."
           },
           {
             "slug": "phantom-dancer",
@@ -28020,13 +28007,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Gathering Storm",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Gathering Storm"
           }
         ],
         "summoners": [
@@ -29121,11 +29108,11 @@
             "reason": "AD, crit, and lifesteal for sustain."
           },
           {
-            "slug": "magnetic-blaster",
-            "name": "Magnetic Blaster",
+            "slug": "stormrazor",
+            "name": "Stormrazor",
             "cost": 3000,
-            "icon": "/items/magnetic-blaster.webp",
-            "reason": "Excess crit boosts IE, energized AoE damage."
+            "icon": "/items/stormrazor.png",
+            "reason": "Attack damage and an Energized hit give this crit build a stronger opening."
           }
         ],
         "boots": {
@@ -29161,7 +29148,7 @@
             "cost": 3000,
             "icon": "/items/maw-of-malmortius.webp",
             "when": "vs AP",
-            "replaces": "magnetic-blaster",
+            "replaces": "stormrazor",
             "atPosition": 5
           }
         ],
@@ -30023,11 +30010,11 @@
             "reason": "Execute and lethality, further crit chance."
           },
           {
-            "slug": "magnetic-blaster",
-            "name": "Magnetic Blaster",
-            "cost": 3000,
-            "icon": "/items/magnetic-blaster.webp",
-            "reason": "Energized crit bounce for teamfights."
+            "slug": "runaans-hurricane",
+            "name": "Runaan's Hurricane",
+            "cost": 2650,
+            "icon": "/items/runaans-hurricane.webp",
+            "reason": "Nearby bolts spread attack damage and on-hit effects in teamfights."
           }
         ],
         "boots": {
@@ -30054,7 +30041,7 @@
             "cost": 3000,
             "icon": "/items/maw-of-malmortius.webp",
             "when": "vs AP",
-            "replaces": "magnetic-blaster",
+            "replaces": "runaans-hurricane",
             "atPosition": 5
           },
           {
@@ -30063,7 +30050,7 @@
             "cost": 3100,
             "icon": "/items/mercurial-scimitar.webp",
             "when": "vs CC",
-            "replaces": "magnetic-blaster",
+            "replaces": "runaans-hurricane",
             "atPosition": 5
           }
         ],
@@ -32325,11 +32312,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Ingenious Hunter",
-            "slug": "ingenious-hunter",
-            "tree": "Domination",
-            "icon": "https://www.wildriftfire.com/images/runes/ingenious-hunter.png",
-            "reason": "Lowers Gargoyle Stoneplate cooldown."
+            "name": "Transcendence",
+            "slug": "transcendence",
+            "icon": "https://www.wildriftfire.com/images/runes/transcendence.png",
+            "tree": "Sorcery",
+            "reason": "Ability haste helps bring basic abilities back sooner."
           }
         }
       }
@@ -32832,7 +32819,7 @@
         }
       },
       "burst": {
-        "summary": "Frontloaded damage with Trinity Force spellblade, Magnetic Blaster energized burst, and Electrocute for quick trades, though Kayle's kit is not inherently bursty.",
+        "summary": "Trinity Force, Stormrazor, and Electrocute give Kayle a stronger opening for short trades.",
         "label": "Burst",
         "trustTier": "trusted",
         "buildScore": {
@@ -32855,11 +32842,11 @@
             "reason": "Spellblade and AS give a strong one-auto trade spike."
           },
           {
-            "slug": "magnetic-blaster",
-            "name": "Magnetic Blaster",
+            "slug": "stormrazor",
+            "name": "Stormrazor",
             "cost": 3000,
-            "icon": "/items/magnetic-blaster.webp",
-            "reason": "Energized range and burst damage for short trades."
+            "icon": "/items/stormrazor.png",
+            "reason": "Energized damage and movement speed support quick trades."
           },
           {
             "slug": "the-collector",
@@ -32873,7 +32860,7 @@
             "name": "Infinity Edge",
             "cost": 3400,
             "icon": "/items/infinity-edge.webp",
-            "reason": "Crit amplifier for Magnetic Blaster and autos."
+            "reason": "Strengthens crits from basic attacks."
           },
           {
             "slug": "bloodthirster",
@@ -33368,9 +33355,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Transcendence",
             "replacesType": "rune",
@@ -33715,11 +33702,11 @@
               "reason": "Bonus adaptive damage for early skirmishes."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity to reduce CC in long fights."
+              "reason": "Builds ability haste from takedowns and clearing units."
             },
             {
               "name": "Coup de Grace",
@@ -33872,13 +33859,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Transcendence",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Transcendence"
           },
           {
             "name": "Bone Plating",
@@ -35981,13 +35968,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Empowered Attack",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Empowered Attack"
           }
         ],
         "summoners": [
@@ -36996,7 +36983,7 @@
           "utility": 50.0,
           "earlyPower": 70.0,
           "confidence": 80.0,
-          "reason": "Black Cleaver shred and Searing Crown burn increase damage threat while retaining solid resistances; slightly squishier early."
+          "reason": "Black Cleaver shred and Sunfire Aegis burn add damage to a build with armor and health."
         },
         "coreBuild": [
           {
@@ -37007,11 +36994,11 @@
             "reason": "Armor, mana, haste, spellblade; core for sticking and damage."
           },
           {
-            "slug": "searing-crown",
-            "name": "Searing Crown",
-            "cost": 2700,
-            "icon": "/items/searing-crown.webp",
-            "reason": "Armor, HP, %max HP burn; increases damage over Sunfire's flat immolate."
+            "slug": "sunfire-aegis",
+            "name": "Sunfire Aegis",
+            "cost": 2900,
+            "icon": "/items/sunfire-aegis.webp",
+            "reason": "Armor, health, and Immolate reward fighting at close range."
           },
           {
             "slug": "black-cleaver",
@@ -37050,7 +37037,7 @@
             "cost": 2700,
             "icon": "/items/thornmail.webp",
             "when": "vs Healing",
-            "replaces": "searing-crown",
+            "replaces": "sunfire-aegis",
             "atPosition": 2
           }
         ],
@@ -37099,11 +37086,11 @@
               "reason": "Bonus damage to low-health targets."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity to stick to targets through CC."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -37360,13 +37347,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Bloodline",
+            "replaces": "Sudden Impact",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Bloodline"
+            "replacesLabel": "Sudden Impact"
           }
         ],
         "summoners": [
@@ -37968,13 +37955,13 @@
             "replacesLabel": "Bone Plating"
           },
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Cheap Shot",
+            "replaces": "Overgrowth",
             "replacesType": "rune",
-            "replacesLabel": "Cheap Shot"
+            "replacesLabel": "Overgrowth"
           }
         ],
         "summoners": [
@@ -38128,13 +38115,13 @@
             "replacesLabel": "Bone Plating"
           },
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Cheap Shot",
+            "replaces": "Overgrowth",
             "replacesType": "rune",
-            "replacesLabel": "Cheap Shot"
+            "replacesLabel": "Overgrowth"
           }
         ],
         "summoners": [
@@ -38631,11 +38618,11 @@
               "reason": "Bonus damage when low HP in extended trades."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Reduce CC to maintain kiting."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -39679,11 +39666,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Tenacity and slow resist from takedowns"
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         }
       }
@@ -40896,9 +40883,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Revitalize",
             "replacesType": "rune",
@@ -41363,9 +41350,9 @@
             "replacesLabel": "Transcendence"
           },
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "CC",
             "replaces": "Cheap Shot",
             "replacesType": "rune",
@@ -42152,11 +42139,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Tenacity to ignore CC."
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         }
       },
@@ -44267,11 +44254,11 @@
               "reason": "More damage when low HP, common for bruisers."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity to shrug off CC while in melee range."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -45973,11 +45960,11 @@
               "reason": "Extra damage to finish low targets."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity and slow resist prevent kiting."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -46105,11 +46092,11 @@
               "reason": "Execution damage."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Prevents CC from stopping damage."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -46499,13 +46486,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Bloodline",
+            "replaces": "Gathering Storm",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Bloodline"
+            "replacesLabel": "Gathering Storm"
           }
         ],
         "summoners": [
@@ -47825,11 +47812,11 @@
               "reason": "Bonus damage to low HP targets."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Reduces CC duration."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -47979,11 +47966,11 @@
               "reason": "Execute bonus damage."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "CC reduction for sticking."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -48141,11 +48128,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "CC reduction for staying in fights."
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         },
         "pathLabel": "Physical Spellblade Bruiser"
@@ -48156,8 +48143,7 @@
     "role": "Baron",
     "warnings": [
       "damage: every situational swap lands on item 4-5, too late to matter in a 15-20 minute game",
-      "damage: dropped situational rune Eyeball Collector -- it is already on the main rune page, so swapping it in means nothing",
-      "tanky: dropped situational rune Legend: Tenacity -- it is already on the main rune page, so swapping it in means nothing"
+      "damage: dropped situational rune Eyeball Collector -- it is already on the main rune page, so swapping it in means nothing"
     ]
   },
   "Nautilus": {
@@ -48336,11 +48322,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Tenacity and slow resist to stick to targets."
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         }
       },
@@ -49350,11 +49336,11 @@
               "reason": "Extra damage to low HP targets, synergizes with Takedown."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "CC reduction to stay sticky."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -50355,9 +50341,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Triumph",
             "replacesType": "rune",
@@ -50811,9 +50797,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Absolute Focus",
             "replacesType": "rune",
@@ -50971,9 +50957,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Absolute Focus",
             "replacesType": "rune",
@@ -51751,11 +51737,11 @@
               "reason": "Bonus damage when low, common in fights."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity to stay in fights."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -52381,11 +52367,11 @@
               "reason": "Low-health damage amp."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity outside of Ragnarok."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -52682,9 +52668,9 @@
             "replacesLabel": "Coup de Grace"
           },
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Coup de Grace",
             "replacesType": "rune",
@@ -53338,13 +53324,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Transcendence",
+            "replaces": "Overgrowth",
             "replacesType": "rune",
-            "replacesLabel": "Transcendence"
+            "replacesLabel": "Overgrowth"
           }
         ],
         "summoners": [
@@ -53489,13 +53475,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Transcendence",
+            "replaces": "Overgrowth",
             "replacesType": "rune",
-            "replacesLabel": "Transcendence"
+            "replacesLabel": "Overgrowth"
           }
         ],
         "summoners": [
@@ -53666,11 +53652,11 @@
               "reason": "More damage when low HP, capitalizing on durability."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity and slow resist."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -54413,13 +54399,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Transcendence",
+            "replaces": "Overgrowth",
             "replacesType": "rune",
-            "replacesLabel": "Transcendence"
+            "replacesLabel": "Overgrowth"
           },
           {
             "name": "Second Wind",
@@ -54582,13 +54568,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Transcendence",
+            "replaces": "Overgrowth",
             "replacesType": "rune",
-            "replacesLabel": "Transcendence"
+            "replacesLabel": "Overgrowth"
           }
         ],
         "summoners": [
@@ -54742,9 +54728,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Transcendence",
             "replacesType": "rune",
@@ -55081,13 +55067,13 @@
             "replacesLabel": "Bone Plating"
           },
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Relentless Hunter",
+            "replaces": "Bone Plating",
             "replacesType": "rune",
-            "replacesLabel": "Relentless Hunter"
+            "replacesLabel": "Bone Plating"
           }
         ],
         "summoners": [
@@ -55371,17 +55357,7 @@
           "reason": "Ability haste for more hooks; upgrade to Crimson Lucidity."
         },
         "bootsUpgradeAfter": 2,
-        "situationalRunes": [
-          {
-            "name": "Ingenious Hunter",
-            "slug": "ingenious-hunter",
-            "icon": "https://www.wildriftfire.com/images/runes/ingenious-hunter.png",
-            "when": "vs General",
-            "replaces": "Overgrowth",
-            "replacesType": "rune",
-            "replacesLabel": "Overgrowth"
-          }
-        ],
+        "situationalRunes": [],
         "summoners": [
           {
             "name": "Ignite",
@@ -56220,11 +56196,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Tenacity vs chain CC."
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         },
         "pathLabel": "Armor Tank"
@@ -56370,11 +56346,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Tenacity for CC reduction"
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         },
         "pathLabel": "Armor Tank"
@@ -56392,7 +56368,7 @@
           "utility": 65.0,
           "earlyPower": 75.0,
           "confidence": 80.0,
-          "reason": "Higher damage than standard, still durable. Searing Crown adds burn."
+          "reason": "Sunfire Aegis adds sustained burn, and Dawnshroud turns crowd control into extra close-range damage."
         },
         "coreBuild": [
           {
@@ -56424,11 +56400,11 @@
             "reason": "MR shred for magic damage."
           },
           {
-            "slug": "searing-crown",
-            "name": "Searing Crown",
+            "slug": "dawnshroud",
+            "name": "Dawnshroud",
             "cost": 2700,
-            "icon": "/items/searing-crown.webp",
-            "reason": "Burn and armor to boost DPS."
+            "icon": "/items/dawnshroud.webp",
+            "reason": "His knockup and taunt trigger nearby magic damage and a defensive boost."
           }
         ],
         "boots": {
@@ -56529,11 +56505,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Tenacity vs CC."
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         },
         "pathLabel": "Armor Tank"
@@ -56695,11 +56671,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Tenacity and slow resist from Precision."
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         }
       },
@@ -59009,13 +58985,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Bloodline",
+            "replaces": "Transcendence",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Bloodline"
+            "replacesLabel": "Transcendence"
           }
         ],
         "summoners": [
@@ -60205,13 +60181,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Bloodline",
+            "replaces": "Sudden Impact",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Bloodline"
+            "replacesLabel": "Sudden Impact"
           }
         ],
         "summoners": [
@@ -60797,13 +60773,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC‑heavy frontlines",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Sudden Impact",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Sudden Impact"
           }
         ],
         "summoners": [
@@ -60983,11 +60959,11 @@
               "reason": "Amplifies damage to low-HP targets."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "CC reduction for frontline presence."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -61134,13 +61110,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Cheap Shot",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Cheap Shot"
           }
         ],
         "summoners": [
@@ -62574,11 +62550,11 @@
               "reason": "Low-HP damage amp synergizes with Grit."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity + slow resist crucial for front line."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -62689,13 +62665,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Eyeball Collector",
+            "replaces": "Triumph",
             "replacesType": "rune",
-            "replacesLabel": "Eyeball Collector"
+            "replacesLabel": "Triumph"
           }
         ],
         "summoners": [
@@ -63829,11 +63805,11 @@
               "reason": "Maximises damage when low HP, common as a diver."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity and slow resist against CC."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -63935,13 +63911,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Bloodline",
+            "replaces": "Eyeball Collector",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Bloodline"
+            "replacesLabel": "Eyeball Collector"
           }
         ],
         "summoners": [
@@ -64138,11 +64114,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Tenacity against CC."
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         }
       },
@@ -64464,11 +64440,11 @@
               "reason": "Boosts damage when Singed often fights at low HP"
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Reduces CC to stay on priority targets"
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -64605,11 +64581,11 @@
               "reason": "Amplifies damage when low, typical for drain tanking"
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Reduces CC to continue applying Q and Rylai's"
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -65308,11 +65284,11 @@
               "reason": "Increased damage at low HP."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity and slow resist."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -65722,13 +65698,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Gathering Storm",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Gathering Storm"
           },
           {
             "name": "Cut Down",
@@ -65805,7 +65781,7 @@
           "utility": 30.0,
           "earlyPower": 80.0,
           "confidence": 90.0,
-          "reason": "Maximizes crit chance and damage amplification; Magnetic Blaster adds range and bounce for high AoE critical output."
+          "reason": "Crit items pair with Sivir’s Ricochet, and Stormrazor helps her reposition during trades."
         },
         "coreBuild": [
           {
@@ -65830,11 +65806,11 @@
             "reason": "Attack speed, crit, and mobility"
           },
           {
-            "slug": "magnetic-blaster",
-            "name": "Magnetic Blaster",
+            "slug": "stormrazor",
+            "name": "Stormrazor",
             "cost": 3000,
-            "icon": "/items/magnetic-blaster.webp",
-            "reason": "Energized crits and move speed"
+            "icon": "/items/stormrazor.png",
+            "reason": "Energized damage and movement speed help Sivir trade and reposition."
           },
           {
             "slug": "bloodthirster",
@@ -65859,7 +65835,7 @@
             "cost": 3300,
             "icon": "/items/mortal-reminder.webp",
             "when": "vs Healing",
-            "replaces": "magnetic-blaster",
+            "replaces": "stormrazor",
             "atPosition": 4
           },
           {
@@ -66488,11 +66464,11 @@
               "reason": "Bonus damage when low HP, common for melee diver."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity and slow resist reduce lockdown."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -67079,13 +67055,13 @@
             "replacesLabel": "Transcendence"
           },
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Bloodline",
+            "replaces": "Transcendence",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Bloodline"
+            "replacesLabel": "Transcendence"
           }
         ],
         "summoners": [
@@ -67248,10 +67224,13 @@
             "replacesLabel": "Transcendence"
           },
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "when": "vs CC"
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
+            "when": "vs CC",
+            "replaces": "Transcendence",
+            "replacesType": "rune",
+            "replacesLabel": "Transcendence"
           }
         ],
         "summoners": [
@@ -67423,13 +67402,13 @@
             "replacesLabel": "Transcendence"
           },
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Bloodline",
+            "replaces": "Transcendence",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Bloodline"
+            "replacesLabel": "Transcendence"
           }
         ],
         "summoners": [
@@ -67942,7 +67921,6 @@
     "warnings": [
       "standard: every situational swap lands on item 4-5, too late to matter in a 15-20 minute game",
       "dps: every situational swap lands on item 4-5, too late to matter in a 15-20 minute game",
-      "dps: situational rune Legend: Tenacity replaces 'Legend: Bloodline', which is neither a rune on the page nor a core item",
       "crit: every situational swap lands on item 4-5, too late to matter in a 15-20 minute game",
       "offmeta: every situational swap lands on item 4-5, too late to matter in a 15-20 minute game"
     ]
@@ -68062,9 +68040,9 @@
             "replacesLabel": "Revitalize"
           },
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Revitalize",
             "replacesType": "rune",
@@ -68674,9 +68652,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Revitalize",
             "replacesType": "rune",
@@ -69131,11 +69109,11 @@
             }
           ],
           "flexMinor": {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
+            "name": "Legend: Haste",
+            "slug": "legend-haste",
+            "icon": "/items/legend-haste.png",
             "tree": "Precision",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-            "reason": "Tenacity and slow resist."
+            "reason": "Builds ability haste from takedowns and clearing units."
           }
         }
       }
@@ -69301,11 +69279,11 @@
               "reason": "More damage when low HP, where Swain often fights."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity prevents CC from interrupting ultimate drain."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -72073,13 +72051,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Relentless Hunter",
+            "replaces": "Revitalize",
             "replacesType": "rune",
-            "replacesLabel": "Relentless Hunter"
+            "replacesLabel": "Revitalize"
           }
         ],
         "summoners": [
@@ -72543,13 +72521,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Bone Plating",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Bone Plating"
           }
         ],
         "summoners": [
@@ -72739,13 +72717,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Gathering Storm",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Gathering Storm"
           },
           {
             "name": "Nullifying Orb",
@@ -72917,13 +72895,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Gathering Storm",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Gathering Storm"
           }
         ],
         "summoners": [
@@ -73705,13 +73683,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Sudden Impact",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Sudden Impact"
           },
           {
             "name": "Bone Plating",
@@ -73874,13 +73852,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Sudden Impact",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Sudden Impact"
           },
           {
             "name": "Nullifying Orb",
@@ -74034,13 +74012,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Sudden Impact",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Sudden Impact"
           },
           {
             "name": "Bone Plating",
@@ -74351,13 +74329,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Transcendence",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Transcendence"
           }
         ],
         "summoners": [
@@ -74765,13 +74743,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Bone Plating",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Bone Plating"
           }
         ],
         "summoners": [
@@ -76473,13 +76451,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Cheap Shot",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Cheap Shot"
           }
         ],
         "summoners": [
@@ -76633,13 +76611,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Gathering Storm",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Gathering Storm"
           }
         ],
         "summoners": [
@@ -76802,13 +76780,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Eyeball Collector",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Eyeball Collector"
           }
         ],
         "summoners": [
@@ -76942,17 +76920,7 @@
           "reason": "Flat AD and armor pen further reduce squishy targets' defenses."
         },
         "bootsUpgradeAfter": 2,
-        "situationalRunes": [
-          {
-            "name": "Ingenious Hunter",
-            "slug": "ingenious-hunter",
-            "icon": "https://www.wildriftfire.com/images/runes/ingenious-hunter.png",
-            "when": "vs Shields",
-            "replaces": "Eyeball Collector",
-            "replacesType": "rune",
-            "replacesLabel": "Eyeball Collector"
-          }
-        ],
+        "situationalRunes": [],
         "summoners": [
           {
             "name": "Ghost",
@@ -77658,7 +77626,7 @@
           "utility": 60.0,
           "earlyPower": 65.0,
           "confidence": 80.0,
-          "reason": "Full crit with IE for 205% crit damage. Essence Reaver gives spellblade for Q-auto trades. Magnetic Blaster adds range and AoE. Squishy but high damage."
+          "reason": "Essence Reaver supports Tumble trades, while Rapid Firecannon extends the reach of an Energized attack."
         },
         "coreBuild": [
           {
@@ -77690,11 +77658,11 @@
             "reason": "AD, crit, HP, and vamp."
           },
           {
-            "slug": "magnetic-blaster",
-            "name": "Magnetic Blaster",
-            "cost": 3000,
-            "icon": "/items/magnetic-blaster.webp",
-            "reason": "Range extension and energized AoE crits."
+            "slug": "rapid-firecannon",
+            "name": "Rapid Firecannon",
+            "cost": 2650,
+            "icon": "/items/rapid-firecannon.png",
+            "reason": "Energized range gives Vayne a safer way to open a trade."
           }
         ],
         "boots": {
@@ -77712,7 +77680,7 @@
             "cost": 3300,
             "icon": "/items/dominiks-regards.webp",
             "when": "vs Tanks",
-            "replaces": "magnetic-blaster",
+            "replaces": "rapid-firecannon",
             "atPosition": 5
           },
           {
@@ -77730,7 +77698,7 @@
             "cost": 3300,
             "icon": "/items/mortal-reminder.webp",
             "when": "vs Healing",
-            "replaces": "magnetic-blaster",
+            "replaces": "rapid-firecannon",
             "atPosition": 5
           },
           {
@@ -77753,13 +77721,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Sudden Impact",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Sudden Impact"
           }
         ],
         "summoners": [
@@ -77913,9 +77881,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Coup de Grace",
             "replacesType": "rune",
@@ -78959,9 +78927,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Absolute Focus",
             "replacesType": "rune",
@@ -79997,9 +79965,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Manaflow Band",
             "replacesType": "rune",
@@ -80191,9 +80159,9 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
             "replaces": "Sudden Impact",
             "replacesType": "rune",
@@ -80360,13 +80328,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Sudden Impact",
+            "replaces": "Triumph",
             "replacesType": "rune",
-            "replacesLabel": "Sudden Impact"
+            "replacesLabel": "Triumph"
           }
         ],
         "summoners": [
@@ -80546,11 +80514,11 @@
               "reason": "increased damage when low, common for divers"
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "tenacity and slow resist against CC"
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -81956,11 +81924,11 @@
               "reason": "Synergy with low-health playstyle for bonus damage"
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity and slow resist to stay mobile"
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -82097,11 +82065,11 @@
               "reason": "Bonus damage vs low HP targets after initial burst"
             },
             {
-              "name": "Ingenious Hunter",
-              "slug": "ingenious-hunter",
+              "name": "Eyeball Collector",
+              "slug": "eyeball-collector",
+              "icon": "https://www.wildriftfire.com/images/runes/eyeball-collector.png",
               "tree": "Domination",
-              "icon": "https://www.wildriftfire.com/images/runes/ingenious-hunter.png",
-              "reason": "Item haste for more frequent Rocketbelt/Stormsurge procs"
+              "reason": "Takedowns stack adaptive power for stronger burst."
             }
           ],
           "flexMinor": {
@@ -82409,7 +82377,6 @@
     "class": "Mage",
     "role": "Mid",
     "warnings": [
-      "standard: dropped situational rune Legend: Tenacity -- it is already on the main rune page, so swapping it in means nothing",
       "offmeta: every situational swap lands on item 4-5, too late to matter in a 15-20 minute game"
     ]
   },
@@ -82537,13 +82504,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Revitalize",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Revitalize"
           }
         ],
         "summoners": [
@@ -82839,13 +82806,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Cheap Shot",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Cheap Shot"
           }
         ],
         "summoners": [
@@ -83137,13 +83104,13 @@
         "bootsUpgradeAfter": 2,
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Bloodline",
+            "replaces": "Revitalize",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Bloodline"
+            "replacesLabel": "Revitalize"
           }
         ],
         "summoners": [
@@ -83650,11 +83617,11 @@
               "reason": "Increases damage when low health, common in fights."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Reduces CC duration for diving."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -84129,13 +84096,13 @@
         ],
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Eyeball Collector",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Eyeball Collector"
           }
         ],
         "summoners": [
@@ -85315,11 +85282,11 @@
               "reason": "Bonus damage when low"
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Reduce CC duration"
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -85793,13 +85760,13 @@
         ],
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs heavy CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Bone Plating",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Bone Plating"
           }
         ],
         "summoners": [
@@ -86361,11 +86328,11 @@
               "reason": "Damage when low in dives"
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Reduce CC duration for diving"
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -86515,13 +86482,13 @@
         ],
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Manaflow Band",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Manaflow Band"
           }
         ],
         "summoners": [
@@ -87136,13 +87103,13 @@
         ],
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Manaflow Band",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Manaflow Band"
           }
         ],
         "summoners": [
@@ -88422,13 +88389,13 @@
         ],
         "situationalRunes": [
           {
-            "name": "Legend: Tenacity",
-            "slug": "legend-tenacity",
-            "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
+            "name": "Perseverance",
+            "slug": "perseverance",
+            "icon": "https://www.wildriftfire.com/images/runes/perseverance.png",
             "when": "vs CC",
-            "replaces": "Legend: Alacrity",
+            "replaces": "Sudden Impact",
             "replacesType": "rune",
-            "replacesLabel": "Legend: Alacrity"
+            "replacesLabel": "Sudden Impact"
           }
         ],
         "summoners": [
@@ -90867,11 +90834,11 @@
               "reason": "Increased damage at low health, common for bruisers."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity to resist CC while engaging."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -91030,11 +90997,11 @@
               "reason": "More damage when low."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "CC reduction."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {
@@ -91193,11 +91160,11 @@
               "reason": "Increased damage at low health, common for bruisers."
             },
             {
-              "name": "Legend: Tenacity",
-              "slug": "legend-tenacity",
+              "name": "Legend: Haste",
+              "slug": "legend-haste",
+              "icon": "/items/legend-haste.png",
               "tree": "Precision",
-              "icon": "https://www.wildriftfire.com/images/runes/legend-tenacity.png",
-              "reason": "Tenacity to resist CC while engaging."
+              "reason": "Builds ability haste from takedowns and clearing units."
             }
           ],
           "flexMinor": {

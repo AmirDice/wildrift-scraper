@@ -18,6 +18,7 @@ const DATA = engineData as any;
 const BASE_CRIT_MULT = 2.0;
 const AS_CAP = 3.0;
 const SPELLBLADE_CD = 1.5;
+const FIGHT_ACTION_SEC = 0.45;
 // See CURRENT_HP_DECAY in web/fight_engine.py. A %current-health on-hit is
 // charged against the target's STARTING health, so this stands in for the decay
 // as the target dies. A linear burn averages 50%, and every reference profile
@@ -1238,6 +1239,9 @@ export function resolveStats(name: string, level: number, itemSlugs: string[],
       ? ULT_LEVELS.filter((unlock) => level >= unlock).length - 1 : 3;
     if (rank < 0) continue;
     for (const s of ab.steroids ?? []) {
+      // Fishbones uses rocket damage without the minigun speed buff.
+      // Get Excited needs a prior takedown.
+      if (name === "Jinx" && (abSlot === "P" || (abSlot === "1" && s.stat === "attackSpeed"))) continue;
       const pct = s.pct != null ? scaleVal(s.pct, rank, level) : 0;
       if (s.from === "bonusMs" && s.stat === "ad" && pct) continue;
       // Duration is structured on nine steroids and stated in prose on
@@ -2471,7 +2475,7 @@ export function rotation(name: string, st: any, target: any, window: number,
 
   // The default Darius rotation waits on the same stack timeline at every
   // cutoff. An explicitly scripted combo can spend R on fewer stacks.
-  if (!hwei && window <= 4 && comboSeq.length && (!darius || st.comboOverride)) {
+  if (!st.fightClock && !hwei && window <= 4 && comboSeq.length && (!darius || st.comboOverride)) {
     const budget = Math.max(1, Math.floor(window / 0.45));
     const seq = comboSeq.slice(0, budget);
     let nAutosSeq = 0;
@@ -2666,11 +2670,31 @@ export function rotation(name: string, st: any, target: any, window: number,
 
   let castBudget = Math.max(1, Math.floor(window / 0.45));
   const slots = Object.keys(f).sort((a, b) => (a === "4" ? -1 : 0) - (b === "4" ? -1 : 0));
+  // Schedule each learned spell once in opener order, then reuse its cooldown
+  // from that point. Each cutoff reads the same start times.
+  const firstCasts = new Map<string, number>();
+  if (st.fightClock && !hwei) {
+    const priority = name === "Annie" ? ["4", "2", "1"] : comboSeq;
+    let actions = 0;
+    for (const slot of [...priority, ...slots]) {
+      if (slot === "auto") {
+        actions++;
+        continue;
+      }
+      if (slot === "P" || unlearned(slot) || !f[slot] || firstCasts.has(slot)) continue;
+      if (!(f[slot].damage ?? []).some((c: any) => !c.alt && !c.dropped) && !(yi && slot === "4")) continue;
+      firstCasts.set(slot, actions * FIGHT_ACTION_SEC);
+      actions++;
+    }
+  }
   for (const slot of slots) {
     if (unlearned(slot)) continue;   // not learned yet at this level
     const ab = f[slot];
     const comps = (ab.damage ?? []).filter((c: any) => !c.alt && !c.dropped);
     const dmgComps = comps.filter((c: any) => c.when !== "per auto");
+    const annieQDelay = name === "Annie" && slot === "1" && !unlearned("2") ? FIGHT_ACTION_SEC : 0;
+    const castWindow = window - (firstCasts.get(slot) ?? annieQDelay);
+    if (castWindow < 0) continue;
     for (const c of comps) if (c.when === "per auto" && !c.dropped) addPerAuto(c, slot);
     // An ability whose damage is ALL per-auto still gets cast -- that is what
     // empowers the attacks. Skipping it here left Xin Zhao's Q out of the cast
@@ -2680,7 +2704,8 @@ export function rotation(name: string, st: any, target: any, window: number,
     // Slot P excluded: a passive is not cast, and listing "Passive x5" in the
     // abilities used reads as an action the player took.
     const empowersAutos = slot !== "P" && comps.some((c: any) => c.when === "per auto" && !c.dropped);
-    if ((!dmgComps.length && !empowersAutos) || (!hwei && castBudget <= 0)) continue;
+    const startsHighlander = st.fightClock && yi && slot === "4";
+    if ((!dmgComps.length && !empowersAutos && !startsHighlander) || (!st.fightClock && !hwei && castBudget <= 0)) continue;
     const cds = ab.cooldowns ?? [];
     const rank = rankOf[slot] ?? 3;
     const cdIdx = cds.length ? Math.min(rank, cds.length - 1) : 0;
@@ -2699,10 +2724,10 @@ export function rotation(name: string, st: any, target: any, window: number,
       const seconds = cdrPerEmpoweredHit * empowered * srcCasts;
       cd = Math.max(cd * 0.5, cd - seconds / Math.max(1, window / Math.max(cd, 0.75)));
     }
-    let casts = hwei ? 1 : cd ? castsInWindow(window, cd) : 1;
-    if (slot === "4") casts = 1;
+    let casts = hwei ? 1 : cd ? castsInWindow(castWindow, cd) : 1;
+    if (slot === "4" || (name === "Jinx" && slot === "1")) casts = 1;
     const maxCasts = casts;
-    casts = hwei ? 1 : Math.min(casts, castBudget);
+    if (!st.fightClock && !hwei) casts = Math.min(casts, castBudget);
     castBudget -= casts;
     if (chargesSpellblade(ab)) castsTotal += hwei ? (hwei.casts[slot] ?? 0) : casts;
     if (!hwei || (hwei.casts[slot] ?? 0) > 0)
@@ -2728,7 +2753,9 @@ export function rotation(name: string, st: any, target: any, window: number,
     damageEntries = damageEntries.map(([c, n]) => [c, c.oncePerFight ? Math.min(1, n) : n] as [any, number]);
     let abilityDamage = 0;
     for (const [c, componentCasts] of damageEntries) {
-      const hits = timedComponentHits(c, window);
+      const recastDelay = (c.recastIndex ?? 0) * (ab.recastLockoutS ?? FIGHT_ACTION_SEC);
+      if (st.fightClock && ab.recastChain && recastDelay > castWindow + 1e-9) continue;
+      const hits = timedComponentHits(c, st.fightClock ? castWindow : window);
       const cd2 = compDmg(c, rank, slot) * hits * componentCasts * ampA;
       addT(c.type, cd2); total += cd2; abilityDamage += cd2;
       bySlot[slot] = (bySlot[slot] ?? 0) + cd2;
@@ -2750,7 +2777,7 @@ export function rotation(name: string, st: any, target: any, window: number,
     const qRank = rankOf["1"];
     if (qRank != null) {
       const cd = rankVal(f["1"].cooldowns, qRank) * 100 / (100 + slotHaste(st, "1"));
-      for (let time = 0.45; time <= window; time += Math.max(0.75, cd)) stackHits.push(time);
+      for (let time = firstCasts.get("1") ?? FIGHT_ACTION_SEC; time <= window; time += Math.max(0.75, cd)) stackHits.push(time);
     }
     stackHits.sort((a, b) => a - b);
     const ready = stackHits[4] + 0.45;
@@ -2763,7 +2790,8 @@ export function rotation(name: string, st: any, target: any, window: number,
   }
   total += ultGroundDamage();
   const abilityByType = st.targetThresholdAmps?.length ? { ...byType } : undefined;
-  let nAutos = hwei ? hwei.autos : Math.max(1, Math.floor(window * st.as * autoUptime(name, window, st)));
+  const uptime = st.fightClock ? 1 : autoUptime(name, window, st);
+  let nAutos = hwei ? hwei.autos : Math.max(1, Math.floor(window * st.as * uptime));
   if (st.ultAttackAsPct && castLog["4"]?.casts) {
     const uptime = Math.min(1, (Number(st.ultAttackWindowS) || window)
       / Math.max(window, 1e-9));
@@ -4093,7 +4121,7 @@ export function duel(name: string, items: string[], runes: string[],
 
   // What the target's own build does to MY output. Both default to no change,
   // so a target built before these fields existed fights exactly as before.
-  const foe = statsAgainstTarget(st, target);
+  const foe = statsAgainstTarget({ ...st, fightClock: true }, target);
 
   // Health that has to be removed BEFORE their sustain is counted: the bar
   // itself, less any execute, plus shielding my build cannot strip.

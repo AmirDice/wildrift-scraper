@@ -1432,8 +1432,8 @@ def main() -> None:
     args = ap.parse_args()
     args.model = args.model or DEFAULT_MODELS[args.provider]
 
-    items = _load(ITEMS)
-    runes = _load(RUNES)
+    items = [item for item in _load(ITEMS) if not item.get("removedIn")]
+    runes = [rune for rune in _load(RUNES) if not rune.get("removedIn")]
     champs = _load(CHAMPS)
     # Transform forms author their own builds: a permanently transformed Rhaast
     # is a bruiser, and blue Kayn's item set does not fit him.

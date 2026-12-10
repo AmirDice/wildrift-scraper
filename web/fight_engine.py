@@ -1968,6 +1968,10 @@ def resolve_stats(name: str, level: int, item_slugs: list[str],
                     float(effect.get("durationS") or 0.0))
         for s in ab.get("steroids") or []:
             stat = s.get("stat")
+            # Rockets use the Fishbones damage component. Pow-Pow's speed
+            # belongs to the minigun, and Get Excited needs a prior takedown.
+            if name == "Jinx" and (_ab_slot == "P" or (_ab_slot == "1" and stat == "attackSpeed")):
+                continue
             pct = _scale_val(s.get("pct"), rank, level) if s.get("pct") is not None else 0.0
             if s.get("from") == "bonusMs" and stat == "ad" and pct:
                 continue  # applied after MS totals below
@@ -3715,7 +3719,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                 t += wuju_damage + extra_ad * wuju_bonus_ratio / 100
         return p, m, t
 
-    if not hwei and window <= 4.0 and combo_seq and (name != "Darius" or combo_override is not None):
+    fight_clock = st.get("fightClock", False)
+    if not fight_clock and not hwei and window <= 4.0 and combo_seq and (name != "Darius" or combo_override is not None):
         budget = max(1, int(window / 0.45))
         seq = combo_seq[:budget]
         n_autos_seq = sum(1 for a in seq if a == "auto")
@@ -4007,12 +4012,33 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     # Casting takes time: budget total ability casts by a ~0.45s action time so a
     # "3s burst" is a real combo, not an infinite instantaneous rotation.
     cast_budget = max(1, int(window / 0.45))
-    for slot, ab in sorted(f.items(), key=lambda kv: kv[0] != "4"):  # ult first
+    slots = sorted(f, key=lambda slot: slot != "4")
+    first_casts: dict[str, float] = {}
+    if fight_clock and not hwei:
+        priority = ["4", "2", "1"] if name == "Annie" else combo_seq
+        actions = 0
+        for slot in [*priority, *slots]:
+            if slot == "auto":
+                actions += 1
+                continue
+            if slot == "P" or slot not in f or slot in first_casts or (slot in rank_of and rank_of[slot] is None):
+                continue
+            if not any(not c.get("alt") and not c.get("dropped") for c in f[slot].get("damage") or []) \
+                    and not (name == "Master Yi" and slot == "4"):
+                continue
+            first_casts[slot] = actions * 0.45
+            actions += 1
+    for slot in slots:
         if slot in rank_of and rank_of[slot] is None:
             continue              # not learned yet at this level
+        ab = f[slot]
         comps = [c for c in ab.get("damage") or []
                  if not c.get("alt") and not c.get("dropped")]
         dmg_comps = [c for c in comps if c.get("when") != "per auto"]
+        annie_q_delay = 0.45 if name == "Annie" and slot == "1" and rank_of.get("2") is not None else 0
+        cast_window = window - first_casts.get(slot, annie_q_delay)
+        if cast_window < 0:
+            continue
         per_auto_comps += [(c, slot) for c in comps if c.get("when") == "per auto" and not c.get("dropped")]
         # An ability whose damage is ALL per-auto still gets CAST -- that is
         # what empowers the attacks. Skipping it here left Xin Zhao's Q out of
@@ -4025,7 +4051,9 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         # Slot P excluded: a passive is not cast.
         empowers_autos = slot != "P" and any(
             c.get("when") == "per auto" for c in comps)
-        if (not dmg_comps and not empowers_autos) or (not hwei and cast_budget <= 0):
+        starts_highlander = fight_clock and name == "Master Yi" and slot == "4"
+        if (not dmg_comps and not empowers_autos and not starts_highlander) or (
+                not fight_clock and not hwei and cast_budget <= 0):
             continue
         cds = ab.get("cooldowns") or []
         rank = rank_of.get(slot, 3)
@@ -4043,11 +4071,12 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             _src_cd = max(0.5, (_rank_val(_src_cds, 3) or 12) * _src_haste_m)
             _seconds = _cdr_per_hit * _empowered * (1 + int(window / _src_cd))
             cd = max(cd * 0.5, cd - _seconds / max(1.0, window / max(cd, 0.75)))
-        casts = 1 if hwei else (casts_in_window(window, cd) if cd else 1)
-        if slot == "4":
-            casts = 1  # one ult per fight window
+        casts = 1 if hwei else (casts_in_window(cast_window, cd) if cd else 1)
+        if slot == "4" or (name == "Jinx" and slot == "1"):
+            casts = 1  # one ult or switch to Fishbones per sustained fight
         max_casts = casts  # cd-allowed before action-time budget clamps it
-        casts = 1 if hwei else min(casts, cast_budget)
+        if not fight_clock and not hwei:
+            casts = min(casts, cast_budget)
         cast_budget -= casts
         if charges_spellblade(ab):
             casts_total += hwei["casts"].get(slot, 0) if hwei else casts
@@ -4079,7 +4108,10 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         damage_entries = [(c, min(1.0, n) if c.get("oncePerFight") else n) for c, n in damage_entries]
         d = 0.0
         for c, component_casts in damage_entries:
-            hits = timed_component_hits(c, window)
+            recast_delay = (c.get("recastIndex") or 0) * ab.get("recastLockoutS", 0.45)
+            if fight_clock and ab.get("recastChain") and recast_delay > cast_window + 1e-9:
+                continue
+            hits = timed_component_hits(c, cast_window if fight_clock else window)
             cd = comp_dmg(c, rank, slot) * hits * component_casts * amp_a
             add_t(c["type"], cd)
             by_slot_dmg[slot] = by_slot_dmg.get(slot, 0.0) + cd
@@ -4106,7 +4138,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         q_rank = rank_of.get("1")
         if q_rank is not None:
             q_cd = _rank_val(f["1"]["cooldowns"], q_rank) * 100 / (100 + _slot_haste(st, "1"))
-            time = 0.45
+            time = first_casts.get("1", 0.45)
             while time <= window:
                 stack_hits.append(time)
                 time += max(0.75, q_cd)
@@ -4124,7 +4156,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     ability_by_type = dict(by_type) if st.get("targetThresholdAmps") else None
 
     # autos
-    n_autos = hwei["autos"] if hwei else max(1, int(window * st["as"] * _auto_uptime(name, window, st)))
+    uptime = 1.0 if fight_clock else _auto_uptime(name, window, st)
+    n_autos = hwei["autos"] if hwei else max(1, int(window * st["as"] * uptime))
     if st.get("ultAttackAsPct") and cast_log.get("4", {}).get("casts"):
         uptime = min(1.0, (st.get("ultAttackWindowS") or window)
                      / max(window, 1e-9))
@@ -5768,12 +5801,10 @@ def duel(name: str, items: list[str], runes: list[str], target: dict,
 
     # What the target's own build does to MY output. Both default to no change,
     # so a target built before these fields existed fights exactly as before.
+    foe = dict(st, fightClock=True)
     if target.get("basicAttackDr") or target.get("asSlow"):
-        foe = dict(st)
         foe["autoDamageMult"] = 1 - (target.get("basicAttackDr") or 0.0)
         foe["externalAsMult"] = 1 - (target.get("asSlow") or 0.0)
-    else:
-        foe = st
 
     # Health that has to be removed BEFORE their sustain is counted: the bar
     # itself, less any execute, plus shielding my build cannot strip.

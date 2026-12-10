@@ -27,6 +27,7 @@ import {
   supportValue, timeRampAverage, attackRampAverage,
   effectiveShieldForDamageMix,
 } from "../src/lib/engine";
+import { shortWindows, simulateFights } from "../src/lib/battle-sim";
 
 let failures = 0;
 let checks = 0;
@@ -326,6 +327,44 @@ const CARRY = ["essence-reaver", "infinity-edge", "bloodthirster"];
   ok("titanic cone stays on the secondary axis",
      solo.boltDamage === 0 && team.boltDamage > 0,
      `${solo.boltDamage}/${team.boltDamage}`);
+}
+
+{
+  const annie = resolveStats("Annie", 15, [], []);
+  const before = rotationDetail("Annie", annie, DUMMY, 16, 15);
+  const after = rotationDetail("Annie", annie, DUMMY, 16.5, 15);
+  ok("Annie's fifth Q lands one action after the 16s cooldown boundary",
+     before.casts["1"]?.casts === 4 && after.casts["1"]?.casts === 5);
+
+  const jinx = resolveStats("Jinx", 7, [], []);
+  const rockets = rotationDetail("Jinx", jinx, { ...DUMMY, hp: 1204, armor: 51, mr: 47 }, 8, 7);
+  ok("Jinx fires rockets at base attack speed before any takedown",
+     jinx.baseAsPct === 0 && rockets.autos === 7);
+}
+
+{
+  const target = { ...DUMMY, hp: 100000 };
+  for (const champion of ["Norra", "Kayn", "Jhin", "Garen"]) {
+    const before = duel(champion, [], [], target, 15, 4);
+    const after = duel(champion, [], [], target, 15, 4.25);
+    ok(`${champion} keeps damage across the four-second duel boundary`,
+       before != null && after != null && after.damage >= before.damage);
+  }
+  const norra = resolveStats("Norra", 15, [], []);
+  const noArmor = { ...target, armor: 0, mr: 100 };
+  const first = rotationDetail("Norra", { ...norra, comboOverride: ["4"] }, noArmor, 0.45, 15);
+  const full = rotationDetail("Norra", { ...norra, comboOverride: ["4", "4", "4", "4"] }, noArmor, 1.81, 15);
+  ok("Norra's combo counts three ordinary bolts and one stronger bolt",
+     Math.abs(first.bySlot["4"] - 90) < 1e-6 && Math.abs(full.bySlot["4"] - 396) < 1e-6);
+
+  const build = { label: "Norra", items: ["rabadons-deathcap"], runes: [] };
+  const windows = shortWindows("Norra", build, target, 15, false, [4, 4.25]);
+  const fourSeconds = duel("Norra", build.items, [], target, 15, 4);
+  ok("Norra's damage table and duel use the same clock",
+     windows[0]?.damage === fourSeconds?.damage && windows[1].damage >= windows[0].damage);
+  const trial = simulateFights("Norra", build, { ...DUMMY, hp: 1200 }, 15, false, 5);
+  ok("Norra's no-crit trials match the deterministic kill time",
+     trial != null && trial.median != null && trial.median === trial.expectedTtk);
 }
 
 console.log(`engine model: ${checks - failures}/${checks} checks passed`);

@@ -67,7 +67,7 @@ export function simulateFights(name: string, build: FightBuild, target: DuelTarg
   const base = duel(name, build.items, build.runes, target, level, cap, scaled);
   if (!st || !base) return null;
   const lockdown = targetLockdown(st, target);
-  const foe = statsAgainstTarget(st, target);
+  const foe = statsAgainstTarget({ ...st, fightClock: true }, target);
   const need = needOf(st, target);
   const healRate = (target.sustainPerSec ?? 0) * (1 - (st.grievousWounds ?? 0));
   const crit = Math.max(0, Math.min(1, Number(st.crit) || 0));
@@ -162,8 +162,9 @@ export function shortWindows(name: string, build: FightBuild, target: DuelTarget
                              level = 15, scaled = false, windows = [3, 5, 10]): WindowRow[] {
   const st = statsFor(name, build, level, scaled);
   if (!st) return [];
+  const foe = statsAgainstTarget({ ...st, fightClock: true }, target);
   return windows.map((w) => {
-    const d = rotationDetail(name, st, target, w, level).damage;
+    const d = rotationDetail(name, foe, target, w, level).damage;
     const execute = st.execute ?? 0;
     return { seconds: w, damage: Math.round(d), dps: Math.round(d / w), killsUpTo: Math.round(d / Math.max(0.01, 1 - execute)) };
   });

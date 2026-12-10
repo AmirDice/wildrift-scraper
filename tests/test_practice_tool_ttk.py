@@ -8,6 +8,11 @@ import pytest
 from web import fight_engine as engine
 
 
+def fizz_regen_per_second(level):
+    regen = engine.CHAMPS["Fizz"]["baseStats"]["hpRegen"]
+    return (regen["base"] + regen["perLevel"] * engine.level_steps(level)) / 5
+
+
 def test_malphite_ground_slam_matches_recorded_item_damage_differences():
     bundle_path = Path(__file__).resolve().parents[1] / "web-next" / "src" / "data" / "engine.json"
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
@@ -38,6 +43,31 @@ def test_jinx_fishbones_crits_in_short_and_sustained_fights():
         critical = engine.rotation("Jinx", dict(stats, crit=1), target, window, 15)
         assert normal["autoDmg"] / normal["nAutos"] == pytest.approx(stats["ad"] * 1.12 / 2)
         assert critical["autoDmg"] == pytest.approx(normal["autoDmg"] * stats["critMult"])
+
+
+def test_jinx_rockets_start_at_base_attack_speed_before_any_takedowns():
+    stats = engine.resolve_stats("Jinx", 7, [], [])
+    growth = engine.CHAMPS["Jinx"]["baseStats"]["attackSpeed"]
+    expected_as = growth["base"] + growth["perLevel"] * engine.level_steps(7)
+    assert stats["as"] == pytest.approx(expected_as)
+    detail = engine.rotation("Jinx", stats, engine.dummy_target(1204, 51, 47), 8, 7)
+    assert detail["nAutos"] == int(8 * expected_as)
+
+
+def test_jinx_rocket_only_ttk_matches_infinity_edge_recordings(monkeypatch):
+    name = "Jinx"
+    formula = engine.FORMULAS[name]
+    # The clips used rockets continuously. Keep Switcheroo and its attacks in
+    # the normal sustained rotation and remove the spells the player skipped.
+    monkeypatch.setitem(formula, "abilities", {"1": formula["abilities"]["1"]})
+    monkeypatch.setitem(formula, "combo", [])
+    runes = ["Lethal Tempo", "Brutal", "Coup de Grace", "Legend: Alacrity", "Bone Plating"]
+    fizz = dict(engine.dummy_target(1204, 51, 47), sustainPerSec=fizz_regen_per_second(6))
+    result = engine.duel(name, ["infinity-edge"], runes, fizz, 7)
+    assert result is not None and result["ttk"] is not None
+    assert {cast["slot"]: cast["casts"] for cast in result["casts"]} == {"1": 1}
+    # The engine uses average crit damage. Individual clips vary with the crit rolls.
+    assert 7.0 <= result["ttk"] <= 8.2
 
 
 def test_yi_kills_on_the_recorded_double_strike_with_lethal_tempo(monkeypatch):
@@ -104,8 +134,7 @@ def test_garen_basic_attacks(level, items, attacks, observed_interval):
 
     physical_multiplier, _ = engine._mults(garen, fizz)
     damage = garen["ad"] * physical_multiplier
-    regen = engine.CHAMPS["Fizz"]["baseStats"]["hpRegen"]
-    hp_per_second = (regen["base"] + regen["perLevel"] * engine.level_steps(level)) / 5
+    hp_per_second = fizz_regen_per_second(level)
 
     # First hit at zero. Passive health regeneration continues between hits.
     for count, lethal in [(attacks - 1, False), (attacks, True)]:
@@ -121,7 +150,7 @@ def annie_practice_target(monkeypatch):
     monkeypatch.setitem(engine.GUIDE_META, "Annie", {**guide, "skillOrder": {"1": [1], "2": [2, 4]}})
     fizz = engine.champion_target("Fizz", 4, [])
     assert fizz is not None
-    return fizz
+    return dict(fizz, ccDepth=0, sustainPerSec=fizz_regen_per_second(4))
 
 
 @pytest.fixture
@@ -137,9 +166,9 @@ def annie_against_static_fizz(annie_practice_target):
 
 @pytest.mark.parametrize(("items", "engine_window", "last_hit_s", "q_hits", "w_hits", "attacks"), [
     ([], 16, 16.045, 4, 3, 12),
-    (["morellonomicon"], 10.75, 11.311, 4, 2, 8),
+    (["morellonomicon"], 11, 11.311, 4, 2, 8),
 ])
-def test_annie_damage_is_lethal_on_the_recorded_final_q(
+def test_annie_damage_is_lethal_on_the_recorded_final_spell(
         annie_practice_target, items, engine_window, last_hit_s, q_hits, w_hits, attacks):
     fizz = annie_practice_target
     stats = engine.resolve_stats("Annie", 4, items, [])
@@ -152,9 +181,7 @@ def test_annie_damage_is_lethal_on_the_recorded_final_q(
 
     damage_at_last_hit = (q_hits * damage_per_cast["1"] + w_hits * damage_per_cast["2"]
                           + attacks * detail["autoDmg"] / detail["nAutos"])
-    regen = engine.CHAMPS["Fizz"]["baseStats"]["hpRegen"]
-    hp_per_second = (regen["base"] + regen["perLevel"] * engine.level_steps(4)) / 5
-    expected_hp = fizz["hp"] + last_hit_s * hp_per_second * (1 - stats["grievousWounds"])
+    expected_hp = fizz["hp"] + last_hit_s * fizz["sustainPerSec"] * (1 - stats["grievousWounds"])
     assert damage_at_last_hit - damage_per_cast["1"] < expected_hp <= damage_at_last_hit
 
 
@@ -162,21 +189,13 @@ def test_annie_no_items_matches_recorded_time(annie_against_static_fizz):
     duel = annie_against_static_fizz([])
     assert duel["ttkNoCc"] == pytest.approx(16.2, abs=0.25)
     assert duel["autos"] == 12
-    assert next(cast["casts"] for cast in duel["casts"] if cast["slot"] == "2") == 3
+    assert {cast["slot"]: cast["casts"] for cast in duel["casts"]} == {"1": 4, "2": 3}
 
 
-def test_annie_morellonomicon_matches_recorded_actions(annie_against_static_fizz):
+def test_annie_morellonomicon_matches_recorded_actions_and_time(annie_against_static_fizz):
     duel = annie_against_static_fizz(["morellonomicon"])
     assert duel["autos"] == 8
     assert {cast["slot"]: cast["casts"] for cast in duel["casts"]} == {"1": 4, "2": 2}
-
-
-@pytest.mark.xfail(raises=AssertionError, reason="The current no-item replay counts five Q casts. The game recording shows four.")
-def test_annie_no_items_matches_recorded_q_casts(annie_against_static_fizz):
-    duel = annie_against_static_fizz([])
-    assert next(cast["casts"] for cast in duel["casts"] if cast["slot"] == "1") == 4
-
-
-@pytest.mark.xfail(raises=AssertionError, reason="The current engine replays the Morellonomicon kill at 10.75 s, versus about 11.5 s in game.")
-def test_annie_morellonomicon_matches_recorded_time(annie_against_static_fizz):
-    assert annie_against_static_fizz(["morellonomicon"])["ttkNoCc"] == pytest.approx(11.5, abs=0.25)
+    # Death appears at 11.311 s of footage, with the opening W already landed
+    # in the first frame. Allow half a second for the cutoff and cast timing.
+    assert duel["ttkNoCc"] == pytest.approx(11.311, abs=0.5)

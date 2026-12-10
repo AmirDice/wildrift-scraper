@@ -71,6 +71,33 @@ def test_duel_damage_breakdown_and_action_counts_match_the_rotation():
     assert locked["casts"] == []
 
 
+@pytest.mark.parametrize("champion", ["Norra", "Kayn", "Jhin", "Garen"])
+def test_duel_keeps_damage_when_the_clock_passes_four_seconds(champion):
+    target = fe.dummy_target(100000, 60, 42)
+    before = fe.duel(champion, [], [], target, cap=4)
+    after = fe.duel(champion, [], [], target, cap=4.25)
+    assert before is not None and after is not None
+    assert after["damage"] >= before["damage"]
+
+
+def test_norra_combo_counts_each_ultimate_bolt_once():
+    stats = fe.resolve_stats("Norra", 15, [], [])
+    target = fe.dummy_target(10000, 0, 100)
+    one = fe.rotation("Norra", dict(stats, comboOverride=["4"]), target, 0.45, 15)
+    four = fe.rotation("Norra", dict(stats, comboOverride=["4"] * 4), target, 1.81, 15)
+    assert one["bySlot"]["4"] == pytest.approx(180 / 2)
+    assert four["bySlot"]["4"] == pytest.approx((3 * 180 + 252) / 2)
+
+
+def test_duel_opener_leaves_time_for_basic_attacks_between_spells():
+    target = fe.dummy_target(100000)
+    before_spin = fe.duel("Garen", [], [], target, cap=1)
+    after_spin = fe.duel("Garen", [], [], target, cap=1.5)
+    assert before_spin is not None and after_spin is not None
+    assert [cast["slot"] for cast in before_spin["casts"]] == ["1"]
+    assert [cast["slot"] for cast in after_spin["casts"]] == ["1", "3"]
+
+
 # ---------------------------------------------------------------------------
 # SPELLBLADE CHARGING
 #
@@ -124,7 +151,7 @@ def test_the_rider_is_still_cast_and_still_shown():
                          level=15)
 
     assert result["castLog"]["1"]["name"] == "Switcheroo!"
-    assert result["castLog"]["1"]["casts"] > 1
+    assert result["castLog"]["1"]["casts"] == 1
 
 
 def test_current_health_on_hit_decays_at_the_rate_a_dying_target_implies():

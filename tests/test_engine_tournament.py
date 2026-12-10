@@ -469,14 +469,15 @@ def test_first_strike_is_full_for_three_seconds_not_the_whole_long_fight():
 
 
 def test_coup_de_grace_only_amplifies_damage_after_target_crosses_40_percent():
-    target = fe.target_profiles(15)["adc"]
+    target = dict(fe.target_profiles(15)["adc"], hp=2000)
     base = fe.resolve_stats("Jinx", 15, [], [])
     coup = fe.resolve_stats("Jinx", 15, [], ["Coup de Grace"])
 
-    assert (fe.rotation("Jinx", coup, target, 0.5, level=15)["total"]
-            == fe.rotation("Jinx", base, target, 0.5, level=15)["total"])
-    assert (fe.rotation("Jinx", coup, target, 8, level=15)["total"]
-            > fe.rotation("Jinx", base, target, 8, level=15)["total"])
+    short = fe.rotation("Jinx", base, target, 0.5, level=15)["total"]
+    sustained = fe.rotation("Jinx", base, target, 8, level=15)["total"]
+    assert short < target["hp"] * 0.6 < sustained
+    assert fe.rotation("Jinx", coup, target, 0.5, level=15)["total"] == short
+    assert fe.rotation("Jinx", coup, target, 8, level=15)["total"] > sustained
 
 
 def test_one_vs_three_caps_item_aoe_to_two_real_secondary_targets():

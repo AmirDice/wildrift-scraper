@@ -971,6 +971,52 @@
       },
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
     },
+    "Norra": {
+      "abilities": {
+        "4": {
+          "recastChain": true,
+          "damage": [
+            {
+              "name": "Magic Bolt (1st-3rd)",
+              "type": "magic",
+              "base": [100, 140, 180],
+              "ratios": [{"stat": "ap", "pct": 55}],
+              "hits": 1,
+              "when": "per cast",
+              "recastIndex": 0
+            },
+            {
+              "name": "Magic Bolt (1st-3rd)",
+              "type": "magic",
+              "base": [100, 140, 180],
+              "ratios": [{"stat": "ap", "pct": 55}],
+              "hits": 1,
+              "when": "per cast",
+              "recastIndex": 1
+            },
+            {
+              "name": "Magic Bolt (1st-3rd)",
+              "type": "magic",
+              "base": [100, 140, 180],
+              "ratios": [{"stat": "ap", "pct": 55}],
+              "hits": 1,
+              "when": "per cast",
+              "recastIndex": 2
+            },
+            {
+              "name": "Magic Bolt (4th)",
+              "type": "magic",
+              "base": [140, 196, 252],
+              "ratios": [{"stat": "ap", "pct": 77}],
+              "hits": 1,
+              "when": "per cast",
+              "recastIndex": 3
+            }
+          ]
+        }
+      },
+      "reason": "Portalpalooza fires four bolts in sequence. The first three each deal the ordinary bolt damage, and the fourth deals 40% extra. Each action in the authored combo represents one bolt."
+    },
     "Annie": {
       "abilities": {
         "4": {

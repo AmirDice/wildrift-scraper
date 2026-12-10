@@ -136,6 +136,17 @@ class TestFormulaShape:
 
 
 class TestCuratedFilesMatchTheRoster:
+    def test_build_presets_do_not_reference_retired_items_or_runes(self):
+        catalog = load(DATA / "items.json") + load(DATA / "runes.json")
+        retired = {
+            entry[field].casefold()
+            for entry in catalog if entry.get("removedIn")
+            for field in ("name", "slug")
+        }
+        presets = (DATA / "champion_builds.json").read_text(encoding="utf-8").casefold()
+        stale = sorted(entry for entry in retired if entry in presets)
+        assert not stale, f"Curated build presets still reference retired gear: {stale}"
+
     def test_heal_targets_point_at_real_abilities(self, formulas):
         targets = load(DATA / "heal_targets.json")["champions"]
         recs = records(formulas)
@@ -179,19 +190,9 @@ class TestDerivedDataIsFresh:
         this applies the SAME overlays the exporter does and compares the whole
         thing.
         """
-        from scripts.export_engine_data import (
-            _apply_recovered_conditions, apply_auto_replacement,
-            apply_cooldown_corrections, apply_formula_corrections,
-        )
+        from scripts.export_engine_data import build_engine_formulas
 
-        expected = load(DATA / "ability_formulas.json")
-        _apply_recovered_conditions(expected)
-        apply_cooldown_corrections(expected)
-        apply_auto_replacement(expected)
-        apply_formula_corrections(expected)
-        for name, entry in (load(DATA / "champion_combos.json")["champions"]).items():
-            if name in expected and entry.get("combo"):
-                expected[name]["combo"] = entry["combo"]
+        expected = build_engine_formulas(load(DATA / "champion_combos.json")["champions"])
 
         assert load(WEB / "engine.json")["formulas"] == expected, (
             "engine.json is stale; re-run python -m scripts.export_engine_data")

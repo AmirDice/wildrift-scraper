@@ -1,5 +1,7 @@
 """Regression coverage for item passive mechanics shared by both engines."""
 
+import pytest
+
 from web import fight_engine as fe
 
 
@@ -126,8 +128,10 @@ def test_item_proc_healing_and_melee_deaths_dance_split():
 
     melee = fe.resolve_stats("Darius", 15, ["deaths-dance"], [])
     ranged = fe.resolve_stats("Jinx", 15, ["deaths-dance"], [])
-    assert melee["dr"] == 0.30
-    assert ranged["dr"] == 0.12
+    assert melee["dr"] == ranged["dr"] == 0
+    assert melee["damageDelayPct"] == 0.30
+    assert ranged["damageDelayPct"] == 0.12
+    assert melee["damageDelayDurationS"] == ranged["damageDelayDurationS"] == 3
 
 
 def test_contextual_frontline_effects_are_exposed_without_global_inflation():
@@ -158,7 +162,7 @@ def test_high_payoff_rune_context_corrections_are_grounded():
     melee = fe.resolve_stats("Darius", 15, [], ["Conqueror"])
     ranged = fe.resolve_stats("Jinx", 15, [], ["Conqueror"])
     assert melee["conquerorHealPct"] == 0.09
-    assert ranged["conquerorHealPct"] == 0.06
+    assert ranged["conquerorHealPct"] == 0.05
     assert fe.metrics("Darius", [], ["Conqueror"])["sustain"] > fe.metrics(
         "Darius", [], [])["sustain"]
 
@@ -167,7 +171,7 @@ def test_high_payoff_rune_context_corrections_are_grounded():
     assert font["runeAllyHealPerSec"] > font["runeHealPerSec"]
 
     grasp = fe.resolve_stats("Jinx", 15, [], ["Grasp of the Undying"])
-    assert grasp["graspPct"] == 3.3 * 0.6
+    assert grasp["graspPctOwnHp"] == pytest.approx(3 * 0.4)
 
 
 def test_authoritative_patch_recipes_are_optional_and_not_invented():

@@ -56,6 +56,7 @@ SOFT = fe.dummy_target(3000, 50, 50)
     ("Lee Sin", "1", "Resonating Strike", {"bonusAd": 90}),
     ("Kayn", "4", "Umbral Trespass", {"bonusAd": 165}),
     ("Kayn (Rhaast)", "4", "Umbral Trespass (Rhaast)", {"targetMaxHp": 15}),
+    ("Malphite", "3", "Ground Slam", {"ap": 45, "armor": 40}),
     ("Miss Fortune", "P", "Love Tap (third attack)", {"bonusAd": 50}),
     ("Volibear", "4", "Stormbringer landing", {"ap": 100, "bonusAd": 210}),
 ])
@@ -80,9 +81,7 @@ def test_bases_and_counts_from_the_game_tables():
         assert mh["maxAmp"] == amp and mh["capMissing"] == 1.0
 
 
-def test_held_entries_are_unchanged():
-    """Inconclusive evidence: these keep their stored values until checked in game."""
-    assert ratios("Malphite", "3", "Ground Slam") == {"ap": 40, "armor": 45}
+def test_smolder_explosion_keeps_its_stored_values():
     assert ratios("Smolder", "2", "Sneeze Blast Explosion") == {"bonusAd": 55, "ap": 80}
 
 

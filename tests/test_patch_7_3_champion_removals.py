@@ -76,14 +76,14 @@ def test_removed_champion_mechanics_are_absent_from_fight_formulas():
         assert phrase not in stale
 
 
-def test_tryndamere_current_7_3_values_are_in_the_tooltip_and_formula():
+def test_tryndamere_7_3b_values_are_in_the_tooltip_and_formula():
     text = champion_text("Tryndamere")
     assert "20% / 40% / 60% / 80%" in text
-    assert "+100% bonus AD +80% AP" in text
+    assert "+110% bonus AD +80% AP" in text
 
     spinning_slash = load("ability_formulas.json")["Tryndamere"]["abilities"]["3"]
     ratios = {r["stat"]: r["pct"] for r in spinning_slash["damage"][0]["ratios"]}
-    assert ratios == {"ad": 100.0, "ap": 80.0}
+    assert ratios == {"bonusAd": 110.0, "ap": 80.0}
 
 
 def test_twitch_contaminate_uses_the_7_3_split_damage_model():

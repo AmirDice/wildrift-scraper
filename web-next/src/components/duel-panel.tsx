@@ -344,7 +344,7 @@ export function DuelPanel({
   );
 
   const result = useMemo(() => {
-    if (!target || !itemSlugs.length) return null;
+    if (!target || (mode === "champion" && !itemSlugs.length)) return null;
     return duel(
       name,
       itemSlugs,
@@ -355,7 +355,7 @@ export function DuelPanel({
       scaled,
       hweiChoices,
     );
-  }, [name, itemSlugs, runeNames, target, level, scaled, hweiChoices]);
+  }, [name, itemSlugs, runeNames, target, level, scaled, hweiChoices, mode]);
 
   // The enemy fights back only when their kit is actually simulatable. A
   // form-swapper or an unreleased champion would "fight back" with zero
