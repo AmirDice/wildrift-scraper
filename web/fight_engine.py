@@ -25,6 +25,7 @@ import json
 import math
 import re
 from pathlib import Path
+from web.attack_patterns import darius_hemorrhage, yi_strikes
 from web.hwei import timeline as hwei_timeline
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -284,6 +285,9 @@ def _apply_formula_corrections(formulas: dict) -> int:
             if ability is not None and "recastChain" in patch:
                 ability["recastChain"] = bool(patch["recastChain"])
                 applied += 1
+            if ability is not None and "recastLockoutS" in patch:
+                ability["recastLockoutS"] = patch["recastLockoutS"]
+                applied += 1
             if ability is not None and "recastMultiplier" in patch:
                 ability["recastMultiplier"] = patch["recastMultiplier"]
                 applied += 1
@@ -328,7 +332,7 @@ def _apply_formula_corrections(formulas: dict) -> int:
                         component["crossRatios"] = fix["crossRatios"]
                     for key in ("baseAdd", "hits", "when", "recastIndex",
                                 "empowerLimit", "mortalWill", "gritScale", "missingHealthAmp", "dropped", "oncePerFight",
-                                "comboState", "preferredAlt"):
+                                "comboState", "preferredAlt", "critsWithAttack"):
                         if key in fix:
                             component[key] = fix[key]
                     # Crit shapes 7.3 introduced. They live here rather than in
@@ -340,6 +344,11 @@ def _apply_formula_corrections(formulas: dict) -> int:
                     if fix.get("unsetAlt"):
                         component.pop("alt", None)
                     applied += 1
+                for component in patch.get("appendDamage") or []:
+                    damage = ability.setdefault("damage", [])
+                    if not any(existing.get("name") == component.get("name") for existing in damage):
+                        damage.append(component)
+                        applied += 1
     return applied
 
 
@@ -1791,17 +1800,18 @@ def resolve_stats(name: str, level: int, item_slugs: list[str],
         st["baseAsPct"] += r.get("asPctAvg", 0) * gate
         if rn == "Lethal Tempo" and r.get("fullStacks"):
             ranged = CHAMP_CLASS.get(name, "") in RANGED_CLASSES
+            attack_gate = 1.0 if name == "Master Yi" else gate
             st["lethalTempo"] = {
                 "asPctPerStack": float(r.get("asPctPerStackRanged" if ranged
-                                              else "asPctPerStackMelee", 0)) * gate,
+                                              else "asPctPerStackMelee", 0)) * attack_gate,
                 "fullStacks": int(r.get("fullStacks", 6)),
                 "bulletBase": (lambda pair: float(pair[0])
                     + (float(pair[-1]) - float(pair[0])) * (level - 1) / 14.0)(
                         r.get("bulletBaseRangeRanged" if ranged else
-                              "bulletBaseRangeMelee", [0, 0])) * gate,
+                              "bulletBaseRangeMelee", [0, 0])) * attack_gate,
                 "bulletBonusAsScale": float(r.get(
                     "bulletBonusAsScaleRanged" if ranged else
-                    "bulletBonusAsScaleMelee", 0)) * gate,
+                    "bulletBonusAsScaleMelee", 0)) * attack_gate,
             }
         st["hp"] += r.get("hpFlat", 0)
         st["bonusHp"] += r.get("hpFlat", 0)
@@ -1844,8 +1854,11 @@ def resolve_stats(name: str, level: int, item_slugs: list[str],
             st["graspArmSec"] = r.get("firstProcArmSec", 3)
         if "bonusAdPerStackRange" in r:
             lo, hi = r["bonusAdPerStackRange"]
-            amount = (lo + (hi - lo) * (level - 1) / 14.0) * r.get("burstStacks", 6)
-            if r.get("adaptive") and st["ap"] >= st["bonusAd"]:
+            per_stack = lo + (hi - lo) * (level - 1) / 14.0
+            amount = per_stack * r.get("burstStacks", 6)
+            if name == "Darius" and rn == "Conqueror":
+                st["conquerorAdPerStack"] = per_stack
+            elif r.get("adaptive") and st["ap"] >= st["bonusAd"]:
                 ap_lo, ap_hi = r.get("bonusApPerStackRange", [lo, hi])
                 ragg["bonusAp"] += (ap_lo + (ap_hi - ap_lo)
                                      * (level - 1) / 14.0) * r.get("burstStacks", 6)
@@ -1939,6 +1952,10 @@ def resolve_stats(name: str, level: int, item_slugs: list[str],
     f = FORMULAS.get(name, {}).get("abilities", {})
     st["timedSteroids"] = list(st.get("timedSteroids") or [])
     for _ab_slot, ab in f.items():
+        rank = (sum(unlock <= level for unlock in ULT_LEVELS) - 1
+                if name == "Master Yi" and _ab_slot == "4" else 3)
+        if rank < 0:
+            continue
         for effect in ab.get("effects") or []:
             if _ab_slot == "4" and effect.get("kind") == "armorPen":
                 st["ultimateArmorPen"].append({
@@ -1951,7 +1968,7 @@ def resolve_stats(name: str, level: int, item_slugs: list[str],
                     float(effect.get("durationS") or 0.0))
         for s in ab.get("steroids") or []:
             stat = s.get("stat")
-            pct = _scale_val(s.get("pct"), 3, level) if s.get("pct") is not None else 0.0
+            pct = _scale_val(s.get("pct"), rank, level) if s.get("pct") is not None else 0.0
             if s.get("from") == "bonusMs" and stat == "ad" and pct:
                 continue  # applied after MS totals below
             # Ability buffs were applied permanently. Xin Zhao's E gives +67.5%
@@ -1970,6 +1987,7 @@ def resolve_stats(name: str, level: int, item_slugs: list[str],
                 cds = ab.get("cooldowns") or []
                 st["timedSteroids"].append({
                     "stat": stat,
+                    "slot": _ab_slot,
                     "asPct": (pct or _scale_val(s.get("flat"), 3, level)) if stat == "attackSpeed" else 0.0,
                     "adFlat": _scale_val(s["flat"], 3, level) if stat == "ad" and s.get("flat") else 0.0,
                     "armorFlat": _scale_val(s["flat"], 3, level) if stat == "armor" and s.get("flat") else 0.0,
@@ -2562,7 +2580,8 @@ def _overheal_shield(st: dict, detail: dict) -> float:
     return min(cap, max(0.0, lifesteal))
 
 
-def _auto_split(st, target, phys_m, magic_m, giant, crit_ev, per_auto_comps, comp_dmg, per_auto_share=None, name=""):
+def _auto_split(st, target, phys_m, magic_m, giant, crit_ev, per_auto_comps,
+                comp_dmg, rank_of, per_auto_share=None, name=""):
     """One auto-attack's damage, split by type (physical / magic / true).
 
     Pre-doubleShot, pre-count: the caller scales by uptime and multiplies. Kept
@@ -2594,7 +2613,7 @@ def _auto_split(st, target, phys_m, magic_m, giant, crit_ev, per_auto_comps, com
         cleave = st["cleaveFlat"] + st["cleavePctBonusHp"] * st["bonusHp"]
         a_phys += cleave * min(1.0, (1.0 / CLEAVE_EVERY) / max(st["as"], 0.1)) * phys_m
     a_magic = st["onHitMagic"] * magic_m
-    k_phys, k_magic, k_true = _kit_per_auto(st, per_auto_comps, comp_dmg,
+    k_phys, k_magic, k_true = _kit_per_auto(st, per_auto_comps, comp_dmg, rank_of,
                                             per_auto_share, name)
     return a_phys + k_phys, a_magic + k_magic, k_true
 
@@ -2740,7 +2759,7 @@ def damage_metric(name: str) -> str:
     return _METRIC_CACHE[name]
 
 
-def _kit_per_auto(st, per_auto_comps, comp_dmg, per_auto_share=None, name=""):
+def _kit_per_auto(st, per_auto_comps, comp_dmg, rank_of, per_auto_share=None, name=""):
     """The KIT's own on-hit components, split by type.
 
     Gwen's Thousand Cuts and Skip 'n Slash are on-hit effects the champion
@@ -2750,6 +2769,8 @@ def _kit_per_auto(st, per_auto_comps, comp_dmg, per_auto_share=None, name=""):
     """
     p = m = t = 0.0
     for comp, _slot in per_auto_comps:  # empowered-auto kit components
+        if name in ("Master Yi", "Darius") and _slot == "P":
+            continue  # Resolved on the champion's timeline.
         # A multiShot kit's shotgun is already modelled by doubleShotMult, which
         # scales the WHOLE auto (so pellets crit and carry on-hit -- the better
         # model). The passive tooltip describes the same pellets as a per-auto
@@ -2760,8 +2781,12 @@ def _kit_per_auto(st, per_auto_comps, comp_dmg, per_auto_share=None, name=""):
                 and all(r.get("stat") in ("ad", "bonusAd")
                         for r in comp.get("ratios") or [])):
             continue
+        rank = rank_of.get(_slot)
+        if rank is None:
+            rank = 3  # Unranked passives use the level-scaled formula.
+
         def _per_hit(c):
-            return comp_dmg(c, 3) / max(int(_rank_val(c.get("hits", 1), 3) or 1), 1)
+            return comp_dmg(c, rank) / max(int(_rank_val(c.get("hits", 1), rank) or 1), 1)
 
         cd = _per_hit(comp)
         # A component with a CRIT VARIANT is charged at the build's crit rate
@@ -2776,6 +2801,8 @@ def _kit_per_auto(st, per_auto_comps, comp_dmg, per_auto_share=None, name=""):
                         if x.get("critVariantOf") == comp.get("name")), None)
             if _cv is not None:
                 cd = (1 - st["crit"]) * cd + st["crit"] * _per_hit(_cv)
+            elif comp.get("critsWithAttack"):
+                cd *= 1 + st["crit"] * (st["critMult"] - 1)
         if per_auto_share is not None:
             cd *= per_auto_share(_slot, comp)
         typ = comp["type"]
@@ -2786,6 +2813,11 @@ def _kit_per_auto(st, per_auto_comps, comp_dmg, per_auto_share=None, name=""):
         else:
             p += cd
     return p, m, t
+
+
+def timed_component_hits(component: dict, elapsed: float) -> int:
+    times = component.get("hitTimesS")
+    return 1 if times is None else sum(time <= elapsed + 1e-9 for time in times)
 
 
 def casts_in_window(window: float, cooldown: float) -> int:
@@ -3208,6 +3240,7 @@ def _for_window(name: str, st: dict, window: float) -> dict:
 def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
              secondary_targets: int | None = None) -> dict:
     """Damage dealt over `window` seconds: abilities on cooldown + autos."""
+    starting_stats = st
     st = _for_window(name, st, window)
     # An enemy Frozen Heart's Chill is a real attack-speed cut and belongs
     # here, AFTER _for_window has finished deriving attack speed from the
@@ -3307,7 +3340,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                     for comp, comp_slot in per_auto_comps:
                         if comp_slot != slot:
                             continue
-                        per_auto_src += comp_dmg(comp, 3, slot) * (
+                        rank = rank_of.get(slot)
+                        per_auto_src += comp_dmg(comp, 3 if rank is None else rank, slot) * (
                             per_auto_share(comp_slot, comp)
                             if per_auto_share is not None else 1.0)
                     src += per_auto_src * n_autos
@@ -3605,13 +3639,90 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
 
     # Short windows follow the champion's actual all-in COMBO sequence when one
     # is authored (each action ~0.45s); longer windows use the cooldown rotation.
-    combo_seq = FORMULAS.get(name, {}).get("combo") or []
-    if not hwei and window <= 4.0 and combo_seq:
+    combo_override = st.get("comboOverride")
+    combo_seq = (FORMULAS.get(name, {}).get("combo") or []) if combo_override is None else combo_override
+    stack_hits: list[float] = []
+    darius_ult_time = None
+
+    def darius_damage():
+        ticks, ult = darius_hemorrhage(
+            stack_hits, window, level, st.get("conquerorAdPerStack", 0), darius_ult_time)
+        hemorrhage = f["P"]["damage"][0]
+        bleed_base = _scale_val(hemorrhage["base"], 0, level)
+        bleed_ratio = hemorrhage["ratios"][0]["pct"] / 100
+        bleed = sum((bleed_base + bleed_ratio * (st["bonusAd"] + bonus_ad))
+                    * stacks / 5 * phys_m * giant for stacks, bonus_ad in ticks)
+        add_t("physical", bleed)
+        if bleed:
+            by_slot_dmg["P"] = bleed
+            parts.append(("[P] Hemorrhage", bleed))
+        if ult is None:
+            return bleed
+        stacks, bonus_ad = ult
+        rank = rank_of.get("4") or 0
+        guillotine = f["4"]["damage"][0]
+        base = _rank_val(guillotine["base"], rank)
+        ratio = guillotine["ratios"][0]["pct"] / 100
+        damage = ((base + ratio * (st["bonusAd"] + bonus_ad)) * (1 + 0.2 * stacks)
+                  * (1 + st["abilityAmp"] + ramp_ability_amp))
+        by_slot_dmg["4"] = damage
+        parts.append(("[4] Noxian Guillotine", damage))
+        add_t("true", damage)
+        return bleed + damage
+
+    highlander_pct = next((buff["asPct"] for buff in starting_stats.get("timedSteroids", [])
+                           if buff.get("slot") == "4" and buff.get("stat") == "attackSpeed"), 0.0)
+
+    def yi_attack_hits():
+        first = 0.45 if "1" in combo_seq and rank_of.get("1") is not None else 0.0
+        return yi_strikes(window, starting_stats, highlander_pct, first,
+                          bool(cast_log.get("4", {}).get("casts")))
+
+    def primary_damage(n_autos, per_auto_share, multiplier, strikes):
+        a_phys, a_magic, a_true = _auto_split(
+            st, target, phys_m, magic_m, giant, crit_ev,
+            per_auto_comps, comp_dmg, rank_of, per_auto_share, name)
+        if strikes is None:
+            return (a_phys * n_autos, a_magic * n_autos, a_true * n_autos)
+        wuju = next((component for component, slot in per_auto_comps if slot == "3"), None)
+        rank = rank_of.get("3") or 0
+        wuju_damage = comp_dmg(wuju, rank, "3") if wuju else 0.0
+        wuju_buff = next((buff.get("pct") for buff in f.get("3", {}).get("steroids", [])
+                          if buff.get("stat") == "ad"), None)
+        wuju_bonus_ad = (st["ad"] * _scale_val(wuju_buff, rank, level) / 100
+                         if rank_of.get("3") is not None else 0)
+        wuju_bonus_ratio = next((ratio["pct"] for ratio in (wuju or {}).get("ratios", [])
+                                 if ratio["stat"] == "bonusAd"), 0)
+        cds = f.get("3", {}).get("cooldowns") or 17
+        wuju_cd = _rank_val(cds, rank) * 100 / (100 + _slot_haste(st, "3"))
+        wuju_cast = bool(cast_log.get("3", {}).get("casts"))
+        base = st["ad"] * crit_ev * phys_m * giant
+        current_hp = st["onHitPctCurrentHp"]
+        missing_hp = st["onHitPctMissingHp"]
+        health_on_hit = (current_hp + missing_hp) * target["hp"] * CURRENT_HP_DECAY * phys_m
+        regen = target.get("sustainPerSec", 0.0) * (1 - st.get("grievousWounds", 0.0))
+        p = m = t = 0.0
+        for time, attack_ratio in strikes:
+            wuju_active = wuju_cast and time % wuju_cd < (wuju or {}).get("durationS", 5)
+            extra_ad = wuju_bonus_ad if not wuju_cast or wuju_active else 0
+            remaining = min(target["hp"], max(0.0, target["hp"] + time * regen
+                            - total - (p + m + t) * multiplier))
+            on_hit = (current_hp * remaining + missing_hp * (target["hp"] - remaining)) * phys_m
+            p += (a_phys - base - health_on_hit
+                  + (base + extra_ad * crit_ev * phys_m * giant) * attack_ratio + on_hit)
+            m += a_magic
+            if wuju_active:
+                t += wuju_damage + extra_ad * wuju_bonus_ratio / 100
+        return p, m, t
+
+    if not hwei and window <= 4.0 and combo_seq and (name != "Darius" or combo_override is not None):
         budget = max(1, int(window / 0.45))
         seq = combo_seq[:budget]
         n_autos_seq = sum(1 for a in seq if a == "auto")
         combo_casts: dict[str, int] = {}
         for action_index, slot in enumerate(seq):
+            if name == "Darius" and slot == "auto":
+                stack_hits.append(action_index * 0.45)
             if slot == "auto" or slot not in f:
                 continue
             if slot in rank_of and rank_of[slot] is None:
@@ -3625,10 +3736,22 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             # and exactly the window duel() and score_vs_comp() search for a
             # kill in. Mirrors the filter engine.ts has always had.
             cast_index = combo_casts.get(slot, 0)
-            combo_casts[slot] = cast_index + 1
             ability = f[slot]
+            recast_lockout = ability.get("recastLockoutS")
+            if recast_lockout and cast_index and (
+                    cast_index > 1 or (action_index - seq.index(slot)) * 0.45 < recast_lockout):
+                continue
+            combo_casts[slot] = cast_index + 1
             cast_log[slot] = {"name": ability.get("name", slot),
                               "casts": cast_index + 1, "max": cast_index + 1}
+            if name == "Darius" and slot == "4":
+                if darius_ult_time is None:
+                    darius_ult_time = action_index * 0.45
+                    if charges_spellblade(ability):
+                        casts_total += 1
+                else:
+                    cast_log[slot]["casts"] = 1
+                continue
             raw_damage = ability.get("damage") or []
             # A recast chain stores one component per action. Sustained fights
             # still use the complete chain, but a short combo's repeated slot
@@ -3693,11 +3816,12 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             if ability.get("isolatedMultiplier") and not secondary_targets:
                 cast_multiplier *= float(_rank_val(ability["isolatedMultiplier"], rank) or 1.0)
             for c in comps:
-                cd = comp_dmg(c, rank, slot) * cast_multiplier * amp_a
+                hits = timed_component_hits(c, window - action_index * 0.45)
+                cd = comp_dmg(c, rank, slot) * hits * cast_multiplier * amp_a
                 add_t(c["type"], cd)
                 by_slot_dmg[slot] = by_slot_dmg.get(slot, 0.0) + cd
                 d += cd
-                secondary = secondary_comp_dmg(c, rank, slot) * amp_a
+                secondary = secondary_comp_dmg(c, rank, slot) * hits * amp_a
                 if slot == "4":
                     secondary *= 1 + st["ultAmp"]
                 ability_aoe_dmg += secondary
@@ -3708,8 +3832,12 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                 by_slot_dmg[slot] = by_slot_dmg.get(slot, 0.0) + shock
             parts.append((f"[{slot}] {f[slot].get('name', slot)}", d))
             total += d
+            if name == "Darius" and slot == "1" and d > 0:
+                stack_hits.append(action_index * 0.45)
             if charges_spellblade(f[slot]):
                 casts_total += 1
+        if name == "Darius":
+            total += darius_damage()
         total += ult_ground_damage()
         ability_by_type = dict(by_type) if st.get("targetThresholdAmps") else None
         n_autos = max(n_autos_seq, int(window * st["as"] * 0.5))
@@ -3718,6 +3846,9 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                          / max(window, 1e-9))
             n_autos = max(n_autos, int(n_autos
                                        * (1 + st["ultAttackAsPct"] / 100.0 * uptime)))
+        strikes = yi_attack_hits() if name == "Master Yi" else None
+        if strikes is not None:
+            n_autos = sum(ratio == 1 for _, ratio in strikes)
         # Frequency of each per-auto component: a passive that fires every Nth
         # attack rides 1/N of them, and an ability that empowers N attacks per
         # cast rides N x its casts. Both were riding every attack.
@@ -3742,22 +3873,20 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                 if casts <= 0:
                     cds = (FORMULAS.get(name, {}).get("abilities", {})
                            .get(slot, {}).get("cooldowns") or 12)
-                    cd = _rank_val(cds, 3) or 12
+                    cd = _rank_val(cds, rank_of.get(slot, 3)) or 12
                     casts = max(1, 1 + int(window / max(0.5, cd * haste_m)))
                 return min(1.0, (limit * casts) / n_autos)
             return 1.0
-        a_phys, a_magic, a_true = _auto_split(st, target, phys_m, magic_m, giant,
-                                              crit_ev, per_auto_comps, comp_dmg,
-                                              per_auto_share, name)
         dsm = st.get("doubleShotMult", 1.0)
         # Plated Steelcaps' Block reduces BASIC ATTACK damage only, which is why
         # it rides here and not on st["dr"] (all damage). 1.0 with no Steelcaps.
         dsm *= st.get("autoDamageMult", 1.0)
         dsm *= 1.0 + st.get("attackDamageAmp", 0.0)
-        auto = (a_phys + a_magic + a_true) * dsm * n_autos
-        add_t("physical", a_phys * dsm * n_autos)
-        add_t("magic", a_magic * dsm * n_autos)
-        add_t("true", a_true * dsm * n_autos)
+        a_phys, a_magic, a_true = primary_damage(n_autos, per_auto_share, dsm, strikes)
+        auto = (a_phys + a_magic + a_true) * dsm
+        add_t("physical", a_phys * dsm)
+        add_t("magic", a_magic * dsm)
+        add_t("true", a_true * dsm)
         _ult_p, _ult_t = _ult_attack_window_delta(
             st, cast_log, n_autos, window, phys_m, giant, per_auto_comps,
             per_auto_share)
@@ -3781,7 +3910,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         # `total`: it is returned as bolt_dmg so callers can measure a
         # multi-target fight without corrupting the single-target one.
         if st["extraBolts"] and st["extraBoltAdPct"]:
-            _kit_b = (_kit_per_auto(st, per_auto_comps, comp_dmg, per_auto_share, name)
+            _kit_b = (_kit_per_auto(st, per_auto_comps, comp_dmg, rank_of, per_auto_share, name)
                       if repeats_on_hit(name) else None)
             _bp, _bm, _bt = _on_hit_bundle(st, target, phys_m, magic_m, _kit_b)
             _per_bolt = (st["extraBoltAdPct"] / 100.0 * st["ad"] * crit_ev * phys_m
@@ -3823,7 +3952,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             total += d
             auto_dmg += d
             if st["extraOnHitApplications"]:
-                _kit = (_kit_per_auto(st, per_auto_comps, comp_dmg, per_auto_share, name)
+                _kit = (_kit_per_auto(st, per_auto_comps, comp_dmg, rank_of, per_auto_share, name)
                         if repeats_on_hit(name) else None)
                 _ep, _em, _et = _on_hit_bundle(st, target, phys_m, magic_m, _kit)
                 _mult = st["extraOnHitApplications"] * procs
@@ -3926,6 +4055,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             actual = hwei["casts"][slot] if hwei else casts
             cast_log[slot] = {"name": ab.get("name", slot), "casts": actual,
                               "max": actual if hwei else max_casts}
+        if name == "Darius" and slot == "4":
+            continue
         amp_a = 1 + st["abilityAmp"] + ramp_ability_amp
         cast_multiplier_sum = float(casts)
         if ab.get("nextCastMultiplier") and casts > 1:
@@ -3948,11 +4079,12 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         damage_entries = [(c, min(1.0, n) if c.get("oncePerFight") else n) for c, n in damage_entries]
         d = 0.0
         for c, component_casts in damage_entries:
-            cd = comp_dmg(c, rank, slot) * component_casts * amp_a
+            hits = timed_component_hits(c, window)
+            cd = comp_dmg(c, rank, slot) * hits * component_casts * amp_a
             add_t(c["type"], cd)
             by_slot_dmg[slot] = by_slot_dmg.get(slot, 0.0) + cd
             d += cd
-            secondary = secondary_comp_dmg(c, rank, slot) * component_casts * amp_a
+            secondary = secondary_comp_dmg(c, rank, slot) * hits * component_casts * amp_a
             if slot == "4":
                 secondary *= 1 + st["ultAmp"]
             ability_aoe_dmg += secondary
@@ -3965,6 +4097,29 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         parts.append((f"[{slot}] {ab.get('name', slot)} x{casts}", d))
         total += d
 
+    if name == "Darius":
+        interval = 1 / max(st["as"], 0.1)
+        time = 0.0
+        while time <= window:
+            stack_hits.append(time)
+            time += interval
+        q_rank = rank_of.get("1")
+        if q_rank is not None:
+            q_cd = _rank_val(f["1"]["cooldowns"], q_rank) * 100 / (100 + _slot_haste(st, "1"))
+            time = 0.45
+            while time <= window:
+                stack_hits.append(time)
+                time += max(0.75, q_cd)
+        stack_hits.sort()
+        ready = stack_hits[4] + 0.45 if len(stack_hits) >= 5 else float("inf")
+        if cast_log.get("4", {}).get("casts"):
+            if ready <= window:
+                darius_ult_time = ready
+            else:
+                cast_log["4"]["casts"] = 0
+                if charges_spellblade(f["4"]):
+                    casts_total -= 1
+        total += darius_damage()
     total += ult_ground_damage()
     ability_by_type = dict(by_type) if st.get("targetThresholdAmps") else None
 
@@ -3975,6 +4130,9 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                      / max(window, 1e-9))
         n_autos = max(n_autos, int(n_autos
                                    * (1 + st["ultAttackAsPct"] / 100.0 * uptime)))
+    strikes = yi_attack_hits() if name == "Master Yi" else None
+    if strikes is not None:
+        n_autos = sum(ratio == 1 for _, ratio in strikes)
     # Frequency of each per-auto component: a passive that fires every Nth
     # attack rides 1/N of them, and an ability that empowers N attacks per
     # cast rides N x its casts. Both were riding every attack.
@@ -3996,21 +4154,19 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             if casts <= 0:
                 cds = (FORMULAS.get(name, {}).get("abilities", {})
                        .get(slot, {}).get("cooldowns") or 12)
-                cd = _rank_val(cds, 3) or 12
+                cd = _rank_val(cds, rank_of.get(slot, 3)) or 12
                 casts = max(1, 1 + int(window / max(0.5, cd * haste_m)))
             return min(1.0, (limit * casts) / n_autos)
         return 1.0
-    a_phys, a_magic, a_true = _auto_split(st, target, phys_m, magic_m, giant,
-                                          crit_ev, per_auto_comps, comp_dmg,
-                                          per_auto_share, name)
     dsm = st.get("doubleShotMult", 1.0)
     # See the combo path above: basic-attack-only reduction, not st["dr"].
     dsm *= st.get("autoDamageMult", 1.0)
     dsm *= 1.0 + st.get("attackDamageAmp", 0.0)
-    d_autos = (a_phys + a_magic + a_true) * dsm * n_autos
-    add_t("physical", a_phys * dsm * n_autos)
-    add_t("magic", a_magic * dsm * n_autos)
-    add_t("true", a_true * dsm * n_autos)
+    a_phys, a_magic, a_true = primary_damage(n_autos, per_auto_share, dsm, strikes)
+    d_autos = (a_phys + a_magic + a_true) * dsm
+    add_t("physical", a_phys * dsm)
+    add_t("magic", a_magic * dsm)
+    add_t("true", a_true * dsm)
     _ult_p, _ult_t = _ult_attack_window_delta(
         st, cast_log, n_autos, window, phys_m, giant, per_auto_comps,
         per_auto_share)
@@ -4031,7 +4187,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     # need it for the same reason spellblade lives in both: whichever one a
     # champion takes has to produce the same accounting.
     if st["extraBolts"] and st["extraBoltAdPct"]:
-        _kit_b = (_kit_per_auto(st, per_auto_comps, comp_dmg, per_auto_share, name)
+        _kit_b = (_kit_per_auto(st, per_auto_comps, comp_dmg, rank_of, per_auto_share, name)
                   if repeats_on_hit(name) else None)
         _bp, _bm, _bt = _on_hit_bundle(st, target, phys_m, magic_m, _kit_b)
         _per_bolt = (st["extraBoltAdPct"] / 100.0 * st["ad"] * crit_ev * phys_m
@@ -4069,7 +4225,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         total += d
         auto_dmg += d
         if st["extraOnHitApplications"]:
-            _kit = (_kit_per_auto(st, per_auto_comps, comp_dmg, per_auto_share, name)
+            _kit = (_kit_per_auto(st, per_auto_comps, comp_dmg, rank_of, per_auto_share, name)
                     if repeats_on_hit(name) else None)
             _ep, _em, _et = _on_hit_bundle(st, target, phys_m, magic_m, _kit)
             _mult = st["extraOnHitApplications"] * procs

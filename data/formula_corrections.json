@@ -188,6 +188,27 @@
       },
       "reason": "Mortal Will Shield Vault is a three-hit empowered attack. The alternate component existed but was never selected or given its three strikes, so the high-value empowered path was absent from burst comparisons. The combo evaluator now selects it when Grand Starfall readies Mortal Will."
     },
+    "Darius": {
+      "abilities": {
+        "P": {
+          "steroids": []
+        },
+        "4": {
+          "components": {
+            "Noxian Guillotine": {
+              "ratios": [
+                {
+                  "stat": "bonusAd",
+                  "pct": 75
+                }
+              ],
+              "_source": "Riot Wild Rift Patch Notes 5.2"
+            }
+          }
+        }
+      },
+      "reason": "Hemorrhage, Noxian Might, and the per-stack bonus on Noxian Guillotine are resolved on the fight timeline."
+    },
     "Malphite": {
       "abilities": {
         "2": {
@@ -953,8 +974,30 @@
     "Annie": {
       "abilities": {
         "4": {
+          "recastChain": true,
+          "recastLockoutS": 2,
+          "appendDamage": [
+            {
+              "name": "Tibbers Basic Attack",
+              "type": "magic",
+              "base": 70,
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": 20
+                }
+              ],
+              "when": "per cast",
+              "recastIndex": 0,
+              "hitTimesS": [1.25, 2, 2.75, 3.75, 5.25, 6.5, 8, 9.25, 10.5, 12, 13.25, 14.75, 16, 17.5, 18.75]
+            }
+          ],
           "components": {
+            "Summon Tibbers": {
+              "recastIndex": 0
+            },
             "Tibbers Pounce": {
+              "recastIndex": 1,
               "base": [
                 70.0,
                 100.0,
@@ -965,7 +1008,7 @@
           }
         }
       },
-      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+      "reason": "Pounce damage comes from the game client. The owner's 2026-12-10 Practice Tool clip shows 15 basic attacks after one summon with no pounce; the attack times are measured from the summon hit to the nearest quarter second."
     },
     "Corki": {
       "abilities": {
@@ -1515,6 +1558,14 @@
     "Jinx": {
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference.",
       "abilities": {
+        "1": {
+          "components": {
+            "Switcheroo! Fishbones": {
+              "critsWithAttack": true,
+              "_source": "Owner's 2026-12-10 Practice Tool clip: 103 regular rocket damage and 201 on a crit with the same build."
+            }
+          }
+        },
         "4": {
           "components": {
             "Super Mega Death Rocket!": {

@@ -30,6 +30,67 @@ def test_malphite_ground_slam_matches_recorded_item_damage_differences():
     assert thornmail - baseline == pytest.approx(202 - 181, abs=1)
 
 
+def test_jinx_fishbones_crits_in_short_and_sustained_fights():
+    stats = engine.resolve_stats("Jinx", 15, ["infinity-edge"], [])
+    target = engine.dummy_target(3000, 100, 100)
+    for window in (3.6, 8):
+        normal = engine.rotation("Jinx", dict(stats, crit=0), target, window, 15)
+        critical = engine.rotation("Jinx", dict(stats, crit=1), target, window, 15)
+        assert normal["autoDmg"] / normal["nAutos"] == pytest.approx(stats["ad"] * 1.12 / 2)
+        assert critical["autoDmg"] == pytest.approx(normal["autoDmg"] * stats["critMult"])
+
+
+def test_yi_kills_on_the_recorded_double_strike_with_lethal_tempo(monkeypatch):
+    name = "Master Yi"
+    monkeypatch.setitem(engine.GUIDE_META, name, {**engine.GUIDE_META[name], "skillOrder": {"3": [1]}})
+    monkeypatch.setitem(engine.FORMULAS[name], "combo", ["3", "auto", "auto", "auto", "auto"])
+    items = ["blade-of-the-ruined-king"]
+    secondary = ["Unshakeable", "Bone Plating", "Overgrowth", "Legend: Alacrity"]
+    runes = ["Lethal Tempo", *secondary]
+    stats = engine.resolve_stats(name, 1, items, runes)
+    fizz = dict(engine.dummy_target(630, 30, 38), sustainPerSec=1.4)
+
+    assert stats["lethalTempo"]["asPctPerStack"] == 6
+    assert not any(buff.get("slot") == "4" for buff in stats["timedSteroids"])
+    first = engine.rotation(name, stats, fizz, 0.25, 1)
+    assert first["byType"]["true"] == pytest.approx(42, abs=0.5)
+    assert first["byType"]["physical"] == pytest.approx(117, abs=0.5)
+    with_tempo = engine.duel(name, items, runes, fizz, 1)
+    without_tempo = engine.duel(name, items, secondary, fizz, 1)
+    assert with_tempo["ttk"] == pytest.approx(2.84, abs=0.25)
+    assert with_tempo["autos"] == 4
+    assert with_tempo["byType"]["true"] == round(5 * first["byType"]["true"])
+    assert with_tempo["ttk"] < without_tempo["ttk"]
+
+
+def test_darius_five_stack_ultimate_matches_the_no_item_recording():
+    name = "Darius"
+    stats = engine.resolve_stats(name, 5, [],
+                                 ["Conqueror", "Unshakeable", "Second Wind", "Perseverance", "Gathering Storm"])
+    target = engine.dummy_target(10000, 100, 100)
+    early = engine.rotation(name, dict(stats, comboOverride=["4"]), target, 3.5, 5)
+    stacked = engine.rotation(name, dict(stats, comboOverride=["auto"] * 6 + ["4"]), target, 3.5, 5)
+    assert stacked["bySlot"]["4"] == pytest.approx(404, abs=2)
+    assert early["bySlot"]["4"] < stacked["bySlot"]["4"]
+    assert stacked["byType"]["true"] == stacked["bySlot"]["4"]
+    assert stacked["bySlot"]["P"] > 0
+
+
+def test_tibbers_counts_attacks_only_after_they_land(monkeypatch):
+    formula = engine.FORMULAS["Annie"]
+    monkeypatch.setitem(formula, "combo", ["4", "4"])
+    stats = engine.resolve_stats("Annie", 8, [], [])
+    target = engine.dummy_target(10000, 100, 100)
+    before_first = engine.rotation("Annie", stats, target, 1, 8)
+    first_hit = engine.rotation("Annie", stats, target, 1.25, 8)
+    full = engine.rotation("Annie", stats, target, 20, 8)
+    assert before_first["castLog"]["4"]["casts"] == 1
+    assert before_first["bySlot"]["4"] == 65
+    assert first_hit["bySlot"]["4"] - before_first["bySlot"]["4"] == 35
+    # 65 summon damage and 35 pounce damage are separate from his 15 attacks.
+    assert full["bySlot"]["4"] == 65 + 35 + 15 * 35
+
+
 @pytest.mark.parametrize(("level", "items", "attacks", "observed_interval"), [
     (1, [], 14, 1.254),
     (9, ["bloodthirster"], 16, 1.110),
@@ -53,21 +114,48 @@ def test_garen_basic_attacks(level, items, attacks, observed_interval):
 
 
 @pytest.fixture
-def annie_against_static_fizz(monkeypatch):
+def annie_practice_target(monkeypatch):
     # The recording used Q1/W2. Patch just the practice setup and let the
     # normal engine calculate the casts and kill time.
     guide = engine.GUIDE_META["Annie"]
     monkeypatch.setitem(engine.GUIDE_META, "Annie", {**guide, "skillOrder": {"1": [1], "2": [2, 4]}})
     fizz = engine.champion_target("Fizz", 4, [])
     assert fizz is not None
+    return fizz
 
+
+@pytest.fixture
+def annie_against_static_fizz(annie_practice_target):
     def replay(items):
-        duel = engine.duel("Annie", items, [], fizz, 4)
+        duel = engine.duel("Annie", items, [], annie_practice_target, 4)
         assert duel is not None
         assert all(cast["slot"] != "4" for cast in duel["casts"])
         return duel
 
     return replay
+
+
+@pytest.mark.parametrize(("items", "engine_window", "last_hit_s", "q_hits", "w_hits", "attacks"), [
+    ([], 16, 16.045, 4, 3, 12),
+    (["morellonomicon"], 10.75, 11.311, 4, 2, 8),
+])
+def test_annie_damage_is_lethal_on_the_recorded_final_q(
+        annie_practice_target, items, engine_window, last_hit_s, q_hits, w_hits, attacks):
+    fizz = annie_practice_target
+    stats = engine.resolve_stats("Annie", 4, items, [])
+    # Use the engine for damage, and the footage for action counts and time.
+    detail = engine.rotation("Annie", stats, fizz, engine_window, 4)
+    damage_per_cast = {
+        slot: damage / detail["castLog"][slot]["casts"]
+        for slot, damage in detail["bySlot"].items()
+    }
+
+    damage_at_last_hit = (q_hits * damage_per_cast["1"] + w_hits * damage_per_cast["2"]
+                          + attacks * detail["autoDmg"] / detail["nAutos"])
+    regen = engine.CHAMPS["Fizz"]["baseStats"]["hpRegen"]
+    hp_per_second = (regen["base"] + regen["perLevel"] * engine.level_steps(4)) / 5
+    expected_hp = fizz["hp"] + last_hit_s * hp_per_second * (1 - stats["grievousWounds"])
+    assert damage_at_last_hit - damage_per_cast["1"] < expected_hp <= damage_at_last_hit
 
 
 def test_annie_no_items_matches_recorded_time(annie_against_static_fizz):

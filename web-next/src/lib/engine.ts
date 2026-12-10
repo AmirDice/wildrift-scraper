@@ -8,6 +8,7 @@ import { scaledBuildStats } from "@/lib/build-scaling";
 import type { BuildAnalysis } from "@/lib/builds";
 import { hweiTimeline } from "@/lib/hwei";
 import { levelSteps } from "./stat-growth";
+import { dariusHemorrhage, yiStrikes } from "./attack-patterns";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const DATA = engineData as any;
@@ -1095,14 +1096,15 @@ export function resolveStats(name: string, level: number, itemSlugs: string[],
     st.baseAsPct += (r.asPctAvg ?? 0) * gate;
     if (rn === "Lethal Tempo" && r.fullStacks) {
       const ranged = RANGED_CLASSES.has(c.class ?? "");
+      const attackGate = name === "Master Yi" ? 1 : gate;
       const bulletRange = r[ranged ? "bulletBaseRangeRanged" : "bulletBaseRangeMelee"] ?? [0, 0];
       st.lethalTempo = {
-        asPctPerStack: Number(r[ranged ? "asPctPerStackRanged" : "asPctPerStackMelee"] || 0) * gate,
+        asPctPerStack: Number(r[ranged ? "asPctPerStackRanged" : "asPctPerStackMelee"] || 0) * attackGate,
         fullStacks: Number(r.fullStacks || 6),
         bulletBase: (Number(bulletRange[0])
           + (Number(bulletRange[bulletRange.length - 1]) - Number(bulletRange[0]))
-            * (level - 1) / 14) * gate,
-        bulletBonusAsScale: Number(r[ranged ? "bulletBonusAsScaleRanged" : "bulletBonusAsScaleMelee"] || 0) * gate,
+            * (level - 1) / 14) * attackGate,
+        bulletBonusAsScale: Number(r[ranged ? "bulletBonusAsScaleRanged" : "bulletBonusAsScaleMelee"] || 0) * attackGate,
       };
     }
     st.hp += r.hpFlat ?? 0; st.bonusHp += r.hpFlat ?? 0;
@@ -1141,7 +1143,9 @@ export function resolveStats(name: string, level: number, itemSlugs: string[],
     }
     if (r.bonusAdPerStackRange) {
       const [lo, hi] = r.bonusAdPerStackRange;
-      if (r.adaptive && st.ap >= st.bonusAd && r.bonusApPerStackRange) {
+      if (name === "Darius" && rn === "Conqueror") {
+        st.conquerorAdPerStack = lo + (hi - lo) * (level - 1) / 14;
+      } else if (r.adaptive && st.ap >= st.bonusAd && r.bonusApPerStackRange) {
         const [apLo, apHi] = r.bonusApPerStackRange;
         st.ap += (apLo + (apHi - apLo) * (level - 1) / 14) * (r.burstStacks ?? 6);
       } else {
@@ -1230,8 +1234,11 @@ export function resolveStats(name: string, level: number, itemSlugs: string[],
   const f = DATA.formulas[name]?.abilities ?? {};
   st.timedSteroids = [...(st.timedSteroids ?? [])];
   for (const [abSlot, ab] of Object.entries<any>(f)) {
+    const rank = name === "Master Yi" && abSlot === "4"
+      ? ULT_LEVELS.filter((unlock) => level >= unlock).length - 1 : 3;
+    if (rank < 0) continue;
     for (const s of ab.steroids ?? []) {
-      const pct = s.pct != null ? scaleVal(s.pct, 3, level) : 0;
+      const pct = s.pct != null ? scaleVal(s.pct, rank, level) : 0;
       if (s.from === "bonusMs" && s.stat === "ad" && pct) continue;
       // Duration is structured on nine steroids and stated in prose on
       // forty-two more ("Duration: 5 seconds", "for 3 seconds"), so both are
@@ -1245,6 +1252,7 @@ export function resolveStats(name: string, level: number, itemSlugs: string[],
         const cds = (f[abSlot]?.cooldowns ?? []);
         st.timedSteroids.push({
           stat: s.stat,
+          slot: abSlot,
           asPct: s.stat === "attackSpeed" ? (pct || scaleVal(s.flat, 3, level)) : 0,
           adFlat: s.stat === "ad" && s.flat ? scaleVal(s.flat, 3, level) : 0,
           armorFlat: s.stat === "armor" && s.flat ? scaleVal(s.flat, 3, level) : 0,
@@ -1549,6 +1557,10 @@ function castsInWindow(window: number, cooldown: number): number {
   return 1 + Math.floor(window / cd + 1e-9);
 }
 
+function timedComponentHits(component: { hitTimesS?: number[] }, elapsed: number): number {
+  return component.hitTimesS?.filter((time) => time <= elapsed + 1e-9).length ?? 1;
+}
+
 function procActivations(window: number, cooldown = Infinity, arm = 0): number {
   if (window + 1e-9 < arm) return 0;
   if (cooldown === Infinity || cooldown <= 0) return 1;
@@ -1786,6 +1798,7 @@ export function rotation(name: string, st: any, target: any, window: number,
   ROT_FIRST_HIT_PROCS = 0;
   ROT_PROC_HEALING = 0;
   ROT_PROC_MAX_HEALTH_GAIN = 0;
+  const startingStats = st;
   st = forWindow(name, st, window, level);
   // An enemy Frozen Heart's Chill is a real attack-speed cut and belongs here,
   // after forWindow has finished deriving attack speed from the steroids.
@@ -2115,7 +2128,7 @@ export function rotation(name: string, st: any, target: any, window: number,
         // that, so reading casts alone would silently delete it instead of
         // capping it. Fall back to how often its cooldown allows a cast.
         const cds = (DATA.formulas[name]?.abilities?.[slot] as any)?.cooldowns ?? [];
-        const cd = rankVal(cds.length ? cds : 12, 3) || 12;
+        const cd = rankVal(cds.length ? cds : 12, rankOf[slot] ?? 3) || 12;
         const scopedHasteM = 100 / (100 + slotHaste(st, slot));
         casts = Math.max(1, 1 + Math.floor(window / Math.max(0.5, cd * scopedHasteM)));
       }
@@ -2127,6 +2140,34 @@ export function rotation(name: string, st: any, target: any, window: number,
   // replaces the champion's stored combo for this rotation only. Unset
   // everywhere else, so every other caller is unchanged.
   const comboSeq: string[] = (st.comboOverride as string[] | undefined) ?? DATA.formulas[name]?.combo ?? [];
+  const yi = name === "Master Yi";
+  const darius = name === "Darius";
+  const stackHits: number[] = [];
+  let dariusUltTime: number | null = null;
+  const addDariusDamage = () => {
+    const state = dariusHemorrhage(stackHits, window, level, st.conquerorAdPerStack ?? 0, dariusUltTime);
+    const hemorrhage = f.P.damage[0];
+    const bleedBase = scaleVal(hemorrhage.base, 0, level);
+    const bleedRatio = Number(hemorrhage.ratios[0].pct) / 100;
+    const bleed = state.ticks.reduce((damage, tick) => damage
+      + (bleedBase + bleedRatio * (st.bonusAd + tick.bonusAd))
+        * tick.stacks / 5 * physM * giant, 0);
+    addT("physical", bleed);
+    if (bleed) bySlot.P = bleed;
+    if (!state.ultimate) return bleed;
+    const { stacks, bonusAd } = state.ultimate;
+    const guillotine = f["4"].damage[0];
+    const damage = (rankVal(guillotine.base, rankOf["4"] ?? 0)
+      + Number(guillotine.ratios[0].pct) / 100 * (st.bonusAd + bonusAd))
+      * (1 + 0.2 * stacks) * (1 + st.abilityAmp + rampAbilityAmp);
+    bySlot["4"] = damage;
+    addT("true", damage);
+    return bleed + damage;
+  };
+  const highlander = startingStats.timedSteroids?.find((buff: any) => buff.slot === "4" && buff.stat === "attackSpeed");
+  const firstYiAttack = comboSeq.includes("1") && !unlearned("1") ? 0.45 : 0;
+  const yiAttackHits = () => yiStrikes(window, startingStats, highlander?.asPct ?? 0,
+    firstYiAttack, Boolean(castLog["4"]?.casts));
   /** The KIT's own on-hit components, split by type. Gwen's Thousand Cuts and
    *  Skip 'n Slash are on-hit effects the champion carries, not stats, so an
    *  item that re-applies on-hits re-applies these too. Shared so the auto and
@@ -2134,6 +2175,7 @@ export function rotation(name: string, st: any, target: any, window: number,
   const kitPerAuto = (nAutos: number): [number, number, number] => {
     let p = 0, m = 0, t = 0;
     for (const comp of perAuto) {
+      if ((yi || darius) && perAutoSlot.get(comp) === "P") continue; // Resolved on the timeline.
       // A multiShot kit's shotgun is already priced by doubleShotMult, which
       // scales the WHOLE auto so the pellets crit and carry on-hit -- the
       // better model. The passive tooltip describes those same pellets again as
@@ -2142,18 +2184,20 @@ export function rotation(name: string, st: any, target: any, window: number,
       if ((st.doubleShotMult ?? 1) > 1 && perAutoSlot.get(comp) === "P"
           && ((comp.ratios ?? []) as any[]).every(
             (r) => r.stat === "ad" || r.stat === "bonusAd")) continue;
+      const slotOf = perAutoSlot.get(comp);
+      const rank = rankOf[slotOf ?? ""] ?? 3;
       const perHit = (c: any) =>
-        compDmg(c, 3) / Math.max(1, Math.floor(rankVal(c.hits ?? 1, 3)) || 1);
+        compDmg(c, rank) / Math.max(1, Math.floor(rankVal(c.hits ?? 1, rank)) || 1);
       let unit = perHit(comp);
       // A component with a CRIT VARIANT is charged at the build's crit rate
       // against its non-critical partner. Graves is the only kit in the roster
       // shaped this way: his shotgun fires 4 bullets for 144% AD normally and 6
       // for 280% on a crit, and the crit line is flagged alt, so it was
       // filtered out and crit never touched his actual attack at all.
-      const slotOf = perAutoSlot.get(comp);
       const siblings = (DATA.formulas[name]?.abilities?.[slotOf ?? ""] as any)?.damage ?? [];
       const critVariant = siblings.find((x: any) => x.critVariantOf === comp.name);
       if (critVariant) unit = (1 - st.crit) * unit + st.crit * perHit(critVariant);
+      else if (comp.critsWithAttack) unit *= critEv;
       const cd = unit * perAutoShare(comp, nAutos);
       if (comp.type === "magic") m += cd;
       else if (comp.type === "true") t += cd;
@@ -2289,7 +2333,7 @@ export function rotation(name: string, st: any, target: any, window: number,
     }
     return (shellReturn + thornReturn) * incomingHits;
   };
-  const doAutos = (nAutos: number) => {
+  const doAutos = (nAutos: number, strikes?: ReturnType<typeof yiStrikes>) => {
     // How much of the normal attack is REPLACED by a kit component rather than
     // added to. Graves' shotgun IS his attack, so charging a 100% AD auto and
     // then his 144% AD passive on top was a phantom extra swing on every hit:
@@ -2324,9 +2368,35 @@ export function rotation(name: string, st: any, target: any, window: number,
     // Plated Steelcaps' Block reduces BASIC ATTACK damage only, which is why
     // it rides here and not on st.dr (all damage). 1 when the target has none.
     const adm = (st.autoDamageMult ?? 1) * (1 + (st.attackDamageAmp ?? 0));
-    addT("physical", aPhys * dsm * nAutos * adm);
-    addT("magic", aMagic * dsm * nAutos * adm);
-    addT("true", aTrue * dsm * nAutos * adm);
+    let hitPhysical = aPhys * nAutos, hitMagic = aMagic * nAutos, hitTrue = aTrue * nAutos;
+    if (strikes) {
+      const wuju = perAuto.find((component) => perAutoSlot.get(component) === "3");
+      const rank = rankOf["3"] ?? 0;
+      const wujuDamage = wuju ? compDmg(wuju, rank, "3") : 0;
+      const wujuBonusAd = rankOf["3"] == null ? 0
+        : st.ad * scaleVal(f["3"]?.steroids?.find((buff: any) => buff.stat === "ad")?.pct, rank, level) / 100;
+      const wujuBonusRatio = wuju?.ratios?.find((ratio: any) => ratio.stat === "bonusAd")?.pct ?? 0;
+      const wujuCooldown = rankVal(f["3"]?.cooldowns ?? 17, rank) * 100 / (100 + slotHaste(st, "3"));
+      const wujuCast = Boolean(castLog["3"]?.casts);
+      const base = st.ad * critEv * physM * giant;
+      const healthOnHit = (st.onHitPctCurrentHp + st.onHitPctMissingHp) * target.hp * CURRENT_HP_DECAY * physM;
+      const regen = (target.sustainPerSec ?? 0) * (1 - (st.grievousWounds ?? 0));
+      hitPhysical = hitMagic = hitTrue = 0;
+      for (const hit of strikes) {
+        const wujuActive = wujuCast && hit.time % wujuCooldown < (wuju?.durationS ?? 5);
+        const extraAd = !wujuCast || wujuActive ? wujuBonusAd : 0;
+        const remaining = Math.min(target.hp, Math.max(0, target.hp + hit.time * regen
+          - total - (hitPhysical + hitMagic + hitTrue) * dsm * adm));
+        const onHit = (st.onHitPctCurrentHp * remaining + st.onHitPctMissingHp * (target.hp - remaining)) * physM;
+        hitPhysical += aPhys - base - healthOnHit
+          + (base + extraAd * critEv * physM * giant) * hit.attackRatio + onHit;
+        hitMagic += aMagic;
+        if (wujuActive) hitTrue += wujuDamage + extraAd * wujuBonusRatio / 100;
+      }
+    }
+    addT("physical", hitPhysical * dsm * adm);
+    addT("magic", hitMagic * dsm * adm);
+    addT("true", hitTrue * dsm * adm);
     const [ultPhys, ultTrue] = ultAttackWindowDelta(nAutos);
     const ultPhysical = ultPhys * dsm * adm;
     const ultTrueDamage = ultTrue * dsm * adm;
@@ -2343,7 +2413,7 @@ export function rotation(name: string, st: any, target: any, window: number,
       ltDamage = ltRaw * (magic ? magicM : physM);
       addT(magic ? "magic" : "physical", ltDamage);
     }
-    return (aPhys + aMagic + aTrue) * dsm * nAutos * adm
+    return (hitPhysical + hitMagic + hitTrue) * dsm * adm
       + ultPhysical + ultTrueDamage + firstHit + ltDamage;
   };
   /**
@@ -2399,20 +2469,35 @@ export function rotation(name: string, st: any, target: any, window: number,
     return p + m + t;
   };
 
-  if (!hwei && window <= 4 && comboSeq.length) {
+  // The default Darius rotation waits on the same stack timeline at every
+  // cutoff. An explicitly scripted combo can spend R on fewer stacks.
+  if (!hwei && window <= 4 && comboSeq.length && (!darius || st.comboOverride)) {
     const budget = Math.max(1, Math.floor(window / 0.45));
     const seq = comboSeq.slice(0, budget);
     let nAutosSeq = 0;
     const comboCasts = new Map<string, number>();
     for (let actionIndex = 0; actionIndex < seq.length; actionIndex++) {
       const slot = seq[actionIndex];
-      if (slot === "auto") { nAutosSeq++; continue; }
+      if (slot === "auto") {
+        nAutosSeq++;
+        if (darius) stackHits.push(actionIndex * 0.45);
+        continue;
+      }
       if (!(slot in f)) continue;
       if (unlearned(slot)) continue;   // not learned yet at this level
       const ab: any = f[slot];
       const castIndex = comboCasts.get(slot) ?? 0;
+      if (ab.recastLockoutS && castIndex
+          && (castIndex > 1 || (actionIndex - seq.indexOf(slot)) * 0.45 < ab.recastLockoutS)) continue;
       comboCasts.set(slot, castIndex + 1);
       castLog[slot] = { name: ab.name ?? slot, casts: castIndex + 1, max: castIndex + 1 };
+      if (darius && slot === "4") {
+        if (dariusUltTime == null) {
+          dariusUltTime = actionIndex * 0.45;
+          if (chargesSpellblade(ab)) castsTotal++;
+        } else castLog[slot].casts = 1;
+        continue;
+      }
       const raw = ab.damage ?? [];
       let comps: any[];
       if (ab.recastChain && raw.some((c: any) => c.recastIndex != null)) {
@@ -2448,10 +2533,11 @@ export function rotation(name: string, st: any, target: any, window: number,
         : (ab.nextCastMultiplier && castIndex > 0 ? Number(ab.nextCastMultiplier) : 1)) * isolated;
       let abilityDamage = 0;
       for (const c of comps) {
-        const cd = compDmg(c, rank, slot) * castMultiplier * ampA;
+        const hits = timedComponentHits(c, window - actionIndex * 0.45);
+        const cd = compDmg(c, rank, slot) * hits * castMultiplier * ampA;
         addT(c.type, cd); total += cd; abilityDamage += cd;
         bySlot[slot] = (bySlot[slot] ?? 0) + cd;
-        let secondary = secondaryCompDmg(c, rank, slot) * ampA;
+        let secondary = secondaryCompDmg(c, rank, slot) * hits * ampA;
         if (slot === "4") secondary *= 1 + st.ultAmp;
         abilityAoeDmg += secondary;
       }
@@ -2461,8 +2547,10 @@ export function rotation(name: string, st: any, target: any, window: number,
         addT("physical", shock);
         bySlot[slot] = (bySlot[slot] ?? 0) + shock;
       }
+      if (darius && slot === "1" && abilityDamage > 0) stackHits.push(actionIndex * 0.45);
       if (chargesSpellblade(f[slot])) castsTotal++;
     }
+    if (darius) total += addDariusDamage();
     total += ultGroundDamage();
     const abilityByType = st.targetThresholdAmps?.length ? { ...byType } : undefined;
     let nAutos = Math.max(nAutosSeq, Math.floor(window * st.as * 0.5));
@@ -2472,7 +2560,9 @@ export function rotation(name: string, st: any, target: any, window: number,
       nAutos = Math.max(nAutos, Math.floor(nAutos
         * (1 + Number(st.ultAttackAsPct) / 100 * uptime)));
     }
-    const dAutos = doAutos(nAutos);
+    const strikes = yi ? yiAttackHits() : undefined;
+    if (strikes) nAutos = strikes.filter((hit) => hit.attackRatio === 1).length;
+    const dAutos = doAutos(nAutos, strikes);
     total += dAutos;
     autoDmg += dAutos;
     const [_burstPrimary, _burstSecondary] = doBurstAoe();
@@ -2534,7 +2624,7 @@ export function rotation(name: string, st: any, target: any, window: number,
       if (entry.slot && entry.perAuto) {
         for (const comp of perAuto) {
           if (perAutoSlot.get(comp) !== entry.slot) continue;
-          src += compDmg(comp, 3, entry.slot) * perAutoShare(comp, nAutos) * nAutos;
+          src += compDmg(comp, rankOf[entry.slot] ?? 3, entry.slot) * perAutoShare(comp, nAutos) * nAutos;
         }
       }
       // A stated duration is a real limit, not a guess: a 3s effect inside an
@@ -2618,6 +2708,7 @@ export function rotation(name: string, st: any, target: any, window: number,
     if (!hwei || (hwei.casts[slot] ?? 0) > 0)
       castLog[slot] = { name: ab.name ?? slot, casts: hwei ? hwei.casts[slot] : casts,
         max: hwei ? hwei.casts[slot] : maxCasts };
+    if (darius && slot === "4") continue;
     const ampA = 1 + st.abilityAmp + rampAbilityAmp;
     const castMultiplierSum = (ab.nextCastMultiplier && casts > 1
       ? 1 + (casts - 1) * Number(ab.nextCastMultiplier) : casts)
@@ -2637,10 +2728,11 @@ export function rotation(name: string, st: any, target: any, window: number,
     damageEntries = damageEntries.map(([c, n]) => [c, c.oncePerFight ? Math.min(1, n) : n] as [any, number]);
     let abilityDamage = 0;
     for (const [c, componentCasts] of damageEntries) {
-      const cd2 = compDmg(c, rank, slot) * componentCasts * ampA;
+      const hits = timedComponentHits(c, window);
+      const cd2 = compDmg(c, rank, slot) * hits * componentCasts * ampA;
       addT(c.type, cd2); total += cd2; abilityDamage += cd2;
       bySlot[slot] = (bySlot[slot] ?? 0) + cd2;
-      let secondary = secondaryCompDmg(c, rank, slot) * componentCasts * ampA;
+      let secondary = secondaryCompDmg(c, rank, slot) * hits * componentCasts * ampA;
       if (slot === "4") secondary *= 1 + st.ultAmp;
       abilityAoeDmg += secondary;
     }
@@ -2652,6 +2744,23 @@ export function rotation(name: string, st: any, target: any, window: number,
       bySlot[slot] = (bySlot[slot] ?? 0) + shock;
     }
   }
+  if (darius) {
+    const interval = 1 / Math.max(st.as, 0.1);
+    for (let time = 0; time <= window; time += interval) stackHits.push(time);
+    const qRank = rankOf["1"];
+    if (qRank != null) {
+      const cd = rankVal(f["1"].cooldowns, qRank) * 100 / (100 + slotHaste(st, "1"));
+      for (let time = 0.45; time <= window; time += Math.max(0.75, cd)) stackHits.push(time);
+    }
+    stackHits.sort((a, b) => a - b);
+    const ready = stackHits[4] + 0.45;
+    if (castLog["4"]?.casts && ready <= window) dariusUltTime = ready;
+    else if (castLog["4"]?.casts) {
+      castLog["4"].casts = 0;
+      if (chargesSpellblade(f["4"])) castsTotal--;
+    }
+    total += addDariusDamage();
+  }
   total += ultGroundDamage();
   const abilityByType = st.targetThresholdAmps?.length ? { ...byType } : undefined;
   let nAutos = hwei ? hwei.autos : Math.max(1, Math.floor(window * st.as * autoUptime(name, window, st)));
@@ -2661,7 +2770,9 @@ export function rotation(name: string, st: any, target: any, window: number,
     nAutos = Math.max(nAutos, Math.floor(nAutos
       * (1 + Number(st.ultAttackAsPct) / 100 * uptime)));
   }
-  const dAutos = doAutos(nAutos);
+  const strikes = yi ? yiAttackHits() : undefined;
+  if (strikes) nAutos = strikes.filter((hit) => hit.attackRatio === 1).length;
+  const dAutos = doAutos(nAutos, strikes);
   total += dAutos;
   autoDmg += dAutos;
   const [_burstPrimary, _burstSecondary] = doBurstAoe();
@@ -2718,7 +2829,7 @@ export function rotation(name: string, st: any, target: any, window: number,
       if (entry.slot && entry.perAuto) {
         for (const comp of perAuto) {
           if (perAutoSlot.get(comp) !== entry.slot) continue;
-          src += compDmg(comp, 3, entry.slot) * perAutoShare(comp, nAutos) * nAutos;
+        src += compDmg(comp, rankOf[entry.slot] ?? 3, entry.slot) * perAutoShare(comp, nAutos) * nAutos;
         }
       }
       // A stated duration is a real limit, not a guess: a 3s effect inside an

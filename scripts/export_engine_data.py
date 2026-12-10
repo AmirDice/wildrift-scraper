@@ -190,6 +190,9 @@ def apply_formula_corrections(formulas: dict) -> int:
             if ability is not None and "recastChain" in patch:
                 ability["recastChain"] = bool(patch["recastChain"])
                 applied += 1
+            if ability is not None and "recastLockoutS" in patch:
+                ability["recastLockoutS"] = patch["recastLockoutS"]
+                applied += 1
             if ability is not None and "recastMultiplier" in patch:
                 ability["recastMultiplier"] = patch["recastMultiplier"]
                 applied += 1
@@ -234,7 +237,7 @@ def apply_formula_corrections(formulas: dict) -> int:
                         component["crossRatios"] = fix["crossRatios"]
                     for key in ("baseAdd", "hits", "when", "recastIndex",
                                 "empowerLimit", "mortalWill", "gritScale", "missingHealthAmp", "dropped", "oncePerFight",
-                                "comboState", "preferredAlt"):
+                                "comboState", "preferredAlt", "critsWithAttack"):
                         if key in fix:
                             component[key] = fix[key]
                     # Crit shapes 7.3 introduced. They live here rather than in
@@ -246,6 +249,11 @@ def apply_formula_corrections(formulas: dict) -> int:
                     if fix.get("unsetAlt"):
                         component.pop("alt", None)
                     applied += 1
+                for component in patch.get("appendDamage") or []:
+                    damage = ability.setdefault("damage", [])
+                    if not any(existing.get("name") == component.get("name") for existing in damage):
+                        damage.append(component)
+                        applied += 1
     return applied
 
 
