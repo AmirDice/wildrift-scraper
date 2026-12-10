@@ -1,8 +1,33 @@
-"""Garen and Annie vs. a stationary Fizz, recorded 6–7 December 2026."""
+"""Practice Tool damage and timing checks against a stationary Fizz."""
+
+import json
+from pathlib import Path
 
 import pytest
 
 from web import fight_engine as engine
+
+
+def test_malphite_ground_slam_matches_recorded_item_damage_differences():
+    bundle_path = Path(__file__).resolve().parents[1] / "web-next" / "src" / "data" / "engine.json"
+    bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+    assert (bundle["formulas"]["Malphite"]["abilities"]["3"]["damage"]
+            == engine.FORMULAS["Malphite"]["abilities"]["3"]["damage"])
+
+    fizz = engine.dummy_target(1078, 46, 45)
+    stats = engine.resolve_stats("Malphite", 15, [], [])
+
+    def damage_per_cast(build_stats):
+        rotation = engine.rotation("Malphite", build_stats, fizz, 8, 15)
+        return rotation["bySlot"]["3"] / rotation["castLog"]["3"]["casts"]
+
+    baseline = damage_per_cast(stats)
+    # Compare damage deltas for the reported stat additions. The recording
+    # shows Fizz's resistance, but not Malphite's starting armor.
+    lich_bane = damage_per_cast(dict(stats, ap=stats["ap"] + 100))
+    thornmail = damage_per_cast(dict(stats, armor=stats["armor"] + 75))
+    assert lich_bane - baseline == pytest.approx(212 - 181, abs=1)
+    assert thornmail - baseline == pytest.approx(202 - 181, abs=1)
 
 
 @pytest.mark.parametrize(("level", "items", "attacks", "observed_interval"), [

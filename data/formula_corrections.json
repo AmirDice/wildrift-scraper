@@ -211,6 +211,24 @@
               "empowerLimit": 1
             }
           }
+        },
+        "3": {
+          "components": {
+            "Ground Slam": {
+              "ratios": [
+                {
+                  "stat": "ap",
+                  "pct": 45
+                },
+                {
+                  "stat": "armor",
+                  "pct": 40
+                }
+              ],
+              "_source": "Owner's Wild Rift Practice Tool recordings, 2026-12-10",
+              "_evidence": "Against level 5 Fizz with 45 magic resist, Ground Slam displayed 181 damage without items, 212 with Lich Bane (+100 AP), and 202 with Thornmail (+75 armor). The added 31 and 21 damage match 45% AP and 40% armor after mitigation."
+            }
+          }
         }
       },
       "resolvedUnmodeled": {
@@ -220,7 +238,7 @@
           "Cone attacks strike enemies in a cone, not single-target"
         ]
       },
-      "reason": "Thunderclap's passive armor is a multiplicative rank-scaled bonus, and its active extra damage is only on the first attack. Both were previously applied as an always-on flat/always-per-auto effect, biasing armor and attack-speed builds."
+      "reason": "Thunderclap's passive armor is a multiplicative rank-scaled bonus, and its active extra damage is only on the first attack. Ground Slam's AP and armor ratios were swapped in the extraction."
     },
     "Rammus": {
       "abilities": {
