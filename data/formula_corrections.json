@@ -345,7 +345,9 @@
           "recastChain": true,
           "components": {
             "Needlework first cast": {
-              "recastIndex": 0
+              "recastIndex": 0,
+              "ratios": [{"stat": "ap", "pct": 10}, {"stat": "targetMaxHp", "pct": 1}],
+              "crossRatios": [{"target": "targetMaxHp", "stat": "ap", "pctPerStat": 0.005}]
             },
             "Needlework second cast": {
               "recastIndex": 1,
@@ -371,10 +373,15 @@
                 {
                   "stat": "ap",
                   "pct": 30
+                },
+                {
+                  "stat": "targetMaxHp",
+                  "pct": 3
                 }
               ],
+              "crossRatios": [{"target": "targetMaxHp", "stat": "ap", "pctPerStat": 0.015}],
               "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
-              "_evidence": "Text: second cast fires 3 needles for a total of 105 (105 + 30% AP). Per needle = first cast (table 35/50/65), so 3 x 35/50/65."
+              "_evidence": "Second cast fires three needles. The 2026-12-11 level-15 Practice Tool clip shows 66 damage per needle with Nashor's Tooth into 66 MR, including Thousand Cuts."
             },
             "Needlework third cast": {
               "recastIndex": 2,
@@ -400,8 +407,13 @@
                 {
                   "stat": "ap",
                   "pct": 50
+                },
+                {
+                  "stat": "targetMaxHp",
+                  "pct": 5
                 }
               ],
+              "crossRatios": [{"target": "targetMaxHp", "stat": "ap", "pctPerStat": 0.025}],
               "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
               "_evidence": "Text: third cast fires 5 needles for a total of 175 (175 + 50% AP); 5 x 35/50/65."
             }
@@ -420,7 +432,7 @@
           "Needlework can be recast 2 additional times; each component is one recast (use one '4' action for the full 3-cast chain)"
         ]
       },
-      "reason": "The rotation lands Snip Snip! in the center, where each snip deals true damage and applies Thousand Cuts as separate magic damage. Gwen's 2026-12-11 Practice Tool recording shows centered true damage. Needlework's three formula components are distinct recasts."
+      "reason": "Centered Snip Snip! deals true damage with separate Thousand Cuts magic damage. Each Needlework needle also applies Thousand Cuts, with one, three and five needles on the successive casts."
     },
     "Katarina": {
       "abilities": {

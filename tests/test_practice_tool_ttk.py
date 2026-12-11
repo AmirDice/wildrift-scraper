@@ -79,6 +79,19 @@ def test_wukong_credits_cyclone_ticks_and_pauses_attacks_between_them():
     assert full_spin["nAutos"] == first_tick["nAutos"]
 
 
+def test_gwen_needlework_applies_thousand_cuts_with_each_needle():
+    fizz = engine.dummy_target(2590, 104, 66)
+    stats = engine.resolve_stats("Gwen", 15, ["nashors-tooth"], PRACTICE_RUNES)
+
+    def damage(casts):
+        setup = dict(stats, comboOverride=["4"] * casts)
+        return engine.rotation("Gwen", setup, fizz, 3, 15)["bySlot"]["4"]
+
+    assert damage(1) == pytest.approx(66, abs=1)
+    assert damage(2) - damage(1) == pytest.approx(3 * 66, abs=1)
+    assert damage(3) - damage(2) == pytest.approx(5 * 66, abs=1)
+
+
 def test_malphite_ground_slam_matches_recorded_item_damage_differences():
     bundle_path = Path(__file__).resolve().parents[1] / "web-next" / "src" / "data" / "engine.json"
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))

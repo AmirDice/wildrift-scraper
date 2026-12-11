@@ -405,6 +405,13 @@ const CARRY = ["essence-reaver", "infinity-edge", "bloodthirster"];
   ok("Gwen's centered Q deals 308 true damage and applies six Thousand Cuts",
      centered.byType.true === 308
      && Math.abs(centered.bySlot["1"] - (308 + 6 * 2590 * 0.014 / 1.66)) < 1e-6);
+  const needlework = (casts: number) => rotationDetail("Gwen", {
+    ...gwen, comboOverride: Array(casts).fill("4"),
+  }, fizz, 3, 15).bySlot["4"];
+  ok("Gwen's Needlework applies Thousand Cuts on each of its one, three and five needles",
+     Math.abs(needlework(1) - 66) < 1
+     && Math.abs(needlework(2) - needlework(1) - 3 * 66) < 1
+     && Math.abs(needlework(3) - needlework(2) - 5 * 66) < 1);
 
   const twoHits = rotationDetail("Vayne", {
     ...vayne, comboOverride: ["auto", "auto"],
