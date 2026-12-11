@@ -2,6 +2,16 @@
   "schemaVersion": 1,
   "targetPatch": "7.3g",
   "champions": {
+    "Fizz": {
+      "baseStats": {
+        "armor": {
+          "base": 34,
+          "perLevel": 5,
+          "lvl15": 104,
+          "source": "Riot Wild Rift patch 7.3h and the 2026-12-11 level-15 Practice Tool recordings"
+        }
+      }
+    },
     "Pantheon": {
       "baseStats": {
         "ad": {

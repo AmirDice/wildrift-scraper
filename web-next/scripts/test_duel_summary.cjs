@@ -9,13 +9,21 @@ const engineData = require("../src/data/engine.json");
 test("level-one Yi kills on Double Strike with the recorded Blade and Lethal Tempo", (t) => {
   const yi = engineData.champions["Master Yi"];
   const formula = engineData.formulas["Master Yi"];
+  const items = ["blade-of-the-ruined-king"];
+  const blade = engineData.itemFx[items[0]];
   const originalOrder = yi.skillOrder;
   const originalCombo = formula.combo;
-  t.after(() => { yi.skillOrder = originalOrder; formula.combo = originalCombo; });
+  const originalBladeDamage = blade.onHitPctCurrentHp;
+  t.after(() => {
+    yi.skillOrder = originalOrder;
+    formula.combo = originalCombo;
+    blade.onHitPctCurrentHp = originalBladeDamage;
+  });
   yi.skillOrder = { "3": [1] };
   formula.combo = ["3", "auto", "auto", "auto", "auto"];
+  // This clip predates the 7.3h melee item buff.
+  blade.onHitPctCurrentHp = 8;
 
-  const items = ["blade-of-the-ruined-king"];
   const secondary = ["Unshakeable", "Bone Plating", "Overgrowth", "Legend: Alacrity"];
   const runes = ["Lethal Tempo", ...secondary];
   const stats = resolveStats("Master Yi", 1, items, runes);

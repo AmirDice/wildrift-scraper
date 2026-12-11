@@ -3601,6 +3601,13 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         points = allocate_ability_points(prio, level - r_points)
     rank_of = {s: (min(4, p) - 1 if p > 0 else None) for s, p in points.items()}
     rank_of["4"] = r_points - 1 if r_points else None
+    if name == "Vayne" and rank_of.get("2") is not None:
+        # Silver Bolts stacks even without casting the attack-speed active.
+        per_auto_comps.extend(
+            (component, "2") for component in f.get("2", {}).get("damage", [])
+            if component.get("when") == "per auto"
+            and not component.get("alt") and not component.get("dropped")
+        )
 
     def reactive_reflection_damage() -> float:
         """Return contact damage Rammus deals back to attackers.
@@ -3681,6 +3688,12 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         first = 0.45 if "1" in combo_seq and rank_of.get("1") is not None else 0.0
         return yi_strikes(window, starting_stats, highlander_pct, first,
                           bool(cast_log.get("4", {}).get("casts")))
+
+    def silver_bolts_share(n_autos):
+        if not n_autos:
+            return 0.0
+        condemn_hits = cast_log.get("3", {}).get("casts", 0)
+        return ((n_autos + condemn_hits) // 3) / n_autos
 
     def primary_damage(n_autos, per_auto_share, multiplier, strikes):
         a_phys, a_magic, a_true = _auto_split(
@@ -3861,6 +3874,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         _limits = empower_limits(name)
 
         def per_auto_share(slot, comp=None, _n=None):
+            if name == "Vayne" and slot == "2":
+                return silver_bolts_share(n_autos)
             if name == "Jax" and slot == "4":
                 # Grandmaster-at-Arms is stored on the ultimate slot, not the
                 # passive slot. During the one allowed ultimate its every-third
@@ -4039,7 +4054,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         cast_window = window - first_casts.get(slot, annie_q_delay)
         if cast_window < 0:
             continue
-        per_auto_comps += [(c, slot) for c in comps if c.get("when") == "per auto" and not c.get("dropped")]
+        per_auto_comps += [(c, slot) for c in comps if c.get("when") == "per auto"
+                           and not c.get("dropped") and (c, slot) not in per_auto_comps]
         # An ability whose damage is ALL per-auto still gets CAST -- that is
         # what empowers the attacks. Skipping it here left Xin Zhao's Q out of
         # the cast log entirely, and Ashe's Ranger's Focus after it, so the
@@ -4173,6 +4189,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     _limits = empower_limits(name)
 
     def per_auto_share(slot, comp=None, _n=None):
+        if name == "Vayne" and slot == "2":
+            return silver_bolts_share(n_autos)
         if name == "Jax" and slot == "4":
             active = min(1.0, 8.0 / max(window, 1e-9))
             return active * 0.5 + (1.0 - active) * (1.0 / 3.0)

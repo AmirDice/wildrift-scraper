@@ -114,7 +114,7 @@
       }
     },
     "passives": [
-      "Ruined Strike: Attacks deal bonus physical damage on hit equal to 7% of the target's current Health [hp] (8.5% for melee), minimum 15 and at most 100 against monsters.",
+      "Ruined Strike: Attacks deal bonus physical damage on hit equal to 6% of the target's current Health [hp] (9% for melee), minimum 15 and at most 100 against monsters.",
       "Drain: Hitting the same enemy champion 3 times with attacks or abilities slows them by 30% for 1.5 seconds. (30s Cooldown)"
     ],
     "tags": [

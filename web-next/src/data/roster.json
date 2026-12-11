@@ -1896,9 +1896,9 @@
         "lvl15": 2590
       },
       "armor": {
-        "base": 30,
+        "base": 34,
         "perLevel": 5,
-        "lvl15": 100
+        "lvl15": 104
       },
       "mr": {
         "base": 38,

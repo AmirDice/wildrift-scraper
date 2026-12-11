@@ -377,6 +377,7 @@ const CARRY = ["essence-reaver", "infinity-edge", "bloodthirster"];
   ok("stationary Fizz retains the same health and resistances",
      fizz != null && stationaryFizz != null && stationaryFizz.hp === fizz.hp
      && stationaryFizz.armor === fizz.armor && stationaryFizz.mr === fizz.mr);
+  ok("level-15 Fizz has 104 armor on patch 7.3h", stationaryFizz?.armor === 104);
   ok("stationary Fizz compares at the no-crowd-control kill time",
      sample?.expectedTtk != null && sample.expectedTtk === duelResult?.ttkNoCc
      && duelResult?.ttk != null && sample.expectedTtk < duelResult.ttk);
@@ -386,6 +387,32 @@ const CARRY = ["essence-reaver", "infinity-edge", "bloodthirster"];
   ok("stationary champions use base defenses without casts or combat healing",
      (hwei?.shield ?? 0) > 0 && !stationaryChampionTarget("Hwei", 15)?.shield
      && (mundo?.sustainPerSec ?? 0) > 0 && !stationaryChampionTarget("Dr. Mundo", 15)?.sustainPerSec);
+}
+
+{
+  const blade = ["blade-of-the-ruined-king"];
+  const yi = resolveStats("Master Yi", 15, blade, []);
+  const vayne = resolveStats("Vayne", 15, blade, []);
+  ok("Blade of the Ruined King uses 9% melee and 6% ranged",
+     yi?.onHitPctCurrentHp === 0.09 && vayne?.onHitPctCurrentHp === 0.06);
+
+  const fizz = { ...DUMMY, hp: 2590, armor: 104, mr: 66 };
+  const gwen = resolveStats("Gwen", 15, ["nashors-tooth"], []);
+  const centered = rotationDetail("Gwen", {
+    ...gwen, comboOverride: ["auto", "auto", "auto", "auto", "1"],
+  }, fizz, 3, 15);
+  ok("Gwen's centered Q deals 308 true damage and applies six Thousand Cuts",
+     centered.byType.true === 308
+     && Math.abs(centered.bySlot["1"] - (308 + 6 * 2590 * 0.014 / 1.66)) < 1e-6);
+
+  const twoHits = rotationDetail("Vayne", {
+    ...vayne, comboOverride: ["auto", "auto"],
+  }, fizz, 0.91, 15);
+  const thirdHit = rotationDetail("Vayne", {
+    ...vayne, comboOverride: ["auto", "auto", "3"],
+  }, fizz, 1.36, 15);
+  ok("Silver Bolts waits for three hits and Condemn can trigger it without W cast",
+     twoHits.byType.true === 0 && thirdHit.byType.true === 259);
 }
 
 console.log(`engine model: ${checks - failures}/${checks} checks passed`);

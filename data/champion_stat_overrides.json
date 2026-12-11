@@ -4,6 +4,16 @@
   "updated": "2026-07-21",
   "notes": "Patch-aware corrections layered over the third-party champion scrape. Official Riot deltas are preferred; exact in-game level-15 observations are marked as such.",
   "champions": {
+    "Fizz": {
+      "baseStats": {
+        "armor": {
+          "base": 34,
+          "perLevel": 5,
+          "lvl15": 104,
+          "source": "Riot Wild Rift patch 7.3h and the 2026-12-11 level-15 Practice Tool recordings"
+        }
+      }
+    },
     "Pantheon": {
       "baseStats": {
         "ad": {

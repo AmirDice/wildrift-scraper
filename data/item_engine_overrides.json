@@ -221,8 +221,8 @@
     "targetSlowDurationSec": 1.5,
     "targetSlowCdSec": 30,
     "targetSlowArmHits": 3,
-    "onHitPctCurrentHp": 8,
-    "_why_ruined_strike": "Measured in game 2026-12-06: Garen 9 vs Fizz bot 9, 12 consecutive autos (165 157 150 143 136 129 123 117 112 107 102 97) fit auto + 7.8% of current health within 0.6; 8% fits within 2, the notes' 8.5% overshoots by up to 5. Melee value set to 8. Ranged is 6 (owner, in game, 2026-12-06), not the notes' 7.",
+    "onHitPctCurrentHp": 9,
+    "_why_ruined_strike": "Riot Wild Rift patch 7.3h raised melee damage from 8% to 9% of current health. The patch only changed melee damage. The ranged value is 6% from the in-game check on 2026-12-06.",
     "onHitPctCurrentHpRanged": 6
   },
   "goredrinker": {

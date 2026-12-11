@@ -75,6 +75,8 @@ def test_yi_kills_on_the_recorded_double_strike_with_lethal_tempo(monkeypatch):
     monkeypatch.setitem(engine.GUIDE_META, name, {**engine.GUIDE_META[name], "skillOrder": {"3": [1]}})
     monkeypatch.setitem(engine.FORMULAS[name], "combo", ["3", "auto", "auto", "auto", "auto"])
     items = ["blade-of-the-ruined-king"]
+    # This clip predates the 7.3h melee item buff.
+    monkeypatch.setitem(engine.ENGINE_FX[items[0]], "onHitPctCurrentHp", 8)
     secondary = ["Unshakeable", "Bone Plating", "Overgrowth", "Legend: Alacrity"]
     runes = ["Lethal Tempo", *secondary]
     stats = engine.resolve_stats(name, 1, items, runes)
@@ -104,6 +106,15 @@ def test_darius_five_stack_ultimate_matches_the_no_item_recording():
     assert early["bySlot"]["4"] < stacked["bySlot"]["4"]
     assert stacked["byType"]["true"] == stacked["bySlot"]["4"]
     assert stacked["bySlot"]["P"] > 0
+
+
+def test_vayne_silver_bolts_needs_three_hits_without_casting_w():
+    stats = engine.resolve_stats("Vayne", 15, ["blade-of-the-ruined-king"], [])
+    fizz = engine.dummy_target(2590, 104, 66)
+    two = engine.rotation("Vayne", dict(stats, comboOverride=["auto", "auto"]), fizz, 0.91, 15)
+    three = engine.rotation("Vayne", dict(stats, comboOverride=["auto", "auto", "3"]), fizz, 1.36, 15)
+    assert two["byType"]["true"] == 0
+    assert three["byType"]["true"] == pytest.approx(259)
 
 
 def test_tibbers_counts_attacks_only_after_they_land(monkeypatch):
@@ -150,7 +161,8 @@ def annie_practice_target(monkeypatch):
     monkeypatch.setitem(engine.GUIDE_META, "Annie", {**guide, "skillOrder": {"1": [1], "2": [2, 4]}})
     fizz = engine.champion_target("Fizz", 4, [])
     assert fizz is not None
-    return dict(fizz, ccDepth=0, sustainPerSec=fizz_regen_per_second(4))
+    # The 7.3g recording used Fizz's original armor.
+    return dict(fizz, armor=42, ccDepth=0, sustainPerSec=fizz_regen_per_second(4))
 
 
 @pytest.fixture

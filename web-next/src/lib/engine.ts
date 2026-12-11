@@ -2016,6 +2016,14 @@ export function rotation(name: string, st: any, target: any, window: number,
     perAuto.push(c);
     perAutoSlot.set(c, slot);
   };
+  if (name === "Vayne" && !unlearned("2")) {
+    // Silver Bolts stacks even if she never casts the attack-speed active.
+    for (const component of f["2"]?.damage ?? []) {
+      if (component.when === "per auto" && !component.alt && !component.dropped) {
+        addPerAuto(component, "2");
+      }
+    }
+  }
   // How often a per-auto component ACTUALLY lands, as a share of autos.
   //
   // Everything tagged "per auto" was being added to every single attack. For a
@@ -2110,6 +2118,13 @@ export function rotation(name: string, st: any, target: any, window: number,
   const abilitiesStack = /abilit/i.test(String(everyN?.evidence ?? ""));
   const perAutoShare = (c: any, nAutos: number): number => {
     const slot = perAutoSlot.get(c);
+    if (name === "Vayne" && slot === "2") {
+      // Silver Bolts is stored on W. Autos (including Tumble attacks) and
+      // Condemn add stacks, and only a completed set of three deals damage.
+      if (nAutos <= 0) return 0;
+      const condemnHits = castLog["3"]?.casts ?? 0;
+      return Math.floor((nAutos + condemnHits) / 3) / nAutos;
+    }
     if (name === "Jax" && slot === "4") {
       // Grandmaster-at-Arms' attack rider lives on slot 4. The old special case
       // adjusted slot P, so both engines still charged the rider on every hit.

@@ -300,7 +300,24 @@
       },
       "abilities": {
         "1": {
-          "stackGated": true
+          "stackGated": true,
+          "components": {
+            "Snip Snip! regular snips": {"dropped": true},
+            "Snip Snip! final snip": {"dropped": true},
+            "Snip Snip! regular snip (center true)": {"unsetAlt": true},
+            "Snip Snip! final snip (center true)": {"unsetAlt": true}
+          },
+          "appendDamage": [
+            {
+              "name": "Thousand Cuts from centered snips",
+              "type": "magic",
+              "base": 0,
+              "ratios": [{"stat": "targetMaxHp", "pct": 1}],
+              "crossRatios": [{"target": "targetMaxHp", "stat": "ap", "pctPerStat": 0.005}],
+              "hits": 6,
+              "when": "per cast"
+            }
+          ]
         },
         "P": {
           "components": {
@@ -383,6 +400,10 @@
         }
       },
       "resolvedUnmodeled": {
+        "1": [
+          "Every snip applies Thousand Cuts",
+          "Center of each strike deals true damage instead (modelled as alt true components)"
+        ],
         "P": [
           "Additional +0.005% AP of target's max health on-hit"
         ],
@@ -390,7 +411,17 @@
           "Needlework can be recast 2 additional times; each component is one recast (use one '4' action for the full 3-cast chain)"
         ]
       },
-      "reason": "Gwen's Thousand Cuts adds 0.005% target max health per AP, and Needlework's three formula components are three recasts of one cast. The short-combo path now assigns one component per recast while the sustained path retains the complete three-cast chain."
+      "reason": "The rotation lands Snip Snip! in the center, where each snip deals true damage and applies Thousand Cuts as separate magic damage. Gwen's 2026-12-11 Practice Tool recording shows centered true damage. Needlework's three formula components are distinct recasts."
+    },
+    "Vayne": {
+      "abilities": {
+        "1": {
+          "components": {
+            "Tumble": {"empowerLimit": 1}
+          }
+        }
+      },
+      "reason": "Tumble empowers the next attack once per cast."
     },
     "Ambessa": {
       "abilities": {
