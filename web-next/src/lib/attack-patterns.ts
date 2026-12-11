@@ -1,5 +1,78 @@
 const EPS = 1e-9;
 
+export type Channel = { start: number; end: number };
+
+export function periodicHits(first: number, interval: number, window: number, channels: Channel[] = []): number[] {
+  const hits: number[] = [];
+  for (let time = first; time <= window + EPS;) {
+    const channel = channels.find(({ start, end }) => time >= start - EPS && time < end - EPS);
+    if (channel) {
+      time = channel.end;
+      continue;
+    }
+    hits.push(time);
+    time += interval;
+  }
+  return hits;
+}
+
+export function shunpoTimes(first: number, cooldown: number, window: number,
+                            daggers: number[], channel?: Channel): number[] {
+  const times: number[] = [];
+  let daggerIndex = 0;
+  let ready = first;
+  while (ready <= window + EPS || daggerIndex < daggers.length) {
+    if (channel && times.length && ready >= channel.start - 0.35 - EPS && ready < channel.end - EPS) {
+      ready = channel.end;
+    }
+    const dagger = daggers[daggerIndex] ?? Infinity;
+    if (dagger <= ready + EPS) {
+      // The rank-four clip shows a roughly 1.2s effective cooldown after
+      // picking up a dagger. Credit the refund when the dagger is picked up.
+      if (times.length) ready = Math.max(dagger + 0.15, ready - cooldown * 0.85);
+      daggerIndex++;
+      continue;
+    }
+    if (ready > window + EPS) break;
+    times.push(ready);
+    ready += cooldown;
+  }
+  return times;
+}
+
+export function spellbladeProcsOnHits(casts: number[], hits: number[], cooldown: number): number {
+  const orderedCasts = [...casts].sort((a, b) => a - b);
+  let nextCast = 0;
+  let readyAt = 0;
+  let armedAt = -Infinity;
+  let procs = 0;
+  for (const hit of hits) {
+    while (nextCast < orderedCasts.length && orderedCasts[nextCast] <= hit + EPS) {
+      const cast = orderedCasts[nextCast++];
+      if (cast + EPS >= readyAt) armedAt = cast;
+    }
+    if (hit - armedAt > 10) continue;
+    procs++;
+    readyAt = hit + cooldown;
+    armedAt = -Infinity;
+  }
+  return procs;
+}
+
+export function resonanceProcs(hits: number[]): number {
+  let stacks = 0;
+  let procs = 0;
+  let ready = 0;
+  for (const hit of [...hits].sort((a, b) => a - b)) {
+    if (hit + EPS < ready) continue;
+    if (++stacks < 3) continue;
+    stacks = 0;
+    procs++;
+    ready = hit + 5;
+  }
+  return procs;
+}
+
 export type TimedStrike = { time: number; attackRatio: number };
 
 type AttackCadence = {
@@ -37,6 +110,7 @@ export function dariusHemorrhage(hits: number[], window: number, level: number, 
   applications.sort((a, b) => a.time - b.time);
   let stacks = 0, conqueror = 0, expires = -Infinity, mightUntil = -Infinity, index = 0;
   const ticks: { stacks: number; bonusAd: number }[] = [];
+  const mightWindows: { start: number; end: number }[] = [];
   let ultimate: { stacks: number; bonusAd: number } | null = null;
   let nextTick = applications.length ? applications[0].time + 1 : Infinity;
   const mightAd = MIGHT_AD[Math.max(0, Math.min(MIGHT_AD.length - 1, level - 1))];
@@ -51,7 +125,10 @@ export function dariusHemorrhage(hits: number[], window: number, level: number, 
       }
       if (applications[index].isUltimate) ultimate = { stacks, bonusAd: bonusAd(nextHit) };
       stacks = nextHit < mightUntil ? 5 : Math.min(5, stacks + 1);
-      if (stacks === 5 && nextHit >= mightUntil) mightUntil = nextHit + 5;
+      if (stacks === 5 && nextHit >= mightUntil) {
+        mightUntil = nextHit + 5;
+        mightWindows.push({ start: nextHit, end: mightUntil });
+      }
       conqueror = Math.min(6, conqueror + 1);
       expires = nextHit + 5;
       index++;
@@ -62,5 +139,5 @@ export function dariusHemorrhage(hits: number[], window: number, level: number, 
       } else nextTick = Infinity;
     }
   }
-  return { ticks, ultimate };
+  return { ticks, ultimate, mightWindows, mightAd };
 }

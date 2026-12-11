@@ -235,7 +235,7 @@ def apply_formula_corrections(formulas: dict) -> int:
                         component["base"] = fix["base"]
                     if "crossRatios" in fix:
                         component["crossRatios"] = fix["crossRatios"]
-                    for key in ("baseAdd", "hits", "when", "recastIndex",
+                    for key in ("baseAdd", "hits", "when", "recastIndex", "hitTimesS",
                                 "empowerLimit", "mortalWill", "gritScale", "missingHealthAmp", "dropped", "oncePerFight",
                                 "comboState", "preferredAlt", "critsWithAttack"):
                         if key in fix:

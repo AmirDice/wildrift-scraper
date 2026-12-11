@@ -13,6 +13,21 @@ def fizz_regen_per_second(level):
     return (regen["base"] + regen["perLevel"] * engine.level_steps(level)) / 5
 
 
+@pytest.mark.parametrize(("name", "items", "clip"), [
+    ("Ekko", ["lich-bane"], 11.75),
+    ("Darius", [], 6.8),
+    ("Katarina", ["nashors-tooth"], 12.2),
+    ("Norra", ["morellonomicon"], 25.45),
+])
+def test_level_fifteen_recording_is_within_ttk_tolerance(name, items, clip):
+    runes = ["Guardian", "Unshakeable", "Second Wind", "Overgrowth", "Nimbus Cloak"]
+    fizz = engine.dummy_target(2590, 104, 66)
+    result = engine.duel(name, items, runes, fizz, 15, cap=30)
+    assert result is not None and result["ttk"] is not None
+    ttk = result["ttk"]
+    assert abs(ttk - clip) <= max(1, ttk * 0.15)
+
+
 def test_malphite_ground_slam_matches_recorded_item_damage_differences():
     bundle_path = Path(__file__).resolve().parents[1] / "web-next" / "src" / "data" / "engine.json"
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))

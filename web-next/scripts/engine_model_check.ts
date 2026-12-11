@@ -25,10 +25,11 @@
 import {
   championTarget, duel, kitSustain, resolveStats, rotation, rotationDetail,
   stationaryChampionTarget,
+  statsAgainstTarget,
   supportValue, timeRampAverage, attackRampAverage,
-  effectiveShieldForDamageMix,
+  effectiveShieldForDamageMix, type DuelTarget,
 } from "../src/lib/engine";
-import { shortWindows, simulateFights } from "../src/lib/battle-sim";
+import { headToHead, shortWindows, simulateFights } from "../src/lib/battle-sim";
 
 let failures = 0;
 let checks = 0;
@@ -413,6 +414,44 @@ const CARRY = ["essence-reaver", "infinity-edge", "bloodthirster"];
   }, fizz, 1.36, 15);
   ok("Silver Bolts waits for three hits and Condemn can trigger it without W cast",
      twoHits.byType.true === 0 && thirdHit.byType.true === 259);
+}
+
+{
+  const fizz: DuelTarget = { ...DUMMY, hp: 2590, armor: 104, mr: 66, bonusHp: 0 };
+  const runes = ["Guardian", "Unshakeable", "Second Wind", "Overgrowth", "Nimbus Cloak"];
+  const practiceRuns = [
+    { label: "Ekko", items: ["lich-bane"], clip: 11.75 },
+    { label: "Darius", items: [], clip: 6.8 },
+    { label: "Katarina", items: ["nashors-tooth"], clip: 12.2 },
+    { label: "Norra", items: ["morellonomicon"], clip: 25.45 },
+  ];
+  for (const { label, items, clip } of practiceRuns) {
+    const build = { label, items, runes };
+    const sample = headToHead(label, build, build, fizz, 15, false, 5)?.a;
+    ok(`${label} matches the recorded stationary Fizz TTK within the practice tolerance`,
+       sample?.expectedTtk != null && sample.median === sample.expectedTtk
+       && Math.abs(sample.expectedTtk - clip) <= Math.max(1, sample.expectedTtk * 0.15));
+  }
+
+  const at = (name: string, items: string[], time: number) => rotationDetail(name,
+    statsAgainstTarget({ ...resolveStats(name, 15, items, runes), fightClock: true }, fizz),
+    fizz, time, 15);
+  const ekko = at("Ekko", ["lich-bane"], 3.65);
+  ok("Ekko delivers the first empowered hit after the dash and rewinds before R damage",
+     at("Ekko", ["lich-bane"], 0.5).damage === 0 && ekko.spellbladeProcs === 1
+     && (ekko.bySlot["4"] ?? 0) === 0
+     && Math.round(at("Ekko", ["lich-bane"], 3.8).bySlot["4"]) === 392);
+  ok("Darius still deals the recorded five-stack ult damage",
+     Math.round(at("Darius", [], 4.5).bySlot["4"]) === 1104);
+  const kat = at("Katarina", ["nashors-tooth"], 2.1);
+  ok("Katarina picks up a level-scaled dagger before Death Lotus completes",
+     Math.round(kat.bySlot.P) === 203 && kat.autos === 0 && kat.bySlot["4"] > 0 && kat.bySlot["4"] < 200);
+  const norraBefore = at("Norra", ["morellonomicon"], 5.1);
+  const norraDuring = at("Norra", ["morellonomicon"], 8.5);
+  const norraAfter = at("Norra", ["morellonomicon"], 10.6);
+  ok("Norra lands her ult bolts in order without basic attacks during the channel",
+     norraBefore.autos === norraDuring.autos && norraDuring.autos === norraAfter.autos
+     && Math.round(norraDuring.bySlot["4"]) === 267 && Math.round(norraAfter.bySlot["4"]) === 586);
 }
 
 console.log(`engine model: ${checks - failures}/${checks} checks passed`);

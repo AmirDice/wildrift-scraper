@@ -190,8 +190,17 @@
     },
     "Darius": {
       "abilities": {
+        "1": {
+          "components": {"Decimate Blade": {"hitTimesS": [0.75]}}
+        },
         "P": {
           "steroids": []
+        },
+        "2": {
+          "components": {"Crippling Strike": {"empowerLimit": 1}}
+        },
+        "3": {
+          "steroids": [{"stat": "armorPen", "pct": [15, 22, 29, 36]}]
         },
         "4": {
           "components": {
@@ -412,6 +421,31 @@
         ]
       },
       "reason": "The rotation lands Snip Snip! in the center, where each snip deals true damage and applies Thousand Cuts as separate magic damage. Gwen's 2026-12-11 Practice Tool recording shows centered true damage. Needlework's three formula components are distinct recasts."
+    },
+    "Katarina": {
+      "abilities": {
+        "P": {
+          "components": {
+            "Dagger Pickup": {
+              "base": {"lvlRange": [55, 265]},
+              "ratios": [
+                {"stat": "bonusAd", "pct": 100},
+                {"stat": "ap", "pct": {"lvlRange": [34, 90]}}
+              ]
+            }
+          }
+        },
+        "4": {
+          "components": {
+            "Death Lotus": {
+              "base": [26.6666666667, 40, 53.3333333333],
+              "ratios": [{"stat": "ad", "pct": 17.3333333333}, {"stat": "ap", "pct": 19.3333333333}],
+              "hitTimesS": [0.17, 0.35, 0.52, 0.69, 0.87, 1.04, 1.21, 1.39, 1.56, 1.73, 1.91, 2.08, 2.25, 2.43, 2.6]
+            }
+          }
+        }
+      },
+      "reason": "Riot patch 5.3d specifies 40 + 15 per level and 30% + 4% AP per level for dagger pickups. The level-15 clip shows about 207 HP removed by a pickup. Death Lotus distributes its damage across the channel."
     },
     "Vayne": {
       "abilities": {
@@ -1004,6 +1038,18 @@
     },
     "Norra": {
       "abilities": {
+        "1": {
+          "components": {
+            "Magic Bolt": {"hitTimesS": [1.75]},
+            "Threads Mark Bonus": {"hitTimesS": [1.75]}
+          }
+        },
+        "2": {
+          "components": {"Portal Blast": {"hitTimesS": [0.35]}}
+        },
+        "3": {
+          "components": {"Threading Bolt": {"hitTimesS": [0.6]}}
+        },
         "4": {
           "recastChain": true,
           "damage": [
@@ -1014,7 +1060,8 @@
               "ratios": [{"stat": "ap", "pct": 55}],
               "hits": 1,
               "when": "per cast",
-              "recastIndex": 0
+              "recastIndex": 0,
+              "fightHitDelayS": 0.85
             },
             {
               "name": "Magic Bolt (1st-3rd)",
@@ -1023,7 +1070,8 @@
               "ratios": [{"stat": "ap", "pct": 55}],
               "hits": 1,
               "when": "per cast",
-              "recastIndex": 1
+              "recastIndex": 1,
+              "fightHitDelayS": 2.3
             },
             {
               "name": "Magic Bolt (1st-3rd)",
@@ -1032,7 +1080,8 @@
               "ratios": [{"stat": "ap", "pct": 55}],
               "hits": 1,
               "when": "per cast",
-              "recastIndex": 2
+              "recastIndex": 2,
+              "fightHitDelayS": 3.8
             },
             {
               "name": "Magic Bolt (4th)",
@@ -1041,12 +1090,13 @@
               "ratios": [{"stat": "ap", "pct": 77}],
               "hits": 1,
               "when": "per cast",
-              "recastIndex": 3
+              "recastIndex": 3,
+              "fightHitDelayS": 5.2
             }
           ]
         }
       },
-      "reason": "Portalpalooza fires four bolts in sequence. The first three each deal the ordinary bolt damage, and the fourth deals 40% extra. Each action in the authored combo represents one bolt."
+      "reason": "Portalpalooza fires four separate bolts, with 40% extra damage on the fourth. The full-fight schedule uses an aimed four-bolt channel based on the 2026-12-11 Practice Tool recording."
     },
     "Annie": {
       "abilities": {
@@ -1585,7 +1635,39 @@
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
     },
     "Ekko": {
-      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+      "abilities": {
+        "1": {
+          "damage": [
+            {
+              "name": "Timewinder outbound",
+              "type": "magic",
+              "base": [90, 110, 130, 150],
+              "ratios": [{"stat": "ap", "pct": 30}],
+              "when": "per cast",
+              "hitTimesS": [0.25]
+            },
+            {
+              "name": "Timewinder return",
+              "type": "magic",
+              "base": [70, 105, 140, 175],
+              "ratios": [{"stat": "ap", "pct": 60}],
+              "when": "per cast",
+              "hitTimesS": [1.35]
+            }
+          ]
+        },
+        "3": {
+          "components": {
+            "Phase Dive - Empowered Attack": {"empowerLimit": 1}
+          }
+        },
+        "4": {
+          "components": {
+            "Chronobreak": {"hitTimesS": [0.5]}
+          }
+        }
+      },
+      "reason": "Phase Dive empowers one attack. Timewinder's outbound and return damage are separate projectiles. Fight timing allows the afterimage to reach the target before Chronobreak, then credits the damage after the rewind."
     },
     "Evelynn": {
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."

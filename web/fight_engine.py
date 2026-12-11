@@ -25,7 +25,9 @@ import json
 import math
 import re
 from pathlib import Path
-from web.attack_patterns import darius_hemorrhage, yi_strikes
+from web.attack_patterns import (
+    darius_hemorrhage, periodic_hits, resonance_procs, shunpo_times, spellblade_procs_on_hits, yi_strikes,
+)
 from web.hwei import timeline as hwei_timeline
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -330,7 +332,7 @@ def _apply_formula_corrections(formulas: dict) -> int:
                         component["base"] = fix["base"]
                     if "crossRatios" in fix:
                         component["crossRatios"] = fix["crossRatios"]
-                    for key in ("baseAdd", "hits", "when", "recastIndex",
+                    for key in ("baseAdd", "hits", "when", "recastIndex", "hitTimesS",
                                 "empowerLimit", "mortalWill", "gritScale", "missingHealthAmp", "dropped", "oncePerFight",
                                 "comboState", "preferredAlt", "critsWithAttack"):
                         if key in fix:
@@ -1968,6 +1970,12 @@ def resolve_stats(name: str, level: int, item_slugs: list[str],
                     float(effect.get("durationS") or 0.0))
         for s in ab.get("steroids") or []:
             stat = s.get("stat")
+            if stat == "armorPen":
+                order = (GUIDE_META.get(name) or {}).get("skillOrder") or {}
+                points = sum(unlock <= level for unlock in order.get(_ab_slot, []))
+                if points:
+                    st["pctPenFactors"].append(_scale_val(s.get("pct"), points - 1, level) / 100)
+                continue
             # Rockets use the Fishbones damage component. Pow-Pow's speed
             # belongs to the minigun, and Get Excited needs a prior takedown.
             if name == "Jinx" and (_ab_slot == "P" or (_ab_slot == "1" and stat == "attackSpeed")):
@@ -3654,9 +3662,13 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     combo_seq = (FORMULAS.get(name, {}).get("combo") or []) if combo_override is None else combo_override
     stack_hits: list[float] = []
     darius_ult_time = None
+    darius_auto_times = (periodic_hits(0.25, 1 / max(st["as"], 0.1), window)
+                         if name == "Darius" and st.get("fightClock") else [])
+    darius_q_times, darius_w_times = [], []
 
     def darius_damage():
-        ticks, ult = darius_hemorrhage(
+        nonlocal auto_dmg
+        ticks, ult, might_windows, might_ad = darius_hemorrhage(
             stack_hits, window, level, st.get("conquerorAdPerStack", 0), darius_ult_time)
         hemorrhage = f["P"]["damage"][0]
         bleed_base = _scale_val(hemorrhage["base"], 0, level)
@@ -3667,8 +3679,26 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         if bleed:
             by_slot_dmg["P"] = bleed
             parts.append(("[P] Hemorrhage", bleed))
+        follow_up = 0.0
+        if st.get("fightClock"):
+            def buffed(hits):
+                return sum(any(start < time < end for start, end in might_windows) for time in hits)
+
+            def ad_from(slot):
+                return _rank_val(f[slot]["damage"][0]["ratios"][0]["pct"], rank_of.get(slot) or 0) / 100
+
+            phys_per_ad = might_ad * phys_m * giant
+            attack_scale = st.get("autoDamageMult", 1.0) * (1 + st.get("attackDamageAmp", 0.0))
+            w_bonus = buffed(darius_w_times) * ad_from("2") * attack_scale * phys_per_ad
+            q_bonus = buffed(darius_q_times) * ad_from("1") * (1 + st["abilityAmp"] + ramp_ability_amp) * phys_per_ad
+            auto_bonus = buffed(darius_auto_times) * crit_ev * attack_scale * phys_per_ad
+            if q_bonus:
+                by_slot_dmg["1"] = by_slot_dmg.get("1", 0.0) + q_bonus
+            follow_up = w_bonus + q_bonus + auto_bonus
+            add_t("physical", follow_up)
+            auto_dmg += w_bonus + auto_bonus
         if ult is None:
-            return bleed
+            return bleed + follow_up
         stacks, bonus_ad = ult
         rank = rank_of.get("4") or 0
         guillotine = f["4"]["damage"][0]
@@ -3679,7 +3709,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         by_slot_dmg["4"] = damage
         parts.append(("[4] Noxian Guillotine", damage))
         add_t("true", damage)
-        return bleed + damage
+        return bleed + damage + follow_up
 
     highlander_pct = next((buff["asPct"] for buff in starting_stats.get("timedSteroids", [])
                            if buff.get("slot") == "4" and buff.get("stat") == "attackSpeed"), 0.0)
@@ -4029,6 +4059,9 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     cast_budget = max(1, int(window / 0.45))
     slots = sorted(f, key=lambda slot: slot != "4")
     first_casts: dict[str, float] = {}
+    ekko_clock = fight_clock and name == "Ekko"
+    ekko_spellblade_casts = []
+    ekko_spell_hits = []
     if fight_clock and not hwei:
         priority = ["4", "2", "1"] if name == "Annie" else combo_seq
         actions = 0
@@ -4043,15 +4076,72 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                 continue
             first_casts[slot] = actions * 0.45
             actions += 1
+    if ekko_clock and combo_override is None and "4" in first_casts:
+        first_casts["4"] = max(first_casts["4"], 3.25)
+    ekko_ult = first_casts.get("4")
+    ekko_interval = 1 / max(st["as"], 0.1)
+    ekko_attack_times = (periodic_hits(
+        first_casts["3"] + 0.3 if "3" in first_casts else ekko_interval,
+        ekko_interval, window, [(ekko_ult, ekko_ult + 0.5)] if ekko_ult is not None else []
+    ) if ekko_clock else [])
+    katarina_clock = fight_clock and name == "Katarina" and combo_override is None
+    norra_clock = fight_clock and name == "Norra" and combo_override is None
+    planned_casts = {}
+    channel = None
+    action_blocks = []
+
+    def cooldown(slot):
+        return _rank_val(f[slot]["cooldowns"], rank_of.get(slot) or 0) * 100 / (100 + _slot_haste(st, slot))
+
+    if katarina_clock:
+        if rank_of.get("4") is not None:
+            channel = (1.65, 4.25)
+            action_blocks.append(channel)
+        if rank_of.get("1") is not None:
+            planned_casts["1"] = periodic_hits(0, cooldown("1"), window, action_blocks)
+        if rank_of.get("2") is not None:
+            planned_casts["2"] = periodic_hits(1.05, cooldown("2"), window, action_blocks)
+        daggers = sorted(t + 1.25 for slot in ("1", "2") for t in planned_casts.get(slot, [])
+                         if t + 1.25 <= window + 1e-9)
+        planned_casts["P"] = daggers
+        if rank_of.get("3") is not None:
+            planned_casts["3"] = shunpo_times(0.5, cooldown("3"), window, daggers, channel)
+        if channel:
+            planned_casts["4"] = [channel[0]] if channel[0] <= window else []
+    if norra_clock:
+        if rank_of.get("4") is not None:
+            channel = (5.2, 10.7)
+            action_blocks.append(channel)
+        if rank_of.get("1") is not None:
+            charge = 1.5
+            if rank_of.get("2") is not None:
+                start = 3.2
+            else:
+                start = 1.1 if rank_of.get("3") is not None else 0
+            planned_casts["1"] = periodic_hits(start, cooldown("1") + charge, window, action_blocks)
+            action_blocks.extend((t, t + charge) for t in planned_casts["1"])
+        if rank_of.get("3") is not None:
+            planned_casts["3"] = periodic_hits(0, cooldown("3"), window, action_blocks)
+        if rank_of.get("2") is not None:
+            start = 1.7 if rank_of.get("3") is not None else 0
+            planned_casts["2"] = periodic_hits(start, cooldown("2"), window, action_blocks)
+        if channel:
+            planned_casts["4"] = [channel[0]] if channel[0] <= window else []
     for slot in slots:
         if slot in rank_of and rank_of[slot] is None:
             continue              # not learned yet at this level
+        if ekko_clock and slot == "P":
+            continue
         ab = f[slot]
         comps = [c for c in ab.get("damage") or []
                  if not c.get("alt") and not c.get("dropped")]
         dmg_comps = [c for c in comps if c.get("when") != "per auto"]
         annie_q_delay = 0.45 if name == "Annie" and slot == "1" and rank_of.get("2") is not None else 0
-        cast_window = window - first_casts.get(slot, annie_q_delay)
+        timeline = planned_casts.get(slot)
+        if timeline == []:
+            continue
+        first_cast = timeline[0] if timeline else first_casts.get(slot, annie_q_delay)
+        cast_window = window - first_cast
         if cast_window < 0:
             continue
         per_auto_comps += [(c, slot) for c in comps if c.get("when") == "per auto"
@@ -4068,7 +4158,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         empowers_autos = slot != "P" and any(
             c.get("when") == "per auto" for c in comps)
         starts_highlander = fight_clock and name == "Master Yi" and slot == "4"
-        if (not dmg_comps and not empowers_autos and not starts_highlander) or (
+        if (not dmg_comps and not empowers_autos and not starts_highlander and not timeline) or (
                 not fight_clock and not hwei and cast_budget <= 0):
             continue
         cds = ab.get("cooldowns") or []
@@ -4090,12 +4180,16 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         casts = 1 if hwei else (casts_in_window(cast_window, cd) if cd else 1)
         if slot == "4" or (name == "Jinx" and slot == "1"):
             casts = 1  # one ult or switch to Fishbones per sustained fight
+        if timeline:
+            casts = len(timeline)
         max_casts = casts  # cd-allowed before action-time budget clamps it
         if not fight_clock and not hwei:
             casts = min(casts, cast_budget)
         cast_budget -= casts
         if charges_spellblade(ab):
             casts_total += hwei["casts"].get(slot, 0) if hwei else casts
+            if ekko_clock:
+                ekko_spellblade_casts.extend(first_cast + i * cd for i in range(casts))
         if not hwei or hwei["casts"].get(slot, 0):
             actual = hwei["casts"][slot] if hwei else casts
             cast_log[slot] = {"name": ab.get("name", slot), "casts": actual,
@@ -4124,15 +4218,31 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         damage_entries = [(c, min(1.0, n) if c.get("oncePerFight") else n) for c, n in damage_entries]
         d = 0.0
         for c, component_casts in damage_entries:
-            recast_delay = (c.get("recastIndex") or 0) * ab.get("recastLockoutS", 0.45)
+            recast_delay = c.get("fightHitDelayS") if norra_clock else None
+            if recast_delay is None:
+                recast_delay = (c.get("recastIndex") or 0) * ab.get("recastLockoutS", 0.45)
             if fight_clock and ab.get("recastChain") and recast_delay > cast_window + 1e-9:
                 continue
-            hits = timed_component_hits(c, cast_window if fight_clock else window)
-            cd = comp_dmg(c, rank, slot) * hits * component_casts * amp_a
-            add_t(c["type"], cd)
-            by_slot_dmg[slot] = by_slot_dmg.get(slot, 0.0) + cd
-            d += cd
-            secondary = secondary_comp_dmg(c, rank, slot) * hits * component_casts * amp_a
+            total_hits = timed_component_hits(c, cast_window if fight_clock else window) * component_casts
+            if fight_clock and c.get("hitTimesS") and (ekko_clock or name == "Darius" or timeline):
+                times = timeline or [first_cast + i * cd for i in range(casts)]
+                if norra_clock and c.get("name") == "Threads Mark Bonus":
+                    marks = []
+                    for cast in planned_casts.get("3", []):
+                        mark = cast + f["3"]["damage"][0]["hitTimesS"][0]
+                        paused = any(mark <= banish < mark + 4 for banish in planned_casts.get("2", []))
+                        marks.append((mark, mark + (5.5 if paused else 4)))
+                    times = [t for t in times if any(start <= t + c["hitTimesS"][0] < end
+                                                     for start, end in marks)]
+                total_hits = sum(timed_component_hits(c, window - t) for t in times)
+                if ekko_clock:
+                    ekko_spell_hits.extend(t + delay for t in times for delay in c["hitTimesS"]
+                                           if t + delay <= window + 1e-9)
+            dealt = comp_dmg(c, rank, slot) * total_hits * amp_a
+            add_t(c["type"], dealt)
+            by_slot_dmg[slot] = by_slot_dmg.get(slot, 0.0) + dealt
+            d += dealt
+            secondary = secondary_comp_dmg(c, rank, slot) * total_hits * amp_a
             if slot == "4":
                 secondary *= 1 + st["ultAmp"]
             ability_aoe_dmg += secondary
@@ -4147,17 +4257,20 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
 
     if name == "Darius":
         interval = 1 / max(st["as"], 0.1)
-        time = 0.0
-        while time <= window:
-            stack_hits.append(time)
-            time += interval
+        stack_hits.extend(darius_auto_times if fight_clock else periodic_hits(0, interval, window))
         q_rank = rank_of.get("1")
         if q_rank is not None:
             q_cd = _rank_val(f["1"]["cooldowns"], q_rank) * 100 / (100 + _slot_haste(st, "1"))
-            time = first_casts.get("1", 0.45)
-            while time <= window:
-                stack_hits.append(time)
-                time += max(0.75, q_cd)
+            windup = (f["1"]["damage"][0].get("hitTimesS") or [0])[0] if fight_clock else 0
+            darius_q_times.extend(periodic_hits(first_casts.get("1", 0.45) + windup, max(0.75, q_cd), window))
+            stack_hits.extend(darius_q_times)
+        w_rank = rank_of.get("2")
+        if fight_clock and w_rank is not None:
+            w_cd = _rank_val(f["2"]["cooldowns"], w_rank) * 100 / (100 + _slot_haste(st, "2"))
+            for cast in periodic_hits(first_casts.get("2", 0), w_cd, window):
+                hit = next((t for t in darius_auto_times if cast <= t < cast + 8), None)
+                if hit is not None and hit not in darius_w_times:
+                    darius_w_times.append(hit)
         stack_hits.sort()
         ready = stack_hits[4] + 0.45 if len(stack_hits) >= 5 else float("inf")
         if cast_log.get("4", {}).get("casts"):
@@ -4174,6 +4287,22 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     # autos
     uptime = 1.0 if fight_clock else _auto_uptime(name, window, st)
     n_autos = hwei["autos"] if hwei else max(1, int(window * st["as"] * uptime))
+    if name == "Darius" and fight_clock:
+        n_autos = len(darius_auto_times)
+    if ekko_clock:
+        n_autos = len(ekko_attack_times)
+        procs = resonance_procs([*ekko_attack_times, *ekko_spell_hits])
+        if procs:
+            damage = comp_dmg(f["P"]["damage"][0], 0, "P") * procs * (1 + st["abilityAmp"] + ramp_ability_amp)
+            cast_log["P"] = {"name": f["P"]["name"], "casts": procs, "max": procs}
+            by_slot_dmg["P"] = damage
+            total += damage
+            add_t("magic", damage)
+    if katarina_clock or norra_clock:
+        interval = 1 / max(st["as"], 0.1)
+        first = channel[1] + 0.25 if katarina_clock and channel else interval
+        banishments = [(t + 0.35, t + 1.85) for t in planned_casts.get("2", [])] if norra_clock else []
+        n_autos = len(periodic_hits(first, interval, window, [*action_blocks, *banishments]))
     if st.get("ultAttackAsPct") and cast_log.get("4", {}).get("casts"):
         uptime = min(1.0, (st.get("ultAttackWindowS") or window)
                      / max(window, 1e-9))
@@ -4191,6 +4320,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     def per_auto_share(slot, comp=None, _n=None):
         if name == "Vayne" and slot == "2":
             return silver_bolts_share(n_autos)
+        if name == "Darius" and fight_clock and slot == "2":
+            return len(darius_w_times) / n_autos if n_autos else 0.0
         if name == "Jax" and slot == "4":
             active = min(1.0, 8.0 / max(window, 1e-9))
             return active * 0.5 + (1.0 - active) * (1.0 / 3.0)
@@ -4259,7 +4390,10 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     # spellblade -- same maths as the rotation path above, which had gained the
     # AP half and the magic typing while this copy was left on the old model.
     if st["spellbladeBaseAdPct"] or st["spellbladePctMaxHp"] or st["spellbladeApPct"]:
-        procs = min(casts_total, n_autos, 1 + int(window / SPELLBLADE_CD))
+        if ekko_clock:
+            procs = spellblade_procs_on_hits(ekko_spellblade_casts, ekko_attack_times, SPELLBLADE_CD)
+        else:
+            procs = min(casts_total, n_autos, 1 + int(window / SPELLBLADE_CD))
         _magic = st["spellbladeMagic"] > 0
         _m = magic_m if _magic else phys_m
         _sb_raw = (st["spellbladeBaseAdPct"] / 100.0 * st["baseAd"]

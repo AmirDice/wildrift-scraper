@@ -15,6 +15,7 @@ import {
 } from "@/lib/engine";
 
 const STEP = 0.25;
+const TTK_TEST_WINDOW = 30;
 /** Seconds per action in the scripted opener; matches the engine's combo budget. */
 export const COMBO_ACTION_SEC = 0.45;
 export const COMBO_MAX_ACTIONS = 8;           // 8 x 0.45 = 3.6 s, inside the engine's 4 s opener window
@@ -118,8 +119,8 @@ export interface HeadToHead { a: FightSample; b: FightSample; aWins: number; bWi
 /** Two builds, the same target, paired run by run: how often each kills first. */
 export function headToHead(name: string, a: FightBuild, b: FightBuild, target: DuelTarget,
                            level = 15, scaled = false, runs = 200): HeadToHead | null {
-  const sa = simulateFights(name, a, target, level, scaled, runs, 20, 7);
-  const sb = simulateFights(name, b, target, level, scaled, runs, 20, 11);
+  const sa = simulateFights(name, a, target, level, scaled, runs, TTK_TEST_WINDOW, 7);
+  const sb = simulateFights(name, b, target, level, scaled, runs, TTK_TEST_WINDOW, 11);
   if (!sa || !sb) return null;
   let aWins = 0, bWins = 0, ties = 0;
   for (let i = 0; i < runs; i++) {

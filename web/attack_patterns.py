@@ -5,6 +5,73 @@ EPS = 1e-9
 MIGHT_AD = (32, 40, 48, 56, 68, 80, 92, 104, 122, 140, 158, 176, 196, 216, 236)
 
 
+def periodic_hits(first, interval, window, channels=()):
+    hits = []
+    time = first
+    while time <= window + EPS:
+        channel = next((pair for pair in channels if pair[0] - EPS <= time < pair[1] - EPS), None)
+        if channel:
+            time = channel[1]
+            continue
+        hits.append(time)
+        time += interval
+    return hits
+
+
+def shunpo_times(first, cooldown, window, daggers, channel=None):
+    times = []
+    dagger_index = 0
+    ready = first
+    while ready <= window + EPS or dagger_index < len(daggers):
+        if channel and times and channel[0] - 0.35 - EPS <= ready < channel[1] - EPS:
+            ready = channel[1]
+        dagger = daggers[dagger_index] if dagger_index < len(daggers) else float("inf")
+        if dagger <= ready + EPS:
+            if times:
+                # The rank-four clip shows about a 1.2s effective cooldown.
+                ready = max(dagger + 0.15, ready - cooldown * 0.85)
+            dagger_index += 1
+            continue
+        if ready > window + EPS:
+            break
+        times.append(ready)
+        ready += cooldown
+    return times
+
+
+def spellblade_procs_on_hits(casts, hits, cooldown):
+    ordered_casts = sorted(casts)
+    next_cast = procs = 0
+    ready_at, armed_at = 0.0, -float("inf")
+    for hit in hits:
+        while next_cast < len(ordered_casts) and ordered_casts[next_cast] <= hit + EPS:
+            cast = ordered_casts[next_cast]
+            next_cast += 1
+            if cast + EPS >= ready_at:
+                armed_at = cast
+        if hit - armed_at > 10:
+            continue
+        procs += 1
+        ready_at = hit + cooldown
+        armed_at = -float("inf")
+    return procs
+
+
+def resonance_procs(hits):
+    stacks = procs = 0
+    ready = 0.0
+    for hit in sorted(hits):
+        if hit + EPS < ready:
+            continue
+        stacks += 1
+        if stacks < 3:
+            continue
+        stacks = 0
+        procs += 1
+        ready = hit + 5
+    return procs
+
+
 def yi_strikes(window, stats, highlander_pct, first, use_highlander):
     strikes = []
     tempo = stats.get("lethalTempo")
@@ -31,6 +98,7 @@ def darius_hemorrhage(hits, window, level, conqueror_ad, ultimate_time):
     stacks = conqueror = index = 0
     expires = might_until = -float("inf")
     ticks = []
+    might_windows = []
     ultimate = None
     next_tick = applications[0][0] + 1 if applications else float("inf")
     might_ad = MIGHT_AD[max(0, min(len(MIGHT_AD) - 1, level - 1))]
@@ -51,6 +119,7 @@ def darius_hemorrhage(hits, window, level, conqueror_ad, ultimate_time):
             stacks = 5 if next_hit < might_until else min(5, stacks + 1)
             if stacks == 5 and next_hit >= might_until:
                 might_until = next_hit + 5
+                might_windows.append((next_hit, might_until))
             conqueror = min(6, conqueror + 1)
             expires = next_hit + 5
             index += 1
@@ -59,4 +128,4 @@ def darius_hemorrhage(hits, window, level, conqueror_ad, ultimate_time):
             next_tick += 1
         else:
             next_tick = float("inf")
-    return ticks, ultimate
+    return ticks, ultimate, might_windows, might_ad
