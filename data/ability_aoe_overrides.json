@@ -1,5 +1,5 @@
 {
-  "_note": "Hand-verified component targeting that WINS over scripts/derive_ability_aoe.py. Use this whenever a single ability splits into components with different target counts, or when the tooltip text lies. Everything here is component-keyed: champion -> slot -> component name, exactly as the component is named in data/ability_formulas.json.",
+  "_note": "Hand-verified component targeting that WINS over scripts/derive_ability_aoe.py. Use this whenever a single ability splits into components with different target counts, or when the tooltip text lies. Everything here is component-keyed: champion -> slot -> component name, using the name from data/ability_formulas.json or data/formula_corrections.json.",
   "champions": {
     "Annie": {
       "4": {
@@ -18,6 +18,25 @@
           "secondaryPct": 100,
           "maxSecondaryTargets": 2,
           "_why": "The derivation keeps empowered basic attacks primary-only, because most of them simply hit the body being attacked. Drunken Rage is the exception: the empowered attack splashes around the target, so it belongs on the area axis."
+        }
+      }
+    },
+    "Gwen": {
+      "4": {
+        "Thousand Cuts from first Needlework cast": {
+          "primaryPct": 100,
+          "secondaryPct": 100,
+          "maxSecondaryTargets": 2
+        },
+        "Thousand Cuts from second Needlework cast": {
+          "primaryPct": 100,
+          "secondaryPct": 100,
+          "maxSecondaryTargets": 2
+        },
+        "Thousand Cuts from third Needlework cast": {
+          "primaryPct": 100,
+          "secondaryPct": 100,
+          "maxSecondaryTargets": 2
         }
       }
     },

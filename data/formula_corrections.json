@@ -345,9 +345,7 @@
           "recastChain": true,
           "components": {
             "Needlework first cast": {
-              "recastIndex": 0,
-              "ratios": [{"stat": "ap", "pct": 10}, {"stat": "targetMaxHp", "pct": 1}],
-              "crossRatios": [{"target": "targetMaxHp", "stat": "ap", "pctPerStat": 0.005}]
+              "recastIndex": 0
             },
             "Needlework second cast": {
               "recastIndex": 1,
@@ -373,15 +371,10 @@
                 {
                   "stat": "ap",
                   "pct": 30
-                },
-                {
-                  "stat": "targetMaxHp",
-                  "pct": 3
                 }
               ],
-              "crossRatios": [{"target": "targetMaxHp", "stat": "ap", "pctPerStat": 0.015}],
               "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
-              "_evidence": "Second cast fires three needles. The 2026-12-11 level-15 Practice Tool clip shows 66 damage per needle with Nashor's Tooth into 66 MR, including Thousand Cuts."
+              "_evidence": "Text: second cast fires 3 needles for a total of 105 (105 + 30% AP). Per needle = first cast (table 35/50/65), so 3 x 35/50/65."
             },
             "Needlework third cast": {
               "recastIndex": 2,
@@ -407,17 +400,42 @@
                 {
                   "stat": "ap",
                   "pct": 50
-                },
-                {
-                  "stat": "targetMaxHp",
-                  "pct": 5
                 }
               ],
-              "crossRatios": [{"target": "targetMaxHp", "stat": "ap", "pctPerStat": 0.025}],
               "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
               "_evidence": "Text: third cast fires 5 needles for a total of 175 (175 + 50% AP); 5 x 35/50/65."
             }
-          }
+          },
+          "appendDamage": [
+            {
+              "name": "Thousand Cuts from first Needlework cast",
+              "type": "magic",
+              "ratios": [{"stat": "targetMaxHp", "pct": 1}],
+              "crossRatios": [{"target": "targetMaxHp", "stat": "ap", "pctPerStat": 0.005}],
+              "hits": 1,
+              "when": "per cast",
+              "recastIndex": 0
+            },
+            {
+              "name": "Thousand Cuts from second Needlework cast",
+              "type": "magic",
+              "ratios": [{"stat": "targetMaxHp", "pct": 1}],
+              "crossRatios": [{"target": "targetMaxHp", "stat": "ap", "pctPerStat": 0.005}],
+              "hits": 3,
+              "when": "per cast",
+              "recastIndex": 1,
+              "_evidence": "The level-15 Practice Tool clip on 2026-12-11 shows about 66 total damage per needle with Nashor's Tooth into 66 MR."
+            },
+            {
+              "name": "Thousand Cuts from third Needlework cast",
+              "type": "magic",
+              "ratios": [{"stat": "targetMaxHp", "pct": 1}],
+              "crossRatios": [{"target": "targetMaxHp", "stat": "ap", "pctPerStat": 0.005}],
+              "hits": 5,
+              "when": "per cast",
+              "recastIndex": 2
+            }
+          ]
         }
       },
       "resolvedUnmodeled": {

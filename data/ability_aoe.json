@@ -580,6 +580,21 @@
           "primaryPct": 100,
           "secondaryPct": 100,
           "maxSecondaryTargets": 2
+        },
+        "Thousand Cuts from first Needlework cast": {
+          "primaryPct": 100,
+          "secondaryPct": 100,
+          "maxSecondaryTargets": 2
+        },
+        "Thousand Cuts from second Needlework cast": {
+          "primaryPct": 100,
+          "secondaryPct": 100,
+          "maxSecondaryTargets": 2
+        },
+        "Thousand Cuts from third Needlework cast": {
+          "primaryPct": 100,
+          "secondaryPct": 100,
+          "maxSecondaryTargets": 2
         }
       }
     },
