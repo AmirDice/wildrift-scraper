@@ -1008,33 +1008,31 @@
     },
     "Akali": {
       "abilities": {
-        "3": {
+        "P": {
           "components": {
-            "Shuriken Flip - Dash": {
-              "base": [
-                60.0,
-                125.0,
-                190.0,
-                255.0
-              ],
-              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            "Assassin's Mark": {
+              "base": {"lvlRange": [37, 205]},
+              "_source": "Riot Wild Rift patch 6.0a and the level 15 itemless Practice Tool recording"
             }
           }
         },
+        "3": {
+          "recastChain": true,
+          "damage": [
+            {"name": "Shuriken Flip - Throw", "type": "magic", "base": [30, 60, 90, 120], "ratios": [{"stat": "ad", "pct": 25}, {"stat": "ap", "pct": 30}], "when": "per cast", "recastIndex": 0},
+            {"name": "Shuriken Flip - Dash", "type": "magic", "base": [60, 125, 190, 255], "ratios": [{"stat": "ad", "pct": 50}, {"stat": "ap", "pct": 80}], "when": "per cast", "recastIndex": 1}
+          ]
+        },
         "4": {
-          "components": {
-            "Perfect Execution - Dash": {
-              "base": [
-                70.0,
-                140.0,
-                210.0
-              ],
-              "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
-            }
-          }
+          "recastChain": true,
+          "recastLockoutS": 2.5,
+          "damage": [
+            {"name": "Perfect Execution - Dash", "type": "magic", "base": [70, 140, 210], "ratios": [{"stat": "bonusAd", "pct": 50}, {"stat": "ap", "pct": 30}], "when": "per cast", "recastIndex": 0},
+            {"name": "Perfect Execution - Recast", "type": "magic", "base": [70, 140, 210], "ratios": [{"stat": "ap", "pct": 30}], "when": "per cast", "recastIndex": 1, "missingHealthAmp": {"capMissing": 0.65, "maxAmp": 2}}
+          ]
         }
       },
-      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+      "reason": "Client ability table and the itemless Practice Tool clip confirm the separate E hits and the rank-three R hits. Assassin's Mark includes 25 plus 12 damage per champion level."
     },
     "Norra": {
       "abilities": {
@@ -2169,7 +2167,37 @@
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
     },
     "Wukong": {
-      "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+      "abilities": {
+        "1": {
+          "empowerLimit": 1,
+          "components": {
+            "Golden Staff": {
+              "ratios": [{"stat": "ad", "pct": [35, 40, 45, 50]}],
+              "_source": "Riot Wild Rift patch 5.2c and the level 15 itemless Practice Tool recording"
+            }
+          }
+        },
+        "3": {
+          "components": {
+            "Nimbus Strike": {
+              "hits": 1,
+              "_source": "Level 15 itemless Practice Tool recording, 2026-12-11",
+              "_evidence": "Fizz at 104 armor lost 93 health on the isolated opening Nimbus Strike. The two additional targets are already represented in ability_aoe.json."
+            }
+          }
+        },
+        "4": {
+          "recastLockoutS": 2,
+          "components": {
+            "Cyclone Physical": {
+              "base": [0],
+              "_source": "Riot Wild Rift patch 5.0c and the level 15 itemless Practice Tool recording",
+              "_evidence": "One spin deals 220% AD plus 10/14/18% target max health. Four isolated rank-three ticks deal about 91 each into 104 armor."
+            }
+          }
+        }
+      },
+      "reason": "Golden Staff empowers one attack with a rank-scaled AD ratio. Nimbus Strike hits each target once. Cyclone uses the AD and target-health ratios without a separate flat base."
     },
     "Yone": {
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference.",

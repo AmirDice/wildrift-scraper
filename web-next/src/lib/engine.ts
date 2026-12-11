@@ -9,7 +9,8 @@ import type { BuildAnalysis } from "@/lib/builds";
 import { hweiTimeline } from "@/lib/hwei";
 import { levelSteps } from "./stat-growth";
 import {
-  dariusHemorrhage, periodicHits, resonanceProcs, shunpoTimes, spellbladeProcsOnHits, yiStrikes, type Channel,
+  akaliActions, dariusHemorrhage, periodicHits, resonanceProcs, shunpoTimes, spellbladeProcsOnHits,
+  wukongActions, yiStrikes, type Channel,
 } from "./attack-patterns";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -1842,7 +1843,7 @@ export function rotation(name: string, st: any, target: any, window: number,
   const bySlot: Record<string, number> = {};
   const addT = (t: string, v: number) => { byType[t] = (byType[t] ?? 0) + v; };
 
-  const compDmg = (comp: any, rank: number, slot = "", secondary = false): number => {
+  const compDmg = (comp: any, rank: number, slot = "", secondary = false, missingHealth?: number): number => {
     let base = scaleVal(comp.base, rank, level);
     base += scaleVal(comp.baseAdd ?? 0, rank, level);
     if (comp.when === "dot total" && comp.durationS) base *= comp.durationS;
@@ -1882,7 +1883,7 @@ export function rotation(name: string, st: any, target: any, window: number,
       val = Math.max(val, scaleVal(comp.minDamage, rank, level));
     if (comp.missingHealthAmp) {
       const expectedMissing = Math.min(1, Math.max(0,
-        Number(comp.missingHealthAmp.expectedMissing ?? 0.3)));
+        Number(missingHealth ?? comp.missingHealthAmp.expectedMissing ?? 0.3)));
       const capMissing = Math.max(1e-6,
         Number(comp.missingHealthAmp.capMissing ?? 1));
       val *= 1 + Math.min(1, expectedMissing / capMissing)
@@ -2141,6 +2142,10 @@ export function rotation(name: string, st: any, target: any, window: number,
       return active * 0.5 + (1 - active) / 3;
     }
     if (slot === "P") {
+      if (name === "Akali") {
+        const marks = ["1", "3", "4"].reduce((hits, ability) => hits + (castLog[ability]?.casts ?? 0), 0);
+        return nAutos ? Math.min(nAutos, marks) / nAutos : 0;
+      }
       if (!abilitiesStack || nAutos <= 0) return everyNShare;
       const abilityHits = Object.values(castLog).reduce((n, v: any) => n + v.casts, 0);
       // Triggers over the window, expressed per auto so the caller's `* nAutos`
@@ -2743,11 +2748,104 @@ export function rotation(name: string, st: any, target: any, window: number,
   ) : [];
   const katarinaClock = st.fightClock && name === "Katarina" && !st.comboOverride;
   const norraClock = st.fightClock && name === "Norra" && !st.comboOverride;
+  const akaliClock = st.fightClock && name === "Akali" && !st.comboOverride;
+  const wukongClock = st.fightClock && name === "Wukong" && !st.comboOverride;
+  const timedFight = akaliClock || wukongClock;
   const plannedCasts: Record<string, number[]> = {};
   let channel: Channel | undefined;
   const actionBlocks: Channel[] = [];
   const cooldown = (slot: string) => rankVal(f[slot].cooldowns, rankOf[slot] ?? 0)
     * 100 / (100 + slotHaste(st, slot));
+  const timedAttacks: number[] = [];
+  const timedSpellbladeCasts: number[] = [];
+  const learnedCooldown = (slot: string) => unlearned(slot) ? undefined : Math.max(0.75, cooldown(slot));
+  const recordTimedDamage = (slot: string, isCast: boolean, damage: number, damageType?: string) => {
+    if (isCast) {
+      const casts = (castLog[slot]?.casts ?? 0) + 1;
+      castLog[slot] = { name: f[slot].name, casts, max: casts };
+    }
+    if (!damageType) return;
+    bySlot[slot] = (bySlot[slot] ?? 0) + damage;
+    total += damage;
+    addT(damageType, damage);
+    if (isCast && damage > 0 && st.abilityProcFlatPhys) {
+      const shock = Number(st.abilityProcFlatPhys) * physM;
+      bySlot[slot] += shock;
+      total += shock;
+      addT("physical", shock);
+    }
+  };
+  if (akaliClock) {
+    const actions = akaliActions(window, st.as, learnedCooldown("1"), learnedCooldown("2"),
+      learnedCooldown("3"), !unlearned("4"));
+    const amp = 1 + st.abilityAmp + rampAbilityAmp;
+    const [onHitPhysical, onHitMagic, onHitTrue] = onHitBundle(st, target, physM, magicM);
+    const attackDamage = (st.ad * giant * critEv * physM + onHitPhysical + onHitMagic + onHitTrue)
+      * (st.autoDamageMult ?? 1) * (1 + (st.attackDamageAmp ?? 0));
+    const regen = (target.sustainPerSec ?? 0) * (1 - (st.grievousWounds ?? 0));
+    let markedAt = -Infinity;
+    for (const { time, slot, recast } of actions) {
+      if (slot === "auto") {
+        timedAttacks.push(time);
+        // The ring must be crossed before the mark can empower an attack.
+        if (time - markedAt >= 0.6 && time - markedAt < 4) {
+          recordTimedDamage("P", false, compDmg(f.P.damage[0], 0, "P") * amp, "magic");
+          markedAt = -Infinity;
+        }
+        continue;
+      }
+      if (chargesSpellblade(f[slot])) timedSpellbladeCasts.push(time);
+      const component = f[slot].damage[recast ? 1 : 0];
+      if (!component) {
+        recordTimedDamage(slot, true, 0);
+        continue;
+      }
+      const rank = rankOf[slot] ?? 0;
+      const missingHealth = (total + timedAttacks.length * attackDamage - regen * time
+        - (target.shield ?? 0)) / Math.max(1, target.hp);
+      recordTimedDamage(slot, true, compDmg(component, rank, slot, false, missingHealth) * amp, component.type);
+      if (time - markedAt >= 4) markedAt = time;
+      const secondary = secondaryCompDmg(component, rank, slot) * amp;
+      abilityAoeDmg += secondary * (slot === "4" ? 1 + st.ultAmp : 1);
+    }
+  }
+  if (wukongClock) {
+    const nimbusGrowth = f["3"].steroids[0].pct;
+    const eBonus = unlearned("3") ? 0 : rankVal(nimbusGrowth, rankOf["3"] ?? 0);
+    const unbuffedAsPct = startingStats.baseAsPct - rankVal(nimbusGrowth, 3);
+    const speed = (pct: number) => Math.max(0.1, Math.min(AS_CAP, startingStats.baseAs
+      * (1 + startingStats.innateAsBonus + pct / 100)) * (st.externalAsMult ?? 1));
+    const wRank = rankOf["2"] ?? 0;
+    const actions = wukongActions(window, {
+      attackSpeed: speed(unbuffedAsPct),
+      nimbusAttackSpeed: speed(unbuffedAsPct + eBonus),
+      staffCooldown: learnedCooldown("1"),
+      staffPassiveCooldown: rankVal([12, 10, 8, 6], rankOf["1"] ?? 0),
+      cloneCooldown: learnedCooldown("2"),
+      cloneDuration: rankVal([3, 3.5, 4, 4.5], wRank),
+      cloneDamage: rankVal([0.2, 0.3, 0.4, 0.5], wRank),
+      nimbusCooldown: learnedCooldown("3"),
+      hasUltimate: !unlearned("4"),
+    });
+    const amp = 1 + st.abilityAmp + rampAbilityAmp;
+    for (const { time, slot, scale, cast, clone } of actions) {
+      if (!clone && (slot === "auto" || slot === "1")) timedAttacks.push(time);
+      if (slot === "auto") {
+        if (clone) recordTimedDamage("2", false, st.ad * giant * critEv * physM * scale, "physical");
+        continue;
+      }
+      if (cast && chargesSpellblade(f[slot])) timedSpellbladeCasts.push(time);
+      const rank = rankOf[slot] ?? 0;
+      const components = f[slot].damage ?? [];
+      const damage = components.reduce((sum: number, component: any) =>
+        sum + compDmg(component, rank, slot), 0);
+      recordTimedDamage(slot, Boolean(cast), damage * scale * amp, components[0]?.type);
+      const secondary = components.reduce((sum: number, component: any) =>
+        sum + secondaryCompDmg(component, rank, slot), 0) * scale * amp;
+      abilityAoeDmg += secondary * (slot === "4" ? 1 + st.ultAmp : 1);
+    }
+  }
+  castsTotal += timedSpellbladeCasts.length;
   if (katarinaClock) {
     if (!unlearned("4")) channel = { start: 1.65, end: 4.25 };
     if (channel) actionBlocks.push(channel);
@@ -2774,7 +2872,7 @@ export function rotation(name: string, st: any, target: any, window: number,
     if (!unlearned("2")) plannedCasts["2"] = periodicHits(unlearned("3") ? 0 : 1.7, cooldown("2"), window, actionBlocks);
     if (channel) plannedCasts["4"] = channel.start <= window ? [channel.start] : [];
   }
-  for (const slot of slots) {
+  for (const slot of timedFight ? [] : slots) {
     if (unlearned(slot)) continue;   // not learned yet at this level
     if (ekkoClock && slot === "P") continue;
     const ab = f[slot];
@@ -2920,6 +3018,7 @@ export function rotation(name: string, st: any, target: any, window: number,
   const abilityByType = st.targetThresholdAmps?.length ? { ...byType } : undefined;
   const uptime = st.fightClock ? 1 : autoUptime(name, window, st);
   let nAutos = hwei ? hwei.autos : Math.max(1, Math.floor(window * st.as * uptime));
+  if (timedFight) nAutos = timedAttacks.length;
   if (darius && st.fightClock) nAutos = dariusAutoTimes.length;
   if (ekkoClock) {
     nAutos = ekkoAttackTimes.length;
@@ -2956,6 +3055,7 @@ export function rotation(name: string, st: any, target: any, window: number,
   if (st.spellbladeBaseAdPct || st.spellbladePctMaxHp || st.spellbladeApPct) {
     const procs = ekkoClock
       ? spellbladeProcsOnHits(ekkoSpellbladeCasts, ekkoAttackTimes, SPELLBLADE_CD)
+      : timedFight ? spellbladeProcsOnHits(timedSpellbladeCasts, timedAttacks, SPELLBLADE_CD)
       : Math.min(castsTotal, nAutos, 1 + Math.floor(window / SPELLBLADE_CD));
     ROT_SPELLBLADE_PROCS = procs;
     const sbMagic = st.spellbladeMagic > 0;

@@ -26,7 +26,8 @@ import math
 import re
 from pathlib import Path
 from web.attack_patterns import (
-    darius_hemorrhage, periodic_hits, resonance_procs, shunpo_times, spellblade_procs_on_hits, yi_strikes,
+    akali_actions, darius_hemorrhage, periodic_hits, resonance_procs, shunpo_times, spellblade_procs_on_hits,
+    wukong_actions, yi_strikes,
 )
 from web.hwei import timeline as hwei_timeline
 
@@ -3484,7 +3485,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             add_t("magic", dealt)
         return dealt
 
-    def comp_dmg(comp, rank, slot: str = "", secondary: bool = False) -> float:
+    def comp_dmg(comp, rank, slot: str = "", secondary: bool = False, missing_health=None) -> float:
         base = _scale_val(comp.get("base"), rank, level)
         base += _scale_val(comp.get("baseAdd"), rank, level)
         if comp.get("when") == "dot total" and comp.get("durationS"):
@@ -3554,7 +3555,9 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         # cast order of a live team fight.
         mh = comp.get("missingHealthAmp")
         if isinstance(mh, dict):
-            expected_missing = min(1.0, max(0.0, float(mh.get("expectedMissing", 0.30) or 0.0)))
+            if missing_health is None:
+                missing_health = float(mh.get("expectedMissing", 0.30) or 0.0)
+            expected_missing = min(1.0, max(0.0, missing_health))
             cap = max(1e-6, float(mh.get("capMissing", 1.0) or 1.0))
             val *= 1.0 + min(1.0, expected_missing / cap) * float(mh.get("maxAmp", 0.0) or 0.0)
         low = comp.get("lowHealthMultiplier")
@@ -3913,6 +3916,9 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                 active = min(1.0, 8.0 / max(window, 1e-9))
                 return active * 0.5 + (1.0 - active) * (1.0 / 3.0)
             if slot == "P":
+                if name == "Akali":
+                    marks = sum(cast_log.get(key, {}).get("casts", 0) for key in ("1", "3", "4"))
+                    return min(n_autos, marks) / n_autos if n_autos else 0.0
                 if not _abilities_stack or not n_autos:
                     return _share_p
                 hits = sum(v["casts"] for v in cast_log.values())
@@ -4086,12 +4092,115 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     ) if ekko_clock else [])
     katarina_clock = fight_clock and name == "Katarina" and combo_override is None
     norra_clock = fight_clock and name == "Norra" and combo_override is None
+    akali_clock = fight_clock and name == "Akali" and combo_override is None
+    wukong_clock = fight_clock and name == "Wukong" and combo_override is None
+    timed_fight = akali_clock or wukong_clock
     planned_casts = {}
     channel = None
     action_blocks = []
 
     def cooldown(slot):
         return _rank_val(f[slot]["cooldowns"], rank_of.get(slot) or 0) * 100 / (100 + _slot_haste(st, slot))
+
+    timed_attacks = []
+    timed_spellblade_casts = []
+
+    def learned_cooldown(slot):
+        return max(0.75, cooldown(slot)) if rank_of.get(slot) is not None else None
+
+    def record_timed_damage(slot, is_cast, damage, damage_type=None):
+        nonlocal total
+        if is_cast:
+            casts = cast_log.get(slot, {}).get("casts", 0) + 1
+            cast_log[slot] = {"name": f[slot]["name"], "casts": casts, "max": casts}
+        if not damage_type:
+            return
+        by_slot_dmg[slot] = by_slot_dmg.get(slot, 0) + damage
+        total += damage
+        add_t(damage_type, damage)
+        if is_cast and damage > 0 and st.get("abilityProcFlatPhys"):
+            shock = st["abilityProcFlatPhys"] * phys_m
+            by_slot_dmg[slot] += shock
+            total += shock
+            add_t("physical", shock)
+
+    if akali_clock:
+        basic_cooldowns = [learned_cooldown(slot) for slot in ("1", "2", "3")]
+        actions = akali_actions(window, st["as"], *basic_cooldowns,
+                                has_ultimate=rank_of.get("4") is not None)
+        amp = 1 + st["abilityAmp"] + ramp_ability_amp
+        on_hit_damage = sum(_on_hit_bundle(st, target, phys_m, magic_m))
+        attack_damage = ((st["ad"] * giant * crit_ev * phys_m + on_hit_damage)
+                         * st.get("autoDamageMult", 1.0)
+                         * (1 + st.get("attackDamageAmp", 0.0)))
+        regen = target.get("sustainPerSec", 0) * (1 - st.get("grievousWounds", 0))
+        marked_at = -float("inf")
+
+        for time, slot, recast in actions:
+            if slot == "auto":
+                timed_attacks.append(time)
+                if 0.6 <= time - marked_at < 4:
+                    record_timed_damage("P", False, comp_dmg(f["P"]["damage"][0], 0, "P") * amp, "magic")
+                    marked_at = -float("inf")
+                continue
+            ability = f[slot]
+            if charges_spellblade(ability):
+                timed_spellblade_casts.append(time)
+            components = ability.get("damage") or []
+            if not components:
+                record_timed_damage(slot, True, 0)
+                continue
+            component = components[int(recast)]
+            rank = rank_of.get(slot) or 0
+            missing_health = ((total + len(timed_attacks) * attack_damage - regen * time
+                               - target.get("shield", 0)) / max(1, target["hp"]))
+            record_timed_damage(slot, True,
+                                comp_dmg(component, rank, slot, missing_health=missing_health) * amp,
+                                component["type"])
+            if time - marked_at >= 4:
+                marked_at = time
+            secondary = secondary_comp_dmg(component, rank, slot) * amp
+            ability_aoe_dmg += secondary * (1 + st["ultAmp"] if slot == "4" else 1)
+
+    if wukong_clock:
+        e_rank = rank_of.get("3")
+        nimbus_growth = f["3"]["steroids"][0]["pct"]
+        e_bonus = _rank_val(nimbus_growth, e_rank) if e_rank is not None else 0
+        unbuffed_as_pct = starting_stats["baseAsPct"] - _rank_val(nimbus_growth, 3)
+
+        def speed(pct):
+            return max(0.1, min(AS_CAP, starting_stats["baseAs"]
+                                * (1 + starting_stats["innateAsBonus"] + pct / 100))
+                       * st.get("externalAsMult", 1.0))
+
+        w_rank = rank_of.get("2") or 0
+        actions = wukong_actions(
+            window, speed(unbuffed_as_pct), speed(unbuffed_as_pct + e_bonus),
+            learned_cooldown("1"), _rank_val([12, 10, 8, 6], rank_of.get("1") or 0),
+            learned_cooldown("2"), _rank_val([3, 3.5, 4, 4.5], w_rank),
+            _rank_val([0.2, 0.3, 0.4, 0.5], w_rank), learned_cooldown("3"),
+            rank_of.get("4") is not None)
+        amp = 1 + st["abilityAmp"] + ramp_ability_amp
+        for time, slot, scale, cast, clone in actions:
+            if not clone and slot in ("auto", "1"):
+                timed_attacks.append(time)
+            if slot == "auto":
+                if clone:
+                    damage = st["ad"] * giant * crit_ev * phys_m * scale
+                    record_timed_damage("2", False, damage, "physical")
+                continue
+            if cast and charges_spellblade(f[slot]):
+                timed_spellblade_casts.append(time)
+            rank = rank_of.get(slot) or 0
+            components = f[slot].get("damage") or []
+            damage = sum(comp_dmg(c, rank, slot) for c in components) * scale * amp
+            record_timed_damage(slot, cast, damage, components[0]["type"] if components else None)
+            secondary = sum(secondary_comp_dmg(c, rank, slot) for c in components) * scale * amp
+            ability_aoe_dmg += secondary * (1 + st["ultAmp"] if slot == "4" else 1)
+
+    casts_total += len(timed_spellblade_casts)
+    if timed_fight:
+        parts.extend((f[slot]["name"], damage) for slot, damage in by_slot_dmg.items())
 
     if katarina_clock:
         if rank_of.get("4") is not None:
@@ -4127,7 +4236,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             planned_casts["2"] = periodic_hits(start, cooldown("2"), window, action_blocks)
         if channel:
             planned_casts["4"] = [channel[0]] if channel[0] <= window else []
-    for slot in slots:
+    for slot in (() if timed_fight else slots):
         if slot in rank_of and rank_of[slot] is None:
             continue              # not learned yet at this level
         if ekko_clock and slot == "P":
@@ -4287,6 +4396,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     # autos
     uptime = 1.0 if fight_clock else _auto_uptime(name, window, st)
     n_autos = hwei["autos"] if hwei else max(1, int(window * st["as"] * uptime))
+    if timed_fight:
+        n_autos = len(timed_attacks)
     if name == "Darius" and fight_clock:
         n_autos = len(darius_auto_times)
     if ekko_clock:
@@ -4326,6 +4437,9 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             active = min(1.0, 8.0 / max(window, 1e-9))
             return active * 0.5 + (1.0 - active) * (1.0 / 3.0)
         if slot == "P":
+            if name == "Akali":
+                marks = sum(cast_log.get(key, {}).get("casts", 0) for key in ("1", "3", "4"))
+                return min(n_autos, marks) / n_autos if n_autos else 0.0
             if not _abilities_stack or not n_autos:
                 return _share_p
             hits = sum(v["casts"] for v in cast_log.values())
@@ -4392,6 +4506,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     if st["spellbladeBaseAdPct"] or st["spellbladePctMaxHp"] or st["spellbladeApPct"]:
         if ekko_clock:
             procs = spellblade_procs_on_hits(ekko_spellblade_casts, ekko_attack_times, SPELLBLADE_CD)
+        elif timed_fight:
+            procs = spellblade_procs_on_hits(timed_spellblade_casts, timed_attacks, SPELLBLADE_CD)
         else:
             procs = min(casts_total, n_autos, 1 + int(window / SPELLBLADE_CD))
         _magic = st["spellbladeMagic"] > 0

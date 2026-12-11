@@ -8,9 +8,19 @@ import pytest
 from web import fight_engine as engine
 
 
+PRACTICE_RUNES = ["Guardian", "Unshakeable", "Second Wind", "Overgrowth", "Nimbus Cloak"]
+
+
 def fizz_regen_per_second(level):
     regen = engine.CHAMPS["Fizz"]["baseStats"]["hpRegen"]
     return (regen["base"] + regen["perLevel"] * engine.level_steps(level)) / 5
+
+
+def test_wukong_nimbus_strike_hits_one_target_once():
+    stats = engine.resolve_stats("Wukong", 15, [], [])
+    fizz = engine.dummy_target(2590, 104, 66)
+    opening = engine.rotation("Wukong", dict(stats, comboOverride=["3"]), fizz, 0.45, 15)
+    assert opening["bySlot"]["3"] == pytest.approx(93, abs=1)
 
 
 @pytest.mark.parametrize(("name", "items", "clip"), [
@@ -20,12 +30,53 @@ def fizz_regen_per_second(level):
     ("Norra", ["morellonomicon"], 25.45),
 ])
 def test_level_fifteen_recording_is_within_ttk_tolerance(name, items, clip):
-    runes = ["Guardian", "Unshakeable", "Second Wind", "Overgrowth", "Nimbus Cloak"]
     fizz = engine.dummy_target(2590, 104, 66)
-    result = engine.duel(name, items, runes, fizz, 15, cap=30)
+    result = engine.duel(name, items, PRACTICE_RUNES, fizz, 15, cap=30)
     assert result is not None and result["ttk"] is not None
     ttk = result["ttk"]
     assert abs(ttk - clip) <= max(1, ttk * 0.15)
+
+
+@pytest.mark.parametrize(("name", "clip"), [("Akali", 10.45), ("Wukong", 14.4)])
+def test_itemless_recording_with_fizz_regeneration(name, clip):
+    fizz = dict(engine.dummy_target(2590, 104, 66), sustainPerSec=fizz_regen_per_second(15))
+    result = engine.duel(name, [], PRACTICE_RUNES, fizz, 15, cap=30)
+    ttk = result["ttk"]
+    assert ttk is not None
+    assert abs(ttk - clip) <= max(1, ttk * 0.15)
+    assert {cast["slot"]: cast["casts"] for cast in result["casts"]}["4"] == 2
+
+
+def test_akali_marks_and_recasts_land_separately():
+    fizz = dict(engine.dummy_target(2590, 104, 66), sustainPerSec=fizz_regen_per_second(15))
+    stats = dict(engine.resolve_stats("Akali", 15, [], PRACTICE_RUNES), fightClock=True)
+
+    def at(time):
+        return engine.rotation("Akali", stats, fizz, time, 15)
+
+    assert at(0.5)["bySlot"]["3"] == pytest.approx(91, abs=1)
+    assert at(0.7)["bySlot"]["3"] - at(0.5)["bySlot"]["3"] == pytest.approx(192, abs=1)
+    assert "P" not in at(0.7)["bySlot"]
+    assert at(1.05)["bySlot"]["P"] == pytest.approx(123.5, abs=1)
+    first_dash = at(4.2)["bySlot"]["4"]
+    assert first_dash == pytest.approx(127, abs=1)
+    assert at(4.3)["bySlot"]["4"] - first_dash == pytest.approx(302, abs=3)
+
+
+def test_wukong_credits_cyclone_ticks_and_pauses_attacks_between_them():
+    fizz = engine.dummy_target(2590, 104, 66)
+    stats = dict(engine.resolve_stats("Wukong", 15, [], PRACTICE_RUNES), fightClock=True)
+    opener = engine.rotation("Wukong", stats, fizz, 0.15, 15)
+    first_staff = engine.rotation("Wukong", stats, fizz, 0.26, 15)
+    assert opener["bySlot"]["3"] == pytest.approx(93, abs=1)
+    assert first_staff["nAutos"] == 1
+    assert first_staff["bySlot"]["1"] == pytest.approx(157, abs=1)
+    before_second_spin = engine.rotation("Wukong", stats, fizz, 5.19, 15)
+    first_tick = engine.rotation("Wukong", stats, fizz, 5.2, 15)
+    full_spin = engine.rotation("Wukong", stats, fizz, 7.19, 15)
+    assert first_tick["bySlot"]["4"] - before_second_spin["bySlot"]["4"] == pytest.approx(91, abs=1)
+    assert full_spin["bySlot"]["4"] - before_second_spin["bySlot"]["4"] == pytest.approx(365, abs=1)
+    assert full_spin["nAutos"] == first_tick["nAutos"]
 
 
 def test_malphite_ground_slam_matches_recorded_item_damage_differences():

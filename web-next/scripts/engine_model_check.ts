@@ -452,6 +452,31 @@ const CARRY = ["essence-reaver", "infinity-edge", "bloodthirster"];
   ok("Norra lands her ult bolts in order without basic attacks during the channel",
      norraBefore.autos === norraDuring.autos && norraDuring.autos === norraAfter.autos
      && Math.round(norraDuring.bySlot["4"]) === 267 && Math.round(norraAfter.bySlot["4"]) === 586);
+
+  const practiceFizz = { ...fizz, sustainPerSec: 3.2 };
+  for (const [label, clip] of [["Akali", 10.45], ["Wukong", 14.4]] as const) {
+    const build = { label, items: [], runes };
+    const sample = headToHead(label, build, build, practiceFizz, 15, false, 5)?.a;
+    ok(`${label} matches the itemless Fizz recording within the practice tolerance`,
+       sample?.expectedTtk != null && sample.median === sample.expectedTtk
+       && Math.abs(sample.expectedTtk - clip) <= Math.max(1, sample.expectedTtk * 0.15));
+  }
+  const akali = (seconds: number) => rotationDetail("Akali",
+    { ...resolveStats("Akali", 15, [], runes), fightClock: true }, practiceFizz, seconds, 15);
+  ok("Akali lands Shuriken Flip's dash and earns Assassin's Mark on her next attack",
+     Math.round(akali(0.5).bySlot["3"]) === 91 && Math.round(akali(0.7).bySlot["3"]) === 283
+     && !akali(0.7).bySlot.P && Math.round(akali(1.05).bySlot.P) === 123);
+  ok("Akali's second Perfect Execution scales with the damage Fizz already took",
+     Math.round(akali(4.2).bySlot["4"]) === 127
+     && Math.abs(akali(4.3).bySlot["4"] - akali(4.2).bySlot["4"] - 302) < 3);
+  const wukongBeforeSecondSpin = at("Wukong", [], 5.19);
+  const wukongSecondSpinFirstTick = at("Wukong", [], 5.2);
+  const wukongSecondSpinEnd = at("Wukong", [], 7.19);
+  ok("Wukong's Golden Staff applies to one attack and Cyclone only counts ticks that land",
+     at("Wukong", [], 0.26).autos === 1 && Math.round(at("Wukong", [], 0.26).bySlot["1"]) === 157
+     && Math.round(wukongSecondSpinFirstTick.bySlot["4"] - wukongBeforeSecondSpin.bySlot["4"]) === 91
+     && Math.round(wukongSecondSpinEnd.bySlot["4"] - wukongBeforeSecondSpin.bySlot["4"]) === 365
+     && wukongSecondSpinFirstTick.autos === wukongSecondSpinEnd.autos);
 }
 
 console.log(`engine model: ${checks - failures}/${checks} checks passed`);

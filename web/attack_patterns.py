@@ -72,6 +72,107 @@ def resonance_procs(hits):
     return procs
 
 
+def akali_actions(window, attack_speed, q_cooldown=None, w_cooldown=None, e_cooldown=None,
+                  has_ultimate=False):
+    actions = []
+    dash_time = 0.65
+
+    def add_casts(slot, first, interval):
+        times = periodic_hits(first, interval, window)
+        actions.extend((time, slot, False) for time in times)
+        return times
+
+    if q_cooldown is not None:
+        add_casts("1", 1.2 if e_cooldown is not None else 0, q_cooldown + 0.4)
+    if w_cooldown is not None:
+        add_casts("2", 3.1, w_cooldown)
+    if e_cooldown is not None:
+        for time in add_casts("3", 0, e_cooldown + dash_time):
+            if time + dash_time <= window + EPS:
+                actions.append((time + dash_time, "3", True))
+    if has_ultimate:
+        first = 1.45 if e_cooldown is not None else 0.45 if q_cooldown is not None else 0
+        if first <= window + EPS:
+            actions.append((first, "4", False))
+        if first + 2.8 <= window + EPS:
+            actions.append((first + 2.8, "4", True))
+    dashes = [(time - 0.1, time + 0.25) for time, slot, recast in actions
+              if (slot == "3" and recast) or slot == "4"]
+    interval = 1 / max(attack_speed, 0.1)
+    first_attack = dash_time + 0.4 if e_cooldown is not None else interval
+    actions.extend((time, "auto", False)
+                   for time in periodic_hits(first_attack, interval, window, dashes))
+    return sorted(actions, key=lambda action: action[0])
+
+
+def wukong_actions(window, attack_speed, nimbus_attack_speed, staff_cooldown, staff_passive_cooldown,
+                   clone_cooldown, clone_duration, clone_damage, nimbus_cooldown, has_ultimate):
+    actions = []
+    spins = (1.2, 5.2) if has_ultimate else ()
+    channels = [(start, start + 2) for start in spins]
+
+    def after_spin(time):
+        return next((end for start, end in channels if start - EPS <= time < end - EPS), time)
+
+    clones = [] if clone_cooldown is None else periodic_hits(0, clone_cooldown, window, channels)
+    strikes = [] if nimbus_cooldown is None else periodic_hits(0, nimbus_cooldown, window, channels)
+
+    def clone_present(time):
+        return any(start <= time < start + clone_duration for start in clones)
+
+    def attack_interval(time):
+        boosted = any(start <= time < start + 4 for start in strikes)
+        return 1 / (nimbus_attack_speed if boosted else attack_speed)
+
+    actions.extend((time, "2", 0, True, False) for time in clones)
+    for time in strikes:
+        actions.append((time, "3", 1, True, False))
+        if clone_present(time + 0.18):
+            actions.append((time + 0.18, "3", clone_damage, False, True))
+    for start in spins:
+        for tick in range(4):
+            time = start + tick / 2
+            actions.append((time, "4", 0.25, tick == 0, False))
+            if clone_present(start) and clone_present(time):
+                actions.append((time, "4", clone_damage / 4, False, True))
+    clone_attacks = []
+    for start in clones:
+        time = after_spin(start + 1.1)
+        while time < start + clone_duration and time <= window + EPS:
+            clone_attacks.append(time)
+            actions.append((time, "auto", clone_damage, False, True))
+            time = after_spin(time + attack_interval(time))
+    attack_ready = 0.3
+    staff_ready = float("inf") if staff_cooldown is None else 0.25
+    passive_ready, last_attack, clone_index = 0, -float("inf"), 0
+    while True:
+        staff_hit = after_spin(max(staff_ready, last_attack + 0.4))
+        normal_hit = after_spin(attack_ready)
+        clone_hit = clone_attacks[clone_index] if clone_index < len(clone_attacks) else float("inf")
+        time = min(staff_hit, normal_hit, clone_hit)
+        if time > window + EPS:
+            break
+        if time == clone_hit:
+            staff_ready = max(time, staff_ready - 0.5)
+            clone_index += 1
+            continue
+        if time == staff_hit:
+            empowered = time >= passive_ready - EPS
+            actions.append((time, "1", 1.5 if empowered else 1, True, False))
+            staff_ready = time + staff_cooldown
+            if empowered:
+                passive_ready = time + staff_passive_cooldown
+            if clone_present(time + 0.1):
+                actions.append((time + 0.1, "1", clone_damage, False, True))
+        else:
+            actions.append((time, "auto", 1, False, False))
+            staff_ready = max(time, staff_ready - 0.5)
+        last_attack = time
+        attack_ready = time + attack_interval(time)
+    return sorted((action for action in actions if action[0] <= window + EPS),
+                  key=lambda action: action[0])
+
+
 def yi_strikes(window, stats, highlander_pct, first, use_highlander):
     strikes = []
     tempo = stats.get("lethalTempo")

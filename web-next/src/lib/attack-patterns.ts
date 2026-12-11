@@ -73,6 +73,126 @@ export function resonanceProcs(hits: number[]): number {
   return procs;
 }
 
+type AkaliAction = { time: number; slot: "1" | "2" | "3" | "4" | "auto"; recast?: boolean };
+
+export function akaliActions(window: number, attackSpeed: number,
+                             qCooldown?: number, wCooldown?: number, eCooldown?: number,
+                             hasUltimate = false): AkaliAction[] {
+  const actions: AkaliAction[] = [];
+  const dashTime = 0.65;
+  const addCasts = (slot: "1" | "2" | "3", first: number, interval: number) => {
+    const times = periodicHits(first, interval, window);
+    actions.push(...times.map((time) => ({ time, slot })));
+    return times;
+  };
+  if (qCooldown != null) addCasts("1", eCooldown != null ? 1.2 : 0, qCooldown + 0.4);
+  if (wCooldown != null) addCasts("2", 3.1, wCooldown);
+  if (eCooldown != null) {
+    // The next cooldown runs from the dash, after consuming the mark.
+    for (const time of addCasts("3", 0, eCooldown + dashTime)) {
+      if (time + dashTime <= window + EPS) actions.push({ time: time + dashTime, slot: "3", recast: true });
+    }
+  }
+  if (hasUltimate) {
+    const first = eCooldown != null ? 1.45 : qCooldown != null ? 0.45 : 0;
+    if (first <= window + EPS) actions.push({ time: first, slot: "4" });
+    // Leave time after the lockout to aim the second dash through the target.
+    if (first + 2.8 <= window + EPS) actions.push({ time: first + 2.8, slot: "4", recast: true });
+  }
+  const dashes = actions.filter(({ slot, recast }) => (slot === "3" && recast) || slot === "4")
+    .map(({ time }) => ({ start: time - 0.1, end: time + 0.25 }));
+  const interval = 1 / Math.max(attackSpeed, 0.1);
+  const firstAttack = eCooldown != null ? dashTime + 0.4 : interval;
+  actions.push(...periodicHits(firstAttack, interval, window, dashes).map((time) => ({
+    time, slot: "auto" as const,
+  })));
+  return actions.sort((a, b) => a.time - b.time);
+}
+
+type WukongAction = {
+  time: number;
+  slot: "auto" | "1" | "2" | "3" | "4";
+  scale: number;
+  cast?: boolean;
+  clone?: boolean;
+};
+
+type WukongCadence = {
+  attackSpeed: number;
+  nimbusAttackSpeed: number;
+  staffCooldown?: number;
+  staffPassiveCooldown: number;
+  cloneCooldown?: number;
+  cloneDuration: number;
+  cloneDamage: number;
+  nimbusCooldown?: number;
+  hasUltimate: boolean;
+};
+
+export function wukongActions(window: number, cadence: WukongCadence): WukongAction[] {
+  const { staffCooldown, staffPassiveCooldown, cloneCooldown, cloneDuration, cloneDamage,
+    nimbusCooldown, hasUltimate } = cadence;
+  const actions: WukongAction[] = [];
+  const spins = hasUltimate ? [1.2, 5.2] : [];
+  const channels = spins.map((start) => ({ start, end: start + 2 }));
+  const afterSpin = (time: number) => channels.find(({ start, end }) =>
+    time >= start - EPS && time < end - EPS)?.end ?? time;
+  const clones = cloneCooldown == null ? [] : periodicHits(0, cloneCooldown, window, channels);
+  const strikes = nimbusCooldown == null ? [] : periodicHits(0, nimbusCooldown, window, channels);
+  const clonePresent = (time: number) => clones.some((start) => start <= time && time < start + cloneDuration);
+  const attackInterval = (time: number) => 1 / (strikes.some((start) => start <= time && time < start + 4)
+    ? cadence.nimbusAttackSpeed : cadence.attackSpeed);
+  for (const time of clones) actions.push({ time, slot: "2", scale: 0, cast: true });
+  for (const time of strikes) {
+    actions.push({ time, slot: "3", scale: 1, cast: true });
+    if (clonePresent(time + 0.18)) actions.push({ time: time + 0.18, slot: "3", scale: cloneDamage, clone: true });
+  }
+  for (const start of spins) {
+    for (let tick = 0; tick < 4; tick++) {
+      const time = start + tick / 2;
+      actions.push({ time, slot: "4", scale: 0.25, cast: tick === 0 });
+      if (clonePresent(start) && clonePresent(time))
+        actions.push({ time, slot: "4", scale: cloneDamage / 4, clone: true });
+    }
+  }
+  const cloneAttacks: number[] = [];
+  for (const start of clones) {
+    for (let time = afterSpin(start + 1.1); time < start + cloneDuration && time <= window + EPS;
+         time = afterSpin(time + attackInterval(time))) {
+      cloneAttacks.push(time);
+      actions.push({ time, slot: "auto", scale: cloneDamage, clone: true });
+    }
+  }
+  let attackReady = 0.3, staffReady = staffCooldown == null ? Infinity : 0.25;
+  let passiveReady = 0, lastAttack = -Infinity, cloneIndex = 0;
+  while (true) {
+    const staffHit = afterSpin(Math.max(staffReady, lastAttack + 0.4));
+    const normalHit = afterSpin(attackReady);
+    const cloneHit = cloneAttacks[cloneIndex] ?? Infinity;
+    const time = Math.min(staffHit, normalHit, cloneHit);
+    if (time > window + EPS) break;
+    if (time === cloneHit) {
+      staffReady = Math.max(time, staffReady - 0.5);
+      cloneIndex++;
+      continue;
+    }
+    if (time === staffHit) {
+      const empowered = time >= passiveReady - EPS;
+      actions.push({ time, slot: "1", scale: empowered ? 1.5 : 1, cast: true });
+      staffReady = time + staffCooldown!;
+      if (empowered) passiveReady = time + staffPassiveCooldown;
+      if (clonePresent(time + 0.1))
+        actions.push({ time: time + 0.1, slot: "1", scale: cloneDamage, clone: true });
+    } else {
+      actions.push({ time, slot: "auto", scale: 1 });
+      staffReady = Math.max(time, staffReady - 0.5);
+    }
+    lastAttack = time;
+    attackReady = time + attackInterval(time);
+  }
+  return actions.filter(({ time }) => time <= window + EPS).sort((a, b) => a.time - b.time);
+}
+
 export type TimedStrike = { time: number; attackRatio: number };
 
 type AttackCadence = {
