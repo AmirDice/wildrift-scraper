@@ -45,6 +45,35 @@ const DUMMY = { label: "dummy", hp: 2600, armor: 90, mr: 60, bonusHp: 900 };
 const BRUISER = { label: "bruiser", hp: 3400, armor: 130, mr: 85, bonusHp: 1700 };
 const CARRY = ["essence-reaver", "infinity-edge", "bloodthirster"];
 
+// Published passive values must change actual damage before any ability cast.
+{
+  const cases: [string, number, string[], number][] = [
+    ["Ambessa", 4, [], 0],
+    ["Ambessa", 5, [], 0.10],
+    ["Ambessa", 9, [], 0.20],
+    ["Ambessa", 13, [], 0.30],
+    ["Ambessa", 5, ["seryldas-grudge"], 0.415],
+    ["Pantheon", 4, [], 0],
+    ["Pantheon", 5, [], 0.10],
+    ["Pantheon", 9, [], 0.20],
+    ["Pantheon", 13, [], 0.30],
+    ["Darius", 2, [], 0.15],
+    ["Darius", 13, [], 0.36],
+    ["Nilah", 1, ["infinity-edge"], 0],
+    ["Nilah", 2, [], 0],
+    ["Nilah", 2, ["infinity-edge"], 0.07],
+    ["Nilah", 2, ["infinity-edge", "essence-reaver"], 0.14],
+  ];
+  for (const [name, level, items, pen] of cases) {
+    const stats = { ...resolveStats(name, level, items, []), fightClock: true, comboOverride: ["auto"] };
+    const [unarmored, armored] = [0, 100].map(armor =>
+      rotationDetail(name, stats, { ...DUMMY, hp: 10000, armor, mr: 0 }, 1, level).autoDamage);
+    ok(`${name} level ${level} passive penetration before casting (${items.join(", ") || "no items"})`,
+      unarmored > 0 && Math.abs(stats.pctPen - pen) < 1e-9
+      && Math.abs(armored - unarmored / (2 - pen)) < 1e-9);
+  }
+}
+
 // ----------------------------------------------- shared effect primitives
 {
   ok("time ramps integrate their stack timeline",

@@ -1238,6 +1238,7 @@ export function resolveStats(name: string, level: number, itemSlugs: string[],
   // kit steroids + conversions
   const f = DATA.formulas[name]?.abilities ?? {};
   st.timedSteroids = [...(st.timedSteroids ?? [])];
+  const critPenRatios: number[] = [];
   for (const [abSlot, ab] of Object.entries<any>(f)) {
     const rank = name === "Master Yi" && abSlot === "4"
       ? ULT_LEVELS.filter((unlock) => level >= unlock).length - 1 : 3;
@@ -1246,7 +1247,11 @@ export function resolveStats(name: string, level: number, itemSlugs: string[],
       if (s.stat === "armorPen") {
         const points = (DATA.champions[name]?.skillOrder?.[abSlot] ?? [])
           .filter((unlock: number) => unlock <= level).length;
-        if (points) st.pctPenFactors.push(scaleVal(s.pct, points - 1, level) / 100);
+        if (points) {
+          const pen = scaleVal(s.pct, points - 1, level) / 100;
+          if (s.from === "crit") critPenRatios.push(pen);
+          else st.pctPenFactors.push(pen);
+        }
         continue;
       }
       // Fishbones uses rocket damage without the minigun speed buff.
@@ -1498,6 +1503,7 @@ export function resolveStats(name: string, level: number, itemSlugs: string[],
     st.physicalVampPct += v;
   }
   let pen = 1;
+  for (const ratio of critPenRatios) st.pctPenFactors.push(ratio * st.crit);
   for (const p of st.pctPenFactors) pen *= 1 - p;
   st.pctPen = 1 - pen;
   return st;

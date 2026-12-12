@@ -131,7 +131,35 @@ def test_ambessa_opener_uses_both_q_casts():
     assert "4" not in at(1.29)["bySlot"]
     assert at(2.2)["castLog"]["1"]["casts"] == 1
     assert at(3)["castLog"]["1"]["casts"] == 2
-    assert at(3)["bySlot"]["1"] - at(2.2)["bySlot"]["1"] == pytest.approx(211, abs=6)
+    assert at(3)["bySlot"]["1"] - at(2.2)["bySlot"]["1"] == pytest.approx(217, abs=6)
+
+
+@pytest.mark.parametrize(("name", "level", "items", "pen"), [
+    ("Ambessa", 4, [], 0),
+    ("Ambessa", 5, [], 0.10),
+    ("Ambessa", 9, [], 0.20),
+    ("Ambessa", 13, [], 0.30),
+    ("Ambessa", 5, ["seryldas-grudge"], 0.415),
+    ("Pantheon", 4, [], 0),
+    ("Pantheon", 5, [], 0.10),
+    ("Pantheon", 9, [], 0.20),
+    ("Pantheon", 13, [], 0.30),
+    ("Darius", 2, [], 0.15),
+    ("Darius", 13, [], 0.36),
+    ("Nilah", 1, ["infinity-edge"], 0),
+    ("Nilah", 2, [], 0),
+    ("Nilah", 2, ["infinity-edge"], 0.07),
+    ("Nilah", 2, ["infinity-edge", "essence-reaver"], 0.14),
+])
+def test_passive_armor_penetration_changes_damage_without_casting(name, level, items, pen):
+    stats = dict(engine.resolve_stats(name, level, items, []), fightClock=True, comboOverride=["auto"])
+    unarmored, armored = [
+        engine.rotation(name, stats, engine.dummy_target(10000, armor, 0), 1, level)["autoDmg"]
+        for armor in (0, 100)
+    ]
+    assert unarmored > 0
+    assert stats["pctPen"] == pytest.approx(pen)
+    assert armored == pytest.approx(unarmored / (2 - pen))
 
 
 def test_graves_q_phases_and_pellets_match_the_armor_penetration_clip():

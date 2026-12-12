@@ -685,17 +685,15 @@
             "when": "per cast"
           }
         ],
-        "effects": [
+        "steroids": [
           {
-            "kind": "armorPen",
+            "stat": "armorPen",
             "pct": [
               10,
               20,
               30
             ]
-          }
-        ],
-        "steroids": [
+          },
           {
             "stat": "damageReduction",
             "pct": [
@@ -2769,9 +2767,9 @@
             "when": "per cast"
           }
         ],
-        "effects": [
+        "steroids": [
           {
-            "kind": "armorPen",
+            "stat": "armorPen",
             "pct": [
               10,
               20,
@@ -2779,7 +2777,6 @@
             ]
           }
         ],
-        "steroids": [],
         "defensive": [],
         "unmodeled": [
           "Thrown spear deals 30 (Comet Spear damage) physical damage and slows by 50% for 2 seconds",
@@ -17610,6 +17607,11 @@
         ],
         "steroids": [
           {
+            "stat": "armorPen",
+            "pct": 28,
+            "from": "crit"
+          },
+          {
             "stat": "attackSpeed",
             "pct": 14,
             "note": "Gained for 4s after Formless Blade hits an enemy; also gains 125 bonus attack range"
@@ -17617,7 +17619,6 @@
         ],
         "defensive": [],
         "unmodeled": [
-          "Passive: gains 28% of current Critical Strike Chance as Armor Pen Rate",
           "Every 1% Critical Rate increases damage by 1%",
           "After hitting, attacks deal 100% physical damage to enemies in a cone for 4s",
           "Damage against non-champion units reduced by 80%; damage ratio to monsters 25%",

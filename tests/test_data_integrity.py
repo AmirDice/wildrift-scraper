@@ -161,10 +161,12 @@ class TestCuratedFilesMatchTheRoster:
         listed = set(load(DATA / "ult_shape.json")["aoeUlts"])
         assert listed <= names, f"ult_shape names unknown champions: {sorted(listed - names)}"
 
-    def test_kit_amps_point_at_real_champions(self, formulas):
+    def test_kit_amps_point_at_real_champions(self):
+        from web.ability_data import load_ability_formulas
+
         amps = load(DATA / "kit_amps.json")["champions"]
-        assert set(amps) <= set(records(formulas)), (
-            f"kit_amps names unknown champions: {sorted(set(amps) - set(records(formulas)))}")
+        unknown = set(amps) - set(load_ability_formulas())
+        assert not unknown, f"kit_amps names unknown champion kits: {sorted(unknown)}"
 
 
 # --------------------------------------------------------------------------
@@ -190,9 +192,9 @@ class TestDerivedDataIsFresh:
         this applies the SAME overlays the exporter does and compares the whole
         thing.
         """
-        from scripts.export_engine_data import build_engine_formulas
+        from web.ability_data import load_ability_formulas
 
-        expected = build_engine_formulas(load(DATA / "champion_combos.json")["champions"])
+        expected = load_ability_formulas()
 
         assert load(WEB / "engine.json")["formulas"] == expected, (
             "engine.json is stale; re-run python -m scripts.export_engine_data")
@@ -312,6 +314,16 @@ class TestDerivedDataIsFresh:
         issues = check_alignment(fight_engine.FORMULAS, load(WEB / "engine.json"),
                                  load(WEB / "champion_details.json"), champions)
         assert not issues, "\n".join(issues)
+
+    def test_alignment_detects_an_armor_penetration_rule_missing_from_both_engines(self, champions):
+        from scripts.audit_ability_alignment import check_alignment
+
+        engine = load(WEB / "engine.json")
+        formulas = engine["formulas"]
+        formulas["Pantheon"]["abilities"]["4"]["steroids"] = []
+
+        issues = check_alignment(formulas, engine, load(WEB / "champion_details.json"), champions)
+        assert "Pantheon R passive armor penetration differs from the ability card" in issues
 
 
 class TestKaynBaseStats:

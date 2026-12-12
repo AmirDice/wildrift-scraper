@@ -6,6 +6,7 @@ import csv
 import json
 import math
 from pathlib import Path
+import re
 
 from web.ability_data import (
     DATA, SCRIPTED_CASTS, STANDARD_CAST_CATEGORIES, ability_page_kit_name, load_ability_formulas,
@@ -25,6 +26,14 @@ TIMING_FIELDS = (
     "castS", "minCastS", "channelS", "maxChannelS", "activationToReleaseS",
     "activationToEffectS", "tetherS", "candidateCastS", "minAlternateCastS", "castReductionSPerBonusAs",
 )
+ARMOR_PEN_TEXT = re.compile(r"\barmor\s+pen(?:etration)?\b", re.I)
+PASSIVE_ARMOR_PEN = re.compile(r"\bpassive\s*:\s*gains?\s+([^.;]+?)\s+armor\s+pen(?:etration)?\b", re.I)
+PENDING_COMBAT_EFFECTS = {
+    ("K'Sante", "4", "tooltip"): "All Out grants bonus-armor penetration only during the transformation.",
+    ("Talon", "1", "tooltip"): "Armor penetration changes the dash and cast speeds.",
+    ("Tryndamere", "4", "invulnerability"): "Undying Rage prevents death in a duel while active.",
+    ("Yasuo", "4", "armorPen"): "Last Breath grants bonus-armor penetration on critical strikes for 15 seconds.",
+}
 
 
 def read(path):
@@ -136,6 +145,29 @@ def check_alignment(formulas, engine, details, source):
             expected = [f"{value:g}" if isinstance(value, (int, float)) else value for value in cooldowns]
             if card["cooldowns"] != expected:
                 issues.append(f"{label} ability card cooldowns differ from the engine")
+            text = source_card["text"]
+            passive = PASSIVE_ARMOR_PEN.search(text)
+            if passive:
+                benefit = passive[1]
+                rates = [float(pct) for pct in re.findall(r"(\d+(?:\.\d+)?)%", benefit)]
+                from_stat = "crit" if "critical strike chance" in benefit.lower() else None
+                expected_rate = rates[0] if len(rates) == 1 else rates
+                if not rates or not any(steroid.get("stat") == "armorPen"
+                                        and steroid.get("pct") == expected_rate
+                                        and steroid.get("from") == from_stat
+                                        and not steroid.get("durationS")
+                                        for steroid in formula.get("steroids", [])):
+                    issues.append(f"{label} passive armor penetration differs from the ability card")
+            elif ARMOR_PEN_TEXT.search(text):
+                has_effect = any(effect.get("kind") == "armorPen" for effect in formula.get("effects", []))
+                if not has_effect and (champion["name"], slot, "tooltip") not in PENDING_COMBAT_EFFECTS:
+                    issues.append(f"{label} has an unreviewed armor penetration rule")
+    for name, record in formulas.items():
+        for slot, ability in record.get("abilities", {}).items():
+            for effect in ability.get("effects", []):
+                kind = effect.get("kind")
+                if (name, slot, kind) not in PENDING_COMBAT_EFFECTS:
+                    issues.append(f"{name} {SLOTS[slot]} has an unreviewed combat effect {kind}")
     return (issues + timing_issues(formulas, engine.get("combatTiming", {}))
             + cast_reference_issues(formulas, read(DATA / CAST_REFERENCES)))
 
@@ -176,6 +208,8 @@ def timing_inventory(formulas, timing, details):
             for kind in ("damage", "defensive", "steroids"):
                 notes.extend(component["unmodeled"] for component in ability.get(kind, [])
                              if component.get("unmodeled") and not component.get("dropped"))
+            pending = [note for (name, pending_slot, _), note in PENDING_COMBAT_EFFECTS.items()
+                       if name == champion and pending_slot == slot]
             rows.append({
                 "champion": champion,
                 "slot": SLOTS[slot],
@@ -192,6 +226,7 @@ def timing_inventory(formulas, timing, details):
                 "component_impact_offsets_s": ", ".join(f"{time:g}" for time in events),
                 "shared_timing_rules": json.dumps(variants, ensure_ascii=False) if variants else "",
                 "mechanics_notes": " | ".join(str(note) for note in dict.fromkeys(notes)),
+                "pending_combat_effects": " | ".join(pending),
                 "ability_page_tooltip": card_text.get((champion, slot), ""),
             })
     return rows
@@ -216,6 +251,8 @@ def main():
         print(f"{status}: {count}")
     for issue in issues:
         print(issue)
+    for (name, slot, _), note in PENDING_COMBAT_EFFECTS.items():
+        print(f"Pending combat effect for {name} {SLOTS[slot]}. {note}")
     print(f"{len(issues)} data alignment issues")
     return int(bool(issues))
 

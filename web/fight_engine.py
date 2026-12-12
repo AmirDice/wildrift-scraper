@@ -733,7 +733,6 @@ def resolve_stats(name: str, level: int, item_slugs: list[str],
         "baseAs": attack_speed_ratio(
             name, bs.get("attackSpeed", {}).get("base", 0.75) or 0.75),
         "crit": 0.0, "critMult": BASE_CRIT_MULT, "critDamagePerExcessCrit": 0.0,
-        "ultimateArmorPen": [],
         "ultimateInvulnS": 0.0,
         "critDisabled": 0.0,
         # Real per-champion mana, scraped at last. A manaless kit has no entry
@@ -1683,18 +1682,14 @@ def resolve_stats(name: str, level: int, item_slugs: list[str],
     # kit steroids (max rank), incl. conversions like Warpath bonusMS -> AD
     f = FORMULAS.get(name, {}).get("abilities", {})
     st["timedSteroids"] = list(st.get("timedSteroids") or [])
+    crit_pen_ratios = []
     for _ab_slot, ab in f.items():
         rank = (sum(unlock <= level for unlock in ULT_LEVELS) - 1
                 if name == "Master Yi" and _ab_slot == "4" else 3)
         if rank < 0:
             continue
         for effect in ab.get("effects") or []:
-            if _ab_slot == "4" and effect.get("kind") == "armorPen":
-                st["ultimateArmorPen"].append({
-                    "pct": _scale_val(effect.get("pct"), 3, level) / 100.0,
-                    "durationS": float(effect.get("durationS") or 0.0),
-                })
-            elif _ab_slot == "4" and effect.get("kind") == "invulnerability":
+            if _ab_slot == "4" and effect.get("kind") == "invulnerability":
                 st["ultimateInvulnS"] = max(
                     st.get("ultimateInvulnS", 0.0),
                     float(effect.get("durationS") or 0.0))
@@ -1704,7 +1699,11 @@ def resolve_stats(name: str, level: int, item_slugs: list[str],
                 order = (GUIDE_META.get(name) or {}).get("skillOrder") or {}
                 points = sum(unlock <= level for unlock in order.get(_ab_slot, []))
                 if points:
-                    st["pctPenFactors"].append(_scale_val(s.get("pct"), points - 1, level) / 100)
+                    pen = _scale_val(s.get("pct"), points - 1, level) / 100
+                    if s.get("from") == "crit":
+                        crit_pen_ratios.append(pen)
+                    else:
+                        st["pctPenFactors"].append(pen)
                 continue
             # Rockets use the Fishbones damage component. Pow-Pow's speed
             # belongs to the minigun, and Get Excited needs a prior takedown.
@@ -1990,6 +1989,7 @@ def resolve_stats(name: str, level: int, item_slugs: list[str],
         st["onHitPhys"] += _clone_dps / max(st["as"], 0.1)
 
     pct_pen = 1.0
+    st["pctPenFactors"].extend(ratio * st["crit"] for ratio in crit_pen_ratios)
     for p in st["pctPenFactors"]:
         pct_pen *= (1 - p)
     st["pctPen"] = 1 - pct_pen
@@ -2854,7 +2854,6 @@ def _for_window(name: str, st: dict, window: float) -> dict:
     delayed = st.get("delayedStats") or []
     attack_ramps = st.get("attackRampDefenses") or []
     if (not timed and not slows and not delayed and not attack_ramps
-            and not st.get("ultimateArmorPen")
             and not st.get("lethalTempo")) or window <= 0:
         return st
     haste_m = 100 / (100 + st["haste"])
@@ -2920,13 +2919,6 @@ def _for_window(name: str, st: dict, window: float) -> dict:
     if delayed_tenacity:
         adj["tenacity"] = 1 - ((1 - st.get("tenacity", 0.0))
                                * (1 - delayed_tenacity))
-    if st.get("ultimateArmorPen"):
-        pen_factors = list(st.get("pctPenFactors") or [])
-        for effect in st["ultimateArmorPen"]:
-            uptime = min(1.0, effect["durationS"] / window) if effect["durationS"] else 1.0
-            if effect["pct"] and uptime:
-                pen_factors.append(effect["pct"] * uptime)
-        adj["pctPenFactors"] = pen_factors
     if slows:
         scheduled_slow = 0.0
         for effect in slows:
