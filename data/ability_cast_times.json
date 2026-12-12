@@ -1,5 +1,5 @@
 {
-  "_note": "Wild Rift timing references for reviewing the simulator. The fallback is an estimate for standard casts. A cast, channel, travel time, delayed impact, and action lockout are separate measurements. Candidate values require a Wild Rift source or footage.",
+  "_note": "Wild Rift cast and combat timing references. Standard casts use the shared estimate where no documented timing or authored schedule exists. Cast, travel, delayed impact, and action lockout are separate.",
   "standardCastEstimateS": 0.25,
   "champions": {
     "Aatrox": {
@@ -20,6 +20,10 @@
         },
         "2": {
           "castS": 0.25
+        },
+        "4": {
+          "castS": 0.25,
+          "note": "Initial summon. Tibbers' pounce and attacks have their own timing."
         }
       }
     },
@@ -29,6 +33,23 @@
         "4": {
           "castS": 0.25,
           "note": "Arrow flight adds distance-dependent time to impact."
+        }
+      }
+    },
+    "Bard": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Bard",
+      "slots": {
+        "2": {
+          "castS": 0.25,
+          "note": "Shrine pickup determines the heal's actual onset."
+        }
+      }
+    },
+    "Blitzcrank": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Blitzcrank",
+      "slots": {
+        "4": {
+          "castS": 0.25
         }
       }
     },
@@ -65,6 +86,15 @@
         "4": {
           "castS": 0.5,
           "note": "Outgoing and return contacts depend on distance and recast timing."
+        }
+      }
+    },
+    "Evelynn": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Evelynn",
+      "slots": {
+        "2": {
+          "castS": 0.25,
+          "note": "The mark matures separately before the full charm."
         }
       }
     },
@@ -116,6 +146,9 @@
         "1": {
           "castS": 0,
           "note": "The initial self-buff is instant. Damage arrives with the empowered basic attack."
+        },
+        "4": {
+          "castS": 0.435
         }
       }
     },
@@ -137,6 +170,24 @@
         }
       }
     },
+    "Gwen": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Gwen",
+      "slots": {
+        "4": {
+          "castS": 0.3,
+          "note": "Needlework's cast timing and individual projectiles are separate."
+        }
+      }
+    },
+    "Heimerdinger": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Heimerdinger",
+      "slots": {
+        "1": {
+          "castS": 0.25,
+          "note": "The turret starts its own attack schedule after placement."
+        }
+      }
+    },
     "Janna": {
       "source": "https://wiki.leagueoflegends.com/en-us/WR:Janna",
       "slots": {
@@ -144,6 +195,10 @@
           "castS": 0,
           "activationToReleaseS": 0.75,
           "note": "The tornado charges before launch. Travel from launch to contact depends on range."
+        },
+        "3": {
+          "castS": 0,
+          "note": "Instant shield activation."
         }
       }
     },
@@ -153,6 +208,15 @@
         "2": {
           "castS": 0,
           "note": "Empower modifies the next attack. Record the attack or leap contact separately."
+        }
+      }
+    },
+    "Jhin": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Jhin",
+      "slots": {
+        "2": {
+          "castS": 0.75,
+          "note": "Projectile travel follows the wind-up."
         }
       }
     },
@@ -166,6 +230,40 @@
         "4": {
           "castS": 0.6,
           "note": "Projectile travel and damage ramp depend on distance."
+        },
+        "3": {
+          "castS": 0,
+          "note": "The chompers need time to arm."
+        }
+      }
+    },
+    "Karma": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Karma",
+      "slots": {
+        "3": {
+          "castS": 0,
+          "note": "Instant shield activation."
+        }
+      }
+    },
+    "Kayle": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Kayle",
+      "slots": {
+        "2": {
+          "castS": 0.25
+        },
+        "4": {
+          "castS": 0.5,
+          "note": "Invulnerability and the final sword damage have separate timings."
+        }
+      }
+    },
+    "Kennen": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Kennen",
+      "slots": {
+        "4": {
+          "castS": 0.25,
+          "note": "Individual storm ticks follow activation."
         }
       }
     },
@@ -194,6 +292,10 @@
         "3": {
           "castS": 0,
           "note": "Applies a different effect depending on whether the target is friendly or hostile."
+        },
+        "4": {
+          "castS": 0,
+          "note": "Instant buff activation."
         }
       }
     },
@@ -210,6 +312,37 @@
         },
         "4": {
           "castS": 1
+        },
+        "2": {
+          "castS": 0,
+          "note": "The shield projectile still travels."
+        }
+      }
+    },
+    "Maokai": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Maokai",
+      "slots": {
+        "1": {
+          "castS": 0.3
+        }
+      }
+    },
+    "Milio": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Milio",
+      "slots": {
+        "2": {
+          "castS": 0.25
+        },
+        "3": {
+          "castS": 0.25
+        }
+      }
+    },
+    "Miss Fortune": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Miss_Fortune",
+      "slots": {
+        "1": {
+          "note": "The cast follows her basic attack timer."
         }
       }
     },
@@ -232,6 +365,23 @@
           "castS": 0.35,
           "tetherS": 3,
           "note": "Initial damage is separate from the second hit, which requires the tether to hold."
+        },
+        "3": {
+          "castS": 0,
+          "note": "Instant shield activation."
+        }
+      }
+    },
+    "Nami": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Nami",
+      "slots": {
+        "2": {
+          "castS": 0.25,
+          "note": "Bounce travel follows the initial cast."
+        },
+        "3": {
+          "castS": 0,
+          "note": "Instant buff activation."
         }
       }
     },
@@ -241,6 +391,15 @@
         "1": {
           "castS": 0,
           "note": "The reset arms an attack. Its damage is applied at basic-attack impact."
+        }
+      }
+    },
+    "Nautilus": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Nautilus",
+      "slots": {
+        "4": {
+          "castS": 0.46,
+          "note": "Travel continues after cast completion."
         }
       }
     },
@@ -260,6 +419,10 @@
         "4": {
           "castS": 0.5,
           "note": "The ball's location matters. Casting can be buffered while the ball travels."
+        },
+        "3": {
+          "castS": 0,
+          "note": "The Ball still travels to the shield target."
         }
       }
     },
@@ -335,12 +498,38 @@
         }
       }
     },
+    "Thresh": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Thresh",
+      "slots": {
+        "2": {
+          "castS": 0,
+          "note": "Lantern travel and pickup are separate."
+        }
+      }
+    },
+    "Tristana": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Tristana",
+      "slots": {
+        "3": {
+          "note": "The cast follows her basic attack windup."
+        }
+      }
+    },
     "Twisted Fate": {
       "source": "https://wiki.leagueoflegends.com/en-us/WR:Twisted_Fate",
       "slots": {
         "1": {
           "castS": 0.25,
           "note": "Wild Cards fires line projectiles. Impact follows travel."
+        }
+      }
+    },
+    "Varus": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Varus",
+      "slots": {
+        "3": {
+          "castS": 0.35,
+          "note": "Arrow flight follows the cast."
         }
       }
     },
@@ -359,6 +548,24 @@
         "2": {
           "castS": 0.25,
           "note": "The Wild Rift reference lists a 1.2-second meteor delay. Measure its origin relative to cast completion."
+        }
+      }
+    },
+    "Vex": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Vex",
+      "slots": {
+        "1": {
+          "castS": 0.15,
+          "note": "Projectile travel follows the cast."
+        }
+      }
+    },
+    "Vladimir": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Vladimir",
+      "slots": {
+        "4": {
+          "castS": 0,
+          "note": "The mark is applied instantly and damage is delayed."
         }
       }
     },
@@ -391,6 +598,30 @@
         }
       }
     },
+    "Zilean": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Zilean",
+      "slots": {
+        "1": {
+          "castS": 0.25,
+          "note": "Bomb travel and detonation have separate timings."
+        },
+        "3": {
+          "castS": 0
+        },
+        "4": {
+          "castS": 0
+        }
+      }
+    },
+    "Zoe": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Zoe",
+      "slots": {
+        "3": {
+          "castS": 0.25,
+          "note": "Travel and the later sleep onset have separate timings."
+        }
+      }
+    },
     "Zyra": {
       "source": "https://wiki.leagueoflegends.com/en-us/WR:Zyra",
       "slots": {
@@ -400,5 +631,113 @@
         }
       }
     }
+  },
+  "standardCasts": {
+    "Aatrox": {"skillshot": "2"},
+    "Ahri": {"skillshot": "13"},
+    "Akshan": {"skillshot": "1"},
+    "Alistar": {"area": "1"},
+    "Amumu": {"area": "34"},
+    "Annie": {"area": "4"},
+    "Ashe": {"skillshot": "234"},
+    "Aurelion Sol": {"area": "3"},
+    "Aurora": {"skillshot": "1"},
+    "Bard": {"skillshot": "1", "ally": "2"},
+    "Blitzcrank": {"skillshot": "1", "area": "4"},
+    "Brand": {"skillshot": "1", "area": "2", "targeted": "34"},
+    "Braum": {"skillshot": "1"},
+    "Caitlyn": {"area": "2"},
+    "Cho'Gath": {"area": "12", "targeted": "4"},
+    "Corki": {"area": "1", "skillshot": "4"},
+    "Dr. Mundo": {"skillshot": "1"},
+    "Draven": {"skillshot": "3"},
+    "Evelynn": {"skillshot": "1", "targeted": "2"},
+    "Ezreal": {"skillshot": "12"},
+    "Fiddlesticks": {"targeted": "1", "area": "3"},
+    "Fizz": {"skillshot": "4"},
+    "Galio": {"skillshot": "1"},
+    "Gragas": {"area": "14"},
+    "Graves": {"skillshot": "14", "area": "2"},
+    "Gwen": {"skillshot": "4"},
+    "Heimerdinger": {"area": "13", "skillshot": "2"},
+    "Irelia": {"skillshot": "4"},
+    "Jarvan IV": {"skillshot": "1", "area": "3"},
+    "Jhin": {"targeted": "1", "skillshot": "2", "area": "3"},
+    "Jinx": {"area": "3"},
+    "Kalista": {"skillshot": "1"},
+    "Karma": {"skillshot": "1", "targeted": "2", "area": "4"},
+    "Kassadin": {"targeted": "1", "area": "3"},
+    "Kayle": {"skillshot": "1", "ally": "2"},
+    "Kennen": {"skillshot": "1"},
+    "Kha'Zix": {"targeted": "1", "skillshot": "2"},
+    "Kog'Maw": {"skillshot": "13", "area": "4"},
+    "Lee Sin": {"skillshot": "1", "area": "3", "targeted": "4"},
+    "Leona": {"skillshot": "3", "area": "4"},
+    "Lillia": {"area": "1", "skillshot": "3"},
+    "Lissandra": {"skillshot": "13", "targeted": "4"},
+    "Lucian": {"targeted": "1", "skillshot": "2"},
+    "Lulu": {"skillshot": "1"},
+    "Lux": {"skillshot": "1", "area": "3"},
+    "Malphite": {"targeted": "1", "area": "3"},
+    "Maokai": {"area": "13"},
+    "Mel": {"area": "1", "skillshot": "3"},
+    "Milio": {"skillshot": "1", "ally": "23"},
+    "Miss Fortune": {"area": "3"},
+    "Mordekaiser": {"area": "3"},
+    "Morgana": {"skillshot": "1", "area": "2"},
+    "Nami": {"area": "1", "ally": "2", "skillshot": "4"},
+    "Nasus": {"targeted": "2", "area": "3"},
+    "Nautilus": {"targeted": "4"},
+    "Nilah": {"skillshot": "1"},
+    "Nocturne": {"skillshot": "1", "targeted": "3"},
+    "Nunu & Willump": {"targeted": "1"},
+    "Olaf": {"skillshot": "1", "targeted": "3"},
+    "Orianna": {"skillshot": "1"},
+    "Ornn": {"skillshot": "1"},
+    "Poppy": {"area": "1"},
+    "Rakan": {"skillshot": "1"},
+    "Rammus": {"targeted": "3"},
+    "Renekton": {"area": "1"},
+    "Rengar": {"skillshot": "3"},
+    "Riven": {"area": "2", "skillshot": "4"},
+    "Rumble": {"skillshot": "3", "area": "4"},
+    "Ryze": {"skillshot": "1", "targeted": "23"},
+    "Samira": {"skillshot": "1"},
+    "Senna": {"skillshot": "2"},
+    "Seraphine": {"area": "1", "skillshot": "3"},
+    "Sett": {"area": "3"},
+    "Shyvana": {"skillshot": "3"},
+    "Singed": {"area": "2", "targeted": "3"},
+    "Sion": {"skillshot": "3"},
+    "Sivir": {"skillshot": "1"},
+    "Smolder": {"targeted": "1", "skillshot": "2"},
+    "Sona": {"skillshot": "4"},
+    "Soraka": {"area": "13", "ally": "2"},
+    "Swain": {"area": "12", "skillshot": "3"},
+    "Sylas": {"skillshot": "1", "targeted": "4"},
+    "Syndra": {"area": "1", "skillshot": "3", "targeted": "4"},
+    "Taliyah": {"skillshot": "1", "area": "23"},
+    "Talon": {"skillshot": "2"},
+    "Teemo": {"targeted": "1", "area": "4"},
+    "Thresh": {"area": "34"},
+    "Tristana": {"targeted": "4"},
+    "Twisted Fate": {"skillshot": "1"},
+    "Twitch": {"area": "2"},
+    "Urgot": {"area": "1", "skillshot": "4"},
+    "Varus": {"area": "3", "skillshot": "4"},
+    "Vayne": {"targeted": "3"},
+    "Veigar": {"skillshot": "1", "area": "23", "targeted": "4"},
+    "Vel'Koz": {"skillshot": "12", "area": "3"},
+    "Vex": {"skillshot": "14", "area": "3"},
+    "Viktor": {"targeted": "1", "area": "24"},
+    "Vladimir": {"targeted": "1", "area": "4"},
+    "Volibear": {"targeted": "2", "area": "3"},
+    "Xayah": {"skillshot": "1"},
+    "Yuumi": {"skillshot": "1"},
+    "Zed": {"skillshot": "1"},
+    "Zeri": {"skillshot": "2"},
+    "Ziggs": {"area": "123"},
+    "Zoe": {"skillshot": "13"},
+    "Zyra": {"area": "14", "skillshot": "3"}
   }
 }

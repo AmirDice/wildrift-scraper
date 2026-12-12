@@ -149,6 +149,11 @@ def heal_target(name: str, slot: str) -> str:
 
 
 def _defensive_cast_count(name, slot, ability, st, window):
+    cast = ability.get("castTiming", {})
+    if st.get("fightClock") and cast.get("allyCast"):
+        window -= cast["impactS"]
+        if window < -1e-9:
+            return 0
     if slot == "4":
         return 1
     timing = COMBAT_TIMING.get(name, {}).get("spells", {}).get(slot, {})
@@ -3813,8 +3818,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                 continue
             first_casts[slot] = next_cast
             timing = f[slot].get("castTiming")
-            # The generic opener reserves time for animation recovery and weaving.
-            next_cast += max(0.45, timing["lockS"]) if timing else 0.45
+            minimum = 0 if timing and timing.get("defaultCategory") else 0.45
+            next_cast += max(minimum, (timing or {}).get("lockS", 0))
     if ekko_clock and combo_override is None and "4" in first_casts:
         first_casts["4"] = max(first_casts["4"], 3.25)
     ekko_ult = first_casts.get("4")
@@ -4283,7 +4288,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             total_hits = timed_component_hits(c, cast_window if fight_clock else window) * component_casts
             if cast_timing and casts:
                 offsets = c.get("hitTimesS") or [0]
-                shift = max(0, cast_timing["impactS"] - min(offsets))
+                shift = (0 if cast_timing.get("defaultCategory") and c.get("hitTimesS")
+                         else max(0, cast_timing["impactS"] - min(offsets)))
                 times = timeline or [first_cast + i * max(cd, 0.75) for i in range(casts)]
                 if c.get("oncePerFight"):
                     times = times[:1]

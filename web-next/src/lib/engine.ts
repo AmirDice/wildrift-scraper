@@ -2742,7 +2742,8 @@ export function rotation(name: string, st: any, target: any, window: number,
       if (slot === "P" || unlearned(slot) || !f[slot] || firstCasts.has(slot)) continue;
       if (!(f[slot].damage ?? []).some((c: any) => !c.alt && !c.dropped) && !(yi && slot === "4")) continue;
       firstCasts.set(slot, nextCast);
-      nextCast += Math.max(FIGHT_ACTION_SEC, f[slot].castTiming?.lockS ?? 0);
+      const timing = f[slot].castTiming;
+      nextCast += timing?.defaultCategory ? timing.lockS : Math.max(FIGHT_ACTION_SEC, timing?.lockS ?? 0);
     }
   }
   if (ekkoClock && !st.comboOverride && firstCasts.has("4")) {
@@ -3165,7 +3166,8 @@ export function rotation(name: string, st: any, target: any, window: number,
       let totalHits = timedComponentHits(c, st.fightClock ? castWindow : window) * componentCasts;
       if (castTiming && casts) {
         const offsets: number[] = c.hitTimesS?.length ? c.hitTimesS : [0];
-        const shift = Math.max(0, castTiming.impactS - Math.min(...offsets));
+        const shift = castTiming.defaultCategory && c.hitTimesS?.length
+          ? 0 : Math.max(0, castTiming.impactS - Math.min(...offsets));
         let times = timeline ?? Array.from({ length: casts }, (_, i) => firstCast + i * Math.max(cd, 0.75));
         if (c.oncePerFight) times = times.slice(0, 1);
         const hits = times.reduce((count, time) =>
@@ -4352,6 +4354,11 @@ const SUSTAIN_REF_WINDOW = 8;
 const SUSTAIN_REF_TARGET = { label: "ref", hp: 2600, armor: 90, mr: 60, bonusHp: 900 };
 
 function defensiveCastCount(name: string, slot: string, ability: any, st: any, window: number): number {
+  const cast = ability.castTiming;
+  if (st.fightClock && cast?.allyCast) {
+    window -= cast.impactS;
+    if (window < -1e-9) return 0;
+  }
   if (slot === "4") return 1;
   const timing = DATA.combatTiming?.[name]?.spells?.[slot];
   const base = timing?.recharge ?? (ability.cooldowns?.length ? ability.cooldowns : 8);

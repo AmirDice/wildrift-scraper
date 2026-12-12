@@ -538,5 +538,21 @@ for (const [champion, slot, impact] of [
      before.casts[slot]?.casts === 1 && !before.bySlot[slot] && after.bySlot[slot] > 0);
 }
 
+for (const [champion, slot] of [["Ahri", "3"], ["Brand", "2"], ["Teemo", "1"]] as const) {
+  const stats = { ...resolveStats(champion, 15, [], []), fightClock: true, comboOverride: [slot] };
+  ok(`${champion} uses the standard cast timing`,
+     !rotationDetail(champion, stats, DUMMY, 0.24, 15).bySlot[slot]
+     && rotationDetail(champion, stats, DUMMY, 0.25, 15).bySlot[slot] > 0);
+}
+{
+  const brand = { ...resolveStats("Brand", 15, [], []), fightClock: true, comboOverride: ["1", "2"] };
+  const nami = { ...resolveStats("Nami", 15, [], []), fightClock: true };
+  ok("Standard casts use quarter-second opener spacing",
+     !rotationDetail("Brand", brand, DUMMY, 0.49, 15).bySlot["2"]
+     && rotationDetail("Brand", brand, DUMMY, 0.5, 15).bySlot["2"] > 0);
+  ok("A targeted ally heal waits for its cast",
+     kitSustain("Nami", nami, 15, 0.24, "ally") === 0 && kitSustain("Nami", nami, 15, 0.25, "ally") > 0);
+}
+
 console.log(`engine model: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);

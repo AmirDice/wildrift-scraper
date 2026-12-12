@@ -7,7 +7,9 @@ import json
 import math
 from pathlib import Path
 
-from web.ability_data import DATA, ability_page_kit_name, load_ability_formulas
+from web.ability_data import (
+    DATA, SCRIPTED_CASTS, STANDARD_CAST_CATEGORIES, ability_page_kit_name, load_ability_formulas,
+)
 
 WEB = DATA.parent / "web-next" / "src" / "data"
 SLOTS = {"P": "Passive", "1": "Q", "2": "W", "3": "E", "4": "R"}
@@ -17,10 +19,6 @@ SHARED_RULES = {
     "kitAmps": ("kit_amps.json", "champions"),
     "abilityAoe": ("ability_aoe.json", "champions"),
     "healTargets": ("heal_targets.json", "champions"),
-}
-CODE_TIMING = {
-    "Akali": "1234", "Darius": "124", "Diana": "1234", "Ekko": "134",
-    "Hwei": "1234", "Katarina": "1234", "Norra": "1234", "Wukong": "1234",
 }
 CAST_REFERENCES = "ability_cast_times.json"
 TIMING_FIELDS = (
@@ -93,6 +91,16 @@ def cast_reference_issues(formulas, references):
                     issues.append(f"{label} has invalid {key} {value}")
             if max(profile.get("minCastS", 0), profile.get("minAlternateCastS", 0)) > profile.get("castS", 0):
                 issues.append(f"{label} has a minimum cast longer than its base cast")
+    for champion, groups in references.get("standardCasts", {}).items():
+        abilities = formulas.get(champion, {}).get("abilities", {})
+        seen = set()
+        for category, slots in groups.items():
+            if category not in STANDARD_CAST_CATEGORIES:
+                issues.append(f"{champion} has unknown cast category {category}")
+            for slot in slots:
+                if slot not in abilities or slot == "P" or slot in seen:
+                    issues.append(f"{champion} has invalid or duplicate standard cast slot {slot}")
+                seen.add(slot)
     return issues
 
 
@@ -142,6 +150,8 @@ def timing_inventory(formulas, timing, details):
         reference = references.get(champion, {})
         for slot, ability in sorted(record.get("abilities", {}).items()):
             profile = reference.get("slots", {}).get(slot, {})
+            cast_timing = ability.get("castTiming", {})
+            category = cast_timing.get("defaultCategory", "")
             variants = {key: model[key][slot] for key in SPELL_SETS if slot in model.get(key, {})}
             events = sorted({time for component in ability.get("damage", [])
                              for time in (component.get("hitTimesS") or [])})
@@ -150,7 +160,7 @@ def timing_inventory(formulas, timing, details):
                 evidence.append("shared timing rules")
             if events or any("fightHitDelayS" in comp for comp in ability.get("damage", [])):
                 evidence.append("formula impact offsets")
-            if slot in CODE_TIMING.get(champion, ""):
+            if slot in SCRIPTED_CASTS.get(champion, ""):
                 evidence.append("champion-specific scheduler")
             if slot == "P":
                 status = "trigger timing review" if ability.get("damage") else "no manual cast"
@@ -158,6 +168,8 @@ def timing_inventory(formulas, timing, details):
                 status = "timing present, needs footage review"
             elif "castS" in profile:
                 status = "cast reference found, impact timing pending"
+            elif category:
+                status = "standard cast estimate, impact timing pending"
             else:
                 status = "needs timing source"
             notes = list(ability.get("unmodeled", []))
@@ -172,6 +184,8 @@ def timing_inventory(formulas, timing, details):
                 "existing_source": ", ".join(evidence),
                 "cast_reference_seconds": profile.get("castS", ""),
                 "cast_reference_source": reference.get("source", "") if profile else "",
+                "cast_estimate_seconds": cast_timing["castS"] if category else "",
+                "cast_estimate_category": category,
                 "other_timing_phases": ", ".join(
                     f"{key}={profile[key]:g}" for key in TIMING_FIELDS[1:] if key in profile),
                 "cast_review_note": profile.get("note", ""),

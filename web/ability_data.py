@@ -6,6 +6,11 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 SHADOW_ASSASSIN = "Kayn (Shadow Assassin)"
+SCRIPTED_CASTS = {
+    "Akali": "1234", "Darius": "124", "Diana": "1234", "Ekko": "1234",
+    "Hwei": "1234", "Katarina": "1234", "Norra": "1234", "Wukong": "1234",
+}
+STANDARD_CAST_CATEGORIES = ("skillshot", "area", "targeted", "ally")
 
 
 def ability_page_kit_name(champion: str) -> str:
@@ -273,6 +278,46 @@ def _apply_recovered_conditions(formulas: dict) -> int:
     return applied
 
 
+def _apply_cast_times(formulas: dict) -> None:
+    references = _load("ability_cast_times.json")
+    for name, entry in references.get("champions", {}).items():
+        abilities = formulas.get(name, {}).get("abilities", {})
+        for slot, profile in entry["slots"].items():
+            if slot not in abilities or "castS" not in profile:
+                continue
+            lock = max(profile["castS"], profile.get("channelS", 0), profile.get("maxChannelS", 0))
+            impact = max(lock, profile.get("activationToReleaseS", 0), profile.get("activationToEffectS", 0))
+            abilities[slot]["castTiming"] = {
+                "castS": profile["castS"], "lockS": lock, "impactS": impact,
+                **{field: profile[field] for field in ("minCastS", "minAlternateCastS", "castReductionSPerBonusAs")
+                   if field in profile},
+            }
+
+    estimate = references.get("standardCastEstimateS")
+    if estimate is None:
+        return
+    schedules = _load("combat_timing.json")
+    for name, groups in references.get("standardCasts", {}).items():
+        abilities = formulas.get(name, {}).get("abilities", {})
+        authored = schedules.get(name, {})
+        for category in STANDARD_CAST_CATEGORIES:
+            for slot in groups.get(category, ""):
+                if slot not in abilities:
+                    continue
+                ability = abilities[slot]
+                if "castTiming" in ability:
+                    if category == "ally":
+                        ability["castTiming"]["allyCast"] = True
+                    continue
+                if (slot in SCRIPTED_CASTS.get(name, "")
+                        or any(slot in authored.get(kind, {}) for kind in ("spells", "alternateSpells", "scaledSpells"))):
+                    continue
+                ability["castTiming"] = {
+                    "castS": estimate, "lockS": estimate, "impactS": estimate, "defaultCategory": category,
+                    **({"allyCast": True} if category == "ally" else {}),
+                }
+
+
 def load_ability_formulas(combos: dict | None = None) -> dict:
     """Load scraped values, client corrections, mechanics, and authored openers."""
     formulas = _load("ability_formulas.json")
@@ -296,16 +341,5 @@ def load_ability_formulas(combos: dict | None = None) -> dict:
             formulas[name]["combo"] = entry["combo"]
     if SHADOW_ASSASSIN in formulas and SHADOW_ASSASSIN not in combos and combos.get("Kayn", {}).get("combo"):
         formulas[SHADOW_ASSASSIN]["combo"] = list(combos["Kayn"]["combo"])
-    references = _load("ability_cast_times.json")
-    for name, entry in references.get("champions", {}).items():
-        for slot, profile in entry["slots"].items():
-            if "castS" not in profile:
-                continue
-            lock = max(profile["castS"], profile.get("channelS", 0), profile.get("maxChannelS", 0))
-            impact = max(lock, profile.get("activationToReleaseS", 0), profile.get("activationToEffectS", 0))
-            formulas[name]["abilities"][slot]["castTiming"] = {
-                "castS": profile["castS"], "lockS": lock, "impactS": impact,
-                **{field: profile[field] for field in ("minCastS", "minAlternateCastS", "castReductionSPerBonusAs")
-                   if field in profile},
-            }
+    _apply_cast_times(formulas)
     return formulas

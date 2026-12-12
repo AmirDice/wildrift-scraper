@@ -191,6 +191,41 @@ def test_morgana_second_hit_waits_for_tether():
     assert after == pytest.approx(2 * before)
 
 
+@pytest.mark.parametrize(("name", "slot", "category"), [
+    ("Ahri", "3", "skillshot"), ("Brand", "2", "area"), ("Teemo", "1", "targeted"),
+])
+def test_standard_cast_categories_wait_for_quarter_second(name, slot, category):
+    cast = engine.FORMULAS[name]["abilities"][slot]["castTiming"]
+    assert cast["defaultCategory"] == category
+    stats = dict(engine.resolve_stats(name, 15, [], []), fightClock=True, comboOverride=[slot])
+    target = engine.dummy_target(10000)
+    assert not engine.rotation(name, stats, target, 0.24, 15)["bySlot"].get(slot)
+    assert engine.rotation(name, stats, target, 0.25, 15)["bySlot"][slot] > 0
+
+
+def test_standard_cast_spacing_and_targeted_ally_heal_wait_for_cast():
+    stats = dict(engine.resolve_stats("Brand", 15, [], []), fightClock=True, comboOverride=["1", "2"])
+    target = engine.dummy_target(10000)
+    assert not engine.rotation("Brand", stats, target, 0.49, 15)["bySlot"].get("2")
+    assert engine.rotation("Brand", stats, target, 0.50, 15)["bySlot"]["2"] > 0
+
+    nami = dict(engine.resolve_stats("Nami", 15, [], []), fightClock=True)
+    assert engine.kit_heal("Nami", nami, 15, 0.24, "ally") == 0
+    assert engine.kit_heal("Nami", nami, 15, 0.25, "ally") > 0
+
+
+def test_instant_slow_and_authored_timing_take_precedence():
+    def timing(name, slot):
+        return engine.FORMULAS[name]["abilities"][slot].get("castTiming", {})
+
+    assert timing("Nami", "3")["castS"] == 0
+    assert timing("Lux", "2")["castS"] == 0
+    assert timing("Jhin", "2")["castS"] == 0.75
+    assert not timing("Graves", "1")
+    assert not timing("Vi", "1")
+    assert not timing("Zoe", "1")
+
+
 def test_documented_cooldown_resets_require_the_right_hits():
     target = engine.dummy_target(10000, 50, 45)
 
