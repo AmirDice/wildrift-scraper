@@ -505,5 +505,26 @@ const CARRY = ["essence-reaver", "infinity-edge", "bloodthirster"];
      sample?.expectedTtk != null && Math.abs(sample.expectedTtk - 0.45 - 3.2) <= 0.5);
 }
 
+{
+  const fizz = { ...DUMMY, hp: 1078, armor: 50, mr: 45 };
+  const at = (name: string, time: number, combo: string[]) =>
+    rotationDetail(name, { ...resolveStats(name, 15, [], []), comboOverride: combo }, fizz, time, 15);
+  ok("Kayn's R resolves on exit and Ambessa has a separate Q recast",
+     !at("Kayn", 1.19, ["4"]).bySlot["4"] && at("Kayn", 1.2, ["4"]).bySlot["4"] > 0
+     && at("Ambessa", 1.1, ["1", "1"]).casts["1"].casts === 2);
+  ok("Graves has separate Q impacts and Ezreal's W needs another hit",
+     at("Graves", 0.35, ["1"]).bySlot["1"] > 0
+     && at("Graves", 1.35, ["1"]).bySlot["1"] > at("Graves", 0.35, ["1"]).bySlot["1"]
+     && !at("Ezreal", 3, ["2"]).bySlot["2"] && at("Ezreal", 0.9, ["2", "3"]).bySlot["2"] > 0);
+  ok("Stored charges and documented mark resets support legal repeated casts",
+     at("Amumu", 4, ["1", "1", "1"]).casts["1"].casts === 2
+     && at("Irelia", 4, ["3", "3", "1", "1", "1"]).casts["1"].casts === 2
+     && at("Ryze", 4, ["1", "2", "1", "3", "1"]).casts["1"].casts === 3);
+  ok("Jayce has independent form cooldowns and Camille has two attacks from one Precision Protocol",
+     at("Jayce", 4, ["1", "4", "1"]).casts["1"].casts === 2
+     && at("Camille", 4, ["1", "auto", "auto", "auto", "auto"]).casts["1"].casts === 1
+     && at("Camille", 4, ["1", "auto", "auto", "auto", "auto"]).byType.true > 0);
+}
+
 console.log(`engine model: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);

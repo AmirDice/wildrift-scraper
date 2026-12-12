@@ -25,11 +25,13 @@ import json
 import math
 import re
 from pathlib import Path
+from web.ability_data import load_ability_formulas
 from web.attack_patterns import (
     akali_actions, darius_hemorrhage, diana_actions, periodic_hits, resonance_procs, shunpo_times, spellblade_procs_on_hits,
     wukong_actions, yi_strikes,
 )
 from web.hwei import timeline as hwei_timeline
+from web.combat_timeline import combat_timeline
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -91,291 +93,9 @@ CHAMPS = _with_forms(_load("champions_wr.json"))
 # Applied AFTER the forms are split out, so an override keyed on a form name
 # ("Kayn (Rhaast)") lands on that form and not on the base champion.
 _apply_stat_overrides(CHAMPS)
-FORMULAS = _load("ability_formulas.json")
-
-
-def _apply_recovered_conditions(formulas: dict) -> int:
-    """Fold data/ability_conditions.json into the formulas.
-
-    Recovered conditions are written into the fields the engines already read
-    -- durationS on a steroid, n on an everyNHit mechanic -- so nothing in
-    either simulation changes. The extractor recorded that these effects were
-    conditional and then dropped the numbers; this puts them back.
-    """
-    path = ROOT / "data" / "ability_conditions.json"
-    if not path.exists():
-        return 0
-    overlay = json.loads(path.read_text(encoding="utf-8"))
-    applied = 0
-    for name, entries in (overlay.get("durations") or {}).items():
-        rec = formulas.get(name)
-        if not rec:
-            continue
-        for key, value in entries.items():
-            slot, _, idx = key.partition(":")
-            steroids = ((rec.get("abilities") or {}).get(slot) or {}).get("steroids") or []
-            if idx.isdigit() and int(idx) < len(steroids):
-                steroids[int(idx)]["durationS"] = value["seconds"]
-                applied += 1
-    for name, entry in (overlay.get("everyN") or {}).items():
-        for mech in (formulas.get(name) or {}).get("mechanics") or []:
-            if mech.get("kind") == "everyNHit":
-                mech["n"] = entry["n"]
-                applied += 1
-    return applied
-
-
-def _apply_cooldown_corrections(formulas: dict) -> int:
-    """Fold data/ability_cooldown_corrections.json into the formulas.
-
-    The overlay's own note says it is applied "by scripts/export_engine_data.py
-    AND web/fight_engine.py". It was not: this engine had no reference to the
-    file at all, so the owner-verified Kayn cooldowns read from the game on
-    2026-07-29 reached the site bundle and never reached the advisor. The
-    advisor was still running the pre-correction scrape, which is SHORTER
-    across both forms -- Reaping Slash 3s against the real 5s at rank 3 -- so
-    it credited Kayn four casts in an eight-second fight where the game allows
-    three, and over-rated every Kayn build accordingly.
-
-    Found by extending engine_parity to the damage path: the two engines
-    disagreed by 8.5% on Kayn and by nothing at all on everyone else.
-    """
-    path = ROOT / "data" / "ability_cooldown_corrections.json"
-    if not path.exists():
-        return 0
-    overlay = json.loads(path.read_text(encoding="utf-8"))
-    applied = 0
-    for name, entry in (overlay.get("champions") or {}).items():
-        record = formulas.get(name)
-        if not record:
-            continue
-        for slot, fix in (entry.get("abilities") or {}).items():
-            ability = (record.get("abilities") or {}).get(slot)
-            if not ability or "cooldowns" not in fix:
-                continue
-            ability["cooldowns"] = [float(v) for v in fix["cooldowns"]]
-            applied += 1
-    return applied
-
-
-def _apply_auto_replacement(formulas: dict) -> int:
-    """Fold data/auto_replacement.json into the formulas.
-
-    Marks the per-auto components that REPLACE the basic attack rather than
-    adding to it, and corrects one extracted ratio. See that file for the
-    per-champion reasoning; the short version is that the engine was charging a
-    normal 100% AD auto AND the kit's per-auto component on top, which on a
-    champion whose passive IS the attack is a phantom extra swing every time.
-    """
-    path = ROOT / "data" / "auto_replacement.json"
-    if not path.exists():
-        return 0
-    overlay = json.loads(path.read_text(encoding="utf-8"))
-    applied = 0
-    for name, entry in (overlay.get("champions") or {}).items():
-        record = formulas.get(name)
-        if not record:
-            continue
-        # Champion-level: a fabricated mechanic to remove, and the auto-damage
-        # model for a kit whose crit CHANCE is a damage stat (Ashe).
-        drop = set(entry.get("dropMechanics") or [])
-        if drop:
-            record["mechanics"] = [m for m in (record.get("mechanics") or [])
-                                   if m.get("kind") not in drop]
-            applied += 1
-        for mech in entry.get("addMechanics") or []:
-            # Never duplicate a kind the extraction already produced: the
-            # engines key mechanics by kind and the last one silently wins.
-            if any(m.get("kind") == mech.get("kind")
-                   for m in record.get("mechanics") or []):
-                continue
-            record.setdefault("mechanics", []).append(mech)
-            applied += 1
-        if entry.get("autoBonus"):
-            record["autoBonus"] = entry["autoBonus"]
-            applied += 1
-        for slot, fix in (entry.get("abilities") or {}).items():
-            ability = (record.get("abilities") or {}).get(slot)
-            if not ability:
-                continue
-            if fix.get("empowerLimit") is not None:
-                ability["empowerLimit"] = fix["empowerLimit"]
-                applied += 1
-            for comp in ability.get("damage") or []:
-                spec = (fix.get("components") or {}).get(comp.get("name"))
-                if not spec:
-                    continue
-                if "replacesAuto" in spec:
-                    comp["replacesAuto"] = bool(spec["replacesAuto"])
-                if spec.get("critVariantOf"):
-                    comp["critVariantOf"] = spec["critVariantOf"]
-                    # The crit variant is flagged alt by extraction, which keeps
-                    # it out of the normal per-auto sum. It is consumed through
-                    # its partner instead, so the flag stays.
-                if spec.get("dropComponent"):
-                    comp["dropped"] = True
-                if spec.get("unsetAlt"):
-                    # Reviving exactly one component of an ability whose
-                    # components were ALL flagged alt, and which therefore
-                    # scored zero. The rest stay alt so nothing doubles up.
-                    comp.pop("alt", None)
-                if spec.get("baseOverride") is not None:
-                    comp["base"] = spec["baseOverride"]
-                if spec.get("hitsOverride") is not None:
-                    comp["hits"] = spec["hitsOverride"]
-                if spec.get("ratioOverride") is not None:
-                    for ratio in comp.get("ratios") or []:
-                        # A list is a per-rank sequence, the shape every other
-                        # rank-scaling ratio in the data already uses.
-                        ratio["pct"] = spec["ratioOverride"]
-                applied += 1
-    return applied
-
-
-def _apply_formula_corrections(formulas: dict) -> int:
-    """Fold data/formula_corrections.json into the formulas.
-
-    Reviewed fixes to the LLM-estimated `knowledge` and `mechanics` blocks
-    (wrong resource types, asEfficiency stuck at the caster floor for kits
-    whose abilities count attacks). asEfficiency multiplies straight into
-    attack speed below, so a wrong value here distorts every simulation.
-    """
-    path = ROOT / "data" / "formula_corrections.json"
-    if not path.exists():
-        return 0
-    overlay = json.loads(path.read_text(encoding="utf-8"))
-    applied = 0
-    for name, entry in (overlay.get("champions") or {}).items():
-        rec = formulas.get(name)
-        if not rec:
-            continue
-        know = rec.setdefault("knowledge", {})
-        for key, value in (entry.get("knowledge") or {}).items():
-            know[key] = value
-            applied += 1
-        drop = set(entry.get("removeMechanics") or [])
-        if drop:
-            kept = [m for m in rec.get("mechanics") or [] if m.get("kind") not in drop]
-            applied += len(rec.get("mechanics") or []) - len(kept)
-            rec["mechanics"] = kept
-        for mechanic in entry.get("addMechanics") or []:
-            if not any(m.get("kind") == mechanic.get("kind")
-                       for m in rec.get("mechanics") or []):
-                rec.setdefault("mechanics", []).append(mechanic)
-                applied += 1
-        for kind, updates in (entry.get("mechanicUpdates") or {}).items():
-            for mechanic in rec.get("mechanics") or []:
-                if mechanic.get("kind") == kind:
-                    mechanic.update(updates)
-                    applied += 1
-        for slot, notes in (entry.get("resolvedUnmodeled") or {}).items():
-            ability = (rec.get("abilities") or {}).get(slot)
-            if ability and notes:
-                before = list(ability.get("unmodeled") or [])
-                ability["unmodeled"] = [n for n in before if n not in notes]
-                applied += len(before) - len(ability["unmodeled"])
-        # Per-slot ability overrides: `damage` replaces the slot's damage list
-        # wholesale. Added for Camille's Q, whose scraped text was missing the
-        # recast sentence and with it the 40% true-damage conversion.
-        for slot, patch in (entry.get("abilities") or {}).items():
-            ability = (rec.get("abilities") or {}).get(slot)
-            if ability is not None and "damage" in patch:
-                ability["damage"] = patch["damage"]
-                applied += 1
-            if ability is not None and "empowerLimit" in patch:
-                ability["empowerLimit"] = patch["empowerLimit"]
-                applied += 1
-            if ability is not None and "recastChain" in patch:
-                ability["recastChain"] = bool(patch["recastChain"])
-                applied += 1
-            if ability is not None and "recastLockoutS" in patch:
-                ability["recastLockoutS"] = patch["recastLockoutS"]
-                applied += 1
-            if ability is not None and "recastMultiplier" in patch:
-                ability["recastMultiplier"] = patch["recastMultiplier"]
-                applied += 1
-            if ability is not None and "isolatedMultiplier" in patch:
-                ability["isolatedMultiplier"] = patch["isolatedMultiplier"]
-                applied += 1
-            if ability is not None and "nextCastMultiplier" in patch:
-                ability["nextCastMultiplier"] = patch["nextCastMultiplier"]
-                applied += 1
-            if ability is not None and "preferredAlt" in patch:
-                ability["preferredAlt"] = patch["preferredAlt"]
-                applied += 1
-            if ability is not None and "stackGated" in patch:
-                ability["stackGated"] = bool(patch["stackGated"])
-                applied += 1
-            if ability is not None and "statefulCombo" in patch:
-                ability["statefulCombo"] = bool(patch["statefulCombo"])
-                applied += 1
-            if ability is not None and "tapCooldownRefundPct" in patch:
-                ability["tapCooldownRefundPct"] = patch["tapCooldownRefundPct"]
-                applied += 1
-            if ability is not None and "steroids" in patch:
-                ability["steroids"] = patch["steroids"]
-                applied += 1
-            if ability is not None and "defensive" in patch:
-                # Heals and shields, replaced wholesale like steroids. Added
-                # for Kai'Sa R, whose extraction kept the 7.3 shield's AD
-                # ratio only as a note (2026-12-06).
-                ability["defensive"] = patch["defensive"]
-                applied += 1
-            if ability is not None:
-                for component in ability.get("damage") or []:
-                    fix = (patch.get("components") or {}).get(component.get("name"))
-                    if not fix:
-                        continue
-                    if "ratios" in fix:
-                        component["ratios"] = fix["ratios"]
-                    # Per-rank base from the game client's ability table (2026-12-07).
-                    if "base" in fix:
-                        component["base"] = fix["base"]
-                    if "crossRatios" in fix:
-                        component["crossRatios"] = fix["crossRatios"]
-                    for key in ("baseAdd", "hits", "when", "recastIndex", "hitTimesS",
-                                "empowerLimit", "mortalWill", "gritScale", "missingHealthAmp", "dropped", "oncePerFight",
-                                "comboState", "preferredAlt", "critsWithAttack"):
-                        if key in fix:
-                            component[key] = fix[key]
-                    # Crit shapes 7.3 introduced. They live here rather than in
-                    # ability_formulas.json so a re-extraction cannot drop them.
-                    if "critScale" in fix:
-                        component["critScale"] = fix["critScale"]
-                    if "critAdBonus" in fix:
-                        component["critAdBonus"] = fix["critAdBonus"]
-                    if fix.get("unsetAlt"):
-                        component.pop("alt", None)
-                    applied += 1
-                for component in patch.get("appendDamage") or []:
-                    damage = ability.setdefault("damage", [])
-                    if not any(existing.get("name") == component.get("name") for existing in damage):
-                        damage.append(component)
-                        applied += 1
-    return applied
-
-
-_apply_recovered_conditions(FORMULAS)
-# Before the formula corrections, matching the exporter's order.
-_apply_cooldown_corrections(FORMULAS)
-_apply_auto_replacement(FORMULAS)
-_apply_formula_corrections(FORMULAS)
-# The data feed has a named Rhaast form but stores Shadow Assassin as Kayn's
-# base record.  The advisor uses an explicit form label so the final answer can
-# say which transformation was measured; expose that label to the simulator as
-# the same base/Shadow kit instead of raising KeyError halfway through a
-# tournament.
 if "Kayn" in CHAMPS:
     CHAMPS.setdefault("Kayn (Shadow Assassin)", CHAMPS["Kayn"])
-if "Kayn" in FORMULAS:
-    FORMULAS.setdefault("Kayn (Shadow Assassin)", FORMULAS["Kayn"])
-# Combos are overlaid from champion_combos.json, the same source the exported
-# engine.json uses, so the Python and browser engines open with the same
-# sequence. The extraction's own combo answers a different question ("standard
-# burst" rather than "highest damage") and is rewritten on every re-extraction.
-for _name, _entry in ((_load("champion_combos.json") or {}).get("champions") or {}).items():
-    if _name in FORMULAS and _entry.get("combo"):
-        FORMULAS[_name]["combo"] = _entry["combo"]
+FORMULAS = load_ability_formulas()
 ITEMS = {i["slug"]: i for i in _load("items.json")}
 # Recipe data is optional because the current item scrape carries completed
 # item stats but not Riot's shop graph.  When a refreshed scrape supplies
@@ -412,6 +132,7 @@ for slug, fx in _load("item_engine_overrides.json").items():
     if isinstance(fx, dict):
         ENGINE_FX.setdefault(slug, {}).update({k: v for k, v in fx.items() if not k.startswith("_")})
 KIT_AMPS = (_load("kit_amps.json") or {}).get("champions", {})
+COMBAT_TIMING = _load("combat_timing.json")
 # Who a kit heal lands on, per champion and slot: "self", "ally" or "both".
 # Everything the engine used to do assumed "ally", which is right for an
 # enchanter and wrong for every bruiser who sustains through his own kit.
@@ -427,6 +148,16 @@ def heal_target(name: str, slot: str) -> str:
     return (HEAL_TARGETS.get(name) or {}).get(slot, "ally")
 
 
+def _defensive_cast_count(name, slot, ability, st, window):
+    if slot == "4":
+        return 1
+    timing = COMBAT_TIMING.get(name, {}).get("spells", {}).get(slot, {})
+    base = timing.get("recharge", ability.get("cooldowns") or 8.0)
+    cd = _rank_val(base, 3) * 100 / (100 + _slot_haste(st, slot))
+    extra = timing.get("charges", 1) - 1 if window >= timing.get("spacing", 0.25) else 0
+    return max(1, casts_in_window(window, cd)) + extra
+
+
 def kit_heal(name: str, st: dict, level: int, window: float, audience: str,
              dmg_by_slot: dict | None = None, dmg_total: float = 0.0,
              foe: dict | None = None, kind_filter: str | None = None) -> float:
@@ -439,7 +170,6 @@ def kit_heal(name: str, st: dict, level: int, window: float, audience: str,
         return result["shield" if audience == "self" else "allyShield"] * (1 + st["healShieldAmp"])
     f = (FORMULAS.get(name, {}) or {}).get("abilities", {}) or {}
     amp = 1 + st["healShieldAmp"]
-    haste_m = 100 / (100 + st["haste"])
     total = 0.0
     for slot, ab in f.items():
         target = heal_target(name, slot)
@@ -450,10 +180,7 @@ def kit_heal(name: str, st: dict, level: int, window: float, audience: str,
                  and (kind_filter is None or c.get("kind") == kind_filter)]
         if not comps:
             continue
-        cds = ab.get("cooldowns") or []
-        cd = ((_rank_val(cds, 3) if cds else 8.0)
-              * 100 / (100 + _slot_haste(st, slot)))
-        casts = 1 if slot == "4" else max(1, casts_in_window(window, cd))
+        casts = _defensive_cast_count(name, slot, ab, st, window)
         for c in comps:
             v = _scale_val(c.get("base"), 3, level)
             for r in c.get("ratios") or []:
@@ -508,10 +235,7 @@ def _ally_trigger_events(name: str, st: dict, level: int,
         if not any(not c.get("alt") and c.get("kind") in ("heal", "shield")
                    for c in (ab.get("defensive") or [])):
             continue
-        cds = ab.get("cooldowns") or []
-        cd = ((_rank_val(cds, 3) if cds else 8.0)
-              * 100 / (100 + _slot_haste(st, slot)))
-        events += 1 if slot == "4" else max(1, casts_in_window(window, cd))
+        events += _defensive_cast_count(name, slot, ab, st, window)
     return events
 # Ultimates that hit an area. Only Axiom Arcanist cares: it amplifies an ult by
 # 10%, or by 5% when the damage is AoE.
@@ -2909,7 +2633,7 @@ def _slot_haste(st: dict, slot: str) -> float:
             + float(st.get("basicHaste", 0.0) or 0.0))
 
 
-def _proc_split(st, target, phys_m, magic_m, window):
+def _proc_split(st, target, phys_m, magic_m, window, timed_counts=None):
     """Discrete procs, charged at the rate their own descriptions state.
 
     Every one of these used to be charged EXACTLY ONCE per fight however long
@@ -2924,7 +2648,8 @@ def _proc_split(st, target, phys_m, magic_m, window):
     for pr in st["procs"]:
         arm = pr.get("arm", 0.0)
         cd = pr.get("cd") or float("inf")
-        times = _proc_activations(window, cd, arm)
+        times = (timed_counts[pr["label"]] if timed_counts is not None and pr.get("label") in timed_counts
+                 else _proc_activations(window, cd, arm))
         if not times:
             continue
         dtype = pr.get("type", "magic")
@@ -3486,6 +3211,10 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         return dealt
 
     def comp_dmg(comp, rank, slot: str = "", secondary: bool = False, missing_health=None) -> float:
+        if "minion only" in (comp.get("tags") or []):
+            return 0.0
+        if name == "Graves" and target.get("gravesPellets") is not None and comp.get("when") == "per auto":
+            comp = dict(comp, ratios=comp["ratios"][:max(1, int(target["gravesPellets"]))])
         base = _scale_val(comp.get("base"), rank, level)
         base += _scale_val(comp.get("baseAdd"), rank, level)
         if comp.get("when") == "dot total" and comp.get("durationS"):
@@ -3499,16 +3228,17 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         for r in comp.get("ratios") or []:
             stat, pct = r.get("stat"), _scale_val(r.get("pct", 0), rank, level) / 100.0
             src = {"ad": st["ad"], "bonusAd": st["bonusAd"], "ap": st["ap"],
-                   "targetMaxHp": target["hp"], "targetCurrentHp": target["hp"] * 0.7,
-                   "targetMissingHp": target["hp"] * 0.3, "ownMaxHp": st["hp"],
+                   "targetMaxHp": target["hp"],
+                   "targetCurrentHp": target["hp"] * (0.7 if missing_health is None else 1 - missing_health),
+                   "targetMissingHp": target["hp"] * (0.3 if missing_health is None else missing_health), "ownMaxHp": st["hp"],
                    "ownBonusHp": st["bonusHp"], "armor": st["armor"], "mr": st["mr"],
                    "bonusMs": st["bonusMs"], "bonusArmor": 0, "bonusMr": 0,
                    "bonusMana": max(0.0, st.get("mana", 0.0) - st.get("baseMana", 0.0))}.get(stat, 0)
             val += pct * src
         for r in comp.get("crossRatios") or []:
             left = {"targetMaxHp": target["hp"],
-                    "targetCurrentHp": target["hp"] * 0.7,
-                    "targetMissingHp": target["hp"] * 0.3}.get(r.get("target"), 0)
+                    "targetCurrentHp": target["hp"] * (0.7 if missing_health is None else 1 - missing_health),
+                    "targetMissingHp": target["hp"] * (0.3 if missing_health is None else missing_health)}.get(r.get("target"), 0)
             right = {"ap": st["ap"], "ad": st["ad"],
                      "bonusAd": st["bonusAd"]}.get(r.get("stat"), 0)
             # pctPerStat is percentage points of the target quantity granted
@@ -3611,7 +3341,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         prio = sorted(basic_slots, key=_max_rank_dmg, reverse=True)
         points = allocate_ability_points(prio, level - r_points)
     rank_of = {s: (min(4, p) - 1 if p > 0 else None) for s, p in points.items()}
-    rank_of["4"] = r_points - 1 if r_points else None
+    rank_of["4"] = r_points - 1 if r_points else 0 if name in ("Jayce", "Nidalee") else None
     if name == "Vayne" and rank_of.get("2") is not None:
         # Silver Bolts stacks even without casting the attack-speed active.
         per_auto_comps.extend(
@@ -3766,7 +3496,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         return p, m, t
 
     fight_clock = st.get("fightClock", False)
-    if not fight_clock and name != "Diana" and not hwei and window <= 4.0 and combo_seq and (name != "Darius" or combo_override is not None):
+    combat_model = COMBAT_TIMING.get(name) if fight_clock or combo_override is not None else None
+    if not fight_clock and name != "Diana" and not combat_model and not hwei and window <= 4.0 and combo_seq and (name != "Darius" or combo_override is not None):
         budget = max(1, int(window / 0.45))
         seq = combo_seq[:budget]
         n_autos_seq = sum(1 for a in seq if a == "auto")
@@ -4094,7 +3825,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     norra_clock = fight_clock and name == "Norra" and combo_override is None
     akali_clock = fight_clock and name == "Akali" and combo_override is None
     wukong_clock = fight_clock and name == "Wukong" and combo_override is None
-    timed_fight = name == "Diana" or akali_clock or wukong_clock
+    timed_fight = name == "Diana" or combat_model or akali_clock or wukong_clock
     planned_casts = {}
     channel = None
     action_blocks = []
@@ -4103,12 +3834,14 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         return _rank_val(f[slot]["cooldowns"], rank_of.get(slot) or 0) * 100 / (100 + _slot_haste(st, slot))
 
     timed_attacks = []
+    timed_ability_on_hits = []
     timed_spellblade_casts = []
+    timed_proc_counts = {}
 
     def learned_cooldown(slot):
         return max(0.75, cooldown(slot)) if rank_of.get(slot) is not None else None
 
-    def record_timed_damage(slot, is_cast, damage, damage_type=None):
+    def record_timed_damage(slot, is_cast, damage, damage_type=None, applies_proc=None):
         nonlocal total
         if is_cast:
             casts = cast_log.get(slot, {}).get("casts", 0) + 1
@@ -4118,11 +3851,191 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         by_slot_dmg[slot] = by_slot_dmg.get(slot, 0) + damage
         total += damage
         add_t(damage_type, damage)
-        if is_cast and damage > 0 and st.get("abilityProcFlatPhys"):
+        if applies_proc is None:
+            applies_proc = is_cast
+        if applies_proc and damage > 0 and st.get("abilityProcFlatPhys"):
             shock = st["abilityProcFlatPhys"] * phys_m
             by_slot_dmg[slot] += shock
             total += shock
             add_t("physical", shock)
+
+    if combat_model:
+        cooldowns = {slot: cooldown(slot) for slot in ("1", "2", "3", "4") if rank_of.get(slot) is not None}
+        scaled = st.get("combatFullyScaled", False)
+        spells = {**combat_model["spells"], **(combat_model.get("scaledSpells", {}) if scaled else {})}
+        for slot in cooldowns:
+            recharge = spells.get(slot, {}).get("recharge")
+            if isinstance(recharge, list):
+                duration = _rank_val(recharge, rank_of.get(slot) or 0) * 100 / (100 + _slot_haste(st, slot))
+                spells[slot] = dict(spells[slot], recharge=duration)
+            min_attack_cd = spells.get(slot, {}).get("attackSpeedCooldown")
+            if min_attack_cd:
+                base_cd = _rank_val(f[slot]["cooldowns"], rank_of.get(slot) or 0)
+                bonus = max(0.0, st["as"] / st["baseAs"] - 1)
+                cooldowns[slot] = max(min_attack_cd, base_cd * (1 - 0.6 * bonus))
+            evolved = spells.get(slot, {}).get("evolvedIsolatedCooldown")
+            if evolved and level >= 5 and not secondary_targets:
+                cooldowns[slot] *= evolved
+            if slot not in spells and any(
+                not c.get("alt") and not c.get("dropped") and c.get("when") != "per auto"
+                for c in f[slot].get("damage", [])
+            ):
+                spells[slot] = {"hits": [{"after": 0.25}]}
+        opener = (combat_model.get("scaledOpener") if scaled else None) or combat_model.get("opener", combo_seq)
+        model = dict(combat_model, spells=spells, opener=opener)
+        slow = st.get("externalAsMult", 1.0)
+        magazine = combat_model.get("magazine")
+        speed = st["as"]
+        if combat_model.get("attackSpeedOnAbilityHit"):
+            passive = next((buff for buff in st.get("timedSteroids", [])
+                            if buff["slot"] == "P" and buff.get("asPct")), {})
+            speed -= passive.get("asPct", 0) * st["baseAs"] * slow / 100
+        if magazine:
+            modeled_reload = FORMULAS[name].get("knowledge", {}).get("reloadSeconds", 1)
+            speed = 1 / max(1 / AS_CAP, 1 / st["as"] - modeled_reload / magazine["size"] / slow)
+        riders = (combat_model.get("empoweredAttack") or {}).get("parts")
+        attack_riders = [c for c in f.get("P", {}).get("damage", [])
+                         if not c.get("alt") and not c.get("dropped") and c.get("when") == "per auto"
+                         and (riders is None or c.get("name") in riders)]
+        if not combat_model.get("empoweredAttack"):
+            per_auto_comps.extend((component, "P") for component in attack_riders)
+        amp = 1 + st["abilityAmp"] + ramp_ability_amp
+        events = combat_timeline(model, cooldowns, window, speed, st["baseAs"] * slow / 100, combo_override, st["crit"])
+        hit_physical, hit_magic, hit_true = _on_hit_bundle(st, target, phys_m, magic_m)
+        on_hit_damage = hit_physical + hit_magic + hit_true
+        attack_damage = ((st["ad"] * giant * crit_ev * phys_m + on_hit_damage)
+                         * st.get("autoDamageMult", 1.0) * (1 + st.get("attackDamageAmp", 0.0)))
+        regen = target.get("sustainPerSec", 0) * (1 - st.get("grievousWounds", 0))
+        pending_procs = set()
+        dash_until = eclipse_first = -float("inf")
+        sudden_ready = eclipse_ready = 0.0
+        eclipse = next((proc for proc in st["procs"] if proc.get("label") == "eclipse"), None)
+        sudden = next((proc for proc in st["procs"] if proc.get("label") == "Sudden Impact"), None) if combat_model.get("dashSlots") else None
+        if eclipse:
+            timed_proc_counts["eclipse"] = 0
+        if sudden:
+            timed_proc_counts["Sudden Impact"] = 0
+
+        def contact(time, separate):
+            nonlocal sudden_ready, eclipse_ready, eclipse_first
+            if sudden and sudden_ready - 1e-9 <= time <= dash_until + 1e-9:
+                timed_proc_counts["Sudden Impact"] += 1
+                sudden_ready = time + sudden["cd"]
+            if eclipse and separate and time >= eclipse_ready - 1e-9:
+                if time - eclipse_first <= eclipse["arm"] + 1e-9:
+                    timed_proc_counts["eclipse"] += 1
+                    eclipse_ready = time + eclipse["cd"]
+                    eclipse_first = -float("inf")
+                else:
+                    eclipse_first = time
+
+        echo_start = None
+        execute = None
+        execute_at = None
+
+        def check_execute(time):
+            nonlocal execute_at
+            if not execute or time > execute["expires"] + 1e-9:
+                return
+            hp_left = target["hp"] + target.get("shield", 0) + regen * time - total - len(timed_attacks) * attack_damage
+            if 0 < hp_left <= target["hp"] * execute["below"]:
+                execute_at = time + execute["delay"]
+
+        for event in events:
+            if execute_at is not None:
+                break
+            slot, time = event.slot, event.time
+            if event.kind == "cast":
+                record_timed_damage(slot, True, 0)
+                pending_procs.add(slot)
+                if slot in combat_model.get("dashSlots", ()):
+                    dash_until = time + 4
+                if charges_spellblade(f[slot]):
+                    timed_spellblade_casts.append(time)
+                continue
+            if event.kind == "attack":
+                timed_attacks.append(time)
+                contact(time, True)
+                if combat_model.get("alternateAttackMagic") and len(timed_attacks) % 2 == 0:
+                    moved = (st["ad"] * crit_ev * combat_model["alternateAttackMagic"]
+                             * st.get("autoDamageMult", 1) * (1 + st.get("attackDamageAmp", 0)))
+                    record_timed_damage("P", False, -moved * phys_m * giant, "physical")
+                    record_timed_damage("P", False, moved * magic_m, "magic")
+                if event.pct:
+                    extra = ((_rank_val(event.pct, rank_of.get("2") or 0) / 100 - 1) * st["ad"] * crit_ev * phys_m
+                             * giant * st.get("autoDamageMult", 1) * (1 + st.get("attackDamageAmp", 0)))
+                    record_timed_damage("2", False, extra, "physical")
+                if event.empowered:
+                    for component in attack_riders:
+                        damage = comp_dmg(component, 0, "P") * st.get("autoDamageMult", 1.0)
+                        record_timed_damage("P", False, damage, component["type"])
+                if execute:
+                    check_execute(time)
+                continue
+            if event.kind == "echo":
+                damage = total + len(timed_attacks) * attack_damage
+                if event.echo == "start":
+                    echo_start = damage
+                elif echo_start is not None:
+                    pct = _rank_val(event.pct, rank_of.get(slot) or 0)
+                    record_timed_damage(slot, False, (damage - echo_start) * pct / 100, "true")
+                    echo_start = None
+                continue
+            if event.execute:
+                execute = dict(event.execute, slot=slot, expires=time + event.execute["duration"])
+            rank = rank_of.get(event.rank_from or slot) or 0
+            before_hit = total
+            first_contact = slot in pending_procs
+            missing_health = max(0.0, min(1.0, (total + len(timed_attacks) * attack_damage
+                                        - regen * time - target.get("shield", 0)) / max(1, target["hp"])))
+            for index, component in enumerate(f[slot].get("damage", [])):
+                if component.get("dropped") or (component.get("when") == "per auto" and event.indices is None and event.parts is None):
+                    continue
+                if event.indices is not None:
+                    if index not in event.indices:
+                        continue
+                elif event.parts is not None:
+                    if component.get("name") not in event.parts:
+                        continue
+                elif component.get("alt"):
+                    continue
+                isolated = f[slot].get("isolatedMultiplier") if not secondary_targets else None
+                isolation = _rank_val(isolated, rank) if isolated else 1.0
+                damage = (comp_dmg(component, rank, slot, missing_health=missing_health) * event.scale
+                          * (1 if event.replace_attack else amp) * (1 + (event.missing_hp_scale or 0) * missing_health)
+                          * (1 + (event.crit_bonus_scale or 0) * st["crit"]) * isolation)
+                if event.replace_attack:
+                    conversion = min(1.0, 0.4 + 0.2 * ((level - 1) // 4)) if event.convert_attack else 0
+                    modifier = st.get("autoDamageMult", 1) * (1 + st.get("attackDamageAmp", 0))
+                    original = st["ad"] * crit_ev * phys_m * giant
+                    record_timed_damage(slot, False, (damage * (1 - conversion) - original) * modifier, "physical")
+                    if conversion and phys_m > 0:
+                        record_timed_damage(slot, False, damage / phys_m * conversion * modifier, "true")
+                    continue
+                applies_proc = damage > 0 and slot in pending_procs
+                if applies_proc:
+                    pending_procs.remove(slot)
+                record_timed_damage(slot, False, damage, component["type"], applies_proc=applies_proc)
+                ability_aoe_dmg += (secondary_comp_dmg(component, rank, slot) * event.scale * amp
+                                    * (1 + st["ultAmp"] if slot == "4" else 1))
+            if event.force_attack_crit:
+                extra = (st["ad"] * (st["critMult"] - crit_ev) * phys_m * giant
+                         * st.get("autoDamageMult", 1) * (1 + st.get("attackDamageAmp", 0)))
+                record_timed_damage(slot, False, extra, "physical")
+            if event.on_hit:
+                timed_ability_on_hits.append(time)
+                for damage_type, damage in (("physical", hit_physical + st["runeOnHitFlat"] * phys_m),
+                                            ("magic", hit_magic), ("true", hit_true)):
+                    if damage > 0:
+                        record_timed_damage(slot, False, damage, damage_type)
+            if total > before_hit:
+                contact(time, first_contact)
+            if execute:
+                check_execute(time)
+        if execute and execute_at is not None and execute_at <= window + 1e-9:
+            remaining = (target["hp"] + target.get("shield", 0) + regen * execute_at
+                         - total - len(timed_attacks) * attack_damage)
+            record_timed_damage(execute["slot"], False, max(0.0, remaining), "true")
 
     if name == "Diana":
         cooldowns = {slot: cooldown(slot) for slot in ("1", "2", "3", "4") if rank_of.get(slot) is not None}
@@ -4534,7 +4447,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         if ekko_clock:
             procs = spellblade_procs_on_hits(ekko_spellblade_casts, ekko_attack_times, SPELLBLADE_CD)
         elif timed_fight:
-            procs = spellblade_procs_on_hits(timed_spellblade_casts, timed_attacks, SPELLBLADE_CD)
+            procs = spellblade_procs_on_hits(timed_spellblade_casts, sorted(timed_attacks + timed_ability_on_hits),
+                                            SPELLBLADE_CD)
         else:
             procs = min(casts_total, n_autos, 1 + int(window / SPELLBLADE_CD))
         _magic = st["spellbladeMagic"] > 0
@@ -4566,11 +4480,11 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             auto_dmg += _extra
 
     # one-time procs + burn
-    if name == "Diana" and total <= 0:
+    if (name == "Diana" or combat_model) and total <= 0:
         once_p = once_m = once_t = proc_heal = proc_hp_gain = 0.0
     else:
         once_p, once_m, once_t, proc_heal, proc_hp_gain = _proc_split(
-            st, target, phys_m, magic_m, window)
+            st, target, phys_m, magic_m, window, timed_proc_counts)
     once = once_p + once_m + once_t
     if once:
         parts.append(("procs", once))

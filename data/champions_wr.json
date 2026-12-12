@@ -899,7 +899,7 @@
           "9",
           "8"
         ],
-        "text": "Swings her Twin Drakehounds around herself, dealing 40 / 80 / 120 / 160 ( +50% / 60% / 70% / 80% bonus AD ) physical damage and slowing enemies hit by 99% . The slow effect decays over 1 second. Recast : When Drakehound's Step is triggered after casting Lacerate, Ambesa will cast Lacerate again at the end of the dash.",
+        "text": "Swings her Twin Drakehounds around herself, dealing 40 / 80 / 120 / 160 ( +50% / 55% / 60% / 65% bonus AD ) physical damage and slowing enemies hit by 99% . The slow effect decays over 1 second. Recast : When Drakehound's Step is triggered after casting Lacerate, Ambessa will cast Lacerate again at the end of the dash.",
         "damageTypes": [
           "physical"
         ],
@@ -921,7 +921,7 @@
           "70",
           "60"
         ],
-        "text": "Passive : Gains 10% / 20% / 30% Armor Pen. Her active abilities heal her for 12.5% / 15% / 17.5% of the damage she deals. Damaging minions heals her for 25% of the original heal, and damaging monsters heals her for 40% of the original heal. The empowered attacks of Drakehound's Step grant the same healing bonus. Active : Seizes the farthest enemy champion in a line in front of her and blinks to them, suppressing the target for 1 second. During this time, she gains 10% / 20% / 30% damage reduction and is unstoppable. Ambessa then slams the target into the ground, dealing 200 / 300 / 400 ( +0.05% bonus AD + 0.05% AP ) physical damage plus 20% of their missing Health and stunning them for 0.4 seconds. If Public Execution does not hit any enemy champion, 35% of its cooldown will be refunded.",
+        "text": "Passive : Gains 10% / 20% / 30% Armor Pen. Her active abilities heal her for 12.5% / 15% / 17.5% of the damage she deals. Damaging minions heals her for 25% of the original heal, and damaging monsters heals her for 40% of the original heal. The empowered attacks of Drakehound's Step grant the same healing bonus. Active : Seizes the farthest enemy champion in a line in front of her and blinks to them, suppressing the target for 1 second. During this time, she gains 10% / 20% / 30% damage reduction and is unstoppable. Ambessa then slams the target into the ground, dealing 200 / 300 / 400 ( +0.05% bonus AD + 0.05% AP ) physical damage plus 10% / 17.5% / 25% of their missing Health and stunning them for 0.4 seconds. If Public Execution does not hit any enemy champion, 35% of its cooldown will be refunded.",
         "damageTypes": [
           "physical"
         ],
@@ -2548,7 +2548,7 @@
           "7",
           "6"
         ],
-        "text": "Empowers the next attack to deal 130% / 140% / 150% / 160% physical damage and grant 25% Movement Speed for 1.5 seconds.",
+        "text": "Empowers the next attack to deal 130% / 140% / 150% / 160% AD physical damage and grant 25% Movement Speed for 1.5 seconds. After 1.6 seconds, Precision Protocol automatically empowers another attack and converts 40% / 60% / 80% / 100% of its damage to true damage at levels 1 / 5 / 9 / 13.",
         "damageTypes": [
           "physical"
         ],
@@ -3157,7 +3157,7 @@
         "slot": "P",
         "name": "Moonsilver Blade",
         "cooldowns": [],
-        "text": "Casting an ability will gain bonus basic attack speed in 4 seconds. Every third attack deals 35 ( +50% AP ) magic damage in an area. Deals 50% damage to structures, and 100% damage to monsters.",
+        "text": "Casting an ability grants 30% to 100% bonus Attack Speed, based on champion level, for 4 seconds. Every third attack deals 20 + 15 per champion level ( +50% AP ) magic damage in an area. Deals 50% damage to structures, and 100% damage to monsters.",
         "damageTypes": [
           "magic"
         ],
@@ -3235,7 +3235,7 @@
           "65",
           "60"
         ],
-        "text": "Summons the moon for up to 1 second, triggering Moonfall Glow when the charge is complete. Diana can move and cast abilities and spells while charging up. Click again to stop charging and trigger Moonfall Glow. Moonfall Glow : Deal 100 / 160 / 220 ( +40% AP ) to 200 / 320 / 440 ( +80% AP ) magic damage based on charge time and slowing targets by 20% for 2 seconds.",
+        "text": "Summons the moon for up to 1 second, triggering Moonfall Glow when the charge is complete. Diana can move and cast abilities and spells while charging up. Click again to stop charging and trigger Moonfall Glow. Moonfall Glow deals 100 / 160 / 220 ( +40% AP ) to 200 / 320 / 440 ( +80% AP ) magic damage based on charge time, slows targets by 20% for 2 seconds, and applies Moonlight for 3 seconds.",
         "damageTypes": [
           "magic"
         ],
@@ -5220,7 +5220,7 @@
           "8",
           "7"
         ],
-        "text": "Fires a powder round that deals 70 / 90 / 110 / 130 ( +80% AD ) physical damage and then detonates after 1 second to deal an additional 80 / 130 / 180 / 230 ( +110% / 130% / 150% / 170% AD ) physical damage . Detonates in 0.25 seconds if the round hits terrain. Deals 110% damage against monsters.",
+        "text": "Fires a powder round that deals 70 / 90 / 110 / 130 ( +80% bonus AD ) physical damage and then detonates after 1 second to deal an additional 80 / 130 / 180 / 230 ( +110% / 130% / 150% / 170% bonus AD ) physical damage. Detonates in 0.25 seconds if the round hits terrain. Deals 110% damage against monsters.",
         "damageTypes": [
           "physical"
         ],
@@ -7907,7 +7907,7 @@
           "4",
           "3"
         ],
-        "text": "Dashes and deals 70 / 100 / 130 / 160 ( +60% / 65% / 70% / 75% AD ) physical damage , then spins his scythe to deal the same damage. Deals and additional 35 physical damage to minions and monsters.",
+        "text": "Dashes and deals 70 / 100 / 130 / 160 ( +60% / 65% / 70% / 75% bonus AD ) physical damage, then spins his scythe to deal the same damage. Deals an additional 35 physical damage to minions and monsters.",
         "damageTypes": [
           "physical"
         ],
@@ -7927,7 +7927,7 @@
           "7",
           "6"
         ],
-        "text": "Swipes the scythe upward, dealing 105 / 165 / 225 / 285 ( +120% AD ) physical damage and slowing enemies hit by 90% decaying over 1.5 seconds.",
+        "text": "Swipes the scythe upward, dealing 105 / 165 / 225 / 285 ( +120% bonus AD ) physical damage to enemies in a line and slowing them by 90%, decaying over 1.5 seconds. Shadow Assassin can move while casting this ability and gains increased range.",
         "damageTypes": [
           "physical"
         ],
@@ -7963,7 +7963,7 @@
           "52",
           "44"
         ],
-        "text": "Infests an enemy champion for 2.5 seconds, becoming untargetable. When the infestation ends, the target is dealt 200 / 300 / 400 ( +165% AD ) physical damage and The Darkin Scythe's cooldown is refreshed. When Kayn is in his Darkin form, infesting a target with Umbral Trespass and the target dies, ending the infestation in advance, the ult will still trigger the health regeneration. Re-cast : Ends the infestation early.",
+        "text": "Infests an enemy champion for up to 2.5 seconds, becoming untargetable. When the infestation ends, the target takes 200 / 300 / 400 ( +165% bonus AD ) physical damage. In Shadow Assassin form, this refreshes The Darkin Scythe. Recast to end the infestation early.",
         "damageTypes": [
           "physical"
         ],
@@ -8117,7 +8117,7 @@
               "44",
               "38"
             ],
-            "text": "Infest an enemy champion for 2.5 seconds, becoming untargetable. When the infestation ends, the target is dealt 36% ( +0.13% AD ) of the targets maximum health as physical damage and Kayn heals for 27% ( +0.1% AD ) of the target's maximum health . When Kayn is in his Darkin form, infesting a target with Umbral Trespass and the target dies, ending the infestation in advance, the ult will still trigger the health regeneration. Re-cast : Ends the infestation early.",
+            "text": "Infest an enemy champion for 2.5 seconds, becoming untargetable. When the infestation ends, the target is dealt 15% ( +0.13% bonus AD ) of the target's maximum health as physical damage and Kayn heals for 27% ( +0.1% AD ) of the target's maximum health . When Kayn is in his Darkin form, infesting a target with Umbral Trespass and the target dies, ending the infestation in advance, the ult will still trigger the health regeneration. Re-cast : Ends the infestation early.",
             "damageTypes": [
               "physical"
             ],
@@ -21017,7 +21017,7 @@
           "4",
           "4"
         ],
-        "text": "Thrusts forward, dealing 30 / 50 / 70 / 90 ( +175% AD ) physical damage . Grants a stack of Gathering Storm if the thrust damages an enemy. At 2 stacks, Mortal Steel dashes Yone forward and launches a whirlwind that knocks enemies Airborne . Mortal Steel is treated as an attack: it can Critically Strike for bonus damage and applies on-hit effects to all units hit. Cooldown and cast time are reduced by Attack Speed. Deal 70% damage to monsters.",
+        "text": "Thrusts forward, dealing 30 / 50 / 70 / 90 ( +100% AD ) physical damage. Grants a stack of Gathering Storm if the thrust damages an enemy. At 2 stacks, Mortal Steel dashes Yone forward and launches a whirlwind that knocks enemies Airborne. Mortal Steel is treated as an attack: it can Critically Strike for bonus damage and applies on-hit effects to all units hit. Cooldown and cast time are reduced by Attack Speed. Deals 70% damage to monsters.",
         "damageTypes": [
           "physical"
         ],

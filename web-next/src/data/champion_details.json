@@ -344,9 +344,9 @@
         "text": "Akali flips backward and fires a shuriken forward, dealing 3 0 / 60 / 90 / 120 ( +25% AD +30% AP ) magic damage . The first enemy or smoke cloud hit is marked. Re-casting dashes to the marked target, dealing 70 / 120 / 170 / 220 ( +50% AD +80% AP ) magic damage .",
         "cooldowns": [
           "15",
-          "15",
-          "15",
-          "15"
+          "13",
+          "11",
+          "9"
         ],
         "damageTypes": [
           "magic"
@@ -570,9 +570,9 @@
         "name": "Pulverize",
         "text": "Alistar smashes the ground, dealing 60 / 110 / 160 / 210 ( +50% AP ) magic damage to nearby enemies and tossing them into the air for 1 second.",
         "cooldowns": [
-          "14",
+          "13.5",
           "12",
-          "10",
+          "10.5",
           "9"
         ],
         "damageTypes": [
@@ -586,9 +586,9 @@
         "name": "Headbutt",
         "text": "Alistar rams a target with his head, dealing 50 / 120 / 190 / 260 ( +60% AP ) magic damage and knocking the target back. May also target turrets to deal 75% damage.",
         "cooldowns": [
-          "14",
+          "13.5",
           "12",
-          "11",
+          "10.5",
           "9"
         ],
         "damageTypes": [
@@ -602,9 +602,9 @@
         "name": "Trample",
         "text": "Deals 100 / 150 / 200 / 250 ( +40% AP ) magic damage to nearby enemies over 5 seconds. If Trample damages an enemy champion 5 times, Alistar's next attack within 5 seconds, againts an enemy champion, is empowered to deal an aditional 40 magic damage and stuns for 1 second. Only one stack can be gained per tick.",
         "cooldowns": [
-          "12",
+          "11.5",
           "11",
-          "11",
+          "10.5",
           "10"
         ],
         "damageTypes": [
@@ -729,12 +729,12 @@
         "slot": "3",
         "key": "E",
         "name": "Lacerate",
-        "text": "Swings her Twin Drakehounds around herself, dealing 40 / 80 / 120 / 160 ( +50% / 60% / 70% / 80% bonus AD ) physical damage and slowing enemies hit by 99% . The slow effect decays over 1 second. Recast : When Drakehound's Step is triggered after casting Lacerate, Ambesa will cast Lacerate again at the end of the dash.",
+        "text": "Swings her Twin Drakehounds around herself, dealing 40 / 80 / 120 / 160 ( +50% / 55% / 60% / 65% bonus AD ) physical damage and slowing enemies hit by 99% . The slow effect decays over 1 second. Recast : When Drakehound's Step is triggered after casting Lacerate, Ambessa will cast Lacerate again at the end of the dash.",
         "cooldowns": [
+          "12",
           "11",
           "10",
-          "9",
-          "8"
+          "9"
         ],
         "damageTypes": [
           "physical"
@@ -745,7 +745,7 @@
         "slot": "4",
         "key": "R",
         "name": "Public Execution",
-        "text": "Passive : Gains 10% / 20% / 30% Armor Pen. Her active abilities heal her for 12.5% / 15% / 17.5% of the damage she deals. Damaging minions heals her for 25% of the original heal, and damaging monsters heals her for 40% of the original heal. The empowered attacks of Drakehound's Step grant the same healing bonus. Active : Seizes the farthest enemy champion in a line in front of her and blinks to them, suppressing the target for 1 second. During this time, she gains 10% / 20% / 30% damage reduction and is unstoppable. Ambessa then slams the target into the ground, dealing 200 / 300 / 400 ( +0.05% bonus AD + 0.05% AP ) physical damage plus 20% of their missing Health and stunning them for 0.4 seconds. If Public Execution does not hit any enemy champion, 35% of its cooldown will be refunded.",
+        "text": "Passive : Gains 10% / 20% / 30% Armor Pen. Her active abilities heal her for 12.5% / 15% / 17.5% of the damage she deals. Damaging minions heals her for 25% of the original heal, and damaging monsters heals her for 40% of the original heal. The empowered attacks of Drakehound's Step grant the same healing bonus. Active : Seizes the farthest enemy champion in a line in front of her and blinks to them, suppressing the target for 1 second. During this time, she gains 10% / 20% / 30% damage reduction and is unstoppable. Ambessa then slams the target into the ground, dealing 200 / 300 / 400 ( +0.05% bonus AD + 0.05% AP ) physical damage plus 10% / 17.5% / 25% of their missing Health and stunning them for 0.4 seconds. If Public Execution does not hit any enemy champion, 35% of its cooldown will be refunded.",
         "cooldowns": [
           "0",
           "80",
@@ -1233,10 +1233,10 @@
         "name": "Astral Flight",
         "text": "First Cast : Flies in a direction. While flying, Breath of Light has no cooldown or max channel duration, and deals 115% / 120% / 125% / 130% more damage. Recast : End the flight early. If a champion is killed within 3 seconds of taking damage from Aurelion Sol, 90% of this ability's cooldown is refunded. Flight speed : 300 + 100 MS . Aurelion Sol's flight speed is reduced by 50% if Breath of Light is cast while flying.",
         "cooldowns": [
+          "18",
           "17",
           "16",
-          "15",
-          "14"
+          "15"
         ],
         "damageTypes": [],
         "icon": "/abilities/aurelion-sol-astral-flight.png"
@@ -1263,9 +1263,9 @@
         "name": "Falling Star/ The Skies Descend",
         "text": "Falling Star : Plucks a star from the heavens and crashes it into the earth, dealing 150 / 250 / 350 ( +65% AP ) magic damage and stunning enemies within range for 1 second. Gains 8 stacks of Stardust for every enemy champion hit. Whenever Aurelion Sol collects 65 stacks of Stardust , the next Falling Star transforms into The Skies Descend. The Skies Descend : Rains down cosmic fury on the earth, dealing 188 / 313 / 438 ( +65% AP ) magic damage over a larger area and knocking targets hit Airborne for 1 second. Also emits a huge shockwave at the same time, dealing 150 / 250 / 350 ( +65% AP ) magic damage to enemy champions and epic monsters and slowing all enemies hit by 50% for 1 second.",
         "cooldowns": [
+          "85",
           "80",
-          "75",
-          "70"
+          "75"
         ],
         "damageTypes": [
           "magic"
@@ -1347,9 +1347,9 @@
         "text": "First Cast : Fires cursed energy ion a direction, dealing 40 / 70 / 100 / 130 ( +33% AP ) magic damage to enemies and cursing them for 3.5 seconds. Recast : Detonates the curse, dealing up to 40 / 70 / 100 / 130 ( +33% AP ) magic damage to enemies passed through. Enemies take up to 50% bonus damage based on missing Health . Damage beyond the first hit is reduced by 20% . Deals 40% damage against minions and monsters instead. If the curse's duration runs out, Aurora will automatically recast the ability.",
         "cooldowns": [
           "8",
+          "7.5",
           "7",
-          "7",
-          "6"
+          "6.5"
         ],
         "damageTypes": [
           "magic"
@@ -1492,9 +1492,9 @@
         "text": "Creates a Health shrine that grows and powers up to max efficiency after 5 seconds, granting 22.5% / 25% / 27.5% / 30% ( +0.05% AP ) for 1.5 second and restoring at least 50 / 80 / 110 / 140 ( +30% AP ) Health to the first allied champion to enter. The shrine restores 100 / 160 / 220 / 280 ( +60% AP ) Health after existing for 5 seconds. Charge : This ability has 2 charges. Bard can have up to 3 shrines active at once. If an enemy champion enters a shrine, it will be crushed.",
         "cooldowns": [
           "15",
-          "15",
-          "15",
-          "15"
+          "14.5",
+          "14",
+          "13.5"
         ],
         "damageTypes": [],
         "icon": "/abilities/bard-caretakers-shrine.png"
@@ -1506,9 +1506,9 @@
         "text": "Opens a one-way corridor through nearby terrain for 10 seconds. Both allied and enemy champions nearby can use the corridor by tapping the turret button. Allies travel 50% faster than enemies.",
         "cooldowns": [
           "19",
-          "17",
+          "17.5",
           "16",
-          "14"
+          "14.5"
         ],
         "damageTypes": [],
         "icon": "/abilities/bard-magical-journey.png"
@@ -1727,9 +1727,9 @@
         "name": "Sear",
         "text": "Brand launches a ball of fire forward that deals 80 / 120 / 160 / 200 ( +55% AP ) magic damage to the first enemy it hits. If the target is ablaze, the target will be stunned for 1.75 seconds.",
         "cooldowns": [
+          "7.5",
           "7",
-          "7",
-          "6",
+          "6.5",
           "6"
         ],
         "damageTypes": [
@@ -1743,9 +1743,9 @@
         "name": "Pillar of Flame",
         "text": "After a short delay, Brand creates a pillar of flame at a target area, dealing 70 / 120 / 170 / 220 ( +55% AP ) magic damage to enemy units within the area. Units that are ablaze take 30% additional damage.",
         "cooldowns": [
-          "10",
+          "9.5",
           "9",
-          "9",
+          "8.5",
           "8"
         ],
         "damageTypes": [
@@ -2112,7 +2112,7 @@
         "slot": "1",
         "key": "Q",
         "name": "Precision Protocol",
-        "text": "Empowers the next attack to deal 130% / 140% / 150% / 160% physical damage and grant 25% Movement Speed for 1.5 seconds.",
+        "text": "Empowers the next attack to deal 130% / 140% / 150% / 160% AD physical damage and grant 25% Movement Speed for 1.5 seconds. After 1.6 seconds, Precision Protocol automatically empowers another attack and converts 40% / 60% / 80% / 100% of its damage to true damage at levels 1 / 5 / 9 / 13.",
         "cooldowns": [
           "9",
           "8",
@@ -2502,9 +2502,9 @@
         "name": "Decimate",
         "text": "Swings his axe after a delay, dealing 18 / 32 / 46 / 60 ( +35% / 40% / 45% / 50% AD ) physical damage . Hitting enemies with the blade of the axe deals 50 / 90 / 130 / 170 ( +100% / 115% / 130% / 145% AD ), heals himself for 15% of his missing Health for each champion or large monster hit (max 45%) and applies Hemorrhage .",
         "cooldowns": [
-          "9",
+          "9.5",
           "8",
-          "6",
+          "6.5",
           "5"
         ],
         "damageTypes": [
@@ -2616,7 +2616,7 @@
         "slot": "P",
         "key": "Passive",
         "name": "Moonsilver Blade",
-        "text": "Casting an ability will gain bonus basic attack speed in 4 seconds. Every third attack deals 35 ( +50% AP ) magic damage in an area. Deals 50% damage to structures, and 100% damage to monsters.",
+        "text": "Casting an ability grants 30% to 100% bonus Attack Speed, based on champion level, for 4 seconds. Every third attack deals 20 + 15 per champion level ( +50% AP ) magic damage in an area. Deals 50% damage to structures, and 100% damage to monsters.",
         "cooldowns": [],
         "damageTypes": [
           "magic"
@@ -2646,9 +2646,9 @@
         "text": "Creates 3 spheres that orbit Diana for 5 seconds. Upon contact with enemies the spheres detonate, dealing 20 / 35 / 50 / 65 ( +20% AP ) magic damage . Also grants a shield that absorbs 50 / 70 / 90 / 110 ( +40% AP ) damage . If the third sphere detonates, the shield is increased by 50 / 70 / 90 / 110 ( +40% AP ).",
         "cooldowns": [
           "13",
-          "12",
+          "11.5",
           "10",
-          "9"
+          "8.5"
         ],
         "damageTypes": [
           "magic"
@@ -2675,7 +2675,7 @@
         "slot": "4",
         "key": "R",
         "name": "Moonfall",
-        "text": "Summons the moon for up to 1 second, triggering Moonfall Glow when the charge is complete. Diana can move and cast abilities and spells while charging up. Click again to stop charging and trigger Moonfall Glow. Moonfall Glow : Deal 100 / 160 / 220 ( +40% AP ) to 200 / 320 / 440 ( +80% AP ) magic damage based on charge time and slowing targets by 20% for 2 seconds.",
+        "text": "Summons the moon for up to 1 second, triggering Moonfall Glow when the charge is complete. Diana can move and cast abilities and spells while charging up. Click again to stop charging and trigger Moonfall Glow. Moonfall Glow deals 100 / 160 / 220 ( +40% AP ) to 200 / 320 / 440 ( +80% AP ) magic damage based on charge time, slows targets by 20% for 2 seconds, and applies Moonlight for 3 seconds.",
         "cooldowns": [
           "70",
           "65",
@@ -2781,9 +2781,9 @@
         "text": "Passive: Dr. Mundo gains 15 / 20 / 25 / 30 , plus up to 30 / 45 / 50 / 60 Attack Damage based on his missing health. Active: Empowers his next attack to deal an addition 5 / 20 / 35 / 50 ( +5% HP ) physical damage , increased by up to 60% based on Dr. Mundo's missing heath. Dr. Mundo swats the target away if it was killed or was a small monster, dealing the same damage to enemies.",
         "cooldowns": [
           "8",
+          "7.5",
           "7",
-          "7",
-          "6"
+          "6.5"
         ],
         "damageTypes": [
           "physical"
@@ -3005,9 +3005,9 @@
         "text": "Throw a temporal device, dealing 90 / 110 / 130 / 150 ( +30% AP ) magic damage . On hitting a champion or the distance limit, it expands into a field that slows by 30% / 40% / 50% / 60% . The device then returns to Ekko, dealing 7 0 / 105 / 140 / 175 ( +60% AP ) magic damage . Deals 100% damage to monsters.",
         "cooldowns": [
           "8",
+          "7.5",
           "7",
-          "7",
-          "6"
+          "6.5"
         ],
         "damageTypes": [
           "magic"
@@ -3036,10 +3036,10 @@
         "name": "Phase Dive",
         "text": "Dashes in a taget direction. Ekko's next attack within 3 seconds gains 250 range and causes Ekko to blink to his target and deal an additional 60 / 90 / 120 / 150 ( +40% AP ) magic damage .",
         "cooldowns": [
-          "9",
-          "8",
-          "8",
-          "7"
+          "9.5",
+          "8.5",
+          "7.5",
+          "6.5"
         ],
         "damageTypes": [
           "magic"
@@ -3293,9 +3293,9 @@
         "text": "Blinks to taget location and fires a bolt, dealing 80 / 145 / 210 / 275 ( +50% AD +75% AP ) magic damage . Prioritizes enemies hit by Essence Flux , then the nearest enemy.",
         "cooldowns": [
           "24",
-          "21",
+          "20.5",
           "17",
-          "14"
+          "13.5"
         ],
         "damageTypes": [
           "magic"
@@ -3389,9 +3389,9 @@
         "name": "Terrify",
         "text": "Passive: While unseen and out of combat or standing still for 0 seconds and impersonating an Effigy, damaging an enemy with an ability fears them for 1 / 1.2 / 1.4 / 1.6 seconds. Active: Unleashes a murder of crows, fearing the target hit for 1 / 1.2 / 1.4 / 1.6 seconds and dealing 4% / 5% / 6% / 7% of their current Health as magic damage i ncreased by 1.5% per 100 AP . Deals at least 45 damage. If the target has recently been feared, they take 200% more damage instead of becoming feared again. Deals a maximum of 400 damage against monsters.",
         "cooldowns": [
+          "13.5",
           "13",
-          "13",
-          "12",
+          "12.5",
           "12"
         ],
         "damageTypes": [
@@ -3608,9 +3608,10 @@
         "lvl15": 30
       },
       "armor": {
-        "base": 30,
+        "base": 34,
         "perLevel": 5,
-        "lvl15": 100
+        "lvl15": 104,
+        "source": "Riot Wild Rift patch 7.3h and the 2026-12-11 level-15 Practice Tool recordings"
       },
       "mr": {
         "base": 38,
@@ -3652,9 +3653,9 @@
         "text": "Dashes through target enemy, dealing 20 / 40 / 60 / 80 ( +60% AP ) magic damage + 58 physical damage ( 100% AD ) and applying on-hit effects.",
         "cooldowns": [
           "8",
+          "7.5",
           "7",
-          "7",
-          "6"
+          "6.5"
         ],
         "damageTypes": [
           "physical",
@@ -3669,9 +3670,9 @@
         "text": "Empowers the next attack to gush water around the target, dealing 50 / 75 / 100 / 125 ( +45% AP ) magic damage and applying Seastone Trident to enemies hit. Additional attacks within 5 seconds deal 10 / 15 / 20 / 25 ( +40% AP ) bonus magic damage . Killing a unit with the first attack reduces Rending Wave's cooldown to 1 second.",
         "cooldowns": [
           "10",
+          "9.5",
           "9",
-          "9",
-          "8"
+          "8.5"
         ],
         "damageTypes": [
           "magic"
@@ -3783,9 +3784,9 @@
         "name": "Winds of War",
         "text": "Fires two windblasts that deal 70 / 115 / 160 / 205 ( +75% AP ) magic damage and converge into a tornado. The tornado deals 8% ( +2% AP ) magic damage of target's maximum Health over 1.5 seconds.",
         "cooldowns": [
-          "11",
+          "11.5",
           "10",
-          "8",
+          "8.5",
           "7"
         ],
         "damageTypes": [
@@ -3904,9 +3905,9 @@
         "text": "Breaks free from all slows, becoming immune to them for 0.5 seconds and gaining 35% Movement Speed for 2 / 2.5 / 3 / 3.5 seconds. The next attack within 3 seconds is empowered to deal an additional 40 / 80 / 120 / 160 ( +40% AD ) physical damage and silence the target for 1.5 seconds.",
         "cooldowns": [
           "9",
+          "8.5",
           "8",
-          "8",
-          "7"
+          "7.5"
         ],
         "damageTypes": [
           "physical"
@@ -4291,7 +4292,7 @@
         "slot": "1",
         "key": "Q",
         "name": "End of the Line",
-        "text": "Fires a powder round that deals 70 / 90 / 110 / 130 ( +80% AD ) physical damage and then detonates after 1 second to deal an additional 80 / 130 / 180 / 230 ( +110% / 130% / 150% / 170% AD ) physical damage . Detonates in 0.25 seconds if the round hits terrain. Deals 110% damage against monsters.",
+        "text": "Fires a powder round that deals 70 / 90 / 110 / 130 ( +80% bonus AD ) physical damage and then detonates after 1 second to deal an additional 80 / 130 / 180 / 230 ( +110% / 130% / 150% / 170% bonus AD ) physical damage. Detonates in 0.25 seconds if the round hits terrain. Deals 110% damage against monsters.",
         "cooldowns": [
           "10",
           "9",
@@ -4422,10 +4423,10 @@
         "name": "Snip Snip!",
         "text": "Passive : Gains 1 stack per attack hit (max 4, lasts 6 seconds. Active : Snips her scissors twice, snipping an extra time for each stack consumed. Each snip deals 14 / 18 / 22 / 26 ( +6% AP ) magic damage with the final snip dealing 70 / 90 / 110 / 130 ( +30% AP ) magic damage instead. The center of each strike deals true damage instead and applies Thousand Cuts . Damage to monsters: 100% .",
         "cooldowns": [
-          "6",
-          "5",
-          "4",
-          "3"
+          "6.5",
+          "5.5",
+          "4.5",
+          "3.5"
         ],
         "damageTypes": [
           "magic",
@@ -4453,9 +4454,9 @@
         "name": "Skip 'n Slash",
         "text": "Dashes and enhances her attacks for 4 seconds. Enhanced attacks gain 20% / 40% / 60% / 80% Attack Speed , 10 ( +18% AP ) magic damage on-hit and 100 Range. The first enhanced attack to hit a champion or minion refunds 50% of this ability's coodown.",
         "cooldowns": [
-          "13",
+          "13.5",
           "12",
-          "10",
+          "10.5",
           "9"
         ],
         "damageTypes": [
@@ -4550,9 +4551,9 @@
         "name": "Rampage",
         "text": "Charges his halberd for 0.75 seconds, increasing the area Hecarim deals damage to. Automatically casts when fully charged, dealing 5 / 15 / 25 / 35 ( +110% AD ) physical damage. If Hecarim hits an enemy champion or a large monster with a full charge, he critically strikes them for 120% damage and gains a 18% Movement Speed bonus that decays over 3 seconds. This also empowers Hecarim's next Rampage within the next 8 seconds to deal 120% damage.",
         "cooldowns": [
-          "5",
+          "4.5",
           "4",
-          "4",
+          "3.5",
           "3"
         ],
         "damageTypes": [
@@ -4695,10 +4696,10 @@
         "name": "Hextech Micro-Rockets",
         "text": "Unleashes a barrage of 5 rockets that deal 60 / 85 / 110 / 135 ( +60% AP ) magic damage to the first enemy hit. Nearby Turrets gain 20% charge for every rocket that hits a champion. Additional rocket hits after the first to the same champion or monster only deal 20% magic damage . This damage is increased to 60% for minions. UPGRADE!!! : Technological enhancement upgrades this ability to Hextech Rocket Swarm .",
         "cooldowns": [
+          "10",
           "9",
           "8",
-          "7",
-          "6"
+          "7"
         ],
         "damageTypes": [
           "magic"
@@ -4727,9 +4728,9 @@
         "name": "UPGRADE!!!",
         "text": "Active : Upgrades Heimerdinger's next basic ability. H-28Q Apex Turret : Places an upgraded turret for 10 seconds, dealing 80 / 100 / 120 ( +35% AP ) magic damage per shot, increased to 100 / 140 / 180 ( +60% AP ) magic damage at max charge. The turret slows for 1 second on hit. Hextech Rocket Swarm : Fires 4 waves of rockets. Each rocket deals 135 ( +45% AP ) magic damage to the first enemy hit. Additional rocket hits after the first to the same champion or monster only deal 25% magic damage per hit. Once the target is hit by five rockets, the damage decays further. Rockets deal full damage to minions. The rocket swarm deals a maximum of 524 ( +175% AP ) magic damage to each enemy champion or monster. CH-3X Lightning Grenade : Throws a bouncing grenade that discharges 3 times, each dealing 100 ( +60% AP ) magic damage . The stun and slow areas are larger, and the grenade now slows enemies by 40% . Recast : Cancels this ability.",
         "cooldowns": [
-          "75",
-          "66",
-          "56"
+          "80",
+          "70",
+          "60"
         ],
         "damageTypes": [
           "magic"
@@ -4957,9 +4958,9 @@
         "text": "Gains 10% / 15% / 20% / 25% Movement Speed for 2 seconds. The wind spirit automatically searches for the nearest 3 campions within range, granting Movement Speed bonuses to allies and dealing 50 / 90 / 130 / 170 ( 50% AP + 20% bonus MS ) magic damage to enemies.",
         "cooldowns": [
           "9",
+          "8.5",
           "8",
-          "8",
-          "7"
+          "7.5"
         ],
         "damageTypes": [
           "magic"
@@ -5098,9 +5099,9 @@
         "text": "Passive : Gains 25% / 30% / 33% / 40% Attack Speed. Active : Throws a Demacian Standard that deals 85 / 140 / 195 / 250 ( +80% AP ) magic damage and remains in place for 8 seconds, granting nearby ally champions 30% / 35% / 40% / 45% Attack Speed . Tapping this ability while near a Demacian Standard will cast Dragon Strike towards it.",
         "cooldowns": [
           "11",
-          "11",
+          "10.5",
           "10",
-          "9"
+          "9.5"
         ],
         "damageTypes": [
           "magic"
@@ -5194,9 +5195,9 @@
         "name": "Leap Strike",
         "text": "Leaps to a target unit, dealing 70 / 125 / 180 / 235 ( +100% AD ) physical damage if it is an enemy.",
         "cooldowns": [
-          "8",
+          "7.5",
           "7",
-          "7",
+          "6.5",
           "6"
         ],
         "damageTypes": [
@@ -5226,9 +5227,9 @@
         "name": "Counter Strike",
         "text": "Enters a defensive stance, dodging all incoming attacks and taking 25% reduced damage from champions for 2 seconds. After this duration, nearby enemies are stunned for 1 second and take 35 / 75 / 115 / 155 ( +3.5% max target HP + 70% AP ) magic damage . Each attack dodged increases this damage by 20% (up to 100% ). Re-cast : Ends the defensive stance early to damage and stun nearby enemies immediately.",
         "cooldowns": [
-          "12",
+          "12.5",
           "11",
-          "9",
+          "9.5",
           "8"
         ],
         "damageTypes": [
@@ -5472,9 +5473,9 @@
         "name": "Dancing Grenade",
         "text": "Launches a magical cartridge at an enemy, dealing 45 / 80 / 115 / 150 ( +35% / 45% / 55% / 65% AD +60% AP ) physical damage before bouncing to a nearby target that has not yet been hit. It can hit up to 4 targets and gains 44% damage each time it kills.",
         "cooldowns": [
-          "7",
+          "6.5",
           "6",
-          "6",
+          "5.5",
           "5"
         ],
         "damageTypes": [
@@ -5856,9 +5857,9 @@
         "text": "Hurls a spear, dealing 30 / 110 / 190 / 270 ( +110% AD ) physical damage to the first target hit. If this kills the target, the spear continues onward, carrying the target's Rend stacks to the next enemy hit. After casting this ability, Kalista can dash using Martial Poise .",
         "cooldowns": [
           "8",
+          "7.5",
           "7",
-          "7",
-          "6"
+          "6.5"
         ],
         "damageTypes": [
           "physical"
@@ -6160,7 +6161,7 @@
         "text": "Blinks to target location and deals 80 / 100 / 120 ( +30% AP +1.5% Mana ) magic damage to nearby enemies. The next Riftwalk cast within 12 seconds deals 50% increased damage and costs 200% additional mana (Stacks 3 times).",
         "cooldowns": [
           "5",
-          "4",
+          "3.5",
           "2"
         ],
         "damageTypes": [
@@ -6390,9 +6391,9 @@
         "text": "Passive : Attacks deal bonus 8 / 11 / 14 / 17 ( +5% bonus AD +15% AP ) magic damage . Active : Empowers her next attack to become ranged and deal bonus 7% / 8% / 9% / 10% ( +0.02% AP ) magic damage of the targets missing health. When Kayle reaches level 10, Starfire Spellblade affects all nearby enemies. Deal 60% damage to monsters.",
         "cooldowns": [
           "8",
+          "7.5",
           "7",
-          "7",
-          "6"
+          "6.5"
         ],
         "damageTypes": [
           "magic"
@@ -6491,12 +6492,12 @@
         "slot": "1",
         "key": "Q",
         "name": "Reaping Slash: Shadow Assassin",
-        "text": "Dashes and deals 70 / 100 / 130 / 160 ( +60% / 65% / 70% / 75% AD ) physical damage , then spins his scythe to deal the same damage. Deals and additional 35 physical damage to minions and monsters.",
+        "text": "Dashes and deals 70 / 100 / 130 / 160 ( +60% / 65% / 70% / 75% bonus AD ) physical damage, then spins his scythe to deal the same damage. Deals an additional 35 physical damage to minions and monsters.",
         "cooldowns": [
-          "5",
-          "4",
-          "4",
-          "3"
+          "6.5",
+          "6",
+          "5.5",
+          "5"
         ],
         "damageTypes": [
           "physical"
@@ -6507,12 +6508,12 @@
         "slot": "2",
         "key": "W",
         "name": "Blade's Reach: Shadow Assassin",
-        "text": "Swipes the scythe upward, dealing 105 / 165 / 225 / 285 ( +120% AD ) physical damage and slowing enemies hit by 90% decaying over 1.5 seconds.",
+        "text": "Swipes the scythe upward, dealing 105 / 165 / 225 / 285 ( +120% bonus AD ) physical damage to enemies in a line and slowing them by 90%, decaying over 1.5 seconds. Shadow Assassin can move while casting this ability and gains increased range.",
         "cooldowns": [
+          "11",
+          "10",
           "9",
-          "8",
-          "7",
-          "6"
+          "8"
         ],
         "damageTypes": [
           "physical"
@@ -6525,10 +6526,10 @@
         "name": "Shadow Step: Shadow Assassin",
         "text": "Gains 75% movement speed , slow immunity and the ability to move through terrain for 5 / 5.5 / 6 / 6.5 seconds. Kayn restores 100 / 120 / 140 / 160 health upon enetering terrain for the first time. Being immobilized or spending more than 1.2 consecutive seconds outisde of terrain or in combat with enemy champions ends this ability early.",
         "cooldowns": [
-          "6",
-          "6",
-          "6",
-          "6"
+          "7",
+          "7",
+          "7",
+          "7"
         ],
         "damageTypes": [],
         "icon": "/abilities/kayn-shadow-step-shadow-assassin.png"
@@ -6537,11 +6538,11 @@
         "slot": "4",
         "key": "R",
         "name": "Umbral Trespass: Shadow Assassin",
-        "text": "Infests an enemy champion for 2.5 seconds, becoming untargetable. When the infestation ends, the target is dealt 200 / 300 / 400 ( +165% AD ) physical damage and The Darkin Scythe's cooldown is refreshed. When Kayn is in his Darkin form, infesting a target with Umbral Trespass and the target dies, ending the infestation in advance, the ult will still trigger the health regeneration. Re-cast : Ends the infestation early.",
+        "text": "Infests an enemy champion for up to 2.5 seconds, becoming untargetable. When the infestation ends, the target takes 200 / 300 / 400 ( +165% bonus AD ) physical damage. In Shadow Assassin form, this refreshes The Darkin Scythe. Recast to end the infestation early.",
         "cooldowns": [
-          "59",
-          "52",
-          "44"
+          "80",
+          "70",
+          "60"
         ],
         "damageTypes": [
           "physical"
@@ -6652,9 +6653,9 @@
         "name": "Lightning Rush",
         "text": "Transform into an electric ball for 2 seconds, becoming unable to attack but gaining 100% bonus Movement Speed , and dealing 70 / 120 / 170 / 220 ( +70% AP ) magic damage to enemies he passes through. The bonus Movement Speed is doubled during the first 0.5 seconds. Kennen gains 50% /60% / 70% / 80% Attack Speed for 3 seconds upon exiting Lightning Rush. Gains 40 Energy when Lightning Rush first damages an enemy. Deals 50% damage to minions.",
         "cooldowns": [
-          "8",
+          "7.5",
           "7",
-          "6",
+          "6.5",
           "6"
         ],
         "damageTypes": [
@@ -6752,9 +6753,9 @@
         "text": "Slashes with his claws, dealing 75 / 110 / 145 / 180 ( +130% AD ) physical damage . If the target is isolated, the damage is increased by 110% . Evolved Reaper Claws : Attacks and Taste Their Fear gain 50 range and 40% Taste Their Fear's cooldown is refunded against isolated targets. Units without allied units or structures nearby are isolated .",
         "cooldowns": [
           "5",
+          "4.5",
           "4",
-          "4",
-          "3"
+          "3.5"
         ],
         "damageTypes": [
           "physical"
@@ -7056,7 +7057,7 @@
         "text": "Corrosion Specialist (Passive) : Gains 10% / 20% / 30% Attack Speed . Acid Shot (Active) : Shoots acid at an area, revealing the area for 2 seconds. Then deals 80 / 120 / 160 ( +25% AP +75% bonus AD ) magic damage to enemies within and reveals them for seconds. This ability's damage scales with the target's missing Health , increasing by 0% - 50% based on 0% - 60% missing Health . Enemies below 40% Health take 200 / 280 / 360 ( +50% AP +150% bonus AD ) magic damage instead. Subsequent shots within 8 seconds cost an additional 50 Mana (max 500 Mana). This ability's range increases by 200 units with each rank gained.",
         "cooldowns": [
           "2",
-          "1",
+          "1.5",
           "1"
         ],
         "damageTypes": [
@@ -7283,9 +7284,9 @@
         "text": "Safeguard : Dashes to target location. If an enemy is nearby on arrival, Lee Sin shield himself for 100 / 160 / 220 / 280 ( +100% AP ) for 2 seconds. Allows Iron Will to be cast within 3 seconds. Safeguard's cooldown is reduced by 0.5 seconds with each attack. Iron Will : Empowers next two attacks to deal an additional 26 / 39 / 52 / 65 ( +40% AP ) magic damage and gain 20% / 30% / 40% / 50% Omnivamp .",
         "cooldowns": [
           "15",
+          "14.5",
           "14",
-          "14",
-          "13"
+          "13.5"
         ],
         "damageTypes": [
           "magic"
@@ -7528,9 +7529,9 @@
         "name": "Blooming Blows",
         "text": "Passive : Lillia's Ability hits grant 4.5% / 5.5% / 6.5% / 7.5% ( +0.02% AP ) Move Speed for 6 seconds, stacking up to 4 times. Active : Lillia whirls her censer, dealing 35 / 55 / 75 / 95 ( +40% AP ) magic damage , plus an additional 55 / 55 / 75 / 95 ( +40% AP ) true damage at the outer edge. Blooming Blows deals 110% damage to monsters.",
         "cooldowns": [
-          "6",
+          "5.5",
           "5",
-          "5",
+          "4.5",
           "4"
         ],
         "damageTypes": [
@@ -7676,10 +7677,10 @@
         "name": "Ring of Frost",
         "text": "Creates an ice field, rooting enemies within for 1.25 / 1.35 / 1.45 / 1.55 seconds and dealing 55 / 100 / 145 / 190 ( +55% AP ) magic damage .",
         "cooldowns": [
+          "11",
           "10",
           "9",
-          "8",
-          "7"
+          "8"
         ],
         "damageTypes": [
           "magic"
@@ -7692,10 +7693,10 @@
         "name": "Glacial Path",
         "text": "First Cast : Casts forth an ice claw that deals 50 / 95 / 140 / 185 ( +40% AP ) magic damage when it hits enemies in its path. Can be recast while the ice claw is moving. Recast : Lissandra teleports to the ice claw, which then disappears.",
         "cooldowns": [
-          "19",
-          "16",
-          "13",
-          "10"
+          "20",
+          "17",
+          "14",
+          "11"
         ],
         "damageTypes": [
           "magic"
@@ -7708,9 +7709,9 @@
         "name": "Frozen Tomb",
         "text": "Summons dark ice on an enemy champion or herself. Dark ice emanates from the target for 3 seconds, dealing 150 / 250 / 350 ( +75% AP ) magic damage and slowing enemies it touches by 30% / 45% / 60%. Cast on enemies : Encases an enemy champion in dark ice, stunning them for 1.5 seconds. Self-Cast : Encases herself in dark ice, entering stasis for 2.5 seconds and restoring 100 / 150 / 200 ( +40% AP ) Health , increased by 0% - 100% based on her missing Health . Maximum healing is granted when her Health drops to 30% or lower. When auto-aiming, self-casts Frozen Tomb automatically.",
         "cooldowns": [
-          "75",
-          "66",
-          "57"
+          "80",
+          "70",
+          "60"
         ],
         "damageTypes": [
           "magic"
@@ -7792,9 +7793,9 @@
         "name": "Piercing Light",
         "text": "Shoots a bolt of piercing light through an enemy unit, damaging enemies in a line for 75 / 125 / 175 / 225 ( +120% bonus AD ) physical damage .",
         "cooldowns": [
-          "9",
+          "9.5",
           "8",
-          "6",
+          "6.5",
           "5"
         ],
         "damageTypes": [
@@ -7809,9 +7810,9 @@
         "text": "Fires a shot that explodes at the end of its range or on the first enemy hit, dealing 75 / 125 / 175 / 225 ( +90% AP ) magic damage , briefly revealing enemies and marking them for 6 seconds. When Lucian or an ally damages a marked enemy, Lucian gains 65 / 70 / 75 / 80 Movement Speed for 1 second. When allied champions trigger the mark, it grants Lucian Vigilance.",
         "cooldowns": [
           "13",
-          "11",
+          "11.5",
           "10",
-          "8"
+          "8.5"
         ],
         "damageTypes": [
           "magic"
@@ -7824,9 +7825,9 @@
         "name": "Relentless Pursuit",
         "text": "Quickly dashes a short distance. Cooldown is reduced by 1 second whenever Lucian hits an enemy with Lightslinger ( 2 seconds for champions).",
         "cooldowns": [
-          "21",
+          "20.5",
           "18",
-          "16",
+          "15.5",
           "13"
         ],
         "damageTypes": [],
@@ -8078,9 +8079,9 @@
         "name": "Lucent Singularity",
         "text": "Creates a zone of light that slows nearby enemies by 30% / 35% / 40% / 45% . After 5 seconds the zone detonates, dealing 65 / 130 / 195 / 260 ( +55% AP ) magic damage . Re-cast : Detonate the zone.",
         "cooldowns": [
-          "10",
+          "9.5",
           "9",
-          "9",
+          "8.5",
           "8"
         ],
         "damageTypes": [
@@ -8223,9 +8224,9 @@
         "name": "Unstoppable Force",
         "text": "Charges to the target area, dealing 200 / 300 / 400 ( +90% AP ) magic damage and knocking up nearby enemies for 1.5 seconds.",
         "cooldowns": [
-          "75",
-          "70",
-          "65"
+          "85",
+          "80",
+          "75"
         ],
         "damageTypes": [
           "magic"
@@ -8594,9 +8595,9 @@
         "name": "Solar Snare",
         "text": "Fires a radiating orb, rooting enemies at its center for 1.2 / 1.3 / 1.4 / 1.5 seconds and dealing 55 / 110 / 165 / 220 ( +50% AP ) magic damage . The orb builds up a hostile area around it that slows enemies by 30% and deals 20 / 40 / 60 / 80 ( +6% AP ) magic damage per 1 second. The slow and damage-over-time effects linger on enemies for 0.75 seconds after they've left the area created by the orb. Deals 75% damage when used against minions.",
         "cooldowns": [
-          "12",
+          "11.5",
           "11",
-          "11",
+          "10.5",
           "10"
         ],
         "damageTypes": [
@@ -8709,10 +8710,10 @@
         "name": "Cozy Campfire",
         "text": "Ignites a buffing Soothing Fire for himself or an allied champion for 6 seconds. While Soothing Fire is burning, Milio casts Fired Up! every 3 seconds. Self-cast : Grants 9% / 11% / 13% / 15% attack range and restores 80 / 100 / 120 / 140 ( +15% AP ) Health over time to himself and nearby allied champions. Cast on allied champions : Forms a tether between himself and the target, granting 9.5% / 13% / 16.5% / 20% attack range and restoring 80 / 100 / 120 / 140 ( +15% AP ) Health over time to both champions. When Warm Hugs or Breath of Life is cast, Milio shares all ability effects with the target. Recast : Selects a new ally (inherits the remaining duration of the first cast). The tether between Milio and the allied champion has no range limit.",
         "cooldowns": [
+          "24",
           "22",
           "20",
-          "19",
-          "17"
+          "18"
         ],
         "damageTypes": [],
         "icon": "/abilities/milio-cozy-campfire.png"
@@ -8848,9 +8849,9 @@
         "name": "Make it Rain",
         "text": "Rains down bullets on an area for 2 seconds, dealing 15 / 20 / 25 / 30 ( +10% AP ) magic damage every quarter second and slowing enemies by 40% ( +0.06% AP ) .",
         "cooldowns": [
-          "15",
+          "14.5",
           "13",
-          "11",
+          "11.5",
           "10"
         ],
         "damageTypes": [
@@ -9481,9 +9482,9 @@
         "name": "Riptide",
         "text": "Sends waves emanating outward that deal 70 / 110 / 150 / 190 ( +50% AP ) magic damage and slow by 35% / 40% / 45% / 50% decaying over 1.5 seconds. Enemies hit by subsequent waves take 50% damage. Deals 125% damage against monsters.",
         "cooldowns": [
-          "7",
+          "6.5",
           "6",
-          "6",
+          "5.5",
           "5"
         ],
         "damageTypes": [
@@ -9977,10 +9978,10 @@
         "name": "Memory Surge",
         "text": "Passive : Deals 1% - 2.5% of the target's max Health as bonus magic damage to enemies enlarged by Threads. Hold (Active) : Gathers memories, slowing herself by 20% . If she continues charging after reaching full charge, the slow increases to 30% and she teleports backward for a short distance after firing. Release (Active) : Unleashes the memories she gathered, charging and firing a magic bolt in the target direction. The magic bolt stops when it hits an enemy champion, dealing 55 / 110 / 165 / 220 ( +60% AP ) magic damage to them and enemies nearby. While Charging : Norra can choose a direction to fire the bolt in; The bolt's range increases with charge duration; The bolt's damage increases with charge duration, up to 140% bonus (deals max 84 damage); When fully charged, Norra activates all nearby Trinkets to fire at the first champion hit by the bolt.",
         "cooldowns": [
-          "7",
-          "6",
-          "5",
-          "4"
+          "7.5",
+          "6.5",
+          "5.5",
+          "4.5"
         ],
         "damageTypes": [
           "magic"
@@ -10010,9 +10011,9 @@
         "text": "Passive : When a Trinket damages its target, it applies a Thread . Active : Conjures a portal on each end of a horizontal target area. After a delay, the portals fire interweaving Threads, dealing 70 / 120 / 170 / 220 ( +60% AP ) magic damage and applying Threads to all enemies caught in between. Targets marked with Threads : Have their hitbox size increased by 4 seconds and are slowed by 20% for 2 seconds. Deals 115% damage to monsters and minions.",
         "cooldowns": [
           "12",
-          "10",
+          "10.5",
           "9",
-          "7"
+          "7.5"
         ],
         "damageTypes": [
           "magic"
@@ -10027,7 +10028,7 @@
         "cooldowns": [
           "105",
           "95",
-          "95"
+          "85"
         ],
         "damageTypes": [
           "magic"
@@ -10363,9 +10364,9 @@
         "name": "Command: Attack",
         "text": "Commands the Ball to fire toward a target location, dealing 60 / 105 / 150 / 195 ( +45% AP ) magic damage to targets along the way. The damage decreases by 10% for each unit it hits ( Minimum 50% ). The Ball remains at the target location afterward.",
         "cooldowns": [
-          "7",
+          "7.5",
           "6",
-          "4",
+          "4.5",
           "3"
         ],
         "damageTypes": [
@@ -10493,9 +10494,9 @@
         "text": "Ornn slams the ground, creating a fissure dealing 25 / 60 / 95 / 130 ( +110% AD ) physical damage and slowing by 55% for 2 seconds. A pillar of rock forms at the fissure's end for 4 seconds. The fissure stops shortly after hitting an enemy champion.",
         "cooldowns": [
           "9",
-          "9",
+          "8.5",
           "8",
-          "8"
+          "7.5"
         ],
         "damageTypes": [
           "physical"
@@ -10508,9 +10509,9 @@
         "name": "Bellows Breath",
         "text": "Ornn stomps forward Unstoppably while breathing fire, dealing 10% / 11% / 12% / 13% max Health magic damage over 0.75 seconds. Enemies hit by the final bout of flame become Brittle for 3 seconds. Immobilizing effects on Brittle targets have their duration increased by 30% and deal an additional 8% max Health magic damage ( 7% - 22% ). Ornn's Attacks against Brittle targets Knock them Back, dealing additional damage. Dealing a minimum of 90 / 140 / 190 / 240 magic damage to minions, and a max of 155 / 190 / 225 / 260 magic damage to jungle monsters. Immobilizing deals a maximum of 250 damage to monsters.",
         "cooldowns": [
-          "12",
+          "11.5",
           "11",
-          "11",
+          "10.5",
           "10"
         ],
         "damageTypes": [
@@ -10621,9 +10622,9 @@
         "name": "Comet Spear",
         "text": "Tap Cast : Stabs forward, dealing 80 / 120 / 160 / 200 ( +120% AD ) physical damage . Refunds 60% of Comet Spear's Cooldown. Charge Cast : Hurls the spear, dealing the same damage to the first enemy hit and 50% less to subsequent targets. Enemies below 25% Health are critically hit for 120 / 210 / 300 / 390 ( +180% AD ) physical damage instead. Mortal Will : Deals an additional 30 ( +120%AD ) physical damage. Damage to minions is reduced by 20% . Deals 110% damage to monsters.",
         "cooldowns": [
-          "9",
+          "8.5",
           "8",
-          "8",
+          "7.5",
           "7"
         ],
         "damageTypes": [
@@ -10770,9 +10771,9 @@
         "text": "Passive : Gains 12% Armor and 12% Magic Resist . This bonus doubles when Poppy is below 40% Health . Active : Gains 40% Movement Speed and projects a field around her for 2 seconds that stops enemy dashes. Enemies who are stopped by the field take 95 / 140 / 185 / 230 ( +70% AP ) magic damage and are grounded and slowed by 25% for 2 seconds.",
         "cooldowns": [
           "19",
-          "16",
+          "16.5",
           "14",
-          "11"
+          "11.5"
         ],
         "damageTypes": [
           "magic"
@@ -10898,9 +10899,9 @@
         "name": "Ghostwater Dive",
         "text": "Becomes camouflaged for 5 seconds and gains 40% (+200% lethality) Movement Speed that decays over the duration.",
         "cooldowns": [
-          "11",
+          "10.5",
           "10",
-          "10",
+          "9.5",
           "9"
         ],
         "damageTypes": [],
@@ -10913,9 +10914,9 @@
         "text": "Dashes forward, leaving behind a phantom. After 1 second, the phantom returns to Pyke, dealing 120 / 175 / 230 / 285 ( +100% AD ) physical damage and stunning for 1.5 ( +1% lethality ) seconds. Deals 50% damage to minions and monsters.",
         "cooldowns": [
           "11",
-          "11",
+          "10.5",
           "10",
-          "10"
+          "9.5"
         ],
         "damageTypes": [
           "physical"
@@ -11168,9 +11169,9 @@
         "name": "Frenzying Taunt",
         "text": "Taunts an enemy champion or monster for 1.25 / 1.5 / 1.75 / 2 seconds and gain 35% / 45% / 55% / 65% Attack Speed decaying over 5 seconds.",
         "cooldowns": [
-          "14",
+          "13.5",
           "13",
-          "13",
+          "12.5",
           "12"
         ],
         "damageTypes": [],
@@ -11416,9 +11417,9 @@
         "name": "Slice and Dice",
         "text": "Dash in a direction, dealing 40 / 80 / 120 / 160 ( +90% AD ) physical damage and generating 5 Fury for each enemy passed through or 10 Fury if the enemy hit is a champion. Hitting an enemy grants a second dash to cast within 4 seconds. Reign of Anger : The second dash now deals 70 / 130 / 190 / 250 ( +135% AD ) physical damage and shreds armor by 25% / 30% / 35% / 40% for 4 seconds. When an enemy champion is hit, restore 20 Fury in 2 seconds.",
         "cooldowns": [
-          "14",
+          "14.5",
           "13",
-          "11",
+          "11.5",
           "10"
         ],
         "damageTypes": [
@@ -11503,9 +11504,9 @@
         "name": "Savagery",
         "text": "The next 2 attacks within 3 seconds gain 40% Attack Speed . The first attack is empowered to deal an additional 40 / 80 / 120 / 160 ( +5% / 10% / 15% / 20% AD ) physical damage and will Critically Strike. Rengar's Critical Rate also increases the damage of the first attack by 0% - 55% , reaching maximum bonus damage gaines this way at 100% Critical Rate . Ferocity : Gains 45% Attack Speed for 3 seconds instead. The first attack deals an additional 40 / 80 / 120 / 160 ( +40% AD ) physical damage instead. Deals 60% damage to turrets.",
         "cooldowns": [
-          "6",
+          "5.5",
           "5",
-          "4",
+          "4.5",
           "4"
         ],
         "damageTypes": [
@@ -11638,9 +11639,9 @@
         "name": "Ki Burst",
         "text": "Stun nearby enemies for 0.75 seconds, dealing 55 / 95 / 135 / 175 ( +100% AD ) physical damage .",
         "cooldowns": [
-          "9",
+          "8.5",
           "8",
-          "8",
+          "7.5",
           "7"
         ],
         "damageTypes": [
@@ -11900,10 +11901,10 @@
         "name": "Spell Flux",
         "text": "Fires and orb, dealing 80 / 110 / 140 / 170 ( + 40% AP + 2% bonus Mana ) magic damage and applying Flux for 4 seconds to the target and nearby enemies. If the enemy is already afflicted with Flux, its duration is refreshed, and it spreads further to enemies nearby.",
         "cooldowns": [
+          "3.3",
           "3",
-          "3",
-          "3",
-          "2"
+          "2.8",
+          "2.5"
         ],
         "damageTypes": [
           "magic"
@@ -11995,9 +11996,9 @@
         "name": "Flair",
         "text": "Samira fires a shot, dealing 15 / 20 / 25 / 30 ( +115% AD ) physical damage to the first enemy hit. If this ability is cast towards an enemy in melee range, Samira will slash with her blade in a cone instead, dealing the same damage to all enemies within. Either hit can critically strike for 25% bonus damage. If cast during Wild Rush Samira will strike all enemies in her path upon completion.",
         "cooldowns": [
-          "7",
+          "6.5",
           "5",
-          "4",
+          "3.5",
           "2"
         ],
         "damageTypes": [
@@ -12374,9 +12375,9 @@
         "name": "Knuckle Down",
         "text": "Sett itches for a fight, gaining 35% Movement Speed towards enemy champions for 1.5 seconds. Additionally empowers the next two attacks to deal an additional 5 /20 / 35 50 + 1% ( +0.01% / 0.015% / 0.02% / 0.025% AD ) max health physical damage . The additional damage is capped at 100 against monsters.",
         "cooldowns": [
-          "10",
+          "9.5",
           "8",
-          "7",
+          "6.5",
           "5"
         ],
         "damageTypes": [
@@ -12391,9 +12392,9 @@
         "text": "Passive : Stores 100% of damage taken as Grit , up to 305 ( 50% maximum HP ). Grit decays quickly 4 seconds after the damage was taken. Active : Consumes all Grit , gaining a 100% Grit consumed shield decaying over 3 seconds. Sett then delivers a massive punch, dealing 80 / 105 / 130 / 155 + 25% ( +0.275% AD ) Grit consumed true damage to enemies in the center. Enemies not in the center instead take physical damage .",
         "cooldowns": [
           "16",
-          "15",
+          "14.5",
           "13",
-          "12"
+          "11.5"
         ],
         "damageTypes": [
           "physical",
@@ -12408,9 +12409,9 @@
         "text": "Smashes enemies on either side into each other, dealing 50 / 75 / 100 / 125 ( +60% AD ) physical damage and slowing them by 50% for 0.5 seconds. If Sett grabbed at least one enemy on each side, all enemies are stunned for 1 second.",
         "cooldowns": [
           "13",
-          "12",
+          "11.5",
           "10",
-          "9"
+          "8.5"
         ],
         "damageTypes": [
           "physical"
@@ -13007,9 +13008,9 @@
         "name": "Boomerang Blade",
         "text": "Sivir hurls her crossblade, dealing ( 70 / 100 / 130 / 160 +70% bonus AD +60% AP ) multiplied by Critical Rate and Critical Damage scaling physical damage to all enemies it cuts through. For every 1% Critical Rate , damage is increased by 0.5% . The higher the Attack Speed, the shorter the cast time. Deals 75% damage against non-champion enemies.",
         "cooldowns": [
-          "10",
+          "9.5",
           "9",
-          "9",
+          "8.5",
           "8"
         ],
         "damageTypes": [
@@ -13134,9 +13135,9 @@
         "name": "Shattered Earth",
         "text": "First Cast : Grabs a boulder, empowering his next 3 attacks to gain 25% / 30% / 35% / 40% Attack Speed and deal 15 / 30 / 45 / 60 ( +100% bonus AD +4% bonus Health ) physical damage to nearby enemies. The third attack deals an additional 11% of the target's max Health as physical damage and slows by 45% for 1 second. Recast (Upheaval) : Ends this ability and throws the boulder in a target direction. The boulder explodes on the first enemy hit, dealing 15 / 30 / 45 / 60 ( +100% bonus AD +4% bonus Health ) + 9% of the target's max Health as physical damage to them and nearby enemies and slowing them by 40% for 1 second. Percent Health damage to monsters from the first attack and Upheaval is capped at 200 / 250 / 300 / 350 ( +100% bonus AD +4% bonus Health ). The first two attacks deal 100% damage to structures. The third attack and Upheaval deal 200% damage to structures.",
         "cooldowns": [
-          "7",
-          "5",
-          "4",
+          "6.8",
+          "5.5",
+          "4.3",
           "3"
         ],
         "damageTypes": [
@@ -13265,9 +13266,9 @@
         "name": "Super Scorcher Breath",
         "text": "Belches flame, dealing 45 / 80 / 115 / 150 ( +110% bonus AD ) physical damage and 40% magical damage . If the target dies, 15 Mana is refunded, once per cast. Dragon Practice Empowering Effects : -25 stacks: Damages all enemies nearby the target. -100 stacks: Sends 2 explosions beyond the target that deal 50% of this ability's damage. -175 stacks: Burns the target, dealing 0% ( +0.025% bonus AD ) of their max Health as true damage over 3 seconds. Enemy champions that drop below 6.5% of their max HP while burning are killed instantly. This ability's damage scales with Critical Rate, increased by 7.5% damage per 10% Crit Rate (max 75% ).",
         "cooldowns": [
+          "5.5",
           "5",
-          "5",
-          "4",
+          "4.5",
           "4"
         ],
         "damageTypes": [
@@ -13904,9 +13905,9 @@
         "text": "Conjures a Dark Sphere , dealing 80 / 130 / 180 / 230 ( +65% AP ) magic damage . The Sphere remains for 6 seconds and can be manipulated by Syndra's other abilities. Transcendent : Stores a charge of Dark Sphere every 7 seconds, up to a maximum of 2. This ability can be cast wile moving.",
         "cooldowns": [
           "7",
-          "7",
+          "6.5",
           "6",
-          "5"
+          "5.5"
         ],
         "damageTypes": [
           "magic"
@@ -14049,10 +14050,10 @@
         "name": "Seismic Shove",
         "text": "Causes an area of ground to erupt, knocking enemies in the area in the chosen direction after a brief delay.",
         "cooldowns": [
-          "13",
-          "11",
-          "9",
-          "7"
+          "14",
+          "12",
+          "10",
+          "8"
         ],
         "damageTypes": [],
         "icon": "/abilities/taliyah-seismic-shove.png"
@@ -14079,9 +14080,9 @@
         "name": "Weaver's Wall",
         "text": "Creates a massive earthen wall for 4 seconds : The wall knocks back nearby enemies when it forms; Once the wall is fully formed, Taliyah can recast to destroy it early. I f recast immediately : Taliyah rides along the wall as it unravels. Moving or being immobilized ends the ride. This ability cannon be cast if Taliyah has taken damage from champions or structures within the last 3 seconds.",
         "cooldowns": [
-          "94",
-          "85",
-          "75"
+          "100",
+          "90",
+          "80"
         ],
         "damageTypes": [],
         "icon": "/abilities/taliyah-weavers-wall.png"
@@ -14161,9 +14162,9 @@
         "text": "Long-range cast : Dashes toward an enemy champion, dealing 75 / 100 / 125 / 150 ( +100% bonus AD ) physical damage . Close-range cast : Stabs the target, dealing 98 / 135 / 173 / 210 ( +150% bonus AD ) physical damage . If this ability kills the target, Talon restores 35 - 70 Health , and the ability's cooldown is reduced by 65% . The high Armor Pen is, the faster the dash and cast speed of this ability will be. Damage from close-range casts scales with Critical Strike Damage .",
         "cooldowns": [
           "7",
+          "6.5",
           "6",
-          "6",
-          "5"
+          "5.5"
         ],
         "damageTypes": [
           "physical"
@@ -14177,9 +14178,9 @@
         "text": "Tosses daggers in a cone a the target area , dealing 40 / 50 / 60 / 70 ( +50% bonus AD ) physical damage to enemies hit. Upon reaching maximum range, the daggers linger for 0.75 seconds before returning, dealing 60 / 100 / 140 / 180 ( +100% bonus AD ) physical damage to enemies hit along the way and slowing them by 40% for 1 second. Deals 80% damage to monsters.",
         "cooldowns": [
           "8",
+          "7.5",
           "7",
-          "7",
-          "6"
+          "6.5"
         ],
         "damageTypes": [
           "physical"
@@ -14556,10 +14557,10 @@
         "name": "Rocket Jump",
         "text": "Leap to a target location, dealing 80 / 120 / 160 / 200 ( +80% bonus AD +50% AP ) magic damage and slowing nearby enemies by 50% for 2 seconds. Takedowns and fully stacked Explosive Charg e detonations on champions reset Rocket Jump's cooldown.",
         "cooldowns": [
-          "22",
           "20",
           "18",
-          "16"
+          "16",
+          "14"
         ],
         "damageTypes": [
           "magic"
@@ -14800,9 +14801,9 @@
         "text": "First Cast : Start Shuffling Twisted Fate's Deck. Second Cast : Pick a card to empower his next attack. Red Cards deal 30 / 50 / 70 / 90 ( +60% AP +100% AD ) magic damage in an area and slow by 35% / 40% / 45% / 50% for 3 seconds. Blue Cards deal 40 / 65 / 90 / 115 ( +75% AP +100% AD ) magic damage and restore 60 / 90 / 120 / 150 Mana. Gold Cards deal 15 / 25 / 35 / 45 ( +50% AP +100% AD ) magic damag e and stun for 1.25 / 1.5 / 1.75 / 2 seconds.",
         "cooldowns": [
           "7",
-          "7",
+          "6.5",
           "6",
-          "5"
+          "5.5"
         ],
         "damageTypes": [
           "magic"
@@ -15037,9 +15038,9 @@
         "name": "Corrosive Charge",
         "text": "Fires an explosive charge that deals 40 / 95 / 150 / 205 ( +70% AD ) physical damage and slows by 45% / 50% / 55% / 60% for 1.25 seconds.",
         "cooldowns": [
-          "10",
+          "9.5",
           "9",
-          "9",
+          "8.5",
           "8"
         ],
         "damageTypes": [
@@ -15056,7 +15057,7 @@
           "12",
           "8",
           "4",
-          "1"
+          "0.5"
         ],
         "damageTypes": [
           "physical"
@@ -15069,10 +15070,10 @@
         "name": "Disdain",
         "text": "Gain a shield that absorbs 70 / 100 / 130 / 160 ( +150% AD +15 bonus HP ) damage for 4 seconds and charges forward, dealing 90 / 130 / 170 / 210 ( +100% AD ) physical damage and stunnng them for 1.5 seconds. Flings the first enemy champion over him and knocks non-champions aside.",
         "cooldowns": [
-          "15",
           "14",
           "13",
-          "12"
+          "12",
+          "11"
         ],
         "damageTypes": [
           "physical"
@@ -15422,9 +15423,9 @@
         "name": "Baleful Strike",
         "text": "Veigar unleashes a bolt of dark energy, dealing 65 / 125 / 185 / 245 ( +55% / 60% / 65% / 70% AP ) magic damage to the first two enemies hit.",
         "cooldowns": [
-          "6",
+          "5.5",
           "5",
-          "5",
+          "4.5",
           "4"
         ],
         "damageTypes": [
@@ -15931,9 +15932,9 @@
         "name": "Blade of the Ruined King",
         "text": "Passive : Attacks deal bonus physical damage equal to 2% / 3% / 4% / 5% of the target's current Health, with critical damage scaled to 85% . After damaging an enemy with an ability, Viego's first attack against them within 5 seconds strikes twice, dealing physical damage equal to 15% of AD with critical damage scaled to 85% (+ 15% AP ) and healing himself for 135% of the damage dealt. Passive bonuses are kept during Possession. Active : Stabs forward, dealing 25 / 45 / 65 / 85 ((+ 70% AD ) * ( 1 + 0.5% bonus Critical rate )) physical damage . This ability's cast time reduces with Attack Speed.",
         "cooldowns": [
-          "5",
+          "4.5",
           "4",
-          "4",
+          "3.5",
           "3"
         ],
         "damageTypes": [
@@ -16176,9 +16177,9 @@
         "text": "Drains life from enemies, dealing 70 / 100 / 130 / 160 ( +60% AP ) magic damage and restoring 15 / 20 / 25 / 30 ( +35% AP ) Health . When this ability's cooldown ends, generates a stack of Bloodthirst. At 2 stacks, gain 1 0% bonus Movement Speed for 0.5 seconds and enters Crimson Rush for 2.5 seconds, gradually depleting all Bloodthirst stacks over this time. Crims Rush : While in this state, empowers the next cast of Transfusion to deal 85% bonus damage and heal himself for 30 - 170 + ( 5% +0.03% AP ) of missing Health . When cast, consumes all Bloodthirst stacks and ends Crimson Rush. The empowered version of this ability heals for 35% against minions.",
         "cooldowns": [
           "9",
-          "8",
+          "7.5",
           "6",
-          "5"
+          "4.5"
         ],
         "damageTypes": [
           "magic"
@@ -16207,10 +16208,10 @@
         "name": "Tides of Blood",
         "text": "Charges for up to 1.5 seconds at the cost of 2 - 8% of his Health , dealing 30 / 50 / 70 / 90 ( +35% AP +3% of max Health ) magic damage to nearby enemies, increased by up to 100% after charging. Charging for 1 second or more consumes the max possible Health cost, but if he is below 12% of his Health , charging will not cost any Health. After charging for 1 second, he becomes slowed by 20% and also slows enemies hit by 40% / 45% / 50% / 55% .",
         "cooldowns": [
-          "13",
+          "12.5",
           "10",
-          "8",
-          "7"
+          "7.5",
+          "5"
         ],
         "damageTypes": [
           "magic"
@@ -16562,9 +16563,9 @@
         "name": "Golden Staff",
         "text": "Passive : Golden Staff adds an empowering effect on Wukong's base attacks every 12 seconds. Takedowns will reduce Golden Staff's passive Cooldown by 2 seconds. The Cooldown of the passive will be reduced by 2 seconds per level, and killing enemy champions will refresh the Cooldown. Active : Empowers his next attack to deal 60 / 90 / 120 / 150 ( +35% / 40% / 45% / 50% AD ) physical damage. Wukong and his clones attacks reduce Golden Staff's cooldown by 0.5 seconds. After casting this ability, Wukong's next attack gains bonus range.",
         "cooldowns": [
-          "11",
+          "10.5",
           "9",
-          "8",
+          "7.5",
           "6"
         ],
         "damageTypes": [
@@ -16579,9 +16580,9 @@
         "text": "Becomes invisible for 1 second and dashes forward, leaving behind a clone for 3 / 3.5 / 4 / 4.5 seconds that attacks nearby enemies for 20% / 30% / 40% / 50% damage. The clone will mimic Wukong's Golden Staff, Nimbus Strike and Cyclone . The clone can move with the joystick control.",
         "cooldowns": [
           "14",
+          "13.5",
           "13",
-          "13",
-          "12"
+          "12.5"
         ],
         "damageTypes": [],
         "icon": "/abilities/wukong-warrior-trickster.png"
@@ -16835,9 +16836,9 @@
         "text": "Slashes his spear, dealing 40 / 50 / 60 / 70 ( +50% AD ) physical damage and slowing by 50% for 1.5 seconds. Xin Zhao then thrusts his spear, dealing 40 / 85 / 130 / 175 ( +75% AD ) physical damage and slowing by 50% for 1.5 seconds. The furthest enemy champion or large monster hit is Challenged for 3.5 seconds, increasing Audacious Charge 's cast range at them. Attack Speed reduces cast time. Deals 50% damage to minions.",
         "cooldowns": [
           "11",
-          "9",
+          "9.5",
           "8",
-          "6"
+          "6.5"
         ],
         "damageTypes": [
           "physical"
@@ -17064,7 +17065,7 @@
         "slot": "1",
         "key": "Q",
         "name": "Mortal Steel",
-        "text": "Thrusts forward, dealing 30 / 50 / 70 / 90 ( +175% AD ) physical damage . Grants a stack of Gathering Storm if the thrust damages an enemy. At 2 stacks, Mortal Steel dashes Yone forward and launches a whirlwind that knocks enemies Airborne . Mortal Steel is treated as an attack: it can Critically Strike for bonus damage and applies on-hit effects to all units hit. Cooldown and cast time are reduced by Attack Speed. Deal 70% damage to monsters.",
+        "text": "Thrusts forward, dealing 30 / 50 / 70 / 90 ( +100% AD ) physical damage. Grants a stack of Gathering Storm if the thrust damages an enemy. At 2 stacks, Mortal Steel dashes Yone forward and launches a whirlwind that knocks enemies Airborne. Mortal Steel is treated as an attack: it can Critically Strike for bonus damage and applies on-hit effects to all units hit. Cooldown and cast time are reduced by Attack Speed. Deals 70% damage to monsters.",
         "cooldowns": [
           "4",
           "4",
@@ -17488,9 +17489,9 @@
         "text": "Zed and his shadows slash, each dealing 65 / 95 / 125 / 155 ( +70 bonus AD ) physical damage to nearby enemies and slowing them by 25% / 30% / 35% / 40% for 1.5 seconds. Slashes beyond the first striking the same enemy deal 50% damage and increase the slow by 50% . Each enemy champion hit by Zed's slash reduces Living Shadow 's cooldown by 2 seconds.",
         "cooldowns": [
           "5",
+          "4.5",
           "4",
-          "4",
-          "3"
+          "3.5"
         ],
         "damageTypes": [
           "physical"
@@ -17586,9 +17587,9 @@
         "name": "Electrocute!",
         "text": "Zaps target location, dealing 70 / 100 / 130 / 160 ( +80% bonus AD +30% / 35% / 40% / 45% AP ) magic damage and applying a 14% / 18% / 22% / 26% slow effect that decays over 1.5 seconds. If this ability kills an enemy, it refunds 50% of its cooldown and 100% of its Mana Cost.",
         "cooldowns": [
-          "7",
+          "7.5",
           "6",
-          "4",
+          "4.5",
           "3"
         ],
         "damageTypes": [
@@ -17619,9 +17620,9 @@
         "text": "Dashes a short distance and builds up Electrocute! for 6 seconds, empowering the next 3 attacks to pierce, dealing 20 / 23 / 26 / 29 ( +10% bonus AD +20% bonus AP ) bonus magic damage to the first target hit ( increased by up to 100% based on her Critical Rate) and 85% / 90% / 95% / 100% damage to targets after the first. Hitting an enemy champion with an attack or ability reduces this ability's cooldown by 0.5 seconds. Critical Strikes reduce the cooldown by 1.5 seconds instead. Zeri vaults over any terrain she touches, greatly extending the dash distance.",
         "cooldowns": [
           "22",
-          "19",
+          "19.5",
           "17",
-          "14"
+          "14.5"
         ],
         "damageTypes": [
           "magic"
@@ -17718,9 +17719,9 @@
         "name": "Bouncing Bomb",
         "text": "Throws a bouncing bomb that deals 70 / 135 / 200 / 265 ( +65% AP ) magic damage .",
         "cooldowns": [
+          "5.5",
           "5",
-          "5",
-          "4",
+          "4.5",
           "4"
         ],
         "damageTypes": [
@@ -17863,10 +17864,10 @@
         "name": "Twisted Timeflow",
         "text": "Makes time flow faster for himself, applying Fleeting Time to himself and gaining a shield that absorbs 45 / 70 / 95 / 120 ( +45% AP ) damage . Zilean also grants Fleeting Time and an identical shield to the nearest allied champion for 3 seconds. Fleeting Time : Increases projectile speed by 60% and grants 25% / 35% / 45% / 55% ( +0.06% AP ) Movement Speed . While Zilean's Fleeting Time is active, his Basic Ability Haste is increased by 80% .",
         "cooldowns": [
-          "14",
-          "12",
-          "11",
-          "10"
+          "14.5",
+          "13.5",
+          "12.5",
+          "11.5"
         ],
         "damageTypes": [],
         "icon": "/abilities/zilean-twisted-timeflow.png"
@@ -17973,9 +17974,9 @@
         "text": "Zoe fires a star that deals increasing damage the further it travels to the first enemy hit dealing between 45 / 80 / 115 / 150 ( +60% AP ) and 75 / 162.5 / 250 / 337.5 ( +150% AP ) magic damage . Enemies surrounding the target take 80% damage. Zoe can recast this Ability to redirect the missile to a new position near Zoe.",
         "cooldowns": [
           "8",
+          "7.5",
           "7",
-          "7",
-          "6"
+          "6.5"
         ],
         "damageTypes": [
           "magic"
@@ -18102,9 +18103,9 @@
         "text": "Vines spread and burst into spines, dealing 60 / 115 / 170 / 225 ( +60% AP ) magic damage and sprouting 1 Thorn Spitter .",
         "cooldowns": [
           "8",
+          "7.5",
           "7",
-          "7",
-          "6"
+          "6.5"
         ],
         "damageTypes": [
           "magic"
@@ -18349,10 +18350,10 @@
         "name": "Queen's Wrath / Prey Seeker",
         "text": "Rek'Sai's next 3 basic attacks deal bonus physical damage to nearby enemies. While Burrowed, Rek'Sai launches a burst of void-charged earth that deals physical damage and reveals enemies hit.",
         "cooldowns": [
+          "4",
+          "3.5",
           "3",
-          "3",
-          "3",
-          "3"
+          "2.5"
         ],
         "damageTypes": [
           "physical"
@@ -18477,10 +18478,10 @@
         "name": "Reaping Slash: Rhaast",
         "text": "Dashes and deals 70 / 100 / 130 / 160 ( 60% / 65% / 70% / 75% AD )  plus 7% ( +0.06% bonus AD ) of the target's maximum health as physical damage (max 235 / 310 / 385 / 460 vs monsters), then spins his scythe to deal the same damage. Deals an additional 35 physical damage to minions and monsters.",
         "cooldowns": [
-          "4",
-          "3",
-          "3",
-          "3"
+          "6.5",
+          "6",
+          "5.5",
+          "5"
         ],
         "damageTypes": [
           "physical"
@@ -18493,10 +18494,10 @@
         "name": "Blade's Reach: Rhaast",
         "text": "Swipes the scythe upward, dealing 105 / 165 / 225 / 285 ( +120% AD ) physical damage . Enemies hit are knocked up for 1 second and slowed by 90% decaying over 1.5 seconds.",
         "cooldowns": [
-          "8",
-          "7",
-          "6",
-          "5"
+          "12",
+          "11",
+          "10",
+          "9"
         ],
         "damageTypes": [
           "physical"
@@ -18509,10 +18510,10 @@
         "name": "Shadow Step: Rhaast",
         "text": "Gains 35% Movement speed and can move through terrain for 5 / 5.5/ 6 / 6.5 seconds. Kayn restores 100 / 120 / 140 / 160 ( +50% AD ) health upon entering terrain for the first time. Being immobilized or spending more than 1.2 consecutive seconds outside of terrain or in combat with enemy champions ends this ability eary.",
         "cooldowns": [
-          "7",
-          "7",
-          "7",
-          "7"
+          "18",
+          "16",
+          "14",
+          "12"
         ],
         "damageTypes": [],
         "icon": "/abilities/kayn-shadow-step-rhaast.png"
@@ -18521,11 +18522,11 @@
         "slot": "4",
         "key": "R",
         "name": "Umbral Trespass: Rhaast",
-        "text": "Infest an enemy champion for 2.5 seconds, becoming untargetable. When the infestation ends, the target is dealt 36% ( +0.13% AD ) of the targets maximum health as physical damage and Kayn heals for 27% ( +0.1% AD ) of the target's maximum health . When Kayn is in his Darkin form, infesting a target with Umbral Trespass and the target dies, ending the infestation in advance, the ult will still trigger the health regeneration. Re-cast : Ends the infestation early.",
+        "text": "Infest an enemy champion for 2.5 seconds, becoming untargetable. When the infestation ends, the target is dealt 15% ( +0.13% bonus AD ) of the target's maximum health as physical damage and Kayn heals for 27% ( +0.1% AD ) of the target's maximum health . When Kayn is in his Darkin form, infesting a target with Umbral Trespass and the target dies, ending the infestation in advance, the ult will still trigger the health regeneration. Re-cast : Ends the infestation early.",
         "cooldowns": [
-          "50",
-          "44",
-          "38"
+          "80",
+          "70",
+          "60"
         ],
         "damageTypes": [
           "physical"

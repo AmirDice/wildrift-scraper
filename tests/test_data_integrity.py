@@ -250,7 +250,8 @@ class TestDerivedDataIsFresh:
         scrape had every one of these wrong, in both directions.
         """
         shipped = load(WEB / "engine.json")["formulas"]
-        blue = shipped["Kayn"]["abilities"]
+        base = shipped["Kayn"]["abilities"]
+        blue = shipped["Kayn (Shadow Assassin)"]["abilities"]
         red = shipped["Kayn (Rhaast)"]["abilities"]
         for slot in ("1", "4"):
             assert blue[slot]["cooldowns"] == red[slot]["cooldowns"], slot
@@ -259,6 +260,8 @@ class TestDerivedDataIsFresh:
         assert red["3"]["cooldowns"] == [18.0, 16.0, 14.0, 12.0]
         assert blue["2"]["cooldowns"] == [11.0, 10.0, 9.0, 8.0]
         assert red["2"]["cooldowns"] == [12.0, 11.0, 10.0, 9.0]
+        assert base["2"]["cooldowns"] == red["2"]["cooldowns"]
+        assert base["3"]["cooldowns"] == red["3"]["cooldowns"]
 
     def test_recovered_conditions_reach_the_engine(self):
         """A duration recovered into the overlay must be in the exported data.
@@ -301,6 +304,14 @@ class TestDerivedDataIsFresh:
         assert expected <= set(details), (
             "champion_details.json is stale; re-run python -m scripts.export_champion_details. "
             f"missing: {sorted(expected - set(details))}")
+
+    def test_public_ability_cards_and_engines_use_the_same_resolved_kit(self, champions):
+        from scripts.audit_ability_alignment import check_alignment
+        from web import fight_engine
+
+        issues = check_alignment(fight_engine.FORMULAS, load(WEB / "engine.json"),
+                                 load(WEB / "champion_details.json"), champions)
+        assert not issues, "\n".join(issues)
 
 
 class TestKaynBaseStats:

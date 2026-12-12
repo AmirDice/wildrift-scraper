@@ -74,6 +74,9 @@ def test_bases_and_counts_from_the_game_tables():
     assert component("Cho'Gath", "4", "Feast")["base"] == [300, 450, 600]
     assert component("Nunu & Willump", "4", "Absolute Zero (full channel)")["base"] == [915, 1245, 1575]
     assert component("Nunu & Willump", "4", "Absolute Zero (instant)")["base"] == [180, 240, 300]
+    rhaast_q = component("Kayn (Rhaast)", "1", "Reaping Slash")
+    assert rhaast_q["hits"] == 2
+    assert rhaast_q["crossRatios"] == [{"target": "targetMaxHp", "stat": "bonusAd", "pctPerStat": 0.06}]
     rhaast = component("Kayn (Rhaast)", "4", "Umbral Trespass (Rhaast)")
     assert rhaast["crossRatios"] == [{"target": "targetMaxHp", "stat": "bonusAd", "pctPerStat": 0.13}]
     for champ, name, amp in (("Lee Sin", "Resonating Strike", 1.0), ("Akshan", "Comeuppance", 2.0)):

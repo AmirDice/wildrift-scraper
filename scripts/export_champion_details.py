@@ -2,6 +2,7 @@
 
 Sources (all already scraped/cached, no live champion scrape needed):
   - data/champions_wr.json      abilities (slot/name/text/cooldowns) + base stats
+  - web/ability_data.py        corrected cooldowns shared by both engines
   - data/wrmeta_champions.json  skillPriority / skillOrder (max order per level)
   - data/wrf_cache/guide_*.html ability ICON urls (mobafire-hosted Riot art)
 
@@ -20,14 +21,15 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 import time
 from urllib.parse import unquote
 from pathlib import Path
 
-import requests
-from bs4 import BeautifulSoup
-
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from web.ability_data import ability_page_kit_name, load_ability_formulas  # noqa: E402
+
 DATA = ROOT / "data"
 CACHE = DATA / "wrf_cache"
 PUBLIC_ABILITIES = ROOT / "web-next" / "public" / "abilities"
@@ -52,6 +54,8 @@ def _icons_from_guide(slug: str, start: int = 0, stop: int = 5) -> dict[str, str
     p = CACHE / f"guide_{slug}.html"
     if not p.exists():
         return {}
+    from bs4 import BeautifulSoup
+
     soup = BeautifulSoup(p.read_text(encoding="utf-8"), "html.parser")
     out: dict[str, str] = {}
     for block in soup.select(".statsBlock.abilities .statsBlock__block")[start:stop]:
@@ -78,6 +82,8 @@ def _abs_url(url: str) -> str:
 
 def _download(url: str, headers: dict | None = None) -> str | None:
     """Rehost one icon; returns the /abilities/<file> path (or None on failure)."""
+    import requests
+
     url = _abs_url(url)
     fname = url.rsplit("/", 1)[-1].split("?")[0]
     # Save under a name that survives a round trip through a URL. Wiki files
@@ -137,6 +143,8 @@ def _norm_icon_key(title: str, champion: str) -> str:
 
 def _wiki_icon_index(champion: str) -> dict[str, str]:
     """normalised ability name -> icon url, Wild Rift art winning when it exists."""
+    import requests
+
     out: dict[str, str] = {}
     # PC first, then WR, so the WR entries overwrite them.
     for cat in (f"Category:{champion} ability icons",
@@ -177,14 +185,10 @@ def _wiki_form_icons(champion: str, halves: list[str]) -> dict[str, str]:
     return out
 
 
-def _cooldowns(scraped: dict, formula: dict) -> list:
-    """wildriftfire's cooldowns, unless they are all zero/empty and the formula
-    file (client-sourced) has real ones."""
-    cds = scraped.get("cooldowns", [])
-    if any(str(x).strip() not in ("", "0", "0.0") for x in cds):
-        return cds
-    real = formula.get("cooldowns") or []
-    return [f"{x:g}" for x in real] if real else cds
+def _cooldowns(scraped: dict, formula: dict) -> list[str]:
+    """Display the same rank-based cooldown table the engines consume."""
+    resolved = formula.get("cooldowns") or []
+    return [f"{value:g}" for value in resolved] if resolved else scraped.get("cooldowns", [])
 
 
 def main() -> None:
@@ -194,12 +198,8 @@ def main() -> None:
     args = ap.parse_args()
 
     champs = json.loads((DATA / "champions_wr.json").read_text(encoding="utf-8"))
-    # A champion added on release day can have wildriftfire's kit text with
-    # placeholder numbers (every cooldown "0", growth guessed). Cooldowns then
-    # fall back to ability_formulas.json and base stats take the owner's
-    # champion_stat_overrides.json, both filled from the game client (Rek'Sai,
-    # 2026-12-04), so the page does not show "0 / 0 / 0".
-    formulas = json.loads((DATA / "ability_formulas.json").read_text(encoding="utf-8"))
+    formulas = load_ability_formulas()
+    existing = json.loads(OUT.read_text(encoding="utf-8")) if args.no_download and OUT.exists() else {}
     stat_over = json.loads((DATA / "champion_stat_overrides.json").read_text(encoding="utf-8")).get("champions", {})
     wrmeta = json.loads((DATA / "wrmeta_champions.json").read_text(encoding="utf-8"))
     wrmeta_by_canon = {_canon(k): v for k, v in wrmeta.items()}
@@ -215,12 +215,14 @@ def main() -> None:
     entries += [(f, f["slug"], c["slug"], 5)
                 for c in champs for f in (c.get("forms") or [])]
     for c, slug, guide_slug, icon_start in entries:
-        icons = _icons_from_guide(guide_slug, icon_start, icon_start + 5)
+        previous = {card["slot"]: card for card in existing.get(slug, {}).get("abilities", [])}
+        icons = {} if previous else _icons_from_guide(guide_slug, icon_start, icon_start + 5)
+        kit = formulas.get(ability_page_kit_name(c["name"]), {}).get("abilities", {})
         abilities = []
         for a in c.get("abilities", []):
             slot = a.get("slot", "")
             url = icons.get(slot)
-            icon = a.get("icon")
+            icon = previous.get(slot, {}).get("icon") or a.get("icon")
             if url and not icon:
                 icon = f"/abilities/{url.rsplit('/', 1)[-1].split('?')[0]}" if args.no_download else _download(url)
                 if icon:
@@ -230,16 +232,19 @@ def main() -> None:
                 "key": SLOT_KEY.get(slot, slot),
                 "name": a.get("name", ""),
                 "text": a.get("text", ""),
-                "cooldowns": _cooldowns(a, formulas.get(c["name"], {}).get("abilities", {}).get(slot, {})),
+                "cooldowns": _cooldowns(a, kit.get(slot, {})),
                 "damageTypes": a.get("damageTypes", []),
                 "icon": icon,
             }
             # One icon per form, in the order the two halves are named.
             halves = [h.strip() for h in card["name"].split(" / ")]
             if c["name"] in WIKI_FORM_ICON_CHAMPIONS and len(halves) == 2:
-                urls = _wiki_form_icons(c["name"], halves)
-                per_form = [_download(urls[h], WIKI_HEADERS) if h in urls else None
-                            for h in halves]
+                if args.no_download:
+                    per_form = previous.get(slot, {}).get("formIcons", [])
+                else:
+                    urls = _wiki_form_icons(c["name"], halves)
+                    per_form = [_download(urls[h], WIKI_HEADERS) if h in urls else None
+                                for h in halves]
                 if any(per_form):
                     card["formIcons"] = [p or icon for p in per_form]
                     n_icons += sum(1 for p in per_form if p)

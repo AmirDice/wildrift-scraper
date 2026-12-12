@@ -8,6 +8,7 @@ import { scaledBuildStats } from "@/lib/build-scaling";
 import type { BuildAnalysis } from "@/lib/builds";
 import { hweiTimeline } from "@/lib/hwei";
 import { levelSteps } from "./stat-growth";
+import { combatTimeline, type CombatTiming, type SpellSlot } from "./combat-timeline";
 import {
   akaliActions, dariusHemorrhage, dianaActions, periodicHits, resonanceProcs, shunpoTimes, spellbladeProcsOnHits,
   wukongActions, yiStrikes, type Channel,
@@ -1844,6 +1845,7 @@ export function rotation(name: string, st: any, target: any, window: number,
   const addT = (t: string, v: number) => { byType[t] = (byType[t] ?? 0) + v; };
 
   const compDmg = (comp: any, rank: number, slot = "", secondary = false, missingHealth?: number): number => {
+    if (comp.tags?.includes("minion only")) return 0;
     let base = scaleVal(comp.base, rank, level);
     base += scaleVal(comp.baseAdd ?? 0, rank, level);
     if (comp.when === "dot total" && comp.durationS) base *= comp.durationS;
@@ -1857,8 +1859,8 @@ export function rotation(name: string, st: any, target: any, window: number,
       const pct = scaleVal(r.pct ?? 0, rank, level) / 100;
       const src: Record<string, number> = {
         ad: st.ad, bonusAd: st.bonusAd, ap: st.ap,
-        targetMaxHp: target.hp, targetCurrentHp: target.hp * 0.7,
-        targetMissingHp: target.hp * 0.3, ownMaxHp: st.hp, ownBonusHp: st.bonusHp,
+        targetMaxHp: target.hp, targetCurrentHp: target.hp * (1 - (missingHealth ?? 0.3)),
+        targetMissingHp: target.hp * (missingHealth ?? 0.3), ownMaxHp: st.hp, ownBonusHp: st.bonusHp,
         armor: st.armor, mr: st.mr, bonusMs: st.bonusMs, bonusArmor: 0, bonusMr: 0,
         // Kept apart so "bonus mana" ratios (Ryze) can be told from the base pool.
         bonusMana: Math.max(0, Number(st.mana ?? 0) - Number(st.baseMana ?? 0)),
@@ -1868,8 +1870,8 @@ export function rotation(name: string, st: any, target: any, window: number,
     for (const r of comp.crossRatios ?? []) {
       const targets: Record<string, number> = {
         targetMaxHp: target.hp,
-        targetCurrentHp: target.hp * 0.7,
-        targetMissingHp: target.hp * 0.3,
+        targetCurrentHp: target.hp * (1 - (missingHealth ?? 0.3)),
+        targetMissingHp: target.hp * (missingHealth ?? 0.3),
       };
       const stats: Record<string, number> = {
         ap: st.ap, ad: st.ad, bonusAd: st.bonusAd,
@@ -2015,7 +2017,7 @@ export function rotation(name: string, st: any, target: any, window: number,
   }
   const rankOf: Record<string, number | null> = {};
   for (const s of basicSlots) rankOf[s] = points[s] > 0 ? Math.min(4, points[s]) - 1 : null;
-  rankOf["4"] = rPoints ? rPoints - 1 : null;
+  rankOf["4"] = rPoints ? rPoints - 1 : (name === "Jayce" || name === "Nidalee") ? 0 : null;
   const unlearned = (slot: string) => slot in rankOf && rankOf[slot] === null;
 
   const perAuto: any[] = [];
@@ -2174,6 +2176,7 @@ export function rotation(name: string, st: any, target: any, window: number,
   // everywhere else, so every other caller is unchanged.
   const comboSeq: string[] = (st.comboOverride as string[] | undefined) ?? DATA.formulas[name]?.combo ?? [];
   const diana = name === "Diana";
+  const combatModel: CombatTiming | undefined = st.fightClock || st.comboOverride ? DATA.combatTiming?.[name] : undefined;
   const yi = name === "Master Yi";
   const darius = name === "Darius";
   const stackHits: number[] = [];
@@ -2238,8 +2241,11 @@ export function rotation(name: string, st: any, target: any, window: number,
             (r) => r.stat === "ad" || r.stat === "bonusAd")) continue;
       const slotOf = perAutoSlot.get(comp);
       const rank = rankOf[slotOf ?? ""] ?? 3;
-      const perHit = (c: any) =>
-        compDmg(c, rank) / Math.max(1, Math.floor(rankVal(c.hits ?? 1, rank)) || 1);
+      const perHit = (c: any) => {
+        const pellets = name === "Graves" ? target.gravesPellets : undefined;
+        const component = pellets == null ? c : { ...c, ratios: c.ratios.slice(0, Math.max(1, Math.floor(pellets))) };
+        return compDmg(component, rank) / Math.max(1, Math.floor(rankVal(c.hits ?? 1, rank)) || 1);
+      };
       let unit = perHit(comp);
       // A component with a CRIT VARIANT is charged at the build's crit rate
       // against its non-critical partner. Graves is the only kit in the roster
@@ -2474,14 +2480,15 @@ export function rotation(name: string, st: any, target: any, window: number,
    * `damageSoFar` is this rotation's damage before procs, read only by procs
    * gated on the target's health.
    */
+  const timedProcCounts: Record<string, number> = {};
   const oneTimes = (damageSoFar: number) => {
     let p = 0, m = 0, t = 0;
     let procHealing = 0;
     for (const pr of st.procs as Proc[]) {
       // Nothing lands before the effect has armed: Electrocute needs three
       // stacks inside three seconds, Heartsteel charges for 2.5.
-      if (window + 1e-9 < pr.arm) continue;
-      const times = procActivations(window, pr.cd, pr.arm);
+      const times = timedProcCounts[pr.label] ?? procActivations(window, pr.cd, pr.arm);
+      if (!times) continue;
       // A proc gated on the target's health is earned only when this
       // champion's own damage in this window actually gets them there. Tapered
       // rather than a cliff, so a 4% damage change cannot flip a keystone on
@@ -2523,7 +2530,7 @@ export function rotation(name: string, st: any, target: any, window: number,
 
   // The default Darius rotation waits on the same stack timeline at every
   // cutoff. An explicitly scripted combo can spend R on fewer stacks.
-  if (!st.fightClock && !diana && !hwei && window <= 4 && comboSeq.length && (!darius || st.comboOverride)) {
+  if (!st.fightClock && !diana && !combatModel && !hwei && window <= 4 && comboSeq.length && (!darius || st.comboOverride)) {
     const budget = Math.max(1, Math.floor(window / 0.45));
     const seq = comboSeq.slice(0, budget);
     let nAutosSeq = 0;
@@ -2751,16 +2758,18 @@ export function rotation(name: string, st: any, target: any, window: number,
   const norraClock = st.fightClock && name === "Norra" && !st.comboOverride;
   const akaliClock = st.fightClock && name === "Akali" && !st.comboOverride;
   const wukongClock = st.fightClock && name === "Wukong" && !st.comboOverride;
-  const timedFight = diana || akaliClock || wukongClock;
+  const timedFight = diana || combatModel || akaliClock || wukongClock;
   const plannedCasts: Record<string, number[]> = {};
   let channel: Channel | undefined;
   const actionBlocks: Channel[] = [];
   const cooldown = (slot: string) => rankVal(f[slot].cooldowns, rankOf[slot] ?? 0)
     * 100 / (100 + slotHaste(st, slot));
   const timedAttacks: number[] = [];
+  const timedAbilityOnHits: number[] = [];
   const timedSpellbladeCasts: number[] = [];
   const learnedCooldown = (slot: string) => unlearned(slot) ? undefined : Math.max(0.75, cooldown(slot));
-  const recordTimedDamage = (slot: string, isCast: boolean, damage: number, damageType?: string) => {
+  const recordTimedDamage = (slot: string, isCast: boolean, damage: number, damageType?: string,
+                             appliesProc = isCast) => {
     if (isCast) {
       const casts = (castLog[slot]?.casts ?? 0) + 1;
       castLog[slot] = { name: f[slot].name, casts, max: casts };
@@ -2769,13 +2778,179 @@ export function rotation(name: string, st: any, target: any, window: number,
     bySlot[slot] = (bySlot[slot] ?? 0) + damage;
     total += damage;
     addT(damageType, damage);
-    if (isCast && damage > 0 && st.abilityProcFlatPhys) {
+    if (appliesProc && damage > 0 && st.abilityProcFlatPhys) {
       const shock = Number(st.abilityProcFlatPhys) * physM;
       bySlot[slot] += shock;
       total += shock;
       addT("physical", shock);
     }
   };
+  if (combatModel) {
+    const cooldowns: Partial<Record<SpellSlot, number>> = {};
+    const model = {
+      ...combatModel,
+      spells: { ...combatModel.spells, ...(st.combatFullyScaled ? combatModel.scaledSpells : {}) },
+      opener: (st.combatFullyScaled && combatModel.scaledOpener) || combatModel.opener || comboSeq as SpellSlot[],
+    };
+    for (const slot of ["1", "2", "3", "4"] as const) {
+      if (!f[slot] || unlearned(slot)) continue;
+      cooldowns[slot] = cooldown(slot);
+      const recharge = model.spells[slot]?.recharge;
+      if (Array.isArray(recharge)) {
+        model.spells[slot] = { ...model.spells[slot]!,
+          recharge: rankVal(recharge, rankOf[slot] ?? 0) * 100 / (100 + slotHaste(st, slot)) };
+      }
+      const minAttackCd = model.spells[slot]?.attackSpeedCooldown;
+      if (minAttackCd) {
+        const baseCd = rankVal(f[slot].cooldowns, rankOf[slot] ?? 0);
+        const bonus = Math.max(0, st.as / st.baseAs - 1);
+        cooldowns[slot] = Math.max(minAttackCd, baseCd * (1 - 0.6 * bonus));
+      }
+      const evolved = model.spells[slot]?.evolvedIsolatedCooldown;
+      if (evolved && level >= 5 && !secondaryTargets) cooldowns[slot]! *= evolved;
+      if (!model.spells[slot] && f[slot].damage?.some((c: any) => !c.alt && !c.dropped && c.when !== "per auto")) {
+        model.spells[slot] = { hits: [{ after: 0.25 }] };
+      }
+    }
+    const slow = st.externalAsMult ?? 1;
+    const magazine = combatModel.magazine;
+    const passiveAs = combatModel.attackSpeedOnAbilityHit;
+    let speed = st.as;
+    if (passiveAs) {
+      const passive = st.timedSteroids?.find((buff: any) => buff.slot === "P" && buff.asPct);
+      speed = st.as - (passive?.asPct ?? 0) * st.baseAs * slow / 100;
+    }
+    if (magazine) {
+      const modeledReload = DATA.formulas[name]?.knowledge?.reloadSeconds ?? 1;
+      speed = 1 / Math.max(1 / AS_CAP, 1 / st.as - modeledReload / magazine.size / slow);
+    }
+    const riders = combatModel.empoweredAttack?.parts;
+    const attackRiders = (f.P?.damage ?? []).filter((c: any) => !c.alt && !c.dropped && c.when === "per auto"
+      && (!riders || riders.includes(c.name)));
+    if (!combatModel.empoweredAttack) {
+      for (const component of attackRiders) addPerAuto(component, "P");
+    }
+    const amp = 1 + st.abilityAmp + rampAbilityAmp;
+    const events = combatTimeline(model, cooldowns, window, speed, st.baseAs * slow / 100, st.comboOverride, st.crit);
+    const [hitPhys, hitMagic, hitTrue] = onHitBundle(st, target, physM, magicM);
+    const attackDamage = (st.ad * giant * critEv * physM + hitPhys + hitMagic + hitTrue)
+      * (st.autoDamageMult ?? 1) * (1 + (st.attackDamageAmp ?? 0));
+    const regen = (target.sustainPerSec ?? 0) * (1 - (st.grievousWounds ?? 0));
+    const pendingProcs = new Set<SpellSlot>();
+    let dashUntil = -Infinity, suddenReady = 0, eclipseReady = 0, eclipseFirst = -Infinity;
+    const eclipse = (st.procs as Proc[]).find((proc) => proc.label === "eclipse");
+    const sudden = combatModel.dashSlots && (st.procs as Proc[]).find((proc) => proc.label === "Sudden Impact");
+    if (eclipse) timedProcCounts.eclipse = 0;
+    if (sudden) timedProcCounts["Sudden Impact"] = 0;
+    const contact = (time: number, separate: boolean) => {
+      if (sudden && time >= suddenReady - 1e-9 && time <= dashUntil + 1e-9) {
+        timedProcCounts["Sudden Impact"]++;
+        suddenReady = time + sudden.cd;
+      }
+      if (eclipse && separate && time >= eclipseReady - 1e-9) {
+        if (time - eclipseFirst <= eclipse.arm + 1e-9) {
+          timedProcCounts.eclipse++;
+          eclipseReady = time + eclipse.cd;
+          eclipseFirst = -Infinity;
+        } else eclipseFirst = time;
+      }
+    };
+    let echoStart: number | undefined;
+    let execute: { slot: SpellSlot; expires: number; below: number; delay: number } | undefined;
+    let executeAt: number | undefined;
+    const checkExecute = (time: number) => {
+      if (!execute || time > execute.expires + 1e-9) return;
+      const hpLeft = target.hp + (target.shield ?? 0) + regen * time - total - timedAttacks.length * attackDamage;
+      if (hpLeft > 0 && hpLeft <= target.hp * execute.below) executeAt = time + execute.delay;
+    };
+    for (const event of events) {
+      if (executeAt != null) break;
+      if (event.kind === "cast") {
+        recordTimedDamage(event.slot, true, 0);
+        pendingProcs.add(event.slot);
+        if (combatModel.dashSlots?.includes(event.slot)) dashUntil = event.time + 4;
+        if (chargesSpellblade(f[event.slot])) timedSpellbladeCasts.push(event.time);
+        continue;
+      }
+      if (event.kind === "attack") {
+        timedAttacks.push(event.time);
+        contact(event.time, true);
+        if (combatModel.alternateAttackMagic && timedAttacks.length % 2 === 0) {
+          const moved = st.ad * critEv * combatModel.alternateAttackMagic
+            * (st.autoDamageMult ?? 1) * (1 + (st.attackDamageAmp ?? 0));
+          recordTimedDamage("P", false, -moved * physM * giant, "physical");
+          recordTimedDamage("P", false, moved * magicM, "magic");
+        }
+        if (event.pct) {
+          const extra = (rankVal(event.pct, rankOf["2"] ?? 0) / 100 - 1) * st.ad * critEv * physM * giant
+            * (st.autoDamageMult ?? 1) * (1 + (st.attackDamageAmp ?? 0));
+          recordTimedDamage("2", false, extra, "physical");
+        }
+        if (event.empowered) {
+          for (const component of attackRiders) {
+            recordTimedDamage("P", false, compDmg(component, 0, "P") * (st.autoDamageMult ?? 1), component.type);
+          }
+        }
+        if (execute) checkExecute(event.time);
+        continue;
+      }
+      if (event.kind === "echo") {
+        const damage = total + timedAttacks.length * attackDamage;
+        if (!event.release) echoStart = damage;
+        else if (echoStart != null) {
+          const pct = rankVal(event.pct ?? 0, rankOf[event.slot] ?? 0);
+          recordTimedDamage(event.slot, false, (damage - echoStart) * pct / 100, "true");
+          echoStart = undefined;
+        }
+        continue;
+      }
+      const { slot, time, scale, parts, indices, onHit, replaceAttack, convertAttack, rankFrom, missingHpScale } = event;
+      if (event.execute) execute = { slot, expires: time + event.execute.duration, ...event.execute };
+      const rank = rankOf[rankFrom ?? slot] ?? 0;
+      const beforeHit = total;
+      const firstContact = pendingProcs.has(slot);
+      const missingHealth = Math.max(0, Math.min(1, (total + timedAttacks.length * attackDamage
+        - regen * time - (target.shield ?? 0)) / Math.max(1, target.hp)));
+      for (const [index, component] of (f[slot].damage ?? []).entries()) {
+        if (component.dropped || (component.when === "per auto" && !indices && !parts)) continue;
+        if (indices ? !indices.includes(index) : parts ? !parts.includes(component.name) : component.alt) continue;
+        const isolation = f[slot].isolatedMultiplier && !secondaryTargets ? rankVal(f[slot].isolatedMultiplier, rank) : 1;
+        const damage = compDmg(component, rank, slot, false, missingHealth) * scale * (replaceAttack ? 1 : amp)
+          * (1 + (missingHpScale ?? 0) * missingHealth) * (1 + (event.critBonusScale ?? 0) * st.crit) * isolation;
+        if (replaceAttack) {
+          const conversion = convertAttack ? Math.min(1, 0.4 + 0.2 * Math.floor((level - 1) / 4)) : 0;
+          const modifier = (st.autoDamageMult ?? 1) * (1 + (st.attackDamageAmp ?? 0));
+          const original = st.ad * critEv * physM * giant;
+          recordTimedDamage(slot, false, (damage * (1 - conversion) - original) * modifier, "physical");
+          if (conversion && physM > 0) {
+            recordTimedDamage(slot, false, damage / physM * conversion * modifier, "true");
+          }
+          continue;
+        }
+        recordTimedDamage(slot, false, damage, component.type, damage > 0 && pendingProcs.delete(slot));
+        abilityAoeDmg += secondaryCompDmg(component, rank, slot) * scale * amp
+          * (slot === "4" ? 1 + st.ultAmp : 1);
+      }
+      if (event.forceAttackCrit) {
+        const extra = st.ad * (st.critMult - critEv) * physM * giant
+          * (st.autoDamageMult ?? 1) * (1 + (st.attackDamageAmp ?? 0));
+        recordTimedDamage(slot, false, extra, "physical");
+      }
+      if (onHit) {
+        timedAbilityOnHits.push(time);
+        for (const [type, damage] of [["physical", hitPhys + st.runeOnHitFlat * physM],
+          ["magic", hitMagic], ["true", hitTrue]] as const) {
+          if (damage > 0) recordTimedDamage(slot, false, damage, type);
+        }
+      }
+      if (total > beforeHit) contact(time, firstContact);
+      if (execute) checkExecute(time);
+    }
+    if (execute && executeAt != null && executeAt <= window + 1e-9) {
+      const remaining = target.hp + (target.shield ?? 0) + regen * executeAt - total - timedAttacks.length * attackDamage;
+      recordTimedDamage(execute.slot, false, Math.max(0, remaining), "true");
+    }
+  }
   if (diana) {
     const cooldowns: Partial<Record<"1" | "2" | "3" | "4", number>> = {};
     for (const slot of ["1", "2", "3", "4"] as const) {
@@ -3084,7 +3259,8 @@ export function rotation(name: string, st: any, target: any, window: number,
   if (st.spellbladeBaseAdPct || st.spellbladePctMaxHp || st.spellbladeApPct) {
     const procs = ekkoClock
       ? spellbladeProcsOnHits(ekkoSpellbladeCasts, ekkoAttackTimes, SPELLBLADE_CD)
-      : timedFight ? spellbladeProcsOnHits(timedSpellbladeCasts, timedAttacks, SPELLBLADE_CD)
+      : timedFight ? spellbladeProcsOnHits(timedSpellbladeCasts,
+        [...timedAttacks, ...timedAbilityOnHits].sort((a, b) => a - b), SPELLBLADE_CD)
       : Math.min(castsTotal, nAutos, 1 + Math.floor(window / SPELLBLADE_CD));
     ROT_SPELLBLADE_PROCS = procs;
     const sbMagic = st.spellbladeMagic > 0;
@@ -3110,7 +3286,7 @@ export function rotation(name: string, st: any, target: any, window: number,
       addT("true", et * mult);
     }
   }
-  if (!diana || total > 0) total += oneTimes(total);
+  if ((!diana && !combatModel) || total > 0) total += oneTimes(total);
   if (st.dotDps || st.dotDpsApPct || st.dotPctMaxHp) {
     const d = (st.dotDps + st.dotDpsApPct * st.ap
       + st.dotPctMaxHp * target.hp) * window * magicM;
@@ -4132,6 +4308,7 @@ export function engineRunes(): { name: string; icon: string; tree: string; type:
  */
 export function applyScaling(name: string, items: string[], runes: string[],
                       level: number, st: any): void {
+  st.combatFullyScaled = true;
   const contributions =
     scaledBuildStats(name, items, level, runes, false)?.contributions ?? [];
   for (const c of contributions) {
@@ -4158,6 +4335,15 @@ const SUSTAIN_REF_WINDOW = 8;
  *  as a property of the champion, and feeding it whoever they happen to be
  *  fighting would make Aatrox heal more against a tank purely via resists. */
 const SUSTAIN_REF_TARGET = { label: "ref", hp: 2600, armor: 90, mr: 60, bonusHp: 900 };
+
+function defensiveCastCount(name: string, slot: string, ability: any, st: any, window: number): number {
+  if (slot === "4") return 1;
+  const timing = DATA.combatTiming?.[name]?.spells?.[slot];
+  const base = timing?.recharge ?? (ability.cooldowns?.length ? ability.cooldowns : 8);
+  const cd = rankVal(base, 3) * 100 / (100 + slotHaste(st, slot));
+  const extra = window >= (timing?.spacing ?? 0.25) ? (timing?.charges ?? 1) - 1 : 0;
+  return Math.max(1, castsInWindow(window, cd)) + extra;
+}
 
 /**
  * Healing and shielding this kit produces for `audience` over a fight.
@@ -4188,11 +4374,7 @@ export function kitSustain(name: string, st: any, level: number,
       (c: any) => !c.alt && (c.kind === "heal" || c.kind === "shield")
         && (!kindFilter || c.kind === kindFilter));
     if (!comps.length) continue;
-    const cds = ab.cooldowns ?? [];
-    const cd = (cds.length ? rankVal(cds, 3) : 8)
-      * 100 / (100 + slotHaste(st, slot));
-    const casts = slot === "4" ? 1
-      : Math.max(1, castsInWindow(window, cd));
+    const casts = defensiveCastCount(name, slot, ab, st, window);
     for (const c of comps) {
       let v = scaleVal(c.base, 3, level);
       for (const r of c.ratios ?? []) {
@@ -4243,10 +4425,7 @@ function allyTriggerEvents(name: string, st: any, level: number, window = 8): nu
     if (audience !== "ally" && audience !== "both") continue;
     if (!(ab.defensive ?? []).some((c: any) => !c.alt
         && (c.kind === "heal" || c.kind === "shield"))) continue;
-    const cds = ab.cooldowns ?? [];
-    const cd = (cds.length ? rankVal(cds, 3) : 8)
-      * 100 / (100 + slotHaste(st, slot));
-    events += slot === "4" ? 1 : Math.max(1, castsInWindow(window, cd));
+    events += defensiveCastCount(name, slot, ab, st, window);
   }
   return events;
 }
@@ -4281,6 +4460,8 @@ export interface DuelTarget {
   ccSeconds?: number;
   /** Zhonya's / Seeker's: seconds they spend untargetable. */
   stasisSec?: number;
+  /** Explicit pellet contact for reproducing a recorded Graves shot. Defaults to all pellets. */
+  gravesPellets?: number;
 }
 
 export interface DuelResult {

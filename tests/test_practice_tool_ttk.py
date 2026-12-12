@@ -101,6 +101,151 @@ def test_diana_consumes_q_and_r_marks_for_three_dashes():
     assert {cast["slot"]: cast["casts"] for cast in result["casts"]}["3"] == 3
 
 
+def test_base_kayn_only_damages_champions_and_hits_on_ultimate_exit():
+    items = ["boots-of-dynamism", "eclipse"]
+    runes = ["Conqueror", "Battle Zeal", "Cut Down", "Legend: Haste", "Sudden Impact"]
+    target = engine.dummy_target(1078, 50, 45)
+    stats = dict(engine.resolve_stats("Kayn", 5, items, runes), fightClock=True)
+
+    def at(time):
+        return engine.rotation("Kayn", stats, target, time, 5)
+
+    assert at(0.54)["total"] == 0
+    assert at(0.55)["bySlot"]["2"] == pytest.approx(148, abs=2)
+    assert at(0.8)["bySlot"]["1"] == pytest.approx(222, abs=3)
+    assert "4" not in at(3.2)["bySlot"]
+    assert at(3.35)["bySlot"]["4"] == pytest.approx(244, abs=6)
+    assert "Kayn" not in engine.KIT_AMPS
+    assert engine.KIT_AMPS["Kayn (Shadow Assassin)"]["amps"]
+
+
+def test_ambessa_opener_uses_both_q_casts():
+    stats = dict(engine.resolve_stats("Ambessa", 5, ["boots-of-dynamism", "seryldas-grudge"],
+                                     ["Conqueror", "Battle Zeal", "Cut Down", "Legend: Alacrity", "Transcendence"]),
+                 fightClock=True)
+    target = engine.dummy_target(1078, 50, 45)
+
+    def at(time):
+        return engine.rotation("Ambessa", stats, target, time, 5)
+
+    assert "4" not in at(1.29)["bySlot"]
+    assert at(2.2)["castLog"]["1"]["casts"] == 1
+    assert at(3)["castLog"]["1"]["casts"] == 2
+    assert at(3)["bySlot"]["1"] - at(2.2)["bySlot"]["1"] == pytest.approx(211, abs=6)
+
+
+def test_graves_q_phases_and_pellets_match_the_armor_penetration_clip():
+    items = ["boots-of-dynamism", "lord-dominiks-regard"]
+    runes = ["Fleet Footwork", "Hextech Flashtraption", "Absolute Focus", "Gathering Storm", "Legend: Bloodline"]
+    stats = dict(engine.resolve_stats("Graves", 5, items, runes), comboOverride=["1"])
+    target = dict(engine.dummy_target(630, 34, 38), gravesPellets=2)
+
+    def at(time, combo=None, crit=0):
+        extra = {} if combo is None else {"comboOverride": combo}
+        return engine.rotation("Graves", dict(stats, crit=crit, **extra), target, time, 5)
+
+    assert "1" not in at(0.34)["bySlot"]
+    assert at(0.35)["bySlot"]["1"] == pytest.approx(121, abs=12)
+    assert at(1.34)["bySlot"]["1"] == pytest.approx(at(0.35)["bySlot"]["1"])
+    assert at(1.35)["bySlot"]["1"] - at(0.35)["bySlot"]["1"] == pytest.approx(182, abs=18)
+    assert at(0.15, ["auto"])["autoDmg"] == pytest.approx(128, abs=2)
+    assert at(0.15, ["auto"], crit=1)["autoDmg"] == pytest.approx(192, abs=2)
+
+
+def test_ezreal_w_waits_for_damage_and_trueshot_has_windup():
+    items = ["gluttonous-greaves", "spear-of-shojin"]
+    runes = ["Conqueror", "Brutal", "Cut Down", "Legend: Bloodline", "Bone Plating"]
+    stats = engine.resolve_stats("Ezreal", 5, items, runes)
+    target = engine.dummy_target(630, 34, 38)
+
+    def at(time, combo):
+        return engine.rotation("Ezreal", dict(stats, comboOverride=combo), target, time, 5)
+
+    assert at(4, ["2"])["total"] == 0
+    assert "2" not in at(0.89, ["2", "3"])["bySlot"]
+    assert at(0.9, ["2", "3"])["bySlot"]["2"] > 0
+    assert at(1.29, ["4"])["total"] == 0
+    assert at(1.3, ["4"])["bySlot"]["4"] > 0
+
+
+def test_documented_cooldown_resets_require_the_right_hits():
+    target = engine.dummy_target(10000, 50, 45)
+
+    def at(name, combo):
+        stats = engine.resolve_stats(name, 15, [], [])
+        return engine.rotation(name, dict(stats, comboOverride=combo), target, 4, 15)["castLog"]["1"]["casts"]
+
+    assert at("Irelia", ["1", "1"]) == 1
+    assert at("Irelia", ["3", "3", "1", "1", "1"]) == 2
+    assert at("Ryze", ["1", "2", "1", "3", "1"]) == 3
+    assert at("Amumu", ["1", "1", "1"]) == 2
+
+
+def test_returning_orbs_and_spirit_damage_land_on_separate_events():
+    target = engine.dummy_target(10000, 50, 45)
+    ahri = dict(engine.resolve_stats("Ahri", 15, [], []), comboOverride=["1"])
+    yone = dict(engine.resolve_stats("Yone", 15, [], []), comboOverride=["3", "1", "auto", "3"])
+    assert engine.rotation("Ahri", ahri, target, 0.4, 15)["byType"]["true"] == 0
+    assert engine.rotation("Ahri", ahri, target, 0.85, 15)["byType"]["true"] > 0
+    assert "3" not in engine.rotation("Yone", yone, target, 0.6, 15)["bySlot"]
+    assert engine.rotation("Yone", yone, target, 2, 15)["bySlot"]["3"] > 0
+
+
+def test_transformed_abilities_have_their_own_cooldowns():
+    target = engine.dummy_target(10000, 50, 45)
+    jayce = engine.resolve_stats("Jayce", 15, [], [])
+    cannon = engine.rotation("Jayce", dict(jayce, comboOverride=["1"]), target, 4, 15)
+    combo = engine.rotation("Jayce", dict(jayce, comboOverride=["1", "4", "1"]), target, 4, 15)
+    assert cannon["castLog"]["1"]["casts"] == 1
+    assert combo["castLog"]["1"]["casts"] == 2
+    assert combo["bySlot"]["1"] > cannon["bySlot"]["1"]
+    nidalee = engine.resolve_stats("Nidalee", 15, [], [])
+    setup = dict(nidalee, comboOverride=["4", "1", "auto"])
+    assert "1" not in engine.rotation("Nidalee", setup, target, 0.35, 15)["bySlot"]
+    assert engine.rotation("Nidalee", setup, target, 0.6, 15)["bySlot"]["1"] > 0
+
+
+def test_camille_automatically_readies_precision_protocol_followup():
+    target = engine.dummy_target(10000, 50, 45)
+    stats = dict(engine.resolve_stats("Camille", 15, [], []), comboOverride=["1", "auto", "auto", "auto", "auto"])
+    early = engine.rotation("Camille", stats, target, 1.5, 15)
+    full = engine.rotation("Camille", stats, target, 4, 15)
+    assert early["bySlot"]["1"] > 0 and early["byType"]["true"] == 0
+    assert full["castLog"]["1"]["casts"] == 1
+    assert full["byType"]["true"] > 0
+
+
+def test_syndra_only_has_two_charges_when_transcendent_and_r_counts_ground_spheres():
+    target = engine.dummy_target(10000, 50, 45)
+    stats = engine.resolve_stats("Syndra", 15, [], [])
+
+    def at(combo, **overrides):
+        return engine.rotation("Syndra", dict(stats, comboOverride=combo, **overrides), target, 4, 15)
+
+    assert at(["1", "1"])["castLog"]["1"]["casts"] == 1
+    assert at(["1", "1", "1"], combatFullyScaled=True)["castLog"]["1"]["casts"] == 2
+    three_spheres = at(["4"])["bySlot"]["4"]
+    assert at(["1", "auto", "4"])["bySlot"]["4"] == pytest.approx(three_spheres)
+    assert at(["1", "2", "auto", "4"])["bySlot"]["4"] == pytest.approx(three_spheres * 4 / 3)
+
+
+def test_milio_starts_with_two_separate_shield_charges():
+    stats = engine.resolve_stats("Milio", 15, [], [])
+    short = engine.kit_heal("Milio", stats, 15, 0.5, "self", kind_filter="shield")
+    both = engine.kit_heal("Milio", stats, 15, 2, "self", kind_filter="shield")
+    assert short > 0
+    assert both == pytest.approx(2 * short)
+
+
+def test_urgot_reels_in_an_eligible_target_before_executing():
+    stats = dict(engine.resolve_stats("Urgot", 15, [], []), comboOverride=["4"])
+    durable = engine.dummy_target(10000, 50, 45)
+    hit = engine.rotation("Urgot", stats, durable, 1, 15)["bySlot"]["4"]
+    target = engine.dummy_target(hit / 0.8, 50, 45)
+    assert engine.rotation("Urgot", stats, target, 1.94, 15)["byType"]["true"] == 0
+    assert engine.rotation("Urgot", stats, target, 1.95, 15)["byType"]["true"] > 0
+
+
 def test_gwen_needlework_applies_thousand_cuts_with_each_needle():
     fizz = engine.dummy_target(2590, 104, 66)
     stats = engine.resolve_stats("Gwen", 15, ["nashors-tooth"], PRACTICE_RUNES)

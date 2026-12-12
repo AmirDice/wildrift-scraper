@@ -84,6 +84,10 @@
       "abilities": {
         "1": {
           "components": {
+            "Initial Round": {
+              "ratios": [{"stat": "bonusAd", "pct": 80}],
+              "_source": "Riot 5.1d lists the initial hit as 70/90/110/130 + 80% bonus AD."
+            },
             "Detonation": {
               "ratios": [
                 {
@@ -529,6 +533,7 @@
               ]
             },
             "Sundering Slam First Enemy": {
+              "comboState": "recast",
               "crossRatios": [
                 {
                   "target": "targetMaxHp",
@@ -570,6 +575,15 @@
                 }
               ],
               "_source": "Wild Rift client ability table, captured 2026-12-07 (scripts/walk_game_abilities.py)"
+            }
+          }
+        },
+        "4": {
+          "components": {
+            "Public Execution": {
+              "ratios": [{"stat": "bonusAd", "pct": 0.05}, {"stat": "ap", "pct": 0.05},
+                         {"stat": "targetMissingHp", "pct": [10, 17.5, 25]}],
+              "_source": "Wild Rift 7.2b balance notes, rank-scaled missing health."
             }
           }
         }
@@ -1274,6 +1288,17 @@
             }
           }
         },
+        "2": {
+          "components": {
+            "Blade's Reach": {
+              "ratios": [{"stat": "bonusAd", "pct": 120}],
+              "_source": "The Wild Rift ability table and Practice Tool W impact. Patch 5.1b specifies bonus AD for this ratio."
+            }
+          }
+        },
+        "3": {
+          "steroids": [{"stat": "moveSpeed", "pct": 35, "note": "Base Kayn; Shadow Assassin increases speed and gains slow immunity."}]
+        },
         "4": {
           "components": {
             "Umbral Trespass": {
@@ -1298,6 +1323,14 @@
         }
       },
       "reason": "Values from the Wild Rift client's ability table (scripts/apply_game_abilities.py, 2026-12-07): the game is the reference."
+    },
+    "Kayn (Shadow Assassin)": {
+      "abilities": {
+        "3": {
+          "steroids": [{"stat": "moveSpeed", "pct": 75, "note": "Shadow Assassin's Shadow Step grants slow immunity."}]
+        }
+      },
+      "reason": "The Shadow Assassin form gains the higher movement speed and slow immunity on Shadow Step. Base Kayn keeps the normal movement speed bonus."
     },
     "Kog'Maw": {
       "abilities": {
@@ -2330,6 +2363,21 @@
     "Kayn (Rhaast)": {
       "reason": "Values from the Wild Rift client's ability table and tooltip (2026-12-07): the game is the reference.",
       "abilities": {
+        "1": {
+          "components": {
+            "Reaping Slash": {
+              "crossRatios": [
+                {
+                  "target": "targetMaxHp",
+                  "stat": "bonusAd",
+                  "pctPerStat": 0.06
+                }
+              ],
+              "unmodeled": "Max damage vs monsters: 235/310/385/460.",
+              "_source": "Reaping Slash: Rhaast tooltip in data/champions_wr.json"
+            }
+          }
+        },
         "4": {
           "components": {
             "Umbral Trespass (Rhaast)": {
@@ -2355,6 +2403,7 @@
                   "pctPerStat": 0.13
                 }
               ],
+              "unmodeled": "",
               "_source": "Wild Rift client ability tooltip + table, 2026-12-07 (scripts/apply_game_text_corrections.py)",
               "_evidence": "Text (Darkin Slayer): 15% max Health (15% + 0.13% per bonus AD). The old 36% was an assumed total at one bonus AD value; the 0.13% was marked unmodeled."
             }
