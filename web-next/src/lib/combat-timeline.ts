@@ -17,7 +17,7 @@ type Hit = {
 };
 type Recast = { after: number; window: number; hits: Hit[]; third?: Hit[]; thirdAfter?: number; autoFinish?: boolean };
 type Spell = {
-  lock?: number; hits: Hit[]; recast?: Recast; reloadShell?: boolean;
+  lock?: number; alternateLock?: number; hits: Hit[]; recast?: Recast; reloadShell?: boolean;
   charges?: number; recharge?: number | number[]; spacing?: number; alternateEvery?: number; alternateHits?: Hit[];
   transform?: boolean; cooldown?: number;
   rapidAttacks?: { count: number; duration: number; pct: number[] };
@@ -26,6 +26,33 @@ type Spell = {
   cooldownWindow?: { slot: SpellSlot; duration: number; max: number };
   channel?: { duration: number; allows: SpellSlot[] };
 };
+type CastTiming = {
+  castS: number; lockS: number; impactS: number;
+  minCastS?: number; minAlternateCastS?: number; castReductionSPerBonusAs?: number;
+};
+
+function delayHits(hits: Hit[], impact: number): Hit[] {
+  const firstImpact = Math.min(impact, ...hits.map((hit) => hit.after));
+  const shift = impact - firstImpact;
+  return shift ? hits.map((hit) => ({ ...hit, after: hit.after + shift })) : hits;
+}
+
+export function applyCastTiming(spell: Spell, timing: CastTiming, bonusAttackSpeed: number): Spell {
+  const reduction = bonusAttackSpeed * (timing.castReductionSPerBonusAs ?? 0);
+  const cast = Math.max(timing.minCastS ?? 0, timing.castS - reduction);
+  const offset = timing.castS - cast;
+  const result = {
+    ...spell, lock: Math.max(spell.lock ?? 0, timing.lockS - offset),
+    hits: delayHits(spell.hits, timing.impactS - offset),
+  };
+  if (spell.alternateHits && timing.minAlternateCastS != null) {
+    const alternateCast = Math.max(timing.minAlternateCastS, timing.castS - reduction);
+    result.alternateLock = Math.max(spell.lock ?? 0, alternateCast);
+    result.alternateHits = delayHits(spell.alternateHits, alternateCast);
+  }
+  return result;
+}
+
 export type CombatTiming = {
   opener?: Slot[];
   spells: Partial<Record<SpellSlot, Spell>>;
@@ -206,9 +233,10 @@ export function combatTimeline(
     delete recasts[next];
     const castCount = ++castCounts[next];
     const enhanced = Boolean(model.ferocity && ferocity >= model.ferocity && spell.ferocityHits);
+    const alternate = spell.alternateEvery != null && castCount % spell.alternateEvery === 0;
     const hits = enhanced ? spell.ferocityHits!
       : followup ? (recast.third ? spell.recast!.third! : spell.recast!.hits)
-      : spell.alternateEvery && castCount % spell.alternateEvery === 0 ? spell.alternateHits! : spell.hits;
+      : alternate ? spell.alternateHits! : spell.hits;
     if (model.ferocity && next !== "4") ferocity = enhanced ? 0 : Math.min(model.ferocity, ferocity + 1);
     if (spell.camouflage) camouflage = true;
     if (!followup && !enhanced) {
@@ -275,7 +303,8 @@ export function combatTimeline(
         [ready[slot], otherReady[slot]] = [otherReady[slot], ready[slot]];
       }
     }
-    actionReady = action + (spell.lock ?? 0.25);
+    const lock = alternate && !followup && !enhanced ? spell.alternateLock : undefined;
+    actionReady = action + (lock ?? spell.lock ?? 0.25);
   }
   return events;
 }

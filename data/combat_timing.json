@@ -59,18 +59,18 @@
       "1": {"lock": 0.25, "hits": [{"after": 0.45, "reduceCooldowns": 1.5, "onHit": true}]},
       "2": {"lock": 0.25, "hits": [{"after": 0.45, "store": 4}]},
       "3": {"lock": 0.25, "hits": [{"after": 0.65}]},
-      "4": {"lock": 1, "hits": [{"after": 1.3}]}
+      "4": {"lock": 1, "hits": [{"after": 1.25}]}
     }
   },
   "Aatrox": {
     "spells": {
       "1": {
-        "lock": 0.55,
-        "hits": [{"after": 0.55, "parts": ["The Darkin Blade (Sweetspot)"]}],
+        "lock": 0.6,
+        "hits": [{"after": 0.6, "parts": ["The Darkin Blade (Sweetspot)"]}],
         "recast": {
           "after": 0.3, "window": 3.5,
-          "hits": [{"after": 0.55, "parts": ["The Darkin Blade (Sweetspot)"], "scale": 1.25}],
-          "third": [{"after": 0.55, "parts": ["The Darkin Blade (Sweetspot)"], "scale": 1.5625}]
+          "hits": [{"after": 0.6, "parts": ["The Darkin Blade (Sweetspot)"], "scale": 1.25}],
+          "third": [{"after": 0.6, "parts": ["The Darkin Blade (Sweetspot)"], "scale": 1.5625}]
         }
       }
     }
@@ -188,6 +188,7 @@
   },
   "Jax": {
     "spells": {
+      "2": {"lock": 0, "hits": [{"after": 0, "store": 10, "onlyAttacks": true, "parts": ["Empower"]}]},
       "3": {"hits": [], "recast": {"after": 1, "window": 1, "autoFinish": true, "hits": [{"after": 0.05}]}}
     }
   },
@@ -326,8 +327,8 @@
   "Yasuo": {
     "opener": ["1", "auto", "3", "1", "auto", "1", "4"],
     "spells": {
-      "1": {"attackSpeedCooldown": 1.33, "alternateEvery": 3, "hits": [{"after": 0.3, "onHit": true}],
-            "alternateHits": [{"after": 0.35, "onHit": true, "mark": "airborne", "markDuration": 1}]},
+      "1": {"attackSpeedCooldown": 1.33, "alternateEvery": 3, "hits": [{"after": 0, "onHit": true}],
+            "alternateHits": [{"after": 0, "onHit": true, "mark": "airborne", "markDuration": 1}]},
       "3": {"cooldown": 4, "hits": [{"after": 0.2}]},
       "4": {"requiresMark": "airborne", "hits": [{"after": 0.4, "consume": "airborne"}]}
     }

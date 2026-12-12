@@ -10,6 +10,17 @@
     "addMechanics": "reviewed mechanics to append when extraction omitted them; duplicate kinds are ignored"
   },
   "champions": {
+    "Morgana": {
+      "reason": "Soul Shackles has an initial cast and a second damage event after the three-second tether in the Wild Rift ability reference.",
+      "abilities": {
+        "4": {
+          "components": {
+            "Soul Shackles Initial": {"hitTimesS": [0.35]},
+            "Soul Shackles Final": {"hitTimesS": [3.35]}
+          }
+        }
+      }
+    },
     "Diana": {
       "abilities": {
         "P": {

@@ -31,7 +31,7 @@ from web.attack_patterns import (
     wukong_actions, yi_strikes,
 )
 from web.hwei import timeline as hwei_timeline
-from web.combat_timeline import combat_timeline
+from web.combat_timeline import combat_timeline, apply_cast_timing
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -3801,18 +3801,20 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     ekko_spell_hits = []
     if fight_clock and not hwei:
         priority = ["4", "2", "1"] if name == "Annie" else combo_seq
-        actions = 0
+        next_cast = 0.0
         for slot in [*priority, *slots]:
             if slot == "auto":
-                actions += 1
+                next_cast += 0.45
                 continue
             if slot == "P" or slot not in f or slot in first_casts or (slot in rank_of and rank_of[slot] is None):
                 continue
             if not any(not c.get("alt") and not c.get("dropped") for c in f[slot].get("damage") or []) \
                     and not (name == "Master Yi" and slot == "4"):
                 continue
-            first_casts[slot] = actions * 0.45
-            actions += 1
+            first_casts[slot] = next_cast
+            timing = f[slot].get("castTiming")
+            # The generic opener reserves time for animation recovery and weaving.
+            next_cast += max(0.45, timing["lockS"]) if timing else 0.45
     if ekko_clock and combo_override is None and "4" in first_casts:
         first_casts["4"] = max(first_casts["4"], 3.25)
     ekko_ult = first_casts.get("4")
@@ -3881,6 +3883,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                 for c in f[slot].get("damage", [])
             ):
                 spells[slot] = {"hits": [{"after": 0.25}]}
+            if slot in spells and (timing := f[slot].get("castTiming")):
+                spells[slot] = apply_cast_timing(spells[slot], timing, max(0, st["as"] / st["baseAs"] - 1))
         opener = (combat_model.get("scaledOpener") if scaled else None) or combat_model.get("opener", combo_seq)
         model = dict(combat_model, spells=spells, opener=opener)
         slow = st.get("externalAsMult", 1.0)
@@ -4191,7 +4195,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             continue
         first_cast = timeline[0] if timeline else first_casts.get(slot, annie_q_delay)
         cast_window = window - first_cast
-        if cast_window < 0:
+        if cast_window < -1e-9:
             continue
         per_auto_comps += [(c, slot) for c in comps if c.get("when") == "per auto"
                            and not c.get("dropped") and (c, slot) not in per_auto_comps]
@@ -4226,6 +4230,10 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             _src_cd = max(0.5, (_rank_val(_src_cds, 3) or 12) * _src_haste_m)
             _seconds = _cdr_per_hit * _empowered * (1 + int(window / _src_cd))
             cd = max(cd * 0.5, cd - _seconds / max(1.0, window / max(cd, 0.75)))
+        if fight_clock and (cast_timing := ab.get("castTiming")):
+            cd = max(cd, cast_timing["lockS"])
+        else:
+            cast_timing = None
         casts = 1 if hwei else (casts_in_window(cast_window, cd) if cd else 1)
         if slot == "4" or (name == "Jinx" and slot == "1"):
             casts = 1  # one ult or switch to Fishbones per sustained fight
@@ -4273,7 +4281,15 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             if fight_clock and ab.get("recastChain") and recast_delay > cast_window + 1e-9:
                 continue
             total_hits = timed_component_hits(c, cast_window if fight_clock else window) * component_casts
-            if fight_clock and c.get("hitTimesS") and (ekko_clock or name == "Darius" or timeline):
+            if cast_timing and casts:
+                offsets = c.get("hitTimesS") or [0]
+                shift = max(0, cast_timing["impactS"] - min(offsets))
+                times = timeline or [first_cast + i * max(cd, 0.75) for i in range(casts)]
+                if c.get("oncePerFight"):
+                    times = times[:1]
+                hits = sum(t + offset + shift <= window + 1e-9 for t in times for offset in offsets)
+                total_hits = hits * (component_casts / len(times))
+            elif fight_clock and c.get("hitTimesS") and (ekko_clock or name == "Darius" or timeline):
                 times = timeline or [first_cast + i * cd for i in range(casts)]
                 if norra_clock and c.get("name") == "Threads Mark Bonus":
                     marks = []
@@ -4321,7 +4337,8 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
                 if hit is not None and hit not in darius_w_times:
                     darius_w_times.append(hit)
         stack_hits.sort()
-        ready = stack_hits[4] + 0.45 if len(stack_hits) >= 5 else float("inf")
+        ult_cast = f.get("4", {}).get("castTiming", {}).get("castS", 0.45) if fight_clock else 0.45
+        ready = stack_hits[4] + ult_cast if len(stack_hits) >= 5 else float("inf")
         if cast_log.get("4", {}).get("casts"):
             if ready <= window:
                 darius_ult_time = ready

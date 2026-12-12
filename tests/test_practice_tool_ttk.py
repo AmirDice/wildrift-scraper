@@ -164,8 +164,31 @@ def test_ezreal_w_waits_for_damage_and_trueshot_has_windup():
     assert at(4, ["2"])["total"] == 0
     assert "2" not in at(0.89, ["2", "3"])["bySlot"]
     assert at(0.9, ["2", "3"])["bySlot"]["2"] > 0
-    assert at(1.29, ["4"])["total"] == 0
-    assert at(1.3, ["4"])["bySlot"]["4"] > 0
+    assert at(1.24, ["4"])["total"] == 0
+    assert at(1.25, ["4"])["bySlot"]["4"] > 0
+
+
+@pytest.mark.parametrize(("name", "slot", "impact"), [
+    ("Lux", "4", 1.0), ("Janna", "1", 0.75), ("Fiddlesticks", "4", 1.5),
+    ("Morgana", "4", 0.35), ("Ezreal", "1", 0.45), ("Ezreal", "3", 0.65),
+    ("Ezreal", "4", 1.25),
+])
+def test_cast_starts_before_damage_lands(name, slot, impact):
+    target = engine.dummy_target(10000, 50, 45)
+    stats = dict(engine.resolve_stats(name, 15, [], []), fightClock=True, comboOverride=[slot])
+    before = engine.rotation(name, stats, target, impact - 0.01, 15)
+    after = engine.rotation(name, stats, target, impact, 15)
+    assert before["castLog"][slot]["casts"] == 1
+    assert not before["bySlot"].get(slot)
+    assert after["bySlot"][slot] > 0
+
+
+def test_morgana_second_hit_waits_for_tether():
+    target = engine.dummy_target(10000, 50, 45)
+    stats = dict(engine.resolve_stats("Morgana", 15, [], []), fightClock=True, comboOverride=["4"])
+    before = engine.rotation("Morgana", stats, target, 3.34, 15)["bySlot"]["4"]
+    after = engine.rotation("Morgana", stats, target, 3.35, 15)["bySlot"]["4"]
+    assert after == pytest.approx(2 * before)
 
 
 def test_documented_cooldown_resets_require_the_right_hits():

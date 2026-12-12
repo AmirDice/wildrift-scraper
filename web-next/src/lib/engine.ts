@@ -8,7 +8,7 @@ import { scaledBuildStats } from "@/lib/build-scaling";
 import type { BuildAnalysis } from "@/lib/builds";
 import { hweiTimeline } from "@/lib/hwei";
 import { levelSteps } from "./stat-growth";
-import { combatTimeline, type CombatTiming, type SpellSlot } from "./combat-timeline";
+import { applyCastTiming, combatTimeline, type CombatTiming, type SpellSlot } from "./combat-timeline";
 import {
   akaliActions, dariusHemorrhage, dianaActions, periodicHits, resonanceProcs, shunpoTimes, spellbladeProcsOnHits,
   wukongActions, yiStrikes, type Channel,
@@ -2733,16 +2733,16 @@ export function rotation(name: string, st: any, target: any, window: number,
   const ekkoSpellHits: number[] = [];
   if (st.fightClock && !hwei) {
     const priority = name === "Annie" ? ["4", "2", "1"] : comboSeq;
-    let actions = 0;
+    let nextCast = 0;
     for (const slot of [...priority, ...slots]) {
       if (slot === "auto") {
-        actions++;
+        nextCast += FIGHT_ACTION_SEC;
         continue;
       }
       if (slot === "P" || unlearned(slot) || !f[slot] || firstCasts.has(slot)) continue;
       if (!(f[slot].damage ?? []).some((c: any) => !c.alt && !c.dropped) && !(yi && slot === "4")) continue;
-      firstCasts.set(slot, actions * FIGHT_ACTION_SEC);
-      actions++;
+      firstCasts.set(slot, nextCast);
+      nextCast += Math.max(FIGHT_ACTION_SEC, f[slot].castTiming?.lockS ?? 0);
     }
   }
   if (ekkoClock && !st.comboOverride && firstCasts.has("4")) {
@@ -2810,6 +2810,10 @@ export function rotation(name: string, st: any, target: any, window: number,
       if (evolved && level >= 5 && !secondaryTargets) cooldowns[slot]! *= evolved;
       if (!model.spells[slot] && f[slot].damage?.some((c: any) => !c.alt && !c.dropped && c.when !== "per auto")) {
         model.spells[slot] = { hits: [{ after: 0.25 }] };
+      }
+      const spell = model.spells[slot];
+      if (spell && f[slot].castTiming) {
+        model.spells[slot] = applyCastTiming(spell, f[slot].castTiming, Math.max(0, st.as / st.baseAs - 1));
       }
     }
     const slow = st.externalAsMult ?? 1;
@@ -3087,7 +3091,7 @@ export function rotation(name: string, st: any, target: any, window: number,
     if (timeline && !timeline.length) continue;
     const firstCast = timeline?.[0] ?? firstCasts.get(slot) ?? annieQDelay;
     const castWindow = window - firstCast;
-    if (castWindow < 0) continue;
+    if (castWindow < -1e-9) continue;
     for (const c of comps) if (c.when === "per auto" && !c.dropped) addPerAuto(c, slot);
     // An ability whose damage is ALL per-auto still gets cast -- that is what
     // empowers the attacks. Skipping it here left Xin Zhao's Q out of the cast
@@ -3118,6 +3122,8 @@ export function rotation(name: string, st: any, target: any, window: number,
       const seconds = cdrPerEmpoweredHit * empowered * srcCasts;
       cd = Math.max(cd * 0.5, cd - seconds / Math.max(1, window / Math.max(cd, 0.75)));
     }
+    const castTiming = st.fightClock ? ab.castTiming : undefined;
+    if (castTiming) cd = Math.max(cd, castTiming.lockS);
     let casts = hwei ? 1 : cd ? castsInWindow(castWindow, cd) : 1;
     if (slot === "4" || (name === "Jinx" && slot === "1")) casts = 1;
     if (timeline) casts = timeline.length;
@@ -3157,7 +3163,15 @@ export function rotation(name: string, st: any, target: any, window: number,
         ?? (c.recastIndex ?? 0) * (ab.recastLockoutS ?? FIGHT_ACTION_SEC);
       if (st.fightClock && ab.recastChain && recastDelay > castWindow + 1e-9) continue;
       let totalHits = timedComponentHits(c, st.fightClock ? castWindow : window) * componentCasts;
-      if (st.fightClock && c.hitTimesS && (ekkoClock || darius || timeline)) {
+      if (castTiming && casts) {
+        const offsets: number[] = c.hitTimesS?.length ? c.hitTimesS : [0];
+        const shift = Math.max(0, castTiming.impactS - Math.min(...offsets));
+        let times = timeline ?? Array.from({ length: casts }, (_, i) => firstCast + i * Math.max(cd, 0.75));
+        if (c.oncePerFight) times = times.slice(0, 1);
+        const hits = times.reduce((count, time) =>
+          count + offsets.filter((offset) => time + offset + shift <= window + 1e-9).length, 0);
+        totalHits = hits * (componentCasts / times.length);
+      } else if (st.fightClock && c.hitTimesS && (ekkoClock || darius || timeline)) {
         const times = timeline ?? Array.from({ length: casts }, (_, i) => firstCast + i * cd);
         totalHits = times.reduce((hits, time) => {
           if (norraClock && c.name === "Threads Mark Bonus") {
@@ -3210,7 +3224,8 @@ export function rotation(name: string, st: any, target: any, window: number,
       }
     }
     stackHits.sort((a, b) => a - b);
-    const ready = stackHits[4] + 0.45;
+    const ultCast = st.fightClock ? f["4"]?.castTiming?.castS ?? FIGHT_ACTION_SEC : FIGHT_ACTION_SEC;
+    const ready = stackHits[4] + ultCast;
     if (castLog["4"]?.casts && ready <= window) dariusUltTime = ready;
     else if (castLog["4"]?.casts) {
       castLog["4"].casts = 0;

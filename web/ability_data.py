@@ -296,4 +296,16 @@ def load_ability_formulas(combos: dict | None = None) -> dict:
             formulas[name]["combo"] = entry["combo"]
     if SHADOW_ASSASSIN in formulas and SHADOW_ASSASSIN not in combos and combos.get("Kayn", {}).get("combo"):
         formulas[SHADOW_ASSASSIN]["combo"] = list(combos["Kayn"]["combo"])
+    references = _load("ability_cast_times.json")
+    for name, entry in references.get("champions", {}).items():
+        for slot, profile in entry["slots"].items():
+            if "castS" not in profile:
+                continue
+            lock = max(profile["castS"], profile.get("channelS", 0), profile.get("maxChannelS", 0))
+            impact = max(lock, profile.get("activationToReleaseS", 0), profile.get("activationToEffectS", 0))
+            formulas[name]["abilities"][slot]["castTiming"] = {
+                "castS": profile["castS"], "lockS": lock, "impactS": impact,
+                **{field: profile[field] for field in ("minCastS", "minAlternateCastS", "castReductionSPerBonusAs")
+                   if field in profile},
+            }
     return formulas

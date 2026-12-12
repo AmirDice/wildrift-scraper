@@ -22,6 +22,11 @@ CODE_TIMING = {
     "Akali": "1234", "Darius": "124", "Diana": "1234", "Ekko": "134",
     "Hwei": "1234", "Katarina": "1234", "Norra": "1234", "Wukong": "1234",
 }
+CAST_REFERENCES = "ability_cast_times.json"
+TIMING_FIELDS = (
+    "castS", "minCastS", "channelS", "maxChannelS", "activationToReleaseS",
+    "activationToEffectS", "tetherS", "candidateCastS", "minAlternateCastS", "castReductionSPerBonusAs",
+)
 
 
 def read(path):
@@ -72,6 +77,25 @@ def timing_issues(formulas, timing):
     return issues
 
 
+def cast_reference_issues(formulas, references):
+    issues = []
+    for champion, entry in references["champions"].items():
+        abilities = formulas.get(champion, {}).get("abilities", {})
+        for slot, profile in entry["slots"].items():
+            label = f"{champion} timing reference {slot}"
+            if slot == "P" or slot not in abilities:
+                issues.append(f"{label} does not match an active ability")
+            for key, value in profile.items():
+                if key == "note":
+                    continue
+                if (key not in TIMING_FIELDS or type(value) not in (int, float)
+                        or not math.isfinite(value) or value < 0):
+                    issues.append(f"{label} has invalid {key} {value}")
+            if max(profile.get("minCastS", 0), profile.get("minAlternateCastS", 0)) > profile.get("castS", 0):
+                issues.append(f"{label} has a minimum cast longer than its base cast")
+    return issues
+
+
 def check_alignment(formulas, engine, details, source):
     issues = []
     shipped = engine["formulas"]
@@ -104,16 +128,20 @@ def check_alignment(formulas, engine, details, source):
             expected = [f"{value:g}" if isinstance(value, (int, float)) else value for value in cooldowns]
             if card["cooldowns"] != expected:
                 issues.append(f"{label} ability card cooldowns differ from the engine")
-    return issues + timing_issues(formulas, engine.get("combatTiming", {}))
+    return (issues + timing_issues(formulas, engine.get("combatTiming", {}))
+            + cast_reference_issues(formulas, read(DATA / CAST_REFERENCES)))
 
 
 def timing_inventory(formulas, timing, details):
     card_text = {(ability_page_kit_name(champion["name"]), card["slot"]): card["text"]
                  for champion in details.values() for card in champion["abilities"]}
+    references = read(DATA / CAST_REFERENCES)["champions"]
     rows = []
     for champion, record in sorted(formulas.items()):
         model = timing.get(champion, {})
+        reference = references.get(champion, {})
         for slot, ability in sorted(record.get("abilities", {}).items()):
+            profile = reference.get("slots", {}).get(slot, {})
             variants = {key: model[key][slot] for key in SPELL_SETS if slot in model.get(key, {})}
             events = sorted({time for component in ability.get("damage", [])
                              for time in (component.get("hitTimesS") or [])})
@@ -126,8 +154,12 @@ def timing_inventory(formulas, timing, details):
                 evidence.append("champion-specific scheduler")
             if slot == "P":
                 status = "trigger timing review" if ability.get("damage") else "no manual cast"
+            elif evidence:
+                status = "timing present, needs footage review"
+            elif "castS" in profile:
+                status = "cast reference found, impact timing pending"
             else:
-                status = "timing present, needs footage review" if evidence else "needs timing source"
+                status = "needs timing source"
             notes = list(ability.get("unmodeled", []))
             for kind in ("damage", "defensive", "steroids"):
                 notes.extend(component["unmodeled"] for component in ability.get(kind, [])
@@ -138,6 +170,11 @@ def timing_inventory(formulas, timing, details):
                 "ability": ability["name"],
                 "status": status,
                 "existing_source": ", ".join(evidence),
+                "cast_reference_seconds": profile.get("castS", ""),
+                "cast_reference_source": reference.get("source", "") if profile else "",
+                "other_timing_phases": ", ".join(
+                    f"{key}={profile[key]:g}" for key in TIMING_FIELDS[1:] if key in profile),
+                "cast_review_note": profile.get("note", ""),
                 "component_impact_offsets_s": ", ".join(f"{time:g}" for time in events),
                 "shared_timing_rules": json.dumps(variants, ensure_ascii=False) if variants else "",
                 "mechanics_notes": " | ".join(str(note) for note in dict.fromkeys(notes)),

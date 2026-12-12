@@ -6,6 +6,26 @@ EPS = 1e-9
 SLOTS = ("1", "2", "3", "4")
 
 
+def _delay_hits(hits, impact):
+    first_impact = min((hit["after"] for hit in hits), default=impact)
+    shift = max(0, impact - first_impact)
+    return [dict(hit, after=hit["after"] + shift) for hit in hits] if shift else hits
+
+
+def apply_cast_timing(spell, timing, bonus_attack_speed):
+    """Keep authored impact spacing and apply the documented cast and channel phases."""
+    reduction = bonus_attack_speed * timing.get("castReductionSPerBonusAs", 0)
+    cast = max(timing.get("minCastS", 0), timing["castS"] - reduction)
+    offset = timing["castS"] - cast
+    lock = max(spell.get("lock", 0), timing["lockS"] - offset)
+    result = dict(spell, lock=lock, hits=_delay_hits(spell["hits"], timing["impactS"] - offset))
+    if "alternateHits" in spell and "minAlternateCastS" in timing:
+        alternate_cast = max(timing["minAlternateCastS"], timing["castS"] - reduction)
+        result["alternateLock"] = max(spell.get("lock", 0), alternate_cast)
+        result["alternateHits"] = _delay_hits(spell["alternateHits"], alternate_cast)
+    return result
+
+
 class Event(NamedTuple):
     kind: str
     slot: str
@@ -214,11 +234,12 @@ def combat_timeline(model, cooldowns, window, attack_speed, attack_speed_per_pct
         followup = recast and action <= recast[1] + EPS
         cast_counts[slot] += 1
         enhanced = bool(ferocity_max and ferocity >= ferocity_max and spell.get("ferocityHits"))
+        alternate = bool(spell.get("alternateEvery") and cast_counts[slot] % spell["alternateEvery"] == 0)
         if enhanced:
             hits = spell["ferocityHits"]
         elif followup:
             hits = spell["recast"]["third" if recast[2] else "hits"]
-        elif spell.get("alternateEvery") and cast_counts[slot] % spell["alternateEvery"] == 0:
+        elif alternate:
             hits = spell["alternateHits"]
         else:
             hits = spell["hits"]
@@ -283,5 +304,6 @@ def combat_timeline(model, cooldowns, window, attack_speed, attack_speed_per_pct
             alternate_form = not alternate_form
             for ability in other_ready:
                 ready[ability], other_ready[ability] = other_ready[ability], ready[ability]
-        action_ready = action + spell.get("lock", 0.25)
+        lock = spell.get("alternateLock") if alternate and not followup and not enhanced else None
+        action_ready = action + (lock if lock is not None else spell.get("lock", 0.25))
     return events

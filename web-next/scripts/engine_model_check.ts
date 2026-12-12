@@ -526,5 +526,17 @@ const CARRY = ["essence-reaver", "infinity-edge", "bloodthirster"];
      && at("Camille", 4, ["1", "auto", "auto", "auto", "auto"]).byType.true > 0);
 }
 
+for (const [champion, slot, impact] of [
+  ["Lux", "4", 1], ["Janna", "1", 0.75], ["Fiddlesticks", "4", 1.5],
+  ["Morgana", "4", 0.35], ["Ezreal", "1", 0.45], ["Ezreal", "3", 0.65],
+  ["Ezreal", "4", 1.25],
+] as const) {
+  const stats = { ...resolveStats(champion, 15, [], []), fightClock: true, comboOverride: [slot] };
+  const before = rotationDetail(champion, stats, DUMMY, impact - 0.01, 15);
+  const after = rotationDetail(champion, stats, DUMMY, impact, 15);
+  ok(`${champion} ${slot} casts before it damages`,
+     before.casts[slot]?.casts === 1 && !before.bySlot[slot] && after.bySlot[slot] > 0);
+}
+
 console.log(`engine model: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);

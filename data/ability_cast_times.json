@@ -1,0 +1,404 @@
+{
+  "_note": "Wild Rift timing references for reviewing the simulator. The fallback is an estimate for standard casts. A cast, channel, travel time, delayed impact, and action lockout are separate measurements. Candidate values require a Wild Rift source or footage.",
+  "standardCastEstimateS": 0.25,
+  "champions": {
+    "Aatrox": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Aatrox",
+      "slots": {
+        "1": {
+          "castS": 0.6,
+          "note": "The reference gives the wind-up for a Q swing. Review against the existing sweet-spot timeline."
+        }
+      }
+    },
+    "Annie": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Annie",
+      "slots": {
+        "1": {
+          "castS": 0.25,
+          "note": "Projectile travel follows the cast."
+        },
+        "2": {
+          "castS": 0.25
+        }
+      }
+    },
+    "Ashe": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Ashe",
+      "slots": {
+        "4": {
+          "castS": 0.25,
+          "note": "Arrow flight adds distance-dependent time to impact."
+        }
+      }
+    },
+    "Caitlyn": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Caitlyn",
+      "slots": {
+        "1": {
+          "castS": 0.625
+        },
+        "4": {
+          "castS": 0.375,
+          "channelS": 1.5,
+          "note": "The reference lists a cast field and a targeting channel. Measure their overlap and projectile travel before combining them."
+        }
+      }
+    },
+    "Darius": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Darius",
+      "slots": {
+        "1": {
+          "castS": 0,
+          "activationToEffectS": 0.75,
+          "note": "Axe wind-up before the swing."
+        },
+        "4": {
+          "castS": 0.3667,
+          "note": "Decimate and Apprehend have an additional 0.25-second lockout after R."
+        }
+      }
+    },
+    "Draven": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Draven",
+      "slots": {
+        "4": {
+          "castS": 0.5,
+          "note": "Outgoing and return contacts depend on distance and recast timing."
+        }
+      }
+    },
+    "Ezreal": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Ezreal",
+      "slots": {
+        "1": {
+          "castS": 0.25,
+          "note": "Projectile travel follows the cast."
+        },
+        "3": {
+          "castS": 0.25,
+          "note": "The blink has a wind-up. The separate bolt still has travel time."
+        },
+        "4": {
+          "castS": 1,
+          "note": "Projectile travel follows the wind-up."
+        }
+      }
+    },
+    "Fiddlesticks": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Fiddlesticks",
+      "slots": {
+        "4": {
+          "castS": 0,
+          "channelS": 1.5,
+          "note": "The blink follows the channel. The storm deals repeated damage after arrival."
+        }
+      }
+    },
+    "Galio": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Galio",
+      "slots": {
+        "2": {
+          "castS": 0,
+          "maxChannelS": 2,
+          "note": "Releasing early changes the effect. The reference reports peak charge benefits after 1.25 seconds."
+        },
+        "4": {
+          "castS": 0,
+          "channelS": 2.75,
+          "note": "Requires an allied champion as the target."
+        }
+      }
+    },
+    "Garen": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Garen",
+      "slots": {
+        "1": {
+          "castS": 0,
+          "note": "The initial self-buff is instant. Damage arrives with the empowered basic attack."
+        }
+      }
+    },
+    "Gragas": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Gragas",
+      "slots": {
+        "1": {
+          "castS": 0.25,
+          "note": "Throw, projectile travel, barrel aging and detonation are separate. Measure the recast to damage in Practice Tool."
+        }
+      }
+    },
+    "Graves": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Graves",
+      "slots": {
+        "1": {
+          "candidateCastS": 0.25,
+          "note": "Current simulator estimate. Verify the cast and both damage events, including the terrain case."
+        }
+      }
+    },
+    "Janna": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Janna",
+      "slots": {
+        "1": {
+          "castS": 0,
+          "activationToReleaseS": 0.75,
+          "note": "The tornado charges before launch. Travel from launch to contact depends on range."
+        }
+      }
+    },
+    "Jax": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Jax",
+      "slots": {
+        "2": {
+          "castS": 0,
+          "note": "Empower modifies the next attack. Record the attack or leap contact separately."
+        }
+      }
+    },
+    "Jinx": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Jinx",
+      "slots": {
+        "2": {
+          "castS": 0.6,
+          "note": "Riot confirms the wind-up gets shorter until 140% bonus attack speed. Measure the minimum in the current client. Projectile travel is separate."
+        },
+        "4": {
+          "castS": 0.6,
+          "note": "Projectile travel and damage ramp depend on distance."
+        }
+      }
+    },
+    "Lillia": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Lillia",
+      "slots": {
+        "2": {
+          "castS": 0,
+          "activationToEffectS": 0.75,
+          "note": "The dash takes time before the strike lands."
+        }
+      }
+    },
+    "Lucian": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Lucian",
+      "slots": {
+        "3": {
+          "castS": 0,
+          "note": "Measure the dash and earliest next attack separately."
+        }
+      }
+    },
+    "Lulu": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Lulu",
+      "slots": {
+        "3": {
+          "castS": 0,
+          "note": "Applies a different effect depending on whether the target is friendly or hostile."
+        }
+      }
+    },
+    "Lux": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Lux",
+      "slots": {
+        "1": {
+          "castS": 0.25,
+          "note": "Projectile travel follows the cast."
+        },
+        "3": {
+          "castS": 0.25,
+          "note": "Initial launch only. Measure manual detonation separately."
+        },
+        "4": {
+          "castS": 1
+        }
+      }
+    },
+    "Mordekaiser": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Mordekaiser",
+      "slots": {
+        "1": {
+          "castS": 0.5
+        },
+        "4": {
+          "castS": 0.5,
+          "note": "Damage and stat-steal handling are separate from the realm transition."
+        }
+      }
+    },
+    "Morgana": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Morgana",
+      "slots": {
+        "4": {
+          "castS": 0.35,
+          "tetherS": 3,
+          "note": "Initial damage is separate from the second hit, which requires the tether to hold."
+        }
+      }
+    },
+    "Nasus": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Nasus",
+      "slots": {
+        "1": {
+          "castS": 0,
+          "note": "The reset arms an attack. Its damage is applied at basic-attack impact."
+        }
+      }
+    },
+    "Nunu & Willump": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Nunu_%26_Willump",
+      "slots": {
+        "4": {
+          "castS": 0,
+          "maxChannelS": 3,
+          "note": "Damage scales with the channel and can be released early."
+        }
+      }
+    },
+    "Orianna": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Orianna",
+      "slots": {
+        "4": {
+          "castS": 0.5,
+          "note": "The ball's location matters. Casting can be buffered while the ball travels."
+        }
+      }
+    },
+    "Pantheon": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Pantheon",
+      "slots": {
+        "4": {
+          "note": "Two channel stages and separate spear and landing effects. Verify phase durations in the Wild Rift client."
+        }
+      }
+    },
+    "Senna": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Senna",
+      "slots": {
+        "4": {
+          "castS": 1,
+          "note": "Measure the damage contact at the test range separately."
+        }
+      }
+    },
+    "Seraphine": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Seraphine",
+      "slots": {
+        "4": {
+          "castS": 0.5,
+          "note": "Projectile contact follows the cast."
+        }
+      }
+    },
+    "Sett": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Sett",
+      "slots": {
+        "2": {
+          "candidateCastS": 0.75,
+          "note": "The Wild Rift reference confirms the shield starts before the strike. Verify that 0.75 seconds is the strike wind-up for the current patch."
+        }
+      }
+    },
+    "Singed": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Singed",
+      "slots": {
+        "1": {
+          "castS": 0,
+          "note": "Instant toggle. Poison exposure and tick schedule control damage timing."
+        }
+      }
+    },
+    "Sion": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Sion",
+      "slots": {
+        "1": {
+          "castS": 0,
+          "maxChannelS": 1.75,
+          "note": "Knock-up starts at a 0.75-second charge. Release has a separate 0.25-second action lockout."
+        }
+      }
+    },
+    "Soraka": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Soraka",
+      "slots": {
+        "2": {
+          "castS": 0.25,
+          "note": "Heal requires an allied champion."
+        }
+      }
+    },
+    "Swain": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Swain",
+      "slots": {
+        "2": {
+          "castS": 0.25,
+          "note": "The Wild Rift reference lists a 1.35-second eye explosion delay. Measure its origin relative to cast completion."
+        }
+      }
+    },
+    "Twisted Fate": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Twisted_Fate",
+      "slots": {
+        "1": {
+          "castS": 0.25,
+          "note": "Wild Cards fires line projectiles. Impact follows travel."
+        }
+      }
+    },
+    "Vayne": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Vayne",
+      "slots": {
+        "1": {
+          "castS": 0,
+          "note": "Tumble and the empowered basic attack each take time after activation."
+        }
+      }
+    },
+    "Veigar": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Veigar",
+      "slots": {
+        "2": {
+          "castS": 0.25,
+          "note": "The Wild Rift reference lists a 1.2-second meteor delay. Measure its origin relative to cast completion."
+        }
+      }
+    },
+    "Yasuo": {
+      "source": "https://www.riftpatchnotes.com/champion/yasuo",
+      "slots": {
+        "1": {
+          "castS": 0.35,
+          "minCastS": 0.175,
+          "minAlternateCastS": 0.28,
+          "castReductionSPerBonusAs": 0.14583333333333334,
+          "note": "These limits describe the thrust. Tornado has a 0.28-second minimum, and Q during Sweeping Blade follows the dash."
+        }
+      }
+    },
+    "Yone": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Yone",
+      "slots": {
+        "4": {
+          "castS": 0.75
+        }
+      }
+    },
+    "Ziggs": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Ziggs",
+      "slots": {
+        "4": {
+          "castS": 0.375,
+          "note": "Base cast scales with ability haste. Bomb flight varies by distance."
+        }
+      }
+    },
+    "Zyra": {
+      "source": "https://wiki.leagueoflegends.com/en-us/WR:Zyra",
+      "slots": {
+        "4": {
+          "castS": 0.25,
+          "note": "Damage and later knock-up are separate events. Measure their gap."
+        }
+      }
+    }
+  }
+}
