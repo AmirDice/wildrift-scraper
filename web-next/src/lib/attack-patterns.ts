@@ -109,6 +109,63 @@ export function akaliActions(window: number, attackSpeed: number,
   return actions.sort((a, b) => a.time - b.time);
 }
 
+type DianaSpell = "1" | "2" | "3" | "4";
+type DianaAction = { slot: DianaSpell | "auto"; cast: number; hit: number };
+const DIANA_HIT_DELAY = { "1": 0.45, "2": 0.2, "3": 0.2, "4": 1 };
+
+export function dianaActions(window: number, attackSpeed: number, boostedAttackSpeed: number,
+                             cooldowns: Partial<Record<DianaSpell, number>>, combo: string[],
+                             scripted: boolean): DianaAction[] {
+  const spells = ["1", "2", "3", "4"] as const;
+  const learned = (slot: string): slot is DianaSpell => spells.some((spell) => spell === slot)
+    && cooldowns[slot as DianaSpell] != null;
+  const opener = combo.filter((slot): slot is DianaAction["slot"] => slot === "auto" || learned(slot));
+  const actions: DianaAction[] = [];
+  const ready: Record<DianaAction["slot"], number> = { "1": 0, "2": 0, "3": 0, "4": 0, auto: 0 };
+  let marks: number[] = [];
+  let nextAction = 0, attackBuffUntil = 0;
+  let dashOnFullCooldown = false;
+  const available = (slot: DianaAction["slot"]) => {
+    const time = Math.max(nextAction, ready[slot]);
+    if (slot !== "3") return time;
+    // A dash can start while Crescent Strike or Moonfall is still in flight.
+    // It only consumes a mark if the mark is present when the dash connects.
+    const mark = marks.find((landed) => landed + 3 > time + DIANA_HIT_DELAY["3"]);
+    return mark == null ? time : Math.max(time, mark - DIANA_HIT_DELAY["3"]);
+  };
+  while (true) {
+    let slot = opener.shift();
+    if (slot === "3" && !scripted && dashOnFullCooldown && ready["3"] > nextAction) continue;
+    if (slot == null) {
+      if (scripted) break;
+      const options = [...spells.filter(learned), "auto"] as const;
+      slot = options.reduce((first, option) => available(option) < available(first) - EPS ? option : first);
+    }
+    const cast = available(slot);
+    if (cast > window + EPS) break;
+    const hit = cast + (slot === "auto" ? 0 : DIANA_HIT_DELAY[slot]);
+    actions.push({ slot, cast, hit });
+    if (slot === "auto") {
+      ready.auto = cast + 1 / (cast < attackBuffUntil ? boostedAttackSpeed : attackSpeed);
+      nextAction = cast + 0.2;
+      continue;
+    }
+    attackBuffUntil = cast + 4;
+    ready[slot] = slot === "4" ? Infinity : cast + cooldowns[slot]!;
+    if (slot === "1" || slot === "4") {
+      marks.push(hit);
+      marks.sort((a, b) => a - b);
+    }
+    if (slot === "3") {
+      dashOnFullCooldown = !marks.some((landed) => landed <= hit + EPS && hit < landed + 3);
+      if (!dashOnFullCooldown) ready["3"] = hit + 0.5;
+      marks = marks.filter((landed) => landed > hit + EPS);
+    }
+    nextAction = cast + (slot === "1" ? 0.25 : 0.2);
+  }
+  return actions;
+}
+
 type WukongAction = {
   time: number;
   slot: "auto" | "1" | "2" | "3" | "4";

@@ -105,6 +105,61 @@ def akali_actions(window, attack_speed, q_cooldown=None, w_cooldown=None, e_cool
     return sorted(actions, key=lambda action: action[0])
 
 
+DIANA_HIT_DELAY = {"1": 0.45, "2": 0.2, "3": 0.2, "4": 1.0}
+
+
+def diana_actions(window, attack_speed, boosted_attack_speed, cooldowns, combo, scripted):
+    opener = iter(slot for slot in combo if slot == "auto" or slot in cooldowns)
+    options = (*cooldowns, "auto")
+    actions = []
+    ready = dict.fromkeys(options, 0.0)
+    marks = []
+    next_action = attack_buff_until = 0.0
+    dash_on_full_cooldown = False
+
+    def available(slot):
+        time = max(next_action, ready[slot])
+        if slot != "3":
+            return time
+        # A dash can start before the mark lands, but consumes it on impact.
+        delay = DIANA_HIT_DELAY["3"]
+        mark = next((landed for landed in marks if landed + 3 > time + delay), None)
+        return time if mark is None else max(time, mark - delay)
+
+    while True:
+        slot = next(opener, None)
+        if slot == "3" and not scripted and dash_on_full_cooldown and ready["3"] > next_action:
+            continue
+        if slot is None:
+            if scripted:
+                break
+            slot = options[0]
+            for option in options[1:]:
+                if available(option) < available(slot) - EPS:
+                    slot = option
+        cast = available(slot)
+        if cast > window + EPS:
+            break
+        hit = cast + DIANA_HIT_DELAY.get(slot, 0.0)
+        actions.append((slot, cast, hit))
+        if slot == "auto":
+            ready["auto"] = cast + 1 / (boosted_attack_speed if cast < attack_buff_until else attack_speed)
+            next_action = cast + 0.2
+            continue
+        attack_buff_until = cast + 4
+        ready[slot] = float("inf") if slot == "4" else cast + cooldowns[slot]
+        if slot in ("1", "4"):
+            marks.append(hit)
+            marks.sort()
+        if slot == "3":
+            dash_on_full_cooldown = not any(landed <= hit + EPS and hit < landed + 3 for landed in marks)
+            if not dash_on_full_cooldown:
+                ready["3"] = hit + 0.5
+            marks = [landed for landed in marks if landed > hit + EPS]
+        next_action = cast + (0.25 if slot == "1" else 0.2)
+    return actions
+
+
 def wukong_actions(window, attack_speed, nimbus_attack_speed, staff_cooldown, staff_passive_cooldown,
                    clone_cooldown, clone_duration, clone_damage, nimbus_cooldown, has_ultimate):
     actions = []

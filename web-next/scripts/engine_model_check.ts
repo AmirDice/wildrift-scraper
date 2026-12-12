@@ -486,5 +486,24 @@ const CARRY = ["essence-reaver", "infinity-edge", "bloodthirster"];
      && wukongSecondSpinFirstTick.autos === wukongSecondSpinEnd.autos);
 }
 
+{
+  const fizz = { ...DUMMY, hp: 1078, armor: 50, mr: 45, bonusHp: 0, sustainPerSec: 1.9 };
+  const items = ["boots-of-mana", "infinity-orb"];
+  const runes = ["Electrocute", "Sudden Impact", "Tyrant", "Eyeball Collector", "Absolute Focus"];
+  const build = { label: "Diana", items, runes };
+  const stats = resolveStats("Diana", 5, items, runes);
+  const at = (seconds: number, combo: string[]) =>
+    rotationDetail("Diana", { ...stats, comboOverride: combo }, fizz, seconds, 5);
+  ok("Diana gets a second dash only after consuming Moonlight",
+     at(4, ["3", "3"]).casts["3"].casts === 1
+     && at(4, ["1", "3", "3", "3"]).casts["3"].casts === 2);
+  ok("Moonfall deals damage after the one-second charge and enables a third dash",
+     !at(0.99, ["4", "3"]).bySlot["4"] && at(1, ["4", "3"]).bySlot["4"] > 0
+     && at(3.6, ["1", "3", "auto", "2", "4", "3", "3", "auto"]).casts["3"].casts === 3);
+  const sample = headToHead("Diana", build, build, fizz, 5, false, 5)?.a;
+  ok("Diana matches the level-five Fizz recording from the first hit",
+     sample?.expectedTtk != null && Math.abs(sample.expectedTtk - 0.45 - 3.2) <= 0.5);
+}
+
 console.log(`engine model: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);

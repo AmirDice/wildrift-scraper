@@ -9,7 +9,7 @@ import type { BuildAnalysis } from "@/lib/builds";
 import { hweiTimeline } from "@/lib/hwei";
 import { levelSteps } from "./stat-growth";
 import {
-  akaliActions, dariusHemorrhage, periodicHits, resonanceProcs, shunpoTimes, spellbladeProcsOnHits,
+  akaliActions, dariusHemorrhage, dianaActions, periodicHits, resonanceProcs, shunpoTimes, spellbladeProcsOnHits,
   wukongActions, yiStrikes, type Channel,
 } from "./attack-patterns";
 
@@ -2173,6 +2173,7 @@ export function rotation(name: string, st: any, target: any, window: number,
   // replaces the champion's stored combo for this rotation only. Unset
   // everywhere else, so every other caller is unchanged.
   const comboSeq: string[] = (st.comboOverride as string[] | undefined) ?? DATA.formulas[name]?.combo ?? [];
+  const diana = name === "Diana";
   const yi = name === "Master Yi";
   const darius = name === "Darius";
   const stackHits: number[] = [];
@@ -2522,7 +2523,7 @@ export function rotation(name: string, st: any, target: any, window: number,
 
   // The default Darius rotation waits on the same stack timeline at every
   // cutoff. An explicitly scripted combo can spend R on fewer stacks.
-  if (!st.fightClock && !hwei && window <= 4 && comboSeq.length && (!darius || st.comboOverride)) {
+  if (!st.fightClock && !diana && !hwei && window <= 4 && comboSeq.length && (!darius || st.comboOverride)) {
     const budget = Math.max(1, Math.floor(window / 0.45));
     const seq = comboSeq.slice(0, budget);
     let nAutosSeq = 0;
@@ -2750,7 +2751,7 @@ export function rotation(name: string, st: any, target: any, window: number,
   const norraClock = st.fightClock && name === "Norra" && !st.comboOverride;
   const akaliClock = st.fightClock && name === "Akali" && !st.comboOverride;
   const wukongClock = st.fightClock && name === "Wukong" && !st.comboOverride;
-  const timedFight = akaliClock || wukongClock;
+  const timedFight = diana || akaliClock || wukongClock;
   const plannedCasts: Record<string, number[]> = {};
   let channel: Channel | undefined;
   const actionBlocks: Channel[] = [];
@@ -2775,6 +2776,34 @@ export function rotation(name: string, st: any, target: any, window: number,
       addT("physical", shock);
     }
   };
+  if (diana) {
+    const cooldowns: Partial<Record<"1" | "2" | "3" | "4", number>> = {};
+    for (const slot of ["1", "2", "3", "4"] as const) {
+      if (!unlearned(slot)) cooldowns[slot] = cooldown(slot);
+    }
+    // Moonsilver Blade grants 30–100% bonus attack speed for four seconds.
+    const bonusAs = (30 + (level - 1) * 5) / 100;
+    const attackSpeed = Math.max(0.1, st.as);
+    const slow = st.externalAsMult ?? 1;
+    const boostedSpeed = Math.max(0.1, Math.min(AS_CAP * slow, attackSpeed + st.baseAs * bonusAs * slow));
+    const actions = dianaActions(window, attackSpeed, boostedSpeed, cooldowns, comboSeq, Boolean(st.comboOverride));
+    const amp = 1 + st.abilityAmp + rampAbilityAmp;
+    for (const { slot, cast, hit } of actions) {
+      if (slot !== "auto" && chargesSpellblade(f[slot])) timedSpellbladeCasts.push(cast);
+      if (hit > window + 1e-9) continue;
+      if (slot === "auto") {
+        timedAttacks.push(hit);
+        if (timedAttacks.length % 3 !== 0) continue;
+      }
+      const source = slot === "auto" ? "P" : slot;
+      const rank = rankOf[source] ?? 0;
+      for (const component of f[source].damage.filter((c: any) => !c.alt && !c.dropped)) {
+        recordTimedDamage(source, slot !== "auto", compDmg(component, rank, source) * amp, component.type);
+        abilityAoeDmg += secondaryCompDmg(component, rank, source) * amp
+          * (source === "4" ? 1 + st.ultAmp : 1);
+      }
+    }
+  }
   if (akaliClock) {
     const actions = akaliActions(window, st.as, learnedCooldown("1"), learnedCooldown("2"),
       learnedCooldown("3"), !unlearned("4"));
@@ -3081,7 +3110,7 @@ export function rotation(name: string, st: any, target: any, window: number,
       addT("true", et * mult);
     }
   }
-  total += oneTimes(total);
+  if (!diana || total > 0) total += oneTimes(total);
   if (st.dotDps || st.dotDpsApPct || st.dotPctMaxHp) {
     const d = (st.dotDps + st.dotDpsApPct * st.ap
       + st.dotPctMaxHp * target.hp) * window * magicM;

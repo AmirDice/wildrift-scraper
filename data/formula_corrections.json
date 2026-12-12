@@ -10,6 +10,23 @@
     "addMechanics": "reviewed mechanics to append when extraction omitted them; duplicate kinds are ignored"
   },
   "champions": {
+    "Diana": {
+      "abilities": {
+        "P": {
+          "components": {
+            "Moonsilver Blade": {
+              "baseAdd": { "lvlRange": [0, 210] }
+            }
+          }
+        }
+      },
+      "resolvedUnmodeled": {
+        "P": [
+          "Passive grants bonus basic attack speed on ability cast for 4 seconds, amount not specified."
+        ]
+      },
+      "reason": "Riot 6.1d lists Moonsilver Blade as 20 plus 15 per champion level plus 50% AP. The extracted 35 base is its level-one value. The 5.3c attack-speed buff lasts four seconds after a cast and is tracked in the fight timeline."
+    },
     "Garen": {
       "knowledge": {
         "resource": "none"

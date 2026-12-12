@@ -313,10 +313,10 @@
     "2",
     "4",
     "3",
-    "auto",
+    "3",
     "auto"
    ],
-   "why": "Applying Moonlight with Crescent Strike allows Lunar Rush to reset its cooldown, enabling a second dash for maximum total damage. Weaving basic attacks alongside Pale Cascade and a fully charged Moonfall maximizes attack speed buffs to reliably proc the Moonsilver Blade passive.",
+   "why": "Crescent Strike marks the target for the first Lunar Rush. Let Moonfall land to apply a fresh mark, then dash again. Each dash that consumes a mark puts Lunar Rush on a 0.5-second cooldown, giving you three dashes in the opener. Keep weaving basic attacks to trigger Moonsilver Blade.",
    "confidence": "high"
   },
   "Dr. Mundo": {

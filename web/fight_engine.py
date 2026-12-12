@@ -26,7 +26,7 @@ import math
 import re
 from pathlib import Path
 from web.attack_patterns import (
-    akali_actions, darius_hemorrhage, periodic_hits, resonance_procs, shunpo_times, spellblade_procs_on_hits,
+    akali_actions, darius_hemorrhage, diana_actions, periodic_hits, resonance_procs, shunpo_times, spellblade_procs_on_hits,
     wukong_actions, yi_strikes,
 )
 from web.hwei import timeline as hwei_timeline
@@ -3766,7 +3766,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
         return p, m, t
 
     fight_clock = st.get("fightClock", False)
-    if not fight_clock and not hwei and window <= 4.0 and combo_seq and (name != "Darius" or combo_override is not None):
+    if not fight_clock and name != "Diana" and not hwei and window <= 4.0 and combo_seq and (name != "Darius" or combo_override is not None):
         budget = max(1, int(window / 0.45))
         seq = combo_seq[:budget]
         n_autos_seq = sum(1 for a in seq if a == "auto")
@@ -4094,7 +4094,7 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
     norra_clock = fight_clock and name == "Norra" and combo_override is None
     akali_clock = fight_clock and name == "Akali" and combo_override is None
     wukong_clock = fight_clock and name == "Wukong" and combo_override is None
-    timed_fight = akali_clock or wukong_clock
+    timed_fight = name == "Diana" or akali_clock or wukong_clock
     planned_casts = {}
     channel = None
     action_blocks = []
@@ -4123,6 +4123,33 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             by_slot_dmg[slot] += shock
             total += shock
             add_t("physical", shock)
+
+    if name == "Diana":
+        cooldowns = {slot: cooldown(slot) for slot in ("1", "2", "3", "4") if rank_of.get(slot) is not None}
+        # Moonsilver Blade grants 30–100% bonus attack speed for four seconds.
+        bonus_as = (30 + (level - 1) * 5) / 100
+        attack_speed = max(0.1, st["as"])
+        slow = st.get("externalAsMult", 1.0)
+        boosted_speed = max(0.1, min(AS_CAP * slow, attack_speed + st["baseAs"] * bonus_as * slow))
+        actions = diana_actions(window, attack_speed, boosted_speed, cooldowns, combo_seq, combo_override is not None)
+        amp = 1 + st["abilityAmp"] + ramp_ability_amp
+        for slot, cast, hit in actions:
+            if slot != "auto" and charges_spellblade(f[slot]):
+                timed_spellblade_casts.append(cast)
+            if hit > window + 1e-9:
+                continue
+            if slot == "auto":
+                timed_attacks.append(hit)
+                if len(timed_attacks) % 3:
+                    continue
+            source = "P" if slot == "auto" else slot
+            rank = rank_of.get(source) or 0
+            for component in f[source]["damage"]:
+                if component.get("alt") or component.get("dropped"):
+                    continue
+                record_timed_damage(source, slot != "auto", comp_dmg(component, rank, source) * amp, component["type"])
+                ability_aoe_dmg += (secondary_comp_dmg(component, rank, source) * amp
+                                    * (1 + st["ultAmp"] if source == "4" else 1))
 
     if akali_clock:
         basic_cooldowns = [learned_cooldown(slot) for slot in ("1", "2", "3")]
@@ -4539,8 +4566,11 @@ def rotation(name: str, st: dict, target: dict, window: float, level: int = 13,
             auto_dmg += _extra
 
     # one-time procs + burn
-    once_p, once_m, once_t, proc_heal, proc_hp_gain = _proc_split(
-        st, target, phys_m, magic_m, window)
+    if name == "Diana" and total <= 0:
+        once_p = once_m = once_t = proc_heal = proc_hp_gain = 0.0
+    else:
+        once_p, once_m, once_t, proc_heal, proc_hp_gain = _proc_split(
+            st, target, phys_m, magic_m, window)
     once = once_p + once_m + once_t
     if once:
         parts.append(("procs", once))

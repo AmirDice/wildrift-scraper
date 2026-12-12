@@ -79,6 +79,28 @@ def test_wukong_credits_cyclone_ticks_and_pauses_attacks_between_them():
     assert full_spin["nAutos"] == first_tick["nAutos"]
 
 
+def test_diana_consumes_q_and_r_marks_for_three_dashes():
+    items = ["boots-of-mana", "infinity-orb"]
+    runes = ["Electrocute", "Sudden Impact", "Tyrant", "Eyeball Collector", "Absolute Focus"]
+    fizz = dict(engine.dummy_target(1078, 50, 45), sustainPerSec=1.9)
+    stats = dict(engine.resolve_stats("Diana", 5, items, runes), fightClock=True)
+
+    def at(time, combo):
+        return engine.rotation("Diana", dict(stats, comboOverride=combo), fizz, time, 5)
+
+    assert at(4, ["3", "3"])["castLog"]["3"]["casts"] == 1
+    assert at(4, ["1", "3", "3", "3"])["castLog"]["3"]["casts"] == 2
+    assert at(0.44, ["1", "3"])["total"] == 0
+    assert "4" not in at(0.99, ["4", "3"])["bySlot"]
+    assert at(1.0, ["4", "3"])["bySlot"]["4"] > 0
+    assert at(3.6, ["1", "3", "auto", "2", "4", "3", "3", "auto"])["castLog"]["3"]["casts"] == 3
+
+    result = engine.duel("Diana", items, runes, fizz, 5)
+    assert result is not None and result["ttk"] is not None
+    assert abs(result["ttk"] - 0.45 - 3.2) <= 0.5
+    assert {cast["slot"]: cast["casts"] for cast in result["casts"]}["3"] == 3
+
+
 def test_gwen_needlework_applies_thousand_cuts_with_each_needle():
     fizz = engine.dummy_target(2590, 104, 66)
     stats = engine.resolve_stats("Gwen", 15, ["nashors-tooth"], PRACTICE_RUNES)
